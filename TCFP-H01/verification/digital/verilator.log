@@ -1,0 +1,297 @@
+%Warning-WIDTHTRUNC: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:161:23: Operator VAR 'PROG_DEPTH_U16' expects 16 bits on the Initial value, but Initial value's VARREF 'PROG_DEPTH' generates 32 bits.
+                                                                                                 : ... note: In instance 'h01.u_cmd'
+  161 |     localparam [15:0] PROG_DEPTH_U16   = PROG_DEPTH;
+      |                       ^~~~~~~~~~~~~~
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.045
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-WIDTHTRUNC: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:162:23: Operator VAR 'BATCH_DEPTH_U8' expects 8 bits on the Initial value, but Initial value's VARREF 'BATCH_DEPTH' generates 32 bits.
+                                                                                                 : ... note: In instance 'h01.u_cmd'
+  162 |     localparam [7:0]  BATCH_DEPTH_U8   = BATCH_DEPTH;
+      |                       ^~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_iterative_core.v:221:41: Operator COND expects 33 bits on the Conditional False, but Conditional False's VARREF 'src_b_raw' generates 32 bits.
+                                                                                                   : ... note: In instance 'h01.u_array.gen_row[1].gen_col[1].u_tile.u_core'
+  221 |     assign abs_field_w  = src_b_raw[31] ? -{src_b_raw[31],src_b_raw} : src_b_raw;
+      |                                         ^
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.045
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Warning-WIDTHTRUNC: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_iterative_core.v:221:25: Operator ASSIGNW expects 32 bits on the Assign RHS, but Assign RHS's COND generates 33 bits.
+                                                                                                  : ... note: In instance 'h01.u_array.gen_row[1].gen_col[1].u_tile.u_core'
+  221 |     assign abs_field_w  = src_b_raw[31] ? -{src_b_raw[31],src_b_raw} : src_b_raw;
+      |                         ^
+%Warning-WIDTHEXPAND: /home/daron/TCFP/hardware/rtl/math/q16_16_tanh_lut.v:23:31: Operator COND expects 33 bits on the Conditional False, but Conditional False's VARREF 'x' generates 32 bits.
+                                                                                : ... note: In instance 'h01.u_array.phase_snapshot[3].u_transfer'
+   23 |     wire [31:0] x_abs = x[31] ? -{x[31],x} : x;
+      |                               ^
+%Warning-WIDTHTRUNC: /home/daron/TCFP/hardware/rtl/math/q16_16_tanh_lut.v:23:23: Operator ASSIGNW expects 32 bits on the Assign RHS, but Assign RHS's COND generates 33 bits.
+                                                                               : ... note: In instance 'h01.u_array.phase_snapshot[3].u_transfer'
+   23 |     wire [31:0] x_abs = x[31] ? -{x[31],x} : x;
+      |                       ^
+%Warning-WIDTHEXPAND: /home/daron/TCFP/hardware/rtl/io/uart_rx.v:34:23: Operator ASSIGNDLY expects 3 bits on the Assign RHS, but Assign RHS's VARREF 'S_IDLE' generates 2 bits.
+                                                                      : ... note: In instance 'h01.u_rx'
+   34 |             state     <= S_IDLE;
+      |                       ^~
+%Warning-WIDTHEXPAND: /home/daron/TCFP/hardware/rtl/io/uart_rx.v:50:35: Operator ASSIGNDLY expects 3 bits on the Assign RHS, but Assign RHS's VARREF 'S_START' generates 2 bits.
+                                                                      : ... note: In instance 'h01.u_rx'
+   50 |                         state     <= S_START;
+      |                                   ^~
+%Warning-WIDTHEXPAND: /home/daron/TCFP/hardware/rtl/io/uart_rx.v:61:39: Operator ASSIGNDLY expects 3 bits on the Assign RHS, but Assign RHS's VARREF 'S_DATA' generates 2 bits.
+                                                                      : ... note: In instance 'h01.u_rx'
+   61 |                             state     <= S_DATA;
+      |                                       ^~
+%Warning-WIDTHEXPAND: /home/daron/TCFP/hardware/rtl/io/uart_rx.v:64:35: Operator ASSIGNDLY expects 3 bits on the Assign RHS, but Assign RHS's VARREF 'S_IDLE' generates 2 bits.
+                                                                      : ... note: In instance 'h01.u_rx'
+   64 |                             state <= S_IDLE;
+      |                                   ^~
+%Warning-WIDTHEXPAND: /home/daron/TCFP/hardware/rtl/io/uart_rx.v:76:35: Operator ASSIGNDLY expects 3 bits on the Assign RHS, but Assign RHS's VARREF 'S_STOP' generates 2 bits.
+                                                                      : ... note: In instance 'h01.u_rx'
+   76 |                             state <= S_STOP;
+      |                                   ^~
+%Warning-WIDTHEXPAND: /home/daron/TCFP/hardware/rtl/io/uart_rx.v:91:38: Operator ASSIGNDLY expects 3 bits on the Assign RHS, but Assign RHS's VARREF 'S_IDLE' generates 2 bits.
+                                                                      : ... note: In instance 'h01.u_rx'
+   91 |                             state    <= S_IDLE;
+      |                                      ^~
+%Warning-WIDTHEXPAND: /home/daron/TCFP/hardware/rtl/io/uart_rx.v:100:49: Operator ASSIGNDLY expects 3 bits on the Assign RHS, but Assign RHS's VARREF 'S_IDLE' generates 2 bits.
+                                                                       : ... note: In instance 'h01.u_rx'
+  100 |                 S_RECOVER: if (rx_sync_1) state <= S_IDLE;
+      |                                                 ^~
+%Warning-WIDTHEXPAND: /home/daron/TCFP/hardware/rtl/io/uart_rx.v:45:13: Operator CASE expects 3 bits on the Case Item, but Case Item's VARREF 'S_IDLE' generates 2 bits.
+                                                                      : ... note: In instance 'h01.u_rx'
+   45 |             case (state)
+      |             ^~~~
+%Warning-WIDTHEXPAND: /home/daron/TCFP/hardware/rtl/io/uart_rx.v:45:13: Operator CASE expects 3 bits on the Case Item, but Case Item's VARREF 'S_START' generates 2 bits.
+                                                                      : ... note: In instance 'h01.u_rx'
+   45 |             case (state)
+      |             ^~~~
+%Warning-WIDTHEXPAND: /home/daron/TCFP/hardware/rtl/io/uart_rx.v:45:13: Operator CASE expects 3 bits on the Case Item, but Case Item's VARREF 'S_DATA' generates 2 bits.
+                                                                      : ... note: In instance 'h01.u_rx'
+   45 |             case (state)
+      |             ^~~~
+%Warning-WIDTHEXPAND: /home/daron/TCFP/hardware/rtl/io/uart_rx.v:45:13: Operator CASE expects 3 bits on the Case Item, but Case Item's VARREF 'S_STOP' generates 2 bits.
+                                                                      : ... note: In instance 'h01.u_rx'
+   45 |             case (state)
+      |             ^~~~
+%Warning-WIDTHEXPAND: /home/daron/TCFP/hardware/rtl/top/tcfp_toroidal_array.v:90:42: Operator ADD expects 32 or 8 bits on the RHS, but RHS's VARREF 'load_col' generates 4 bits.
+                                                                                   : ... note: In instance 'h01.u_array'
+   90 |     assign load_idx    = load_row * COLS + load_col;
+      |                                          ^
+%Warning-WIDTHEXPAND: /home/daron/TCFP/hardware/rtl/top/tcfp_toroidal_array.v:91:42: Operator ADD expects 32 or 8 bits on the RHS, but RHS's VARREF 'read_col' generates 4 bits.
+                                                                                   : ... note: In instance 'h01.u_array'
+   91 |     assign read_idx    = read_row * COLS + read_col;
+      |                                          ^
+%Warning-WIDTHEXPAND: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:487:48: Operator OR expects 32 bits on the RHS, but RHS's SEL generates 2 bits.
+                                                                                                  : ... note: In instance 'h01.u_cmd'
+  487 |             5'd29: reg_read_val = 32'h04010000 | tanh_enable[2:1];
+      |                                                ^
+%Warning-WIDTHEXPAND: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:587:31: Operator ASSIGNDLY expects 3 bits on the Assign RHS, but Assign RHS's CONST '1'h0' generates 1 bits.
+                                                                                                  : ... note: In instance 'h01.u_cmd'
+  587 |             tanh_enable       <= 1'b0;
+      |                               ^~
+%Warning-WIDTHTRUNC: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:1062:47: Bit extraction of array[15:0] requires 4 bit index, not 8 bits.
+                                                                                                  : ... note: In instance 'h01.u_cmd'
+ 1062 |                                 batch_type_mem[batch_parse_index]   <= batch_tmp_type_tag;
+      |                                               ^
+%Warning-WIDTHTRUNC: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:1063:46: Bit extraction of array[15:0] requires 4 bit index, not 8 bits.
+                                                                                                  : ... note: In instance 'h01.u_cmd'
+ 1063 |                                 batch_max_mem[batch_parse_index]    <= batch_tmp_max_steps;
+      |                                              ^
+%Warning-WIDTHTRUNC: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:1064:48: Bit extraction of array[15:0] requires 4 bit index, not 8 bits.
+                                                                                                  : ... note: In instance 'h01.u_cmd'
+ 1064 |                                 batch_start_mem[batch_parse_index]  <= batch_tmp_start;
+      |                                                ^
+%Warning-WIDTHTRUNC: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:1065:46: Bit extraction of array[15:0] requires 4 bit index, not 8 bits.
+                                                                                                  : ... note: In instance 'h01.u_cmd'
+ 1065 |                                 batch_len_mem[batch_parse_index]    <= batch_tmp_len;
+      |                                              ^
+%Warning-WIDTHTRUNC: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:1066:49: Bit extraction of array[15:0] requires 4 bit index, not 8 bits.
+                                                                                                  : ... note: In instance 'h01.u_cmd'
+ 1066 |                                 batch_repeat_mem[batch_parse_index] <= full_batch_repeat;
+      |                                                 ^
+%Warning-WIDTHTRUNC: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:1134:63: Bit extraction of array[15:0] requires 4 bit index, not 8 bits.
+                                                                                                  : ... note: In instance 'h01.u_cmd'
+ 1134 |                             type_tag         <= batch_type_mem[batch_exec_index + 8'd1];
+      |                                                               ^
+%Warning-WIDTHTRUNC: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:1135:63: Bit extraction of array[15:0] requires 4 bit index, not 8 bits.
+                                                                                                  : ... note: In instance 'h01.u_cmd'
+ 1135 |                             max_global_steps <= (batch_max_mem[batch_exec_index + 8'd1] == 16'd0) ?
+      |                                                               ^
+%Warning-WIDTHTRUNC: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:1136:70: Bit extraction of array[15:0] requires 4 bit index, not 8 bits.
+                                                                                                  : ... note: In instance 'h01.u_cmd'
+ 1136 |                                                 16'd1 : batch_max_mem[batch_exec_index + 8'd1];
+      |                                                                      ^
+%Warning-WIDTHTRUNC: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:1137:64: Bit extraction of array[15:0] requires 4 bit index, not 8 bits.
+                                                                                                  : ... note: In instance 'h01.u_cmd'
+ 1137 |                             prog_start_idx   <= batch_start_mem[batch_exec_index + 8'd1];
+      |                                                                ^
+%Warning-WIDTHTRUNC: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:1138:62: Bit extraction of array[15:0] requires 4 bit index, not 8 bits.
+                                                                                                  : ... note: In instance 'h01.u_cmd'
+ 1138 |                             prog_len         <= batch_len_mem[batch_exec_index + 8'd1];
+      |                                                              ^
+%Warning-WIDTHTRUNC: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:1139:64: Bit extraction of array[15:0] requires 4 bit index, not 8 bits.
+                                                                                                  : ... note: In instance 'h01.u_cmd'
+ 1139 |                             prog_end_idx     <= batch_start_mem[batch_exec_index + 8'd1] +
+      |                                                                ^
+%Warning-WIDTHTRUNC: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:1140:62: Bit extraction of array[15:0] requires 4 bit index, not 8 bits.
+                                                                                                  : ... note: In instance 'h01.u_cmd'
+ 1140 |                                                 batch_len_mem[batch_exec_index + 8'd1];
+      |                                                              ^
+%Warning-WIDTHTRUNC: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:1141:65: Bit extraction of array[15:0] requires 4 bit index, not 8 bits.
+                                                                                                  : ... note: In instance 'h01.u_cmd'
+ 1141 |                             prog_repeat_left <= batch_repeat_mem[batch_exec_index + 8'd1];
+      |                                                                 ^
+%Warning-WIDTHTRUNC: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:1142:64: Bit extraction of array[15:0] requires 4 bit index, not 8 bits.
+                                                                                                  : ... note: In instance 'h01.u_cmd'
+ 1142 |                             prog_idx         <= batch_start_mem[batch_exec_index + 8'd1];
+      |                                                                ^
+%Warning-WIDTHTRUNC: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:1586:21: Bit extraction of array[511:0] requires 9 bit index, not 16 bits.
+                                                                                                  : ... note: In instance 'h01.u_cmd'
+ 1586 |             prog_mem[prog_mem_waddr] <= prog_mem_wdata;
+      |                     ^
+%Warning-WIDTHTRUNC: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:1588:35: Bit extraction of array[511:0] requires 9 bit index, not 16 bits.
+                                                                                                  : ... note: In instance 'h01.u_cmd'
+ 1588 |         prog_mem_rdata <= prog_mem[prog_mem_raddr];
+      |                                   ^
+%Warning-PROCASSINIT: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/h01.v:15:42: Procedural assignment to declaration with initial value: 'button'
+                                                                                  : ... note: In instance 'h01'
+                                                                                  : ... Location of variable initialization
+   15 |  (* ASYNC_REG="TRUE" *) reg [1:0] button=3, good=0;
+      |                                          ^
+                      /home/daron/TCFP-H01/hardware/targets/basys3/rtl/h01.v:18:4: ... Location of variable process write
+                                                                                 : ... Perhaps should initialize instead using a reset in this process
+   18 |    button <= {button[0],btnC};
+      |    ^~~~~~
+                      ... For warning description see https://verilator.org/warn/PROCASSINIT?v=5.045
+                      ... Use "/* verilator lint_off PROCASSINIT */" and lint_on around source to disable this message.
+%Warning-PROCASSINIT: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/h01.v:15:50: Procedural assignment to declaration with initial value: 'good'
+                                                                                  : ... note: In instance 'h01'
+                                                                                  : ... Location of variable initialization
+   15 |  (* ASYNC_REG="TRUE" *) reg [1:0] button=3, good=0;
+      |                                                  ^
+                      /home/daron/TCFP-H01/hardware/targets/basys3/rtl/h01.v:19:4: ... Location of variable process write
+                                                                                 : ... Perhaps should initialize instead using a reset in this process
+   19 |    good <= {good[0],locked};
+      |    ^~~~
+%Warning-PROCASSINIT: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/h01.v:16:20: Procedural assignment to declaration with initial value: 'settle'
+                                                                                  : ... note: In instance 'h01'
+                                                                                  : ... Location of variable initialization
+   16 |  reg [18:0] settle=0;
+      |                    ^
+                      /home/daron/TCFP-H01/hardware/targets/basys3/rtl/h01.v:20:30: ... Location of variable process write
+                                                                                  : ... Perhaps should initialize instead using a reset in this process
+   20 |    if(button[1] || !good[1]) settle<=0;
+      |                              ^~~~~~
+%Warning-PROCASSINIT: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/h01.v:24:18: Procedural assignment to declaration with initial value: 'beat'
+                                                                                  : ... note: In instance 'h01'
+                                                                                  : ... Location of variable initialization
+   24 |  reg [24:0] beat=0;
+      |                  ^
+                      /home/daron/TCFP-H01/hardware/targets/basys3/rtl/h01.v:25:32: ... Location of variable process write
+                                                                                  : ... Perhaps should initialize instead using a reset in this process
+   25 |  always @(posedge clk) if(rst) beat<=0; else beat<=beat+1'b1;
+      |                                ^~~~
+%Warning-UNUSEDSIGNAL: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:239:16: Bits of signal are not used: 'cmd_wdata'[7:0]
+                                                                                                   : ... note: In instance 'h01.u_cmd'
+  239 |     reg [31:0] cmd_wdata;
+      |                ^~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.045
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:248:16: Bits of signal are not used: 'prog_rx_word'[7:0]
+                                                                                                   : ... note: In instance 'h01.u_cmd'
+  248 |     reg [31:0] prog_rx_word;
+      |                ^~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:255:16: Bits of signal are not used: 'exec_word'[7:0]
+                                                                                                   : ... note: In instance 'h01.u_cmd'
+  255 |     reg [31:0] exec_word;
+      |                ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:267:16: Bits of signal are not used: 'batch_tmp_repeat'[7:0]
+                                                                                                   : ... note: In instance 'h01.u_cmd'
+  267 |     reg [15:0] batch_tmp_repeat;
+      |                ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:282:16: Bits of signal are not used: 'tile_load_bias'[7:0]
+                                                                                                   : ... note: In instance 'h01.u_cmd'
+  282 |     reg [31:0] tile_load_bias;
+      |                ^~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:312:16: Bits of signal are not used: 'prog_mem_waddr'[15:9]
+                                                                                                   : ... note: In instance 'h01.u_cmd'
+  312 |     reg [15:0] prog_mem_waddr;
+      |                ^~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:314:16: Bits of signal are not used: 'prog_mem_raddr'[15:9]
+                                                                                                   : ... note: In instance 'h01.u_cmd'
+  314 |     reg [15:0] prog_mem_raddr;
+      |                ^~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:322:16: Signal is not used: 'prog_curr_word'
+                                                                                                   : ... note: In instance 'h01.u_cmd'
+  322 |     reg [31:0] prog_curr_word;
+      |                ^~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:363:22: Bits of function variable are not used: 'wr_addr'[7:5]
+                                                                                                   : ... note: In instance 'h01.u_cmd'
+  363 |         input [7:0]  wr_addr;
+      |                      ^~~~~~~
+%Warning-UNUSEDSIGNAL: /home/daron/TCFP/hardware/rtl/top/tcfp_toroidal_array.v:67:24: Signal is not used: 'tile_busy'
+                                                                                    : ... note: In instance 'h01.u_array'
+   67 |     wire               tile_busy      [0:NUM_CORES-1];
+      |                        ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: /home/daron/TCFP/hardware/rtl/math/q16_16_tanh_lut.v:23:17: Bits of signal are not used: 'x_abs'[11:0]
+                                                                                 : ... note: In instance 'h01.u_array.phase_snapshot[3].u_transfer'
+   23 |     wire [31:0] x_abs = x[31] ? -{x[31],x} : x;
+      |                 ^~~~~
+%Warning-UNUSEDSIGNAL: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_iterative_core.v:254:24: Bits of signal are not used: 'abs_src_a_bar_w'[31,29:0]
+                                                                                                    : ... note: In instance 'h01.u_array.gen_row[1].gen_col[1].u_tile.u_core'
+  254 |     wire signed [31:0] abs_src_a_bar_w;
+      |                        ^~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_iterative_core.v:324:24: Bits of signal are not used: 'abs_src_a_dual_w'[31,29,27,25:0]
+                                                                                                    : ... note: In instance 'h01.u_array.gen_row[1].gen_col[1].u_tile.u_core'
+  324 |     wire signed [31:0] abs_src_a_dual_w;
+      |                        ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_iterative_core.v:370:24: Signal is not used: 'alu_result'
+                                                                                                    : ... note: In instance 'h01.u_array.gen_row[1].gen_col[1].u_tile.u_core'
+  370 |     wire signed [31:0] alu_result;
+      |                        ^~~~~~~~~~
+%Warning-UNUSEDPARAM: /home/daron/TCFP/hardware/rtl/math/q16_16_divider_pipe.v:8:23: Parameter is not used: 'LATENCY'
+                                                                                   : ... note: In instance 'h01.u_array.gen_row[1].gen_col[1].u_tile.u_core.u_div_pipe'
+    8 |     parameter integer LATENCY = 4   
+      |                       ^~~~~~~
+                      ... For warning description see https://verilator.org/warn/UNUSEDPARAM?v=5.045
+                      ... Use "/* verilator lint_off UNUSEDPARAM */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: /home/daron/TCFP/hardware/rtl/math/q16_16_multiplier_narrow.v:6:30: Bits of signal are not used: 'a'[11:0]
+                                                                                         : ... note: In instance 'h01.u_array.gen_row[1].gen_col[1].u_tile.u_core.u_mul_den_mod'
+    6 |     input wire signed [31:0] a, b,
+      |                              ^
+%Warning-UNUSEDSIGNAL: /home/daron/TCFP/hardware/rtl/math/q16_16_multiplier_narrow.v:6:33: Bits of signal are not used: 'b'[11:0]
+                                                                                         : ... note: In instance 'h01.u_array.gen_row[1].gen_col[1].u_tile.u_core.u_mul_den_mod'
+    6 |     input wire signed [31:0] a, b,
+      |                                 ^
+%Warning-UNUSEDSIGNAL: /home/daron/TCFP/hardware/rtl/math/q16_16_multiplier_pipe.v:19:23: Bits of signal are not used: 'product_reg'[15:0]
+                                                                                        : ... note: In instance 'h01.u_array.gen_row[1].gen_col[1].u_tile.u_core.u_alu_mul_pipe'
+   19 |     reg signed [63:0] product_reg;
+      |                       ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /home/daron/TCFP/hardware/rtl/math/q16_16_sine_lut.v:2:23: Bits of signal are not used: 'phase'[3:0]
+                                                                                : ... note: In instance 'h01.u_array.gen_row[1].gen_col[1].u_tile.u_core.u_sine_lut'
+    2 |     input  wire [7:0] phase,
+      |                       ^~~~~
+%Warning-CASEINCOMPLETE: /home/daron/TCFP/hardware/rtl/io/uart_rx.v:45:13: Case values incompletely covered (example pattern 0x5)
+   45 |             case (state)
+      |             ^~~~
+                         ... For warning description see https://verilator.org/warn/CASEINCOMPLETE?v=5.045
+                         ... Use "/* verilator lint_off CASEINCOMPLETE */" and lint_on around source to disable this message.
+%Warning-CASEINCOMPLETE: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:371:22: Case values incompletely covered (example pattern 0x1)
+  371 |             end else case (wr_addr[4:0])
+      |                      ^~~~
+%Warning-CASEINCOMPLETE: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/tcfp_cmd_interface.v:1028:25: Case values incompletely covered (example pattern 0x9)
+ 1028 |                         case (batch_field_byte)
+      |                         ^~~~
+%Warning-CASEINCOMPLETE: /home/daron/TCFP/hardware/rtl/math/q16_16_divider_pipe.v:56:13: Case values incompletely covered (example pattern 0x3)
+                                                                                       : ... note: In instance 'h01.u_array.gen_row[0].gen_col[0].u_tile'
+   56 |             case (state)
+      |             ^~~~
+%Warning-SYNCASYNCNET: /home/daron/TCFP-H01/hardware/targets/basys3/rtl/h01.v:23:7: Signal flopped as both synchronous and async: 'h01.rst'
+                       /home/daron/TCFP/hardware/rtl/io/uart_rx.v:33:13: ... Location of async usage
+   33 |         if (rst) begin
+      |             ^~~
+                       /home/daron/TCFP-H01/hardware/targets/basys3/rtl/h01.v:25:27: ... Location of sync usage
+   25 |  always @(posedge clk) if(rst) beat<=0; else beat<=beat+1'b1;
+      |                           ^~~
+                       ... For warning description see https://verilator.org/warn/SYNCASYNCNET?v=5.045
+                       ... Use "/* verilator lint_off SYNCASYNCNET */" and lint_on around source to disable this message.
+- V e r i l a t i o n   R e p o r t: Verilator 5.045 devel rev v5.044-217-gda28c67e6 (mod)
+- Verilator: Built from 3.829 MB sources in 39 modules, into 0.723 MB in 6 C++ files needing 0.000 MB
+- Verilator: Walltime 0.112 s (elab=0.011, cvt=0.071, bld=0.000); cpu 0.112 s on 1 threads; allocated 31.512 MB

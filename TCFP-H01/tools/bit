@@ -1,0 +1,9 @@
+set -eu
+cd "$W/release"
+sha256sum -c "$H/manifests/route.sha256"
+vivado -mode batch -log bit.log -journal bit.jou -source "$B/vivado/bit.tcl"
+test -s H01-2X2.bit
+if grep -E '^CRITICAL WARNING|^ERROR:' bit.log;then exit 1;fi
+cp -n H01-2X2.bit "$B/bitstreams/"
+cmp H01-2X2.bit "$B/bitstreams/H01-2X2.bit"
+sha256sum "$B/bitstreams/H01-2X2.bit"

@@ -1,0 +1,30 @@
+{
+ "profile": "TCFP-H01-2X2-r1",
+ "revision": "77052a3b735d6e2230cb1237698bcab1e388b1b0",
+ "part": "xc7a35tcpg236-1",
+ "vivado": "2025.2 build 6299465",
+ "top": "h01",
+ "SIDE": 2,
+ "tiles": 4,
+ "clock_Hz": 50000000,
+ "ref_Hz": 100000000,
+ "baud": 115200,
+ "divider": 434,
+ "encoding": "8N1 big endian",
+ "closure": "63ef52b51212e0d0fe322a2dd8d9868acbc26c4b72c772e19a1d528b9d45ad35",
+ "bitstream": "/home/daron/TCFP-H01/hardware/targets/basys3/bitstreams/H01-2X2.bit",
+ "sha256": "ffdff27682dd175ae997cf3d87d1347b557795e1ff47b61ac58128e7c8719d36",
+ "jtag": "0x0362d093",
+ "usb": "210183BEA297",
+ "readback": "if01",
+ "authority": "separate exact approval required",
+ "schedule": [
+  1098,
+  1067,
+  1224,
+  1098,
+  1067,
+  1224
+ ],
+ "span": 142
+}

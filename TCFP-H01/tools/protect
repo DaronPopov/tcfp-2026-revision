@@ -1,0 +1,8 @@
+set -eu
+cd "$HOME/TCFP"
+git status -sb; git rev-parse HEAD
+sha256sum --quiet -c manifests/R01.sha256
+python3 tools/reproduce/verify.py
+python3 tools/reproduce/target.py
+python3 tools/reproduce/integrity.py
+python3 tools/reproduce/freeze.py

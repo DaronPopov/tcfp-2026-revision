@@ -1,0 +1,5 @@
+set -eu
+verilator --version
+verilator --lint-only -Wall -Wno-fatal --top-module h01 -DH01_SIM -f "$B/sources" > "$W/lint" 2>&1
+bash tools/tests
+bash tools/formal

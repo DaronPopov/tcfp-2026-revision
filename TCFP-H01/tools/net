@@ -1,0 +1,11 @@
+set -euo pipefail
+export PATH=/opt/2025.2/Vivado/bin:/usr/bin
+d=$(mktemp -d "$W/net.XXXXXX");echo "$d";cd "$d"
+sha256sum "$W/release/synth.dcp"
+printf 'set_param general.maxThreads 2\nopen_checkpoint $::env(W)/release/synth.dcp\nwrite_verilog -mode funcsim device.v\n' >export.tcl
+vivado -mode batch -source export.tcl
+xvlog device.v /opt/2025.2/Vivado/data/verilog/src/glbl.v
+xvlog -sv "$H/verification/digital/boot.sv"
+timeout -k 10 150 xelab --O0 -mt 2 boot glbl -L unisims_ver -L secureip -s bootcheck
+timeout -k 10 180 xsim bootcheck -runall |tee transcript
+grep 'BOOT PASS' transcript

@@ -1,0 +1,6 @@
+set -eu
+export PATH=/opt/2025.2/Vivado/bin:/usr/bin
+d=$(mktemp -d "$W/short.XXXXXX");echo "$d"
+cp -r "$W/net.S0rOmq/xsim.dir" "$d/"
+cd "$d"
+timeout -k 5 75 xsim bootcheck -tclbatch "$H/verification/digital/start.tcl"

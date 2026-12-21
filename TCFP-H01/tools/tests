@@ -1,0 +1,4 @@
+set -eu
+bash tools/sim 1 128 byte
+bash tools/sim 2 1024 byte
+bash tools/sim 2 1 serial

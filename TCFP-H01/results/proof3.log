@@ -1,0 +1,40 @@
+2026-12-21T11:20:36-08:00
+Running as unit: run-p91911-i79802.scope; invocation ID: 8ffab9302e5d420fbd59f5d34a3bf7f4
+/home/daron/.cache/tcfp-h01/proof.5zrvap
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'H01.address' does not depend on any axioms
+'H01.neighbors' does not depend on any axioms
+'H01.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H01.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H01.forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H01.short' depends on axioms: [propext]
+'H01.exactPair' depends on axioms: [propext, Quot.sound]
+'H01.overflow' depends on axioms: [propext]
+'H01.broadcast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H01.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H01.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H01.budget' does not depend on any axioms
+	Command being timed: "timeout -k 15 1200 bash tools/lean"
+	User time (seconds): 4.67
+	System time (seconds): 0.15
+	Percent of CPU this job got: 111%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.31
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 521024
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 40354
+	Voluntary context switches: 9643
+	Involuntary context switches: 178
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 2216
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-21T11:20:41-08:00

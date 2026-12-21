@@ -1,0 +1,39 @@
+2026-12-21T11:52:13-08:00
+Running as unit: run-p98412-i123432.scope; invocation ID: d2ed4cb483574598ad03e01f179abded
+hardware/targets/basys3/bitstreams/H01-2X2.bit: OK
+hardware/targets/basys3/profile.json: OK
+software/live.py: OK
+algorithms/2.json: OK
+manifests/approved-vectors: OK
+/home/daron/oss-cad-suite/bin/openFPGALoader: OK
+/home/daron/oss-cad-suite/libexec/openFPGALoader: OK
+verification/physical/1797882733364013851-test1000.jsonl
+Boot and zero-state checks passed
+Completed 1
+Completed 12
+Completed 100
+Completed 1000
+	Command being timed: "timeout -k 15 1200 bash tools/physical test1000"
+	User time (seconds): 0.70
+	System time (seconds): 0.35
+	Percent of CPU this job got: 1%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:36.23
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 25544
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 6822
+	Voluntary context switches: 12048
+	Involuntary context switches: 62
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 6864
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-21T11:53:49-08:00

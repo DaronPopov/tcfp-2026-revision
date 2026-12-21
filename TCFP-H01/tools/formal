@@ -1,0 +1,18 @@
+set -eu
+d=$(mktemp -d "$W/sby.XXXXXX")
+echo "$d"
+mkdir "$d"/{NER-04,h,one,four}
+cp -r "$HOME/TCFP/hardware/rtl" "$d/NER-04/"
+cp "$B"/rtl/tcfp_iterative_core.v "$d/NER-04/rtl/core/"
+cp -r "$HOME/TCFP/verification/rtl/prefix" "$d/h/verification"
+cd "$d/h"
+for x in one four;do
+ if test "$x" = one; then bits=0;side=1;else bits=3;side=2;fi
+ sed "s/48:0/$bits:0/" verification/barrier.py >observer.py
+ python3 observer.py ../"$x"
+ cp ../NER-04/rtl/math/q16_16_tanh_lut.v ../"$x"
+ sed "s/ROWS 7 -set COLS 7/ROWS $side -set COLS $side/" verification/barrier.sby > ../"$x"/barrier.sby
+ (cd ../"$x";sby -j 1 barrier.sby prove)
+done
+(cd ../four;sby -j 1 barrier.sby reach)
+sby -j 1 verification/local.sby general tile reach

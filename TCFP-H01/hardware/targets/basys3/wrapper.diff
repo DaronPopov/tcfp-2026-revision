@@ -1,0 +1,90 @@
+--- tcfp_basys3_top.v
++++ h01.v
+@@ -1,30 +1,29 @@
+-// TCFP Basys 3 Board Top
+-// Connects UART <-> command interface <-> 2x2 toroidal array
+-// Target: Xilinx Artix-7 XC7A35T on Digilent Basys 3
+-// Clock: 100 MHz, UART: 921600 baud
+-// Note: XC7A35T (20800 LUTs) fits 4 tiles (2x2) with full iterative cores.
+ `default_nettype none
+-module tcfp_basys3_top #(
+-    parameter CLKS_PER_BIT = 109  // 100MHz / 921600 baud
+-) (
+-    input  wire        clk,       // 100 MHz (W5)
+-    input  wire        btnC,      // Center button = reset (U18)
+-
+-    // USB-UART bridge
+-    input  wire        uart_rxd,  // FPGA receives (B18)
+-    output wire        uart_txd,  // FPGA transmits (A18)
+-
+-    // LEDs
+-    output wire [15:0] led
+-);
+-    // ---- Reset synchronizer (2-flop) ----
+-    reg rst_sync_0, rst_sync_1;
+-    always @(posedge clk) begin
+-        rst_sync_0 <= btnC;
+-        rst_sync_1 <= rst_sync_0;
+-    end
+-    wire rst = rst_sync_1;
+-
++module h01 #(parameter SIDE=2)(
++ input wire refclk, btnC, uart_rxd, output wire uart_txd, led);
++ wire clk, locked;
++`ifdef H01_SIM
++ assign clk=refclk;
++ assign locked=1;
++`else
++ wire fb, rawclk;
++ PLLE2_BASE #(.CLKIN1_PERIOD(10.0),.DIVCLK_DIVIDE(1),.CLKFBOUT_MULT(10),.CLKOUT0_DIVIDE(20))
++ pll(.CLKIN1(refclk),.PWRDWN(1'b0),.RST(1'b0),.CLKFBIN(fb),.CLKFBOUT(fb),.CLKOUT0(rawclk),.LOCKED(locked));
++ BUFG g(.I(rawclk),.O(clk));
++`endif
++ localparam CLKS_PER_BIT=434;
++ (* ASYNC_REG="TRUE" *) reg [1:0] button=3, good=0;
++ reg [18:0] settle=0;
++ always @(posedge clk) begin
++   button <= {button[0],btnC};
++   good <= {good[0],locked};
++   if(button[1] || !good[1]) settle<=0;
++   else if(!settle[18]) settle<=settle+1'b1;
++ end
++ wire rst=!settle[18];
++ reg [24:0] beat=0;
++ always @(posedge clk) if(rst) beat<=0; else beat<=beat+1'b1;
++ assign led=beat[24];
+     // ---- UART RX ----
+     wire [7:0] rx_data;
+     wire       rx_valid, rx_error;
+@@ -116,10 +115,10 @@
+         .read_state      (read_state)
+     );
+ 
+-    // ---- 2x2 Toroidal Array ----
++    // ---- Reduced Toroidal Array ----
+     tcfp_toroidal_array #(
+-        .ROWS(2),
+-        .COLS(2)
++        .ROWS(SIDE),
++        .COLS(SIDE)
+     ) u_array (
+         .clk             (clk),
+         .rst             (rst),
+@@ -155,17 +154,5 @@
+         .step_count      (step_count)
+     );
+ 
+-    // ---- LED mapping ----
+-    // [0]    = array_busy
+-    // [1]    = global_converged
+-    // [2]    = array_done (sticky in cmd interface)
+-    // [7:3]  = unused (off)
+-    // [15:8] = step_count[7:0]
+-    assign led[0]    = array_busy;
+-    assign led[1]    = global_converged;
+-    assign led[2]    = array_done;
+-    assign led[7:3]  = 5'd0;
+-    assign led[15:8] = step_count[7:0];
+-
+ endmodule
+ `default_nettype wire

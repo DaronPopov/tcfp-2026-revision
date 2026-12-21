@@ -1,0 +1,68 @@
+2026-12-21T11:53:57-08:00
+Running as unit: run-p98786-i123470.scope; invocation ID: 25b49f871f2a44968edff309f86adb08
+## main...origin/main
+77052a3b735d6e2230cb1237698bcab1e388b1b0
+40877 paths covered exactly once
+release, toolchain and package commits match
+112 claims and 105 named declarations with valid equation links
+guide links resolve
+All 39 staged paths match run.json, 38 routed Git objects plus generated report Tcl and NER-06 closure
+137 /home/daron/tcfp-revision-2026/NER-01/qualification/SHA256SUMS relative to /home/daron/tcfp-revision-2026/NER-01
+2 /home/daron/tcfp-revision-2026/NER-01/qualification/checkpoints.sha256 relative to /home/daron/tcfp-revision-2026/NER-01
+311 /home/daron/tcfp-revision-2026/NER-02/qualification/manifest.sha256 relative to /home/daron/tcfp-revision-2026/NER-02
+11 /home/daron/tcfp-revision-2026/NER-03/qualification/manifests/generated.sha256 relative to /home/daron/tcfp-revision-2026/NER-03
+180 /home/daron/tcfp-revision-2026/NER-03/qualification/manifests/delivery.sha256 relative to /home/daron/tcfp-revision-2026/NER-03
+647 /home/daron/tcfp-revision-2026/NER-04/qualification/manifest.sha256 relative to /home/daron/tcfp-revision-2026/NER-04
+311 /home/daron/tcfp-revision-2026/NER-03/qualification/manifests/NER02/manifest.sha256 relative to /home/daron/tcfp-revision-2026/NER-02
+45 /home/daron/tcfp-revision-2026/NER-01/baseline/manifest.csv relative to /home/daron/tcfp-revision-2026/archive
+45 /home/daron/tcfp-revision-2026/NER-02/baseline/manifest.csv relative to /home/daron/tcfp-revision-2026/archive
+4 /home/daron/tcfp-revision-2026/NER-02/qualification/checkpoints.csv relative to /home/daron/tcfp-revision-2026/NER-02
+45 /home/daron/tcfp-revision-2026/NER-04/baseline/manifest.csv relative to /home/daron/tcfp-revision-2026/archive
+4 /home/daron/tcfp-revision-2026/NER-04/qualification/checkpoints.csv relative to /home/daron/tcfp-revision-2026/NER-04
+4 /home/daron/tcfp-revision-2026/NER-04/qualification/checkpoints-manifest.csv relative to /home/daron/tcfp-revision-2026/NER-04
+3836 /home/daron/tcfp-revision-2026/NER-05/BASELINE_MANIFEST.sha256 relative to /home/daron/tcfp-revision-2026
+120 /home/daron/tcfp-revision-2026/NER-05/artifacts.manifest relative to /home/daron/tcfp-revision-2026/NER-05
+39 /home/daron/tcfp-revision-2026/NER-05/results/closure relative to /home/daron/tcfp-revision-2026/NER-04/build/final
+11874 /home/daron/tcfp-revision-2026/NER-06/BASELINE_MANIFEST.sha256 relative to /home/daron/tcfp-revision-2026
+216 /home/daron/tcfp-revision-2026/NER-06/artifacts.manifest relative to /home/daron/tcfp-revision-2026/NER-06
+39 /home/daron/tcfp-revision-2026/NER-06/results/closure relative to /home/daron/tcfp-revision-2026/NER-04/build/final
+135 /home/daron/tcfp-revision-2026/NER-06/results/pre-resume/manifest.sha256 relative to /home/daron/tcfp-revision-2026/NER-06
+15 /home/daron/tcfp-revision-2026/NER-06/results/implementation/checksums relative to /home/daron/.cache/ner06/implementation.1PHadgOG
+iv.log 514ea24e503a325e42b8f808a4afd7483d0372a265120a2a540573d15c09a8a0
+xs.log 929b9c96fc8344d6fb7019a24f799740385d9b99b2946a4646ef05a60e900681
+PASS
+NER-01 f428123b1a98746155fe23475a31182badd93c156f54a410b7d73bc17f73ed82
+NER-02 bd1c3a10c4f073c5dbb49e54db964ed459fab4bbca07f51d645f9985b515a7c7
+NER-03 f9bab9f9777e7b209aa9b952f0818a35b2e7092b3842943555bb5f51f4dbaca6
+NER-04 11db82f98194c64c4ba8262038cb9a8761872303a40667b5b707125f9383c511
+NER-05 100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a
+NER-06 1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17
+archive 54d51c8e80dc79b5926217fae82c85e199752d3aa5ce84de01dd2599b991db13
+tcfp-49core-a200t-repro fb6656cdb80ff8abe0de5189bd1d50404bcae9e2a3f489b630a19169462a5398
+tcfp40core90mhz a31a5d9030531eccef8286535e17f3c618ef157418ebee65dfa66fce061177cf
+ner06 1969180c6b3b44e4f0d0da454e9bcadac5318ce64f5918656f1eea83e0dcf9af
+All protected bytes, paths, metadata and Git records match
+	Command being timed: "timeout -k 15 1200 bash tools/protect"
+	User time (seconds): 10.93
+	System time (seconds): 1.78
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.67
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 117272
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 139305
+	Voluntary context switches: 2222
+	Involuntary context switches: 222
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 624
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-21T11:54:09-08:00

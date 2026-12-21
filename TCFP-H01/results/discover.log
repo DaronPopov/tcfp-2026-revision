@@ -1,0 +1,39 @@
+2026-12-21T11:16:36-08:00
+Running as unit: run-p89020-i119396.scope; invocation ID: 36e35ec37a3240de812b495d0bf6d9e6
+1d6b:0003 (bus 2, device 1)
+0b05:1866 (bus 1, device 7) path: 9.2
+05e3:0610 (bus 1, device 5) path: 9
+258a:010c (bus 1, device 4) path: 8
+3554:fa09 (bus 1, device 3) path: 6
+0b05:19af (bus 1, device 2) path: 2
+8087:0026 (bus 1, device 8) path: 14
+0403:6010 (bus 1, device 11) path: 10.4
+3794:a320 (bus 1, device 10) path: 10.3
+0c45:6366 (bus 1, device 9) path: 10.2
+05e3:0610 (bus 1, device 6) path: 10
+1d6b:0002 (bus 1, device 1)
+DEVNAME=/dev/ttyUSB0
+ID_SERIAL=Digilent_Digilent_USB_Device_210183BEA297
+ID_SERIAL_SHORT=210183BEA297
+ID_USB_SERIAL=Digilent_Digilent_USB_Device_210183BEA297
+ID_USB_SERIAL_SHORT=210183BEA297
+ID_USB_INTERFACES=:ffffff:
+ID_USB_INTERFACE_NUM=00
+ID_PATH=pci-0000:00:14.0-usb-0:10.4:1.0
+DEVNAME=/dev/ttyUSB1
+ID_SERIAL=Digilent_Digilent_USB_Device_210183BEA297
+ID_SERIAL_SHORT=210183BEA297
+ID_USB_SERIAL=Digilent_Digilent_USB_Device_210183BEA297
+ID_USB_SERIAL_SHORT=210183BEA297
+ID_USB_INTERFACES=:ffffff:
+ID_USB_INTERFACE_NUM=01
+ID_PATH=pci-0000:00:14.0-usb-0:10.4:1.1
+openFPGALoader v1.0.0
+empty
+Jtag frequency : requested 1.00MHz    -> real 1.00MHz   
+index 0:
+	idcode 0x362d093
+	manufacturer xilinx
+	family artix a7 35t
+	model  xc7a35
+	irlength 6

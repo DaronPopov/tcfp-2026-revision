@@ -1,0 +1,18 @@
+drc.rpt:| DPIP-1 | Warning  | Input pipelining       | 60     |
+drc.rpt:| DPOP-1 | Warning  | PREG Output pipelining | 28     |
+drc.rpt:| DPOP-2 | Warning  | MREG Output pipelining | 52     |
+method.rpt:| DPIR-1   | Warning  | Asynchronous driver check                  | 260    |
+method.rpt:| SYNTH-6  | Warning  | Timing of a RAM block might be sub-optimal | 1      |
+method.rpt:| SYNTH-10 | Warning  | Wide multiplier                            | 48     |
+| Unconstrained Path Table
+| ------------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock    
+----------    ----------    --------    
+(none)        rawclk                      
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+07bf50deca0f53f62484bcf5bf69bfe99967f364a34a39cdcf0593c1f83f4bd1  route.dcp

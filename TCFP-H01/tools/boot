@@ -1,0 +1,7 @@
+set -eu
+d=$(mktemp -d "$W/boot.XXXXXX")
+echo "$d";cd "$d"
+sed 's/always #5 clk/always #10 clk/' "$H/verification/digital/boot.sv" >boot.sv
+/usr/bin/iverilog -g2012 -DH01_SIM -s boot -o sim -f "$B/sources" boot.sv
+/usr/bin/vvp sim >out
+cat out;grep "BOOT PASS" out

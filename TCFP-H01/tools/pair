@@ -1,0 +1,3 @@
+set -eu
+for i in {1..180};do test ! -f results/single.exit || break; sleep 1;done
+bash tools/fit pair 2

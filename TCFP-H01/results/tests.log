@@ -1,0 +1,69 @@
+2026-12-21T11:19:17-08:00
+Running as unit: run-p90522-i84300.scope; invocation ID: 9d07862aa44b4c5197b2fb018742bdac
+/home/daron/.cache/tcfp-h01/sim.xIQBFJ
+/home/daron/TCFP/hardware/rtl/core/tcfp_iterative_core.v:395: warning: implicit definition of wire 's4_op_effective_w'.
+/home/daron/TCFP/hardware/rtl/top/tcfp_toroidal_array.v:124: warning: @* is sensitive to all 1 words in array 'tile_converged'.
+/home/daron/TCFP/hardware/rtl/top/tcfp_toroidal_array.v:125: warning: @* is sensitive to all 1 words in array 'couple_done_arr'.
+/home/daron/TCFP/hardware/rtl/top/tcfp_toroidal_array.v:135: warning: @* is sensitive to all 1 words in array 'tile_state_out'.
+0 prefix 69
+1 prefix 69
+2 short 69
+3 short 69
+4 broadcast 20
+5 half 21
+6 half 21
+7 half 21
+8 direction 20
+9 direction 20
+10 direction 20
+11 direction 20
+PASS cases 128 steps 184 5 negative controls
+/home/daron/.cache/tcfp-h01/sim.jMM5OK
+/home/daron/TCFP/hardware/rtl/core/tcfp_iterative_core.v:395: warning: implicit definition of wire 's4_op_effective_w'.
+/home/daron/TCFP/hardware/rtl/top/tcfp_toroidal_array.v:124: warning: @* is sensitive to all 4 words in array 'tile_converged'.
+/home/daron/TCFP/hardware/rtl/top/tcfp_toroidal_array.v:125: warning: @* is sensitive to all 4 words in array 'couple_done_arr'.
+/home/daron/TCFP/hardware/rtl/top/tcfp_toroidal_array.v:135: warning: @* is sensitive to all 4 words in array 'tile_state_out'.
+0 prefix 142
+1 prefix 142
+2 short 69
+3 short 69
+4 broadcast 44
+5 half 21
+6 half 21
+7 half 21
+8 direction 20
+9 direction 20
+10 direction 20
+11 direction 20
+PASS cases 1024 steps 2260 5 negative controls
+/home/daron/.cache/tcfp-h01/sim.Rt4n8O
+/home/daron/TCFP/hardware/rtl/core/tcfp_iterative_core.v:395: warning: implicit definition of wire 's4_op_effective_w'.
+/home/daron/TCFP/hardware/rtl/top/tcfp_toroidal_array.v:124: warning: @* is sensitive to all 4 words in array 'tile_converged'.
+/home/daron/TCFP/hardware/rtl/top/tcfp_toroidal_array.v:125: warning: @* is sensitive to all 4 words in array 'couple_done_arr'.
+/home/daron/TCFP/hardware/rtl/top/tcfp_toroidal_array.v:135: warning: @* is sensitive to all 4 words in array 'tile_state_out'.
+0 prefix 142
+PASS cases 1 steps 6 5 negative controls
+	Command being timed: "timeout -k 15 1200 bash tools/tests"
+	User time (seconds): 44.83
+	System time (seconds): 0.07
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:44.90
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 27252
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 35589
+	Voluntary context switches: 129
+	Involuntary context switches: 281
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 7176
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-21T11:20:02-08:00

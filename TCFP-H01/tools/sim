@@ -1,0 +1,9 @@
+set -eu
+d=$(mktemp -d "$W/sim.XXXXXX");echo "$d"
+cd "$d";ln -s "$H/algorithms" .
+args=()
+if test "$3" = serial;then args=(-DSERIAL);fi
+/usr/bin/iverilog -Wall -g2012 -DH01_SIM "${args[@]}" -Ptest.N="$1" -s test -o sim -f "$B/sources" "$H/verification/digital/test.sv"
+python3 "$H/verification/digital/check.py" "$1" "$2"
+/usr/bin/vvp sim > events
+python3 "$H/verification/digital/check.py" "$1" "$2"

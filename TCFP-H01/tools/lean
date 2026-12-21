@@ -1,0 +1,20 @@
+set -eu
+d=$(mktemp -d "$W/proof.XXXXXX");echo "$d"
+cp "$HOME/TCFP/formal/TCFPFormal/Machine.lean" "$H/formal/H01.lean" "$d"
+cd "$d"; export LEAN_PATH="$d" LEAN_NUM_THREADS=1
+lean=$HOME/.cache/ner06/lean-4.19.0-linux/bin/lean
+"$lean" --version
+"$lean" -o Machine.olean Machine.lean
+"$lean" -o H01.olean H01.lean
+echo 'import H01' >Audit.lean
+awk '/^theorem / {print "#print axioms H01." $2}' H01.lean >>Audit.lean
+"$lean" Audit.lean >trust
+cat trust
+python3 - <<'PY'
+from pathlib import Path
+s=Path('trust').read_text().splitlines()
+assert len(s)==12
+for l in s:
+ if 'does not depend on any axioms' in l:continue
+ assert set(l.split('[')[-1].strip(']').split(', ')) <= {'propext','Classical.choice','Quot.sound'},l
+PY

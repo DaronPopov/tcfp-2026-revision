@@ -1,0 +1,13 @@
+boot matched, fixture steps 27
+1797882565551291145-test12.jsonl 12 changed phases 10 reply bytes 1644 seconds 1.152 {'prefix': 2, 'short': 2, 'broadcast': 1, 'half': 3, 'direction': 4}
+host_ms min median p95 max 95.8452 95.9772 96.0862 96.0862
+exchange_sum_ms min median p95 max 82.5409 82.9303 83.3622 83.3622
+boot matched, fixture steps 208
+1797882653022888565-test100.jsonl 100 changed phases 81 reply bytes 13700 seconds 9.597 {'prefix': 11, 'short': 2, 'broadcast': 9, 'half': 3, 'direction': 4, 'alu': 63, 'row': 8}
+host_ms min median p95 max 95.7543 95.9712 96.1363 96.2317
+exchange_sum_ms min median p95 max 82.6493 83.0303 83.2555 83.3949
+boot matched, fixture steps 2208
+1797882733364013851-test1000.jsonl 1000 changed phases 826 reply bytes 137000 seconds 95.971 {'prefix': 111, 'short': 2, 'broadcast': 109, 'half': 3, 'direction': 4, 'alu': 663, 'row': 108}
+host_ms min median p95 max 95.6753 95.975 96.1201 96.2529
+exchange_sum_ms min median p95 max 81.1279 83.027 83.3032 83.4422
+distinct case IDs 1000

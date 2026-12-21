@@ -1,0 +1,71 @@
+{
+  "candidate": {
+    "profile": "TCFP-H01-2X2-r1",
+    "revision": "77052a3b735d6e2230cb1237698bcab1e388b1b0",
+    "part": "xc7a35tcpg236-1",
+    "vivado": "2025.2 build 6299465",
+    "top": "h01",
+    "SIDE": 2,
+    "tiles": 4,
+    "clock_Hz": 50000000,
+    "ref_Hz": 100000000,
+    "baud": 115200,
+    "divider": 434,
+    "encoding": "8N1 big endian",
+    "closure": "63ef52b51212e0d0fe322a2dd8d9868acbc26c4b72c772e19a1d528b9d45ad35",
+    "bitstream": "/home/daron/TCFP-H01/hardware/targets/basys3/bitstreams/H01-2X2.bit",
+    "sha256": "ffdff27682dd175ae997cf3d87d1347b557795e1ff47b61ac58128e7c8719d36",
+    "jtag": "0x0362d093",
+    "usb": "210183BEA297",
+    "readback": "if01",
+    "authority": "separate exact approval required",
+    "schedule": [
+      1098,
+      1067,
+      1224,
+      1098,
+      1067,
+      1224
+    ],
+    "span": 142
+  },
+  "pcb_revision": "unknown",
+  "board": "Digilent Basys 3",
+  "stat": "0x501079fc",
+  "authorization": "Owner approved one volatile configuration only, consumed 2026-12-21",
+  "sessions": [
+    {
+      "file": "verification/physical/1797882565551291145-test12.jsonl",
+      "utc": "2026-12-21T19:49:25.551420+00:00",
+      "passed": 12,
+      "seed": 601,
+      "start": "volatile configuration"
+    },
+    {
+      "file": "verification/physical/1797882653022888565-test100.jsonl",
+      "utc": "2026-12-21T19:50:53.023026+00:00",
+      "passed": 100,
+      "seed": 601,
+      "start": "owner confirmed center reset and heartbeat"
+    },
+    {
+      "file": "verification/physical/1797882733364013851-test1000.jsonl",
+      "utc": "2026-12-21T19:52:13.364118+00:00",
+      "passed": 1000,
+      "seed": 601,
+      "start": "owner confirmed center reset and heartbeat"
+    }
+  ],
+  "distinct_fixture_ids": 1000,
+  "observations": "UART bytes and endpoint states only. Internal cycles are simulated.",
+  "hashes": {
+    "hardware/targets/basys3/profile.json": "6d1cb98019b32cc88e284faa41773763c312f8557360fc46803f313122a1ffc1",
+    "verification/physical/1797882523945406271-configure.jsonl": "c9d90aa8c743bc4f3002c63106526cff02fc4a928f1d5ff077b4946e3faaa9c6",
+    "verification/physical/1797882565551291145-test12.jsonl": "b90c89bde40805b9b7a0066fba579ed76aac3f5c0dc551074c9fc331cf287801",
+    "verification/physical/1797882653022888565-test100.jsonl": "504793d3902c982a6bf0cea6cf06fc08e205e63dfb094ce0071f7ad6b76c2aab",
+    "verification/physical/1797882733364013851-test1000.jsonl": "c51b00c5eac53ca4dc8ebf1d3e5f7923906ae00bdba215707c9dd5a681b64a3d",
+    "results/physical-summary.log": "fe615029a4241937427e0bf7a590521563f80264c9feb7ab7dccfd4615d99454",
+    "results/finalprotect.log": "b720dce60a109b482453b95dd7a119c13ad2722669b0d12f7d7ad0077af2d289",
+    "manifests/candidate.sha256": "16b1633fadac607b047e39d725ef18656bd8578f553daac3191d5952ee469398"
+  }
+}

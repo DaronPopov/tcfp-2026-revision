@@ -1,0 +1,32 @@
+2026-12-21T11:26:38-08:00
+Running as unit: run-p95387-i119679.scope; invocation ID: e9deadfbf74243e498726415f96841a6
+/home/daron/.cache/tcfp-h01/boot.upNzHA
+IDLE PASS
+READ 04010000
+BOOT PASS
+boot.sv:30: $finish called at 5962390000 (1ps)
+BOOT PASS
+	Command being timed: "timeout -k 15 1200 bash tools/boot"
+	User time (seconds): 3.77
+	System time (seconds): 0.01
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.78
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 15176
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 6205
+	Voluntary context switches: 33
+	Involuntary context switches: 47
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1264
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-21T11:26:41-08:00

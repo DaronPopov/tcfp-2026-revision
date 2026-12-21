@@ -1,0 +1,334 @@
+2026-12-21T11:19:26-08:00
+Running as unit: run-p90605-i28196.scope; invocation ID: 6ad92f93816a4187a53c1e77c1fbaa61
+/home/daron/.cache/tcfp-h01/sby.eHFDKZ
+SBY 11:19:27 [barrier_prove] Copy '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/one/array.sv' to '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/one/barrier_prove/src/array.sv'.
+SBY 11:19:27 [barrier_prove] Copy '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/one/q16_16_tanh_lut.v' to '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/one/barrier_prove/src/q16_16_tanh_lut.v'.
+SBY 11:19:27 [barrier_prove] engine_0: abc pdr
+SBY 11:19:27 [barrier_prove] base: starting process "cd barrier_prove/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 11:19:27 [barrier_prove] base: Warning: Replacing memory \tile_phase_reg with list of registers. See array.sv:149
+SBY 11:19:27 [barrier_prove] base: finished (returncode=0)
+SBY 11:19:27 [barrier_prove] prep: starting process "cd barrier_prove/model; yosys -ql design_prep.log design_prep.ys"
+SBY 11:19:27 [barrier_prove] prep: finished (returncode=0)
+SBY 11:19:27 [barrier_prove] aig: starting process "cd barrier_prove/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 11:19:27 [barrier_prove] aig: Warning: Treating undriven bit tcfp_toroidal_array.\clk like $anyseq.
+SBY 11:19:27 [barrier_prove] aig: Warning: Treating undriven bit tcfp_toroidal_array.\rst like $anyseq.
+SBY 11:19:27 [barrier_prove] aig: Warning: Treating a total of 2 undriven bits in tcfp_toroidal_array like $anyseq.
+SBY 11:19:27 [barrier_prove] aig: finished (returncode=0)
+SBY 11:19:27 [barrier_prove] engine_0: starting process "cd barrier_prove; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; pdr -v -l; write_cex -a engine_0/trace.aiw'"
+SBY 11:19:27 [barrier_prove] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; pdr -v -l; write_cex -a engine_0/trace.aiw"
+SBY 11:19:27 [barrier_prove] engine_0: Warning: The last output is interpreted as a constraint.
+SBY 11:19:27 [barrier_prove] engine_0: VarMax = 300. FrameMax = 10000. QueMax = 0. TimeMax = 219. MonoCNF = no. SkipGen = no. SolveAll = no.
+SBY 11:19:27 [barrier_prove] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY 11:19:27 [barrier_prove] engine_0: 1 : 0 4                                                                 1     4      0.00 sec  T/O =  0  PRV =  0
+SBY 11:19:27 [barrier_prove] engine_0: 2 : 0 8 17                                                              3    21      0.00 sec  T/O =  0  PRV =  0
+SBY 11:19:27 [barrier_prove] engine_0: Proved output 0 in frame 2.
+SBY 11:19:27 [barrier_prove] engine_0: 3 : 0 3 3 11 ~8                                                          2    21      0.01 sec  T/O =  0  PRV =  1
+SBY 11:19:27 [barrier_prove] engine_0: 4 : 0 3 2 10 9 ~9                                                       2    22      0.01 sec  T/O =  0  PRV =  1
+SBY 11:19:27 [barrier_prove] engine_0: 5 : 0 3 2 5 6 9 ~13                                                      2    23      0.01 sec  T/O =  0  PRV =  1
+SBY 11:19:27 [barrier_prove] engine_0: Proved output 1 in frame 5.
+SBY 11:19:27 [barrier_prove] engine_0: Proved output 4 in frame 5.
+SBY 11:19:27 [barrier_prove] engine_0: Proved output 5 in frame 5.
+SBY 11:19:27 [barrier_prove] engine_0: 6 : 0 3 2 5 4 2 5 ~19                                                    2    23      0.01 sec  T/O =  0  PRV =  4
+SBY 11:19:27 [barrier_prove] engine_0: Proved output 2 in frame 6.
+SBY 11:19:27 [barrier_prove] engine_0: Proved output 3 in frame 6.
+SBY 11:19:27 [barrier_prove] engine_0: 7 : 0 3 2 5 4 0 0 0 ~24                                                  0    23      0.01 sec  T/O =  0  PRV =  6
+SBY 11:19:27 [barrier_prove] engine_0: Block =   20  Oblig =    72  Clause =    49  Call =   362 (sat=61.3%)  Cex =   0  Start =   0
+SBY 11:19:27 [barrier_prove] engine_0: SAT solving =     0.00 sec ( 16.82 %)
+SBY 11:19:27 [barrier_prove] engine_0: unsat     =     0.00 sec (  0.71 %)
+SBY 11:19:27 [barrier_prove] engine_0: sat       =     0.00 sec ( 16.11 %)
+SBY 11:19:27 [barrier_prove] engine_0: Generalize  =     0.00 sec (  8.92 %)
+SBY 11:19:27 [barrier_prove] engine_0: Push clause =     0.00 sec (  6.00 %)
+SBY 11:19:27 [barrier_prove] engine_0: Ternary sim =     0.00 sec (  0.53 %)
+SBY 11:19:27 [barrier_prove] engine_0: Containment =     0.00 sec (  0.01 %)
+SBY 11:19:27 [barrier_prove] engine_0: CNF compute =     0.00 sec (  2.85 %)
+SBY 11:19:27 [barrier_prove] engine_0: Refinement  =     0.00 sec (  0.00 %)
+SBY 11:19:27 [barrier_prove] engine_0: TOTAL       =     0.02 sec (100.00 %)
+SBY 11:19:27 [barrier_prove] engine_0: Property proved.  Time =     0.02 sec
+SBY 11:19:27 [barrier_prove] engine_0: Counter-example is not available.
+SBY 11:19:27 [barrier_prove] engine_0: finished (returncode=0)
+SBY 11:19:27 [barrier_prove] engine_0: Status returned by engine: PASS
+SBY 11:19:27 [barrier_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 11:19:27 [barrier_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 11:19:27 [barrier_prove] summary: engine_0 (abc pdr) returned PASS
+SBY 11:19:27 [barrier_prove] summary: engine_0 did not produce any traces
+SBY 11:19:27 [barrier_prove] DONE (PASS, rc=0)
+SBY 11:19:27 [barrier_prove] Copy '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/four/array.sv' to '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/four/barrier_prove/src/array.sv'.
+SBY 11:19:27 [barrier_prove] Copy '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/four/q16_16_tanh_lut.v' to '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/four/barrier_prove/src/q16_16_tanh_lut.v'.
+SBY 11:19:27 [barrier_prove] engine_0: abc pdr
+SBY 11:19:27 [barrier_prove] base: starting process "cd barrier_prove/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 11:19:27 [barrier_prove] base: Warning: Replacing memory \tile_phase_reg with list of registers. See array.sv:149
+SBY 11:19:27 [barrier_prove] base: finished (returncode=0)
+SBY 11:19:27 [barrier_prove] prep: starting process "cd barrier_prove/model; yosys -ql design_prep.log design_prep.ys"
+SBY 11:19:27 [barrier_prove] prep: finished (returncode=0)
+SBY 11:19:27 [barrier_prove] aig: starting process "cd barrier_prove/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 11:19:27 [barrier_prove] aig: Warning: Treating undriven bit tcfp_toroidal_array.\clk like $anyseq.
+SBY 11:19:27 [barrier_prove] aig: Warning: Treating undriven bit tcfp_toroidal_array.\rst like $anyseq.
+SBY 11:19:27 [barrier_prove] aig: Warning: Treating a total of 2 undriven bits in tcfp_toroidal_array like $anyseq.
+SBY 11:19:27 [barrier_prove] aig: finished (returncode=0)
+SBY 11:19:27 [barrier_prove] engine_0: starting process "cd barrier_prove; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; pdr -v -l; write_cex -a engine_0/trace.aiw'"
+SBY 11:19:27 [barrier_prove] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; pdr -v -l; write_cex -a engine_0/trace.aiw"
+SBY 11:19:27 [barrier_prove] engine_0: Warning: The last output is interpreted as a constraint.
+SBY 11:19:27 [barrier_prove] engine_0: VarMax = 300. FrameMax = 10000. QueMax = 0. TimeMax = 219. MonoCNF = no. SkipGen = no. SolveAll = no.
+SBY 11:19:27 [barrier_prove] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY 11:19:27 [barrier_prove] engine_0: 1 : 0 4                                                                 1     4      0.00 sec  T/O =  0  PRV =  0
+SBY 11:19:27 [barrier_prove] engine_0: 2 : 0 14 23                                                             3    27      0.01 sec  T/O =  0  PRV =  0
+SBY 11:19:27 [barrier_prove] engine_0: Proved output 0 in frame 2.
+SBY 11:19:27 [barrier_prove] engine_0: 3 : 0 3 3 17 ~14                                                         2    27      0.01 sec  T/O =  0  PRV =  1
+SBY 11:19:27 [barrier_prove] engine_0: 4 : 0 3 2 16 9 ~15                                                       2    28      0.01 sec  T/O =  0  PRV =  1
+SBY 11:19:27 [barrier_prove] engine_0: 5 : 0 3 2 11 6 15 ~19                                                    2    29      0.01 sec  T/O =  0  PRV =  1
+SBY 11:19:27 [barrier_prove] engine_0: Proved output 1 in frame 5.
+SBY 11:19:27 [barrier_prove] engine_0: Proved output 4 in frame 5.
+SBY 11:19:27 [barrier_prove] engine_0: Proved output 5 in frame 5.
+SBY 11:19:27 [barrier_prove] engine_0: 6 : 0 3 2 11 4 2 5 ~31                                                   2    29      0.02 sec  T/O =  0  PRV =  4
+SBY 11:19:27 [barrier_prove] engine_0: Proved output 2 in frame 6.
+SBY 11:19:27 [barrier_prove] engine_0: Proved output 3 in frame 6.
+SBY 11:19:27 [barrier_prove] engine_0: 7 : 0 3 2 11 4 0 0 0 ~36                                                 0    29      0.02 sec  T/O =  0  PRV =  6
+SBY 11:19:27 [barrier_prove] engine_0: Block =   20  Oblig =   102  Clause =    67  Call =   488 (sat=63.9%)  Cex =   0  Start =   0
+SBY 11:19:27 [barrier_prove] engine_0: SAT solving =     0.00 sec ( 21.53 %)
+SBY 11:19:27 [barrier_prove] engine_0: unsat     =     0.00 sec (  1.04 %)
+SBY 11:19:27 [barrier_prove] engine_0: sat       =     0.00 sec ( 20.49 %)
+SBY 11:19:27 [barrier_prove] engine_0: Generalize  =     0.00 sec ( 12.63 %)
+SBY 11:19:27 [barrier_prove] engine_0: Push clause =     0.00 sec (  7.22 %)
+SBY 11:19:27 [barrier_prove] engine_0: Ternary sim =     0.00 sec (  0.69 %)
+SBY 11:19:27 [barrier_prove] engine_0: Containment =     0.00 sec (  0.02 %)
+SBY 11:19:27 [barrier_prove] engine_0: CNF compute =     0.00 sec (  2.66 %)
+SBY 11:19:27 [barrier_prove] engine_0: Refinement  =     0.00 sec (  0.00 %)
+SBY 11:19:27 [barrier_prove] engine_0: TOTAL       =     0.02 sec (100.00 %)
+SBY 11:19:27 [barrier_prove] engine_0: Property proved.  Time =     0.02 sec
+SBY 11:19:27 [barrier_prove] engine_0: Counter-example is not available.
+SBY 11:19:27 [barrier_prove] engine_0: finished (returncode=0)
+SBY 11:19:27 [barrier_prove] engine_0: Status returned by engine: PASS
+SBY 11:19:27 [barrier_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 11:19:27 [barrier_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 11:19:27 [barrier_prove] summary: engine_0 (abc pdr) returned PASS
+SBY 11:19:27 [barrier_prove] summary: engine_0 did not produce any traces
+SBY 11:19:27 [barrier_prove] DONE (PASS, rc=0)
+SBY 11:19:27 [barrier_reach] Copy '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/four/array.sv' to '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/four/barrier_reach/src/array.sv'.
+SBY 11:19:27 [barrier_reach] Copy '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/four/q16_16_tanh_lut.v' to '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/four/barrier_reach/src/q16_16_tanh_lut.v'.
+SBY 11:19:27 [barrier_reach] engine_0: smtbmc z3
+SBY 11:19:27 [barrier_reach] base: starting process "cd barrier_reach/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 11:19:27 [barrier_reach] base: Warning: Replacing memory \tile_phase_reg with list of registers. See array.sv:149
+SBY 11:19:27 [barrier_reach] base: finished (returncode=0)
+SBY 11:19:27 [barrier_reach] prep: starting process "cd barrier_reach/model; yosys -ql design_prep.log design_prep.ys"
+SBY 11:19:27 [barrier_reach] prep: finished (returncode=0)
+SBY 11:19:27 [barrier_reach] smt2: starting process "cd barrier_reach/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 11:19:27 [barrier_reach] smt2: finished (returncode=0)
+SBY 11:19:27 [barrier_reach] engine_0: starting process "cd barrier_reach; yosys-smtbmc -s z3 --presat -c --noprogress -t 12  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY 11:19:28 [barrier_reach] engine_0: ##   0:00:00  Solver: z3
+SBY 11:19:28 [barrier_reach] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY 11:19:28 [barrier_reach] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY 11:19:28 [barrier_reach] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY 11:19:28 [barrier_reach] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY 11:19:28 [barrier_reach] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY 11:19:28 [barrier_reach] engine_0: ##   0:00:00  Checking cover reachability in step 5..
+SBY 11:19:28 [barrier_reach] engine_0: ##   0:00:00  Reached cover statement in step 5 at tcfp_toroidal_array: array.sv:356.4-356.88 (_witness_.check_cover_array_sv_356_567)
+SBY 11:19:28 [barrier_reach] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+SBY 11:19:28 [barrier_reach] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY 11:19:28 [barrier_reach] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
+SBY 11:19:28 [barrier_reach] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY 11:19:28 [barrier_reach] engine_0: ##   0:00:00  Checking cover reachability in step 5..
+SBY 11:19:28 [barrier_reach] engine_0: ##   0:00:00  Checking cover reachability in step 6..
+SBY 11:19:28 [barrier_reach] engine_0: ##   0:00:00  Reached cover statement in step 6 at tcfp_toroidal_array: array.sv:357.4-357.21 (_witness_.check_cover_array_sv_357_579)
+SBY 11:19:28 [barrier_reach] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace1.vcd
+SBY 11:19:28 [barrier_reach] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY 11:19:28 [barrier_reach] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace1.smtc
+SBY 11:19:28 [barrier_reach] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY 11:19:28 [barrier_reach] engine_0: ##   0:00:00  Status: passed
+SBY 11:19:28 [barrier_reach] engine_0: finished (returncode=0)
+SBY 11:19:28 [barrier_reach] engine_0: Status returned by engine: pass
+SBY 11:19:28 [barrier_reach] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 11:19:28 [barrier_reach] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 11:19:28 [barrier_reach] summary: engine_0 (smtbmc z3) returned pass
+SBY 11:19:28 [barrier_reach] summary: cover trace: barrier_reach/engine_0/trace0.vcd
+SBY 11:19:28 [barrier_reach] summary:   reached cover statement tcfp_toroidal_array._witness_.check_cover_array_sv_356_567 at array.sv:356.4-356.88 step 5
+SBY 11:19:28 [barrier_reach] summary: cover trace: barrier_reach/engine_0/trace1.vcd
+SBY 11:19:28 [barrier_reach] summary:   reached cover statement tcfp_toroidal_array._witness_.check_cover_array_sv_357_579 at array.sv:357.4-357.21 step 6
+SBY 11:19:28 [barrier_reach] DONE (PASS, rc=0)
+SBY 11:19:28 [verification/local_general] Copy '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/verification/local.sv' to '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/verification/local_general/src/local.sv'.
+SBY 11:19:28 [verification/local_general] Copy '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/../NER-04/rtl/core/tcfp_core_tile.v' to '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/verification/local_general/src/tcfp_core_tile.v'.
+SBY 11:19:28 [verification/local_general] Copy '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/../NER-04/rtl/core/tcfp_iterative_core.v' to '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/verification/local_general/src/tcfp_iterative_core.v'.
+SBY 11:19:28 [verification/local_general] Copy '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/../NER-04/rtl/math/q16_16_multiplier_pipe.v' to '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/verification/local_general/src/q16_16_multiplier_pipe.v'.
+SBY 11:19:28 [verification/local_general] Copy '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/../NER-04/rtl/math/q16_16_multiplier_narrow.v' to '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/verification/local_general/src/q16_16_multiplier_narrow.v'.
+SBY 11:19:28 [verification/local_general] Copy '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/../NER-04/rtl/math/q16_16_adder.v' to '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/verification/local_general/src/q16_16_adder.v'.
+SBY 11:19:28 [verification/local_general] Copy '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/../NER-04/rtl/math/q16_16_divider_pipe.v' to '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/verification/local_general/src/q16_16_divider_pipe.v'.
+SBY 11:19:28 [verification/local_general] Copy '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/../NER-04/rtl/math/q16_16_sine_lut.v' to '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/verification/local_general/src/q16_16_sine_lut.v'.
+SBY 11:19:28 [verification/local_general] engine_0: smtbmc z3
+SBY 11:19:28 [verification/local_tile] Copy '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/verification/local.sv' to '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/verification/local_tile/src/local.sv'.
+SBY 11:19:28 [verification/local_tile] Copy '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/../NER-04/rtl/core/tcfp_core_tile.v' to '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/verification/local_tile/src/tcfp_core_tile.v'.
+SBY 11:19:28 [verification/local_tile] Copy '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/../NER-04/rtl/core/tcfp_iterative_core.v' to '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/verification/local_tile/src/tcfp_iterative_core.v'.
+SBY 11:19:28 [verification/local_tile] Copy '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/../NER-04/rtl/math/q16_16_multiplier_pipe.v' to '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/verification/local_tile/src/q16_16_multiplier_pipe.v'.
+SBY 11:19:28 [verification/local_tile] Copy '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/../NER-04/rtl/math/q16_16_multiplier_narrow.v' to '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/verification/local_tile/src/q16_16_multiplier_narrow.v'.
+SBY 11:19:28 [verification/local_tile] Copy '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/../NER-04/rtl/math/q16_16_adder.v' to '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/verification/local_tile/src/q16_16_adder.v'.
+SBY 11:19:28 [verification/local_tile] Copy '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/../NER-04/rtl/math/q16_16_divider_pipe.v' to '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/verification/local_tile/src/q16_16_divider_pipe.v'.
+SBY 11:19:28 [verification/local_tile] Copy '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/../NER-04/rtl/math/q16_16_sine_lut.v' to '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/verification/local_tile/src/q16_16_sine_lut.v'.
+SBY 11:19:28 [verification/local_tile] engine_0: smtbmc z3
+SBY 11:19:28 [verification/local_reach] Copy '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/verification/local.sv' to '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/verification/local_reach/src/local.sv'.
+SBY 11:19:28 [verification/local_reach] Copy '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/../NER-04/rtl/core/tcfp_core_tile.v' to '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/verification/local_reach/src/tcfp_core_tile.v'.
+SBY 11:19:28 [verification/local_reach] Copy '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/../NER-04/rtl/core/tcfp_iterative_core.v' to '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/verification/local_reach/src/tcfp_iterative_core.v'.
+SBY 11:19:28 [verification/local_reach] Copy '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/../NER-04/rtl/math/q16_16_multiplier_pipe.v' to '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/verification/local_reach/src/q16_16_multiplier_pipe.v'.
+SBY 11:19:28 [verification/local_reach] Copy '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/../NER-04/rtl/math/q16_16_multiplier_narrow.v' to '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/verification/local_reach/src/q16_16_multiplier_narrow.v'.
+SBY 11:19:28 [verification/local_reach] Copy '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/../NER-04/rtl/math/q16_16_adder.v' to '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/verification/local_reach/src/q16_16_adder.v'.
+SBY 11:19:28 [verification/local_reach] Copy '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/../NER-04/rtl/math/q16_16_divider_pipe.v' to '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/verification/local_reach/src/q16_16_divider_pipe.v'.
+SBY 11:19:28 [verification/local_reach] Copy '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/../NER-04/rtl/math/q16_16_sine_lut.v' to '/home/daron/.cache/tcfp-h01/sby.eHFDKZ/h/verification/local_reach/src/q16_16_sine_lut.v'.
+SBY 11:19:28 [verification/local_reach] engine_0: smtbmc z3
+SBY 11:19:28 [verification/local_general] base: starting process "cd verification/local_general/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 11:19:28 [verification/local_general] base: finished (returncode=0)
+SBY 11:19:28 [verification/local_tile] base: starting process "cd verification/local_tile/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 11:19:28 [verification/local_tile] base: finished (returncode=0)
+SBY 11:19:28 [verification/local_reach] base: starting process "cd verification/local_reach/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 11:19:28 [verification/local_reach] base: finished (returncode=0)
+SBY 11:19:28 [verification/local_general] prep: starting process "cd verification/local_general/model; yosys -ql design_prep.log design_prep.ys"
+SBY 11:19:28 [verification/local_general] prep: finished (returncode=0)
+SBY 11:19:28 [verification/local_tile] prep: starting process "cd verification/local_tile/model; yosys -ql design_prep.log design_prep.ys"
+SBY 11:19:28 [verification/local_tile] prep: finished (returncode=0)
+SBY 11:19:28 [verification/local_reach] prep: starting process "cd verification/local_reach/model; yosys -ql design_prep.log design_prep.ys"
+SBY 11:19:28 [verification/local_reach] prep: finished (returncode=0)
+SBY 11:19:28 [verification/local_general] smt2: starting process "cd verification/local_general/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 11:19:28 [verification/local_general] smt2: finished (returncode=0)
+SBY 11:19:28 [verification/local_tile] smt2: starting process "cd verification/local_tile/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 11:19:29 [verification/local_tile] smt2: finished (returncode=0)
+SBY 11:19:29 [verification/local_reach] smt2: starting process "cd verification/local_reach/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 11:19:29 [verification/local_reach] smt2: finished (returncode=0)
+SBY 11:19:29 [verification/local_general] engine_0.basecase: starting process "cd verification/local_general; yosys-smtbmc -s z3 --presat --noprogress -t 3  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 11:19:29 [verification/local_general] engine_0.basecase: ##   0:00:00  Solver: z3
+SBY 11:19:29 [verification/local_general] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 11:19:29 [verification/local_general] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 11:19:29 [verification/local_general] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 11:19:29 [verification/local_general] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 11:19:29 [verification/local_general] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 11:19:29 [verification/local_general] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 11:19:29 [verification/local_general] engine_0.basecase: ##   0:00:00  Status: passed
+SBY 11:19:29 [verification/local_general] engine_0.basecase: finished (returncode=0)
+SBY 11:19:29 [verification/local_general] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 11:19:29 [verification/local_general] engine_0.induction: starting process "cd verification/local_general; yosys-smtbmc -s z3 --presat -i --noprogress -t 3  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 11:19:29 [verification/local_general] engine_0.induction: ##   0:00:00  Solver: z3
+SBY 11:19:29 [verification/local_general] engine_0.induction: ##   0:00:00  Trying induction in step 3..
+SBY 11:19:29 [verification/local_general] engine_0.induction: ##   0:00:00  Trying induction in step 2..
+SBY 11:19:29 [verification/local_general] engine_0.induction: ##   0:00:00  Trying induction in step 1..
+SBY 11:19:29 [verification/local_general] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 11:19:29 [verification/local_general] engine_0.induction: ##   0:00:00  Status: passed
+SBY 11:19:29 [verification/local_general] engine_0.induction: finished (returncode=0)
+SBY 11:19:29 [verification/local_general] engine_0.induction: Status returned by engine for induction: pass
+SBY 11:19:29 [verification/local_tile] engine_0: starting process "cd verification/local_tile; yosys-smtbmc -s z3 --presat --noprogress -t 17  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 11:19:29 [verification/local_general] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 11:19:29 [verification/local_general] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 11:19:29 [verification/local_general] summary: engine_0 (smtbmc z3) returned pass for basecase
+SBY 11:19:29 [verification/local_general] summary: engine_0 (smtbmc z3) returned pass for induction
+SBY 11:19:29 [verification/local_general] summary: engine_0 did not produce any traces
+SBY 11:19:29 [verification/local_general] summary: successful proof by k-induction.
+SBY 11:19:29 [verification/local_general] DONE (PASS, rc=0)
+SBY 11:19:29 [verification/local_tile] engine_0: ##   0:00:00  Solver: z3
+SBY 11:19:29 [verification/local_tile] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 11:19:29 [verification/local_tile] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 11:19:29 [verification/local_tile] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 11:19:29 [verification/local_tile] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY 11:19:29 [verification/local_tile] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY 11:19:29 [verification/local_tile] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY 11:19:29 [verification/local_tile] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY 11:19:29 [verification/local_tile] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY 11:19:29 [verification/local_tile] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY 11:19:29 [verification/local_tile] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY 11:19:29 [verification/local_tile] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY 11:19:29 [verification/local_tile] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY 11:19:29 [verification/local_tile] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY 11:19:29 [verification/local_tile] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY 11:19:29 [verification/local_tile] engine_0: ##   0:00:00  Checking assumptions in step 7..
+SBY 11:19:29 [verification/local_tile] engine_0: ##   0:00:00  Checking assertions in step 7..
+SBY 11:19:29 [verification/local_tile] engine_0: ##   0:00:00  Checking assumptions in step 8..
+SBY 11:19:30 [verification/local_tile] engine_0: ##   0:00:00  Checking assertions in step 8..
+SBY 11:19:30 [verification/local_tile] engine_0: ##   0:00:01  Checking assumptions in step 9..
+SBY 11:19:30 [verification/local_tile] engine_0: ##   0:00:01  Checking assertions in step 9..
+SBY 11:19:31 [verification/local_tile] engine_0: ##   0:00:02  Checking assumptions in step 10..
+SBY 11:19:31 [verification/local_tile] engine_0: ##   0:00:02  Checking assertions in step 10..
+SBY 11:19:32 [verification/local_tile] engine_0: ##   0:00:02  Checking assumptions in step 11..
+SBY 11:19:32 [verification/local_tile] engine_0: ##   0:00:02  Checking assertions in step 11..
+SBY 11:19:32 [verification/local_tile] engine_0: ##   0:00:03  Checking assumptions in step 12..
+SBY 11:19:32 [verification/local_tile] engine_0: ##   0:00:03  Checking assertions in step 12..
+SBY 11:19:32 [verification/local_tile] engine_0: ##   0:00:03  Checking assumptions in step 13..
+SBY 11:19:33 [verification/local_tile] engine_0: ##   0:00:03  Checking assertions in step 13..
+SBY 11:19:39 [verification/local_tile] engine_0: ##   0:00:10  Checking assumptions in step 14..
+SBY 11:19:39 [verification/local_tile] engine_0: ##   0:00:10  Checking assertions in step 14..
+SBY 11:19:42 [verification/local_tile] engine_0: ##   0:00:13  Checking assumptions in step 15..
+SBY 11:19:42 [verification/local_tile] engine_0: ##   0:00:13  Checking assertions in step 15..
+SBY 11:19:44 [verification/local_tile] engine_0: ##   0:00:14  Checking assumptions in step 16..
+SBY 11:19:44 [verification/local_tile] engine_0: ##   0:00:14  Checking assertions in step 16..
+SBY 11:19:44 [verification/local_tile] engine_0: ##   0:00:15  Status: passed
+SBY 11:19:44 [verification/local_tile] engine_0: finished (returncode=0)
+SBY 11:19:44 [verification/local_tile] engine_0: Status returned by engine: pass
+SBY 11:19:44 [verification/local_reach] engine_0: starting process "cd verification/local_reach; yosys-smtbmc -s z3 --presat -c --noprogress -t 17  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY 11:19:44 [verification/local_tile] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:16 (16)
+SBY 11:19:44 [verification/local_tile] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:16 (16)
+SBY 11:19:44 [verification/local_tile] summary: engine_0 (smtbmc z3) returned pass
+SBY 11:19:44 [verification/local_tile] summary: engine_0 did not produce any traces
+SBY 11:19:44 [verification/local_tile] DONE (PASS, rc=0)
+SBY 11:19:45 [verification/local_reach] engine_0: ##   0:00:00  Solver: z3
+SBY 11:19:45 [verification/local_reach] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY 11:19:45 [verification/local_reach] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY 11:19:45 [verification/local_reach] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY 11:19:45 [verification/local_reach] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY 11:19:45 [verification/local_reach] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY 11:19:45 [verification/local_reach] engine_0: ##   0:00:00  Checking cover reachability in step 5..
+SBY 11:19:45 [verification/local_reach] engine_0: ##   0:00:00  Checking cover reachability in step 6..
+SBY 11:19:45 [verification/local_reach] engine_0: ##   0:00:00  Checking cover reachability in step 7..
+SBY 11:19:45 [verification/local_reach] engine_0: ##   0:00:00  Checking cover reachability in step 8..
+SBY 11:19:45 [verification/local_reach] engine_0: ##   0:00:00  Checking cover reachability in step 9..
+SBY 11:19:45 [verification/local_reach] engine_0: ##   0:00:00  Checking cover reachability in step 10..
+SBY 11:19:45 [verification/local_reach] engine_0: ##   0:00:00  Checking cover reachability in step 11..
+SBY 11:19:45 [verification/local_reach] engine_0: ##   0:00:00  Checking cover reachability in step 12..
+SBY 11:19:45 [verification/local_reach] engine_0: ##   0:00:00  Checking cover reachability in step 13..
+SBY 11:19:45 [verification/local_reach] engine_0: ##   0:00:00  Checking cover reachability in step 14..
+SBY 11:19:45 [verification/local_reach] engine_0: ##   0:00:00  Checking cover reachability in step 15..
+SBY 11:19:46 [verification/local_reach] engine_0: ##   0:00:01  Reached cover statement in step 15 at single: local.sv:45.2-45.30 (_witness_.cover_cover_local_sv_45_208)
+SBY 11:19:46 [verification/local_reach] engine_0: ##   0:00:01  Writing trace to VCD file: engine_0/trace0.vcd
+SBY 11:19:46 [verification/local_reach] engine_0: ##   0:00:01  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY 11:19:46 [verification/local_reach] engine_0: ##   0:00:01  Writing trace to constraints file: engine_0/trace0.smtc
+SBY 11:19:46 [verification/local_reach] engine_0: ##   0:00:01  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY 11:19:46 [verification/local_reach] engine_0: ##   0:00:01  Checking cover reachability in step 15..
+SBY 11:19:47 [verification/local_reach] engine_0: ##   0:00:02  Reached cover statement in step 15 at single: local.sv:44.2-44.56 (_witness_.cover_cover_local_sv_44_202)
+SBY 11:19:47 [verification/local_reach] engine_0: ##   0:00:02  Writing trace to VCD file: engine_0/trace1.vcd
+SBY 11:19:47 [verification/local_reach] engine_0: ##   0:00:02  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY 11:19:48 [verification/local_reach] engine_0: ##   0:00:02  Writing trace to constraints file: engine_0/trace1.smtc
+SBY 11:19:48 [verification/local_reach] engine_0: ##   0:00:02  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY 11:19:48 [verification/local_reach] engine_0: ##   0:00:03  Checking cover reachability in step 15..
+SBY 11:19:49 [verification/local_reach] engine_0: ##   0:00:04  Reached cover statement in step 15 at single: local.sv:46.2-46.45 (_witness_.cover_cover_local_sv_46_213)
+SBY 11:19:49 [verification/local_reach] engine_0: ##   0:00:04  Writing trace to VCD file: engine_0/trace2.vcd
+SBY 11:19:49 [verification/local_reach] engine_0: ##   0:00:04  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+SBY 11:19:49 [verification/local_reach] engine_0: ##   0:00:04  Writing trace to constraints file: engine_0/trace2.smtc
+SBY 11:19:49 [verification/local_reach] engine_0: ##   0:00:04  Writing trace to Yosys witness file: engine_0/trace2.yw
+SBY 11:19:49 [verification/local_reach] engine_0: ##   0:00:04  Status: passed
+SBY 11:19:49 [verification/local_reach] engine_0: finished (returncode=0)
+SBY 11:19:49 [verification/local_reach] engine_0: Status returned by engine: pass
+SBY 11:19:49 [verification/local_reach] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:21 (21)
+SBY 11:19:49 [verification/local_reach] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:21 (21)
+SBY 11:19:49 [verification/local_reach] summary: engine_0 (smtbmc z3) returned pass
+SBY 11:19:49 [verification/local_reach] summary: cover trace: verification/local_reach/engine_0/trace0.vcd
+SBY 11:19:49 [verification/local_reach] summary:   reached cover statement single._witness_.cover_cover_local_sv_45_208 at local.sv:45.2-45.30 step 15
+SBY 11:19:49 [verification/local_reach] summary: cover trace: verification/local_reach/engine_0/trace1.vcd
+SBY 11:19:49 [verification/local_reach] summary:   reached cover statement single._witness_.cover_cover_local_sv_44_202 at local.sv:44.2-44.56 step 15
+SBY 11:19:49 [verification/local_reach] summary: cover trace: verification/local_reach/engine_0/trace2.vcd
+SBY 11:19:49 [verification/local_reach] summary:   reached cover statement single._witness_.cover_cover_local_sv_46_213 at local.sv:46.2-46.45 step 15
+SBY 11:19:49 [verification/local_reach] DONE (PASS, rc=0)
+	Command being timed: "timeout -k 15 1200 bash tools/formal"
+	User time (seconds): 22.02
+	System time (seconds): 0.57
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:22.47
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 148856
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 329008
+	Voluntary context switches: 4383
+	Involuntary context switches: 136
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 14224
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-21T11:19:49-08:00

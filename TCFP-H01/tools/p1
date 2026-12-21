@@ -1,0 +1,13 @@
+set -eu
+d=$(mktemp -d "$W/p1.XXXXXX");echo "$d"
+mkdir -p "$d"/{NER-04,NER-05/fixtures,NER-05/results}
+cp -r "$HOME/TCFP"/{software/emulator,hardware/rtl} "$d/NER-04/"
+cp -r "$HOME/tcfp-revision-2026/NER-04/baseline" "$d/NER-04/"
+export PATH=/usr/bin:$PATH TMPDIR=$d
+cp -r "$HOME/TCFP/verification/regressions/legacy" "$d/NER-05/experiments"
+cd "$d/NER-04"
+/usr/bin/cmake -S emulator -B build -DCMAKE_BUILD_TYPE=Release
+/usr/bin/cmake --build build --target tcfp --parallel 1
+cd ../NER-05
+python3 experiments/grid.py "$d/NER-04/build/tcfp"
+python3 "$HOME/TCFP/tools/reproduce/grid.py" "$HOME/tcfp-revision-2026" "$d"

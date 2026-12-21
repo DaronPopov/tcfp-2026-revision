@@ -1,0 +1,52 @@
+2026-12-21T11:19:01-08:00
+Running as unit: run-p90407-i115585.scope; invocation ID: 0bbf791609f54fe69c29007e09e22e59
+/home/daron/.cache/tcfp-h01/sim.MWOi5w
+/home/daron/TCFP/hardware/rtl/core/tcfp_iterative_core.v:395: warning: implicit definition of wire 's4_op_effective_w'.
+/home/daron/TCFP/hardware/rtl/top/tcfp_toroidal_array.v:124: warning: @* is sensitive to all 1 words in array 'tile_converged'.
+/home/daron/TCFP/hardware/rtl/top/tcfp_toroidal_array.v:125: warning: @* is sensitive to all 1 words in array 'couple_done_arr'.
+/home/daron/TCFP/hardware/rtl/top/tcfp_toroidal_array.v:135: warning: @* is sensitive to all 1 words in array 'tile_state_out'.
+0 prefix 69
+1 prefix 69
+2 short 69
+3 short 69
+4 broadcast 20
+5 half 21
+6 half 21
+7 half 21
+8 direction 20
+9 direction 20
+10 direction 20
+11 direction 20
+Traceback (most recent call last):
+  File "/home/daron/TCFP-H01/verification/digital/check.py", line 40, in <module>
+    try:check(q,v[0])
+        ~~~~~^^^^^^^^
+  File "/home/daron/TCFP-H01/verification/digital/check.py", line 23, in check
+    states.append([times[-1]-issue]+[z for w in x[1:] for z in reversed(struct.unpack('>4i',bytes.fromhex(w)))])
+                                                                        ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+struct.error: unpack requires a buffer of 16 bytes
+Command exited with non-zero status 1
+	Command being timed: "timeout -k 15 1200 bash tools/sim 1 128 byte"
+	User time (seconds): 2.35
+	System time (seconds): 0.02
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.37
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 34300
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 12205
+	Voluntary context switches: 44
+	Involuntary context switches: 52
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 752
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+2026-12-21T11:19:03-08:00

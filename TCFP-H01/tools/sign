@@ -1,0 +1,4 @@
+set -eu
+cd "$W/release"
+sha256sum -c "$H/manifests/route.sha256"
+vivado -mode batch -log sign.log -journal sign.jou -source "$B/vivado/signoff.tcl"

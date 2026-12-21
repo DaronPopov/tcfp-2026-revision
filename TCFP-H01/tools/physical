@@ -1,0 +1,4 @@
+set -eu
+export PATH="$HOME/oss-cad-suite/bin:/usr/bin"
+sha256sum -c manifests/candidate.sha256
+exec /usr/bin/python3 -B software/live.py "$1" ffdff27682dd175ae997cf3d87d1347b557795e1ff47b61ac58128e7c8719d36

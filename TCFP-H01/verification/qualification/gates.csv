@@ -1,0 +1,16 @@
+gate,status,scope,evidence
+G01,PASS,R01 77052a3 and prior roots before and after,results/before.log and results/finalprotect.log
+G02,PASS,Installed local stdio and explicit target selection with documented source identity gap,tools/ferrite/README.md and results/discover.log
+G03,BLOCKED,Digital constraints and Digilent family references checked but exact PCB revision unconfirmed,docs/BRINGUP.md and manifests/pins
+G04,PASS,One and four physical tile instances implemented in separate digital runs,manifests/builds.json
+G05,PASS,Full datapath and H01 synchronous command reset documented,hardware/targets/basys3/profile.json and diffs
+G06,PASS,12 model theorems plus scoped component and barrier proofs,results/proof3.log and results/checks.log
+G07,PASS,128 and 1024 byte transactions plus one serial prefix and startup signature,results/checks.log and results/boot.log
+G08,PASS,50 MHz signed route and bitstream only with post-synth UART simulation open,results/sign.log and results/bit.log and manifests/builds.json
+G09,PASS,Approved SRAM load once and STAT verified,verification/physical/README.md and raw JSONL
+G10,PASS,Owner heartbeat plus signature and reset state,verification/physical/README.md and raw JSONL
+G11,PASS,Seed 601 arithmetic and four-site lane readback across 1000 distinct fixture IDs,verification/physical/README.md and raw JSONL
+G12,PASS,Four-site directional results and completion status only without internal probes,verification/physical/README.md and raw JSONL
+G13,PASS,Distinct initial phases with same saturated prefixes and shorter controls,verification/physical/README.md and raw JSONL
+G14,PASS,Three startup sessions with identical overlapping replies and 1000-case bounded regression,results/physical-summary.log and verification/physical
+G15,PASS,Local evidence package complete for observed scope with G03 disclosed,docs/H01_REPORT.md and verification/qualification/physical-profile.json and manifests/H01.sha256

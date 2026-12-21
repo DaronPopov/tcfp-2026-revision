@@ -1,0 +1,240 @@
+2026-12-21T11:22:02-08:00
+Running as unit: run-p92701-i72147.scope; invocation ID: e67058721c364c408a058fe9768b1e71
+/home/daron/.cache/tcfp-h01/net.S0rOmq
+60dbe70d6be0c4bb150a24dc935b12b0c9da07f26b6b910c944cdc1314cd9d54  /home/daron/.cache/tcfp-h01/release/synth.dcp
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Mon Dec 21 11:22:03 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source export.tcl
+# set_param general.maxThreads 2
+# open_checkpoint $::env(W)/release/synth.dcp
+Command: open_checkpoint /home/daron/.cache/tcfp-h01/release/synth.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.03 . Memory (MB): peak = 1550.508 ; gain = 0.000 ; free physical = 28860 ; free virtual = 54785
+INFO: [Device 21-403] Loading part xc7a35tcpg236-1
+Netlist sorting complete. Time (s): cpu = 00:00:00.07 ; elapsed = 00:00:00.07 . Memory (MB): peak = 1715.715 ; gain = 0.000 ; free physical = 28562 ; free virtual = 54488
+INFO: [Netlist 29-17] Analyzing 1416 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2025.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.02 . Memory (MB): peak = 1813.340 ; gain = 3.000 ; free physical = 28465 ; free virtual = 54391
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2279.980 ; gain = 0.000 ; free physical = 28118 ; free virtual = 54043
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2279.980 ; gain = 0.000 ; free physical = 28118 ; free virtual = 54043
+Read PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2279.980 ; gain = 0.000 ; free physical = 28118 ; free virtual = 54043
+Read placeStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2328.004 ; gain = 0.000 ; free physical = 28118 ; free virtual = 54043
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2328.004 ; gain = 0.000 ; free physical = 28118 ; free virtual = 54043
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2328.004 ; gain = 0.000 ; free physical = 28118 ; free virtual = 54043
+Read Physdb Files: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2328.004 ; gain = 48.023 ; free physical = 28118 ; free virtual = 54043
+Restored from archive | CPU: 0.030000 secs | Memory: 1.161636 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 2328.004 ; gain = 48.023 ; free physical = 28118 ; free virtual = 54043
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2328.004 ; gain = 0.000 ; free physical = 28118 ; free virtual = 54043
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 24 instances were transformed.
+  RAM64M => RAM64M (RAMD64E(x4)): 24 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2025.2 (64-bit) build 6299465
+open_checkpoint: Time (s): cpu = 00:00:12 ; elapsed = 00:00:10 . Memory (MB): peak = 2328.039 ; gain = 777.531 ; free physical = 28118 ; free virtual = 54043
+# write_verilog -mode funcsim device.v
+INFO: [Common 17-206] Exiting Vivado at Mon Dec 21 11:22:16 2026...
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/daron/.cache/tcfp-h01/net.S0rOmq/device.v" into library work
+INFO: [VRFC 10-311] analyzing module h01
+INFO: [VRFC 10-311] analyzing module q16_16_adder
+INFO: [VRFC 10-311] analyzing module q16_16_adder_17
+INFO: [VRFC 10-311] analyzing module q16_16_adder_25
+INFO: [VRFC 10-311] analyzing module q16_16_adder_33
+INFO: [VRFC 10-311] analyzing module q16_16_divider_pipe
+INFO: [VRFC 10-311] analyzing module q16_16_divider_pipe_13
+INFO: [VRFC 10-311] analyzing module q16_16_divider_pipe_21
+INFO: [VRFC 10-311] analyzing module q16_16_divider_pipe_29
+INFO: [VRFC 10-311] analyzing module q16_16_multiplier_narrow
+INFO: [VRFC 10-311] analyzing module q16_16_multiplier_narrow_15
+INFO: [VRFC 10-311] analyzing module q16_16_multiplier_narrow_23
+INFO: [VRFC 10-311] analyzing module q16_16_multiplier_narrow_31
+INFO: [VRFC 10-311] analyzing module q16_16_multiplier_pipe
+INFO: [VRFC 10-311] analyzing module q16_16_multiplier_pipe_10
+INFO: [VRFC 10-311] analyzing module q16_16_multiplier_pipe_12
+INFO: [VRFC 10-311] analyzing module q16_16_multiplier_pipe_14
+INFO: [VRFC 10-311] analyzing module q16_16_multiplier_pipe_18
+INFO: [VRFC 10-311] analyzing module q16_16_multiplier_pipe_20
+INFO: [VRFC 10-311] analyzing module q16_16_multiplier_pipe_22
+INFO: [VRFC 10-311] analyzing module q16_16_multiplier_pipe_26
+INFO: [VRFC 10-311] analyzing module q16_16_multiplier_pipe_28
+INFO: [VRFC 10-311] analyzing module q16_16_multiplier_pipe_30
+INFO: [VRFC 10-311] analyzing module q16_16_multiplier_pipe_34
+INFO: [VRFC 10-311] analyzing module q16_16_multiplier_pipe_9
+INFO: [VRFC 10-311] analyzing module q16_16_sine_lut
+INFO: [VRFC 10-311] analyzing module q16_16_sine_lut_16
+INFO: [VRFC 10-311] analyzing module q16_16_sine_lut_24
+INFO: [VRFC 10-311] analyzing module q16_16_sine_lut_32
+INFO: [VRFC 10-311] analyzing module q16_16_tanh_lut
+INFO: [VRFC 10-311] analyzing module q16_16_tanh_lut_6
+INFO: [VRFC 10-311] analyzing module q16_16_tanh_lut_7
+INFO: [VRFC 10-311] analyzing module q16_16_tanh_lut_8
+INFO: [VRFC 10-311] analyzing module tcfp_cmd_interface
+INFO: [VRFC 10-311] analyzing module tcfp_core_tile
+INFO: [VRFC 10-311] analyzing module tcfp_core_tile_1
+INFO: [VRFC 10-311] analyzing module tcfp_core_tile_3
+INFO: [VRFC 10-311] analyzing module tcfp_core_tile_5
+INFO: [VRFC 10-311] analyzing module tcfp_coupling_unit
+INFO: [VRFC 10-311] analyzing module tcfp_coupling_unit_0
+INFO: [VRFC 10-311] analyzing module tcfp_coupling_unit_2
+INFO: [VRFC 10-311] analyzing module tcfp_coupling_unit_4
+INFO: [VRFC 10-311] analyzing module tcfp_iterative_core
+INFO: [VRFC 10-311] analyzing module tcfp_iterative_core_11
+INFO: [VRFC 10-311] analyzing module tcfp_iterative_core_19
+INFO: [VRFC 10-311] analyzing module tcfp_iterative_core_27
+INFO: [VRFC 10-311] analyzing module tcfp_toroidal_array
+INFO: [VRFC 10-311] analyzing module uart_rx
+INFO: [VRFC 10-311] analyzing module uart_tx
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [VRFC 10-2263] Analyzing Verilog file "/opt/2025.2/data/verilog/src/glbl.v" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/daron/TCFP-H01/verification/digital/boot.sv" into library work
+INFO: [VRFC 10-311] analyzing module boot
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /opt/2025.2/Vivado/bin/unwrapped/lnx64.o/xelab --O0 -mt 2 boot glbl -L unisims_ver -L secureip -s bootcheck 
+Using 2 slave threads.
+WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by AMD, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the "-mt off -v 1" switches to see more information from the C compiler. The following environment variables have been detected:
+    LIBRARY_PATH
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module unisims_ver.x_lut1_mux2
+Compiling module unisims_ver.LUT1
+Compiling module unisims_ver.FDRE_default
+Compiling module unisims_ver.CARRY4
+Compiling module unisims_ver.IBUF
+Compiling module unisims_ver.BUFG
+Compiling module unisims_ver.OBUF
+Compiling module unisims_ver.PLLE2_ADV(CLKFBOUT_MULT=10,CLKIN...
+Compiling module unisims_ver.x_lut2_mux4
+Compiling module unisims_ver.LUT2
+Compiling module unisims_ver.x_lut3_mux8
+Compiling module unisims_ver.LUT3
+Compiling module unisims_ver.LUT4
+Compiling module unisims_ver.LUT5
+Compiling module unisims_ver.LUT6
+Compiling module work.q16_16_adder_33
+Compiling module unisims_ver.DSP48E1(ACASCREG=0,ALUMODEREG=0,...
+Compiling module unisims_ver.DSP48E1(ACASCREG=0,ALUMODEREG=0,...
+Compiling module unisims_ver.DSP48E1(ACASCREG=0,ALUMODEREG=0,...
+Compiling module work.q16_16_multiplier_pipe_34
+Compiling module work.tcfp_coupling_unit
+Compiling module unisims_ver.FDCE_default
+Compiling module unisims_ver.DSP48E1(ALUMODEREG=0,CARRYINREG=...
+Compiling module unisims_ver.DSP48E1(ALUMODEREG=0,CARRYINREG=...
+Compiling module work.q16_16_multiplier_pipe_28
+Compiling module unisims_ver.FDPE_default
+Compiling module work.q16_16_divider_pipe_29
+Compiling module work.q16_16_multiplier_pipe_30
+Compiling module unisims_ver.DSP48E1(ALUMODEREG=0,BCASCREG=0,...
+Compiling module work.q16_16_multiplier_narrow_31
+Compiling module work.q16_16_sine_lut_32
+Compiling module work.tcfp_iterative_core_27
+Compiling module work.tcfp_core_tile
+Compiling module work.q16_16_adder_25
+Compiling module work.q16_16_multiplier_pipe_26
+Compiling module work.tcfp_coupling_unit_0
+Compiling module work.q16_16_multiplier_pipe_20
+Compiling module work.q16_16_divider_pipe_21
+Compiling module work.q16_16_multiplier_pipe_22
+Compiling module work.q16_16_multiplier_narrow_23
+Compiling module work.q16_16_sine_lut_24
+Compiling module work.tcfp_iterative_core_19
+Compiling module work.tcfp_core_tile_1
+Compiling module work.q16_16_adder_17
+Compiling module work.q16_16_multiplier_pipe_18
+Compiling module work.tcfp_coupling_unit_2
+Compiling module work.q16_16_multiplier_pipe_12
+Compiling module work.q16_16_divider_pipe_13
+Compiling module work.q16_16_multiplier_pipe_14
+Compiling module work.q16_16_multiplier_narrow_15
+Compiling module work.q16_16_sine_lut_16
+Compiling module work.tcfp_iterative_core_11
+Compiling module work.tcfp_core_tile_3
+Compiling module work.q16_16_adder
+Compiling module work.q16_16_multiplier_pipe_10
+Compiling module work.tcfp_coupling_unit_4
+Compiling module work.q16_16_multiplier_pipe
+Compiling module work.q16_16_divider_pipe
+Compiling module work.q16_16_multiplier_pipe_9
+Compiling module work.q16_16_multiplier_narrow
+Compiling module work.q16_16_sine_lut
+Compiling module work.tcfp_iterative_core
+Compiling module work.tcfp_core_tile_5
+Compiling module unisims_ver.FDSE_default
+Compiling module work.q16_16_tanh_lut
+Compiling module work.q16_16_tanh_lut_6
+Compiling module work.q16_16_tanh_lut_7
+Compiling module work.q16_16_tanh_lut_8
+Compiling module work.tcfp_toroidal_array
+Compiling module unisims_ver.MUXF7
+Compiling module unisims_ver.MUXF8
+Compiling module unisims_ver.RB18_INTERNAL_VLOG(RAM_MODE="SDP...
+Compiling module unisims_ver.RAMB18E1(RAM_MODE="SDP",READ_WID...
+Compiling module unisims_ver.RAM64M
+Compiling module work.tcfp_cmd_interface
+Compiling module work.uart_rx
+Compiling module work.uart_tx
+Compiling module work.h01
+Compiling module work.boot
+Compiling module work.glbl
+Built simulation snapshot bootcheck
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Mon Dec 21 11:22:36 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/bootcheck/xsim_script.tcl
+# xsim {bootcheck} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+Command exited with non-zero status 124
+	Command being timed: "timeout -k 15 1200 bash tools/net"
+	User time (seconds): 42.22
+	System time (seconds): 1.63
+	Percent of CPU this job got: 20%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:32.92
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1783308
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 20
+	Minor (reclaiming a frame) page faults: 892909
+	Voluntary context switches: 30677
+	Involuntary context switches: 517
+	Swaps: 0
+	File system inputs: 704
+	File system outputs: 153616
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 124
+2026-12-21T11:25:35-08:00

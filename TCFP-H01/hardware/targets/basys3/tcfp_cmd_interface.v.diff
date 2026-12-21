@@ -1,0 +1,11 @@
+--- /home/daron/TCFP/hardware/rtl/io/tcfp_cmd_interface.v
++++ hardware/targets/basys3/rtl/tcfp_cmd_interface.v
+@@ -516,7 +516,7 @@
+         endcase
+     end
+ 
+-    always @(posedge clk or posedge rst) begin
++    always @(posedge clk) begin
+         if (rst) begin
+             proto_state       <= P_IDLE;
+             is_write          <= 1'b0;

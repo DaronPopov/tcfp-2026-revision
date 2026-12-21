@@ -1,0 +1,68 @@
+2026-12-21T11:20:03-08:00
+Running as unit: run-p91545-i79780.scope; invocation ID: 228a3728cae04f15b1032b762189002c
+/home/daron/.cache/tcfp-h01/proof.XsR1F9
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+H01.lean:23:7: error: unexpected token 'prefix'; expected identifier
+H01.lean:25:62: error: unsolved goals
+case false
+b x : Plane
+j : Bool
+⊢ add (mul (add (mul (x (false, j)) 65536#32) (b (true, j))) 0#32) (b (false, j)) = b (false, j)
+
+case true
+b x : Plane
+j : Bool
+⊢ add (mul (add (mul (x (true, j)) 0#32) (b (false, j))) 65536#32) (b (true, j)) = add (b (false, j)) (b (true, j))
+H01.lean:29:62: error: unsolved goals
+case false
+b x : Plane
+i : Bool
+⊢ add (mul (add (mul (x (i, false)) 65536#32) (b (i, true))) 0#32) (b (i, false)) = b (i, false)
+
+case true
+b x : Plane
+i : Bool
+⊢ add (mul (add (mul (x (i, true)) 0#32) (b (i, false))) 65536#32) (b (i, true)) = add (b (i, false)) (b (i, true))
+H01.lean:33:5: error: unexpected token 'prefix'; expected ']'
+H01.lean:31:70: error: unsolved goals
+case h
+b x y : Plane
+i j : Bool
+⊢ col b (col b x) (i, j) = col b (col b y) (i, j)
+H01.lean:33:11: error: unexpected token ','; expected ':'
+H01.lean:33:18: error: unexpected token ']'; expected ':'
+H01.lean:43:45: error: unsolved goals
+case false
+b : Bool → W
+j : Bool
+⊢ add (add 0#32 0#32) (b j) = b j
+
+case true
+b : Bool → W
+j : Bool
+⊢ add (add (0#32) (b j)) 0#32 = b j
+Command exited with non-zero status 1
+	Command being timed: "timeout -k 15 1200 bash tools/lean"
+	User time (seconds): 4.63
+	System time (seconds): 0.09
+	Percent of CPU this job got: 112%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.21
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 523952
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 27174
+	Voluntary context switches: 8345
+	Involuntary context switches: 153
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1736
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+2026-12-21T11:20:07-08:00
