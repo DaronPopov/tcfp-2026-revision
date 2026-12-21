@@ -1,0 +1,68 @@
+\input{style}
+\def\code{TCFP-TR-001}
+\begin{document}
+\opening{Architecture and instruction set specification}{This draft specifies the active 49-site digital machine and its command boundary. The register inventory and all eight tag-zero opcode outcomes come from the frozen RTL. Three program words have a dedicated Lean decoder. Tagged arithmetic, host errors and variable-latency behavior have incomplete formal coverage.}
+\parthead{One state, four incoming operands}
+\gloss
+
+The A200T top binds seven rows and seven columns. Index $7r+c$ selects one 128-bit tile. From low to high the lanes are $p,F,C,b$, each 32 bits. Host addressing instead packs row and column in the high and low nibble. Valid coordinates run from zero to six. The command block and array share the clock. Two flops sample the button reset. The UART uses 109 clocks per bit \claim{A-TOPO}.
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small},box/.style={draw=sea,rounded corners,fill=sea!5,minimum width=22mm,minimum height=8mm}]
+\node[box] (t) at (0,0) {$(r,c)$};
+\foreach \x/\y/\a/\b/\k in {0/1.35/r-1/c/N,0/-1.35/r+1/c/S,-3/0/r/c-1/W,3/0/r/c+1/E}{
+\node[box] (n\k) at (\x,\y) {$(\a,\b)$};
+\draw[->,thick,sea] (n\k) -- node[above right]{\k} (t);}
+\node[align=left,text=ink] at (7,0) {Physical input wiring\\Indices modulo seven\\Shared weights per direction\\49 copies of this receiver};
+\end{tikzpicture}
+\end{center}
+This is a receiver view of \texttt{tcfp\_toroidal\_array.v}. Its north source on row zero is row six. No physical edge is removed by the prefix program. A source register samples phase or a nonlinear lookup. Each receiver consumes the registered snapshots together. It forms four products and adds them from zero in N, S, E, W order, clipping after every addition.
+\parthead{The arithmetic boundary}
+For full linear words $x,y$, \decl{MAC.mul}, \decl{MAC.add} and \decl{MAC.clipping} give the decoded operations \cite{formal}.
+\formula{A1}
+A signed 64-bit product shifts arithmetically by 16. A negative fractional remainder rounds down. Clipping can make the sum order observable. A word reading ranges from $-32768$ to $32768-1/U$ in scaled units.
+\newpage
+\parthead{Precision and instruction format}
+P0 clears the low twelve bits of each linear operand. P1 uses all sixteen fractional bits. P2, the historical eight-fractional-bit weight comparator, has separate build identity. The keyed write to register hex 1D uses base \texttt{04010000}, with low flags for full precision and field retention. The nonlinear source lookup takes precedence over linear precision. Below magnitude four it uses 64 magnitude bins with midpoint values and a zero override. At and beyond four it saturates to signed unity. The sine path separately indexes sixteen phase samples. See \claim{A-ISA} and architecture/contracts.
+
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule Program bits & Meaning, high endpoints inclusive\\\midrule
+2--0, 3 & Opcode, micro enable\\
+5--4, 7--6, 9--8 & A, B, destination selectors in lane order 0 through 3\\
+17--10 & Local iterations, zero decoded as one\\
+18, 22--19 & Sine enable, amplitude in raw multiples of 2048\\
+30--23, 31 & Phase increment, denominator minimum high/low selection\\\bottomrule
+\end{tabular}
+
+\begin{tabular}{lll}
+\toprule Tag zero & Unmodulated ALU on signed raw operands & Local clocks\\\midrule
+0, 1 & $S(A+B)$ or $S(A-B)$ & 8\\
+2 & $S(\lfloor AB/U\rfloor)$ & 9\\
+3, 5, 6, 7 & A via default branch & 8\\
+4, $B\ne0$ & $S(\mathrm{trunc}_0(UA/B))$ & 60\\
+4, $B=0$ & Minimum if $A<0$, maximum otherwise & 11\\\bottomrule
+\end{tabular}
+\end{center}
+Bit 31 selects 32768 when set and 16384 otherwise. The separate type tag can prescale A (bit 3), postscale large results (bit 2) and shape the divisor (bits 7--6). Its four modes are plain, lower bounded, bucketed and modulated. The last also uses bit 4 and phase. The table describes the unshaped case. A default pass is an observed decode outcome. Only opcode 3 among these passes appears in the formal three-word vocabulary.
+
+\lead{Writeback.} Legacy mode injects coupling and separately clamps the ALU result plus coupling and then plus bias. The old phase becomes field unless retention applies. For retention require its flag, legacy operation, sine off, tag zero, opcode 2, one iteration and selectors $(0,1,0)$. This gives the retained affine update \texttt{442} with field preserved. Micro mode replaces the selected lane after injection. With all weights zero, micro mode leaves scratch available for local use. No new neighbor snapshot intervenes between local iterations.
+\newpage
+\parthead{A step as observed after rising edges}
+An idle array accepts start at offset zero. Hold controls stable. Reset cancels pending work. The tile register reset is asynchronous while the coupling observer resets synchronously. An idle eligible load has priority over completion. The array gates loads by bounds and busy. The following timeline is the sampled contract for one step, drawn from the cycle contract and the RUN and CHECK branches \claim{A-CYCLE}.
+\begin{center}
+\begin{tikzpicture}[font=\small\sffamily]
+\foreach \x/\name/\when in {0/Accept/0,2.8/Snapshot/1,5.6/MAC done/7,8.4/Tile launch/9,11.8/Last commit/$10+D$}{
+\fill[sea] (\x,0) circle (2.5pt);
+\node[above] at (\x,0.12) {\name};
+\node[below] at (\x,-.12) {\when};}
+\draw[sea,->,thick] (0,0)--(13,0);
+\end{tikzpicture}
+\end{center}
+For a tile sum its iteration durations before taking the maximum $D$ over tiles. The MAC accepts one edge after the array. Its own six live edges end on array edge seven (\decl{MAC.timing}). Array edge eight asserts tile start. Each tile pulses done its local duration after launch and commits one edge after its pulse. A sticky receipt records early completions. All tiles can therefore reach CHECK even if one divides by zero while another divides by a nonzero word.
+
+Early writes can be visible to readback before the last commit. The next accepted coupling consumes a complete prior step. At $11+D$ the decision is visible as DONE or another coupling. Convergence uses a strict destination-change comparison against epsilon. Zero epsilon disables early convergence. The step limit is compared after increment, so limits zero and one each permit one step. Starts during busy or on return from DONE are ignored.
+
+\lead{Commands and observation.} Register reads expose selected state. A batch load initializes all four lanes. Program upload followed by a descriptor drives successive launches. TR-005 specifies packet layout, replies and a complete fixture. TR-003 counts from program issue, one edge earlier than array acceptance.
+\lead{Corrections and limits.} NER-02 defects D01--03 document lost early receipts, stale north samples and product capture on the wrong edge. The repaired traces are distinct from the preserved failures. The barrier proof uses abstract responders and proves safety. General progress, arbitrary host interleavings and other array dimensions remain open \cite{src}.
+\input{refs}
+\end{document}

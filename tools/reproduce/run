@@ -1,0 +1,6 @@
+#!/bin/bash
+source tools/reproduce/env.sh
+test "$(df --output=avail -k "$W"|tail -1)" -gt 12582912
+exec 9>"$W/lock"
+flock -n 9
+exec systemd-run --user --scope -p MemoryMax=6G -p MemorySwapMax=0 -p CPUQuota=150% -p TasksMax=100 ionice -c3 nice -n 15 /usr/bin/time -v timeout -k 10 1200 bash "$@"

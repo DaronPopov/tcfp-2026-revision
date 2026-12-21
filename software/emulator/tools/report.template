@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TCFP · A solver on a torus?</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f4ee;color:#182e35;margin:auto;max-width:1180px;padding:4vw;font:16px/1.5 system-ui}header{border-top:5px solid #146455;padding-top:28px}h1{font:clamp(40px,6vw,76px)/1.04 Georgia;margin:20px 0}h2{font:32px Georgia;margin:44px 0 12px}h3{font-size:16px}small,label{font-size:13px;letter-spacing:.04em}header small{font-weight:bold;letter-spacing:.14em;color:#17665b}p{max-width:82ch}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}.card{background:white;padding:20px;border:1px solid #d8e1dc;border-radius:10px;min-width:0}.big{display:block;font:44px Georgia;color:#146455}.red{color:#b3492d}.blue{color:#295eaa}.green{color:#08755e}select,input{font:inherit;accent-color:#146455;max-width:100%}select{padding:8px;background:white;border:1px solid #abbfb6;border-radius:5px}svg{width:100%;display:block}text{font:12px system-ui;fill:#395458}table{width:100%;border-collapse:collapse;white-space:nowrap;font:13px/1.55 ui-monospace,monospace}th,td{text-align:right;padding:7px;border-bottom:1px solid #dee7e1}td:first-child{text-align:left}#tiles{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}#tiles div{padding:10% 0;text-align:center;font:clamp(9px,1.6vw,15px) monospace}#tiles small{display:block;font-size:10px}.bar{display:grid;grid-template-columns:155px 1fr 85px;font-size:13px;align-items:center;margin:8px 0}.bar i{height:12px;background:#126d61}.bar b{text-align:right}a{color:#165a58}footer{margin-top:40px;border-top:1px solid #bacbc5;padding:20px 0}
+</style>
+<header><small>TCFP &nbsp; / &nbsp; NER-03 &nbsp; / &nbsp; DIGITAL RESEARCH</small><h1>A solver on a torus?</h1>
+<p>On 49 sites, the same update can pass the accuracy test and still alternate forever. The scale of the forcing and the four fractional bits in each linear coupling operand make a measurable difference.</p></header>
+<section class=row>
+<div class=card><span class=big>48 / 48</span>Primary held-out cases met both thresholds.</div>
+<div class=card><span class="big red">58 / 120</span>All held-out quadratics, including difficult regimes.</div>
+<div class=card><span class=big>8 / 48</span>Primary cases with phase period two.</div></section>
+<h2>Follow one trajectory</h2>
+<label>Case <select id="pick"></select></label><p id=info></p>
+<p><b class=red>● TCFP</b> &nbsp; <b class=blue>● Full Q16.16 counterfactual</b> &nbsp; <b class=green>● Ideal double</b></p>
+<div class=row><section class=card id=obj></section><section class=card id=res></section></div>
+<p id=results></p>
+<div class=card><label>Iteration <strong id=step></strong> &nbsp;<input type=range min=0 max=96 value=14 id=slider></label><p>Phase at each site, decoded above raw signed integer. Color is symmetric around zero and rescaled per frame.</p><div id=tiles></div></div>
+<h2>Which coefficients work?</h2>
+<p>Held-out W01, twelve cases per row. Median endpoint residual after 96 iterations. Columns show the ideal law, full-precision Q16.16 coupling simulation and actual signed narrow coupling. Green ≤0.01, amber ≤0.1, red above 0.1. The last column also requires relative energy gap ≤0.001.</p>
+<div class=card style="overflow:auto"><table id=heat></table></div>
+<p>For amplitude and step-size comparisons, each dot below represents the median error of a row above. Hover for its first instance ID. Values on the vertical axis are base-10 logarithms of the normalized residual.</p>
+<div class=row><div class=card id=amp></div><div class=card id=eta></div></div>
+<h2>What ran on the fabric?</h2>
+<p>219 native programs · 108 composed programs · 33 rejected. The rejected set contains twelve incompatible right-hand sides, six boxes, and fifteen dense, heterogeneous, boundary, long-range or reduction cases. Execution of a quantized program does not certify its real-valued target.</p>
+<h2>Time per 7×7 problem</h2>
+<p>W01-064, seed 303064. Median measured wall time in µs for CPU and GPU. Gold bars show modeled FPGA time. Logarithmic bar length from 0.1 µs. Fixed runs use 96 steps. Stop variants and CG use residual ≤0.01. Direct solve includes factorization. No hardware speedup is inferred.</p>
+<div class=card id=times></div>
+<p>Frozen NER-02, Artix-7 · 11.765 ns · setup +0.020 ns · hold +0.021 ns · 112,524 LUTs · 87,266 registers · 32,361 slices · 637 DSPs · 0.5 BRAM. External timing and pin constraints remain incomplete.</p>
+<footer><a href="../experiments/trajectories.csv">All trajectories</a> · <a href="../../qualification/convergence-results.csv">Endpoint data</a> · <a href="../mapping-ledger.csv">Mapping ledger</a> · <a href="../../qualification/benchmark-results.csv">CPU</a> · <a href="../../qualification/gpu.csv">GPU</a></footer>
+<script>
+const data=DATA_HERE;
+const $=id=>document.getElementById(id),fmt=v=>Number(v).toPrecision(3),colors=['#b3492d','#295eaa','#08755e'];
+const log=v=>Math.log10(Math.max(1e-16,v));
+function plot(id,title,sets,xmax,scatter=false){
+ const v=sets.flat().map(x=>x[1]),hi=Math.max(...v),lo=Math.min(...v),y=b=>185-164*(b-lo)/(hi-lo||1),x=a=>74+358*a/xmax;
+ let s='<h3>'+title+'</h3><svg viewBox="0 0 452 220">';
+ for(let j=0;j<4;j++){let t=lo+(hi-lo)*j/3;s+='<path stroke="#e1e8e3" d="M74 '+y(t)+'H435"/><text x="68" text-anchor="end" y="'+(y(t)+4)+'">'+fmt(t)+'</text>'}
+ for(let j=0;j<=4;j++)s+='<text x="'+x(xmax*j/4)+'" y="208" text-anchor="middle">'+Number((xmax*j/4).toFixed(3))+'</text>';
+ sets.forEach((line,i)=>{if(scatter){for(let [a,b,k] of line)s+='<circle r="5" fill="#146455" opacity=".7" cx="'+x(a)+'" cy="'+y(b)+'"><title>'+k+'</title></circle>'}
+ else s+='<polyline fill="none" stroke="'+colors[i]+'" stroke-width="2" points="'+line.map(([a,b])=>x(a)+','+y(b)).join(' ')+'"/>'});
+ $(id).innerHTML=s+'</svg>';
+}
+function grid(){let a=data.detail[$('pick').value],k=+$('slider').value,t=a.tiles[k],max=Math.max(1,...t.map(Math.abs));$('step').textContent=k;
+ $('tiles').innerHTML=t.map(v=>'<div style="background:rgba('+(v<0?'208,88,48':'31,157,140')+','+(.07+.55*Math.abs(v)/max)+')">'+fmt(v/65536)+'<small>'+v+'</small></div>').join('')}
+function refresh(){
+ let a=data.detail[$('pick').value],v=a.info,b=a.result;
+ $('info').textContent=v.group+' · seed '+v.seed+' · '+v.pattern+' · scale '+v.scale+' · '+b.mapping+' · parameters ['+v.coeff.join(', ')+']';
+ let make=(keys,fn)=>keys.map(key=>a.trace.map(t=>[t.t,fn(t[key])]));
+ if(b.residual!==''){
+ plot('obj','Energy vs iteration',make(['E','Efull','Eideal'],x=>x),96);
+ plot('res','log₁₀ normalized residual vs iteration',make(['residual','full_residual','ideal_residual'],log),96);
+ }else{
+ plot('obj','Distance from ideal · L₂ vs iteration',make(['ideal_distance','full_distance'],x=>x),96);
+ plot('res','Change in summed phase vs iteration',make(['mass_change'],x=>x),96);
+ }
+ $('results').textContent='First detected phase period '+(b.period==='0'?'none':b.period)+' · arithmetic clips '+b.clips+' · input clips '+b.input_clips+(b.residual?' · objective increases '+b.increases+' · final residual '+fmt(b.residual):' · dynamics only');grid()
+}
+for(let [k,v] of Object.entries(data.detail))$('pick').add(new Option(k+' · '+v.info.group,k));
+$('pick').onchange=refresh;$('slider').oninput=grid;refresh();
+$('heat').innerHTML='<tr>'+['First ID','λ','κx','κy','η','Scale','Ideal','Full','TCFP','Hits'].map(h=>'<th>'+h+'</th>').join('')+'</tr>'+data.heat.map(r=>'<tr>'+r.map((v,i)=>i>=6&&i<=8?'<td style="background:'+(v<=.01?'#cbe9dd':v<=.1?'#ffe8bf':'#f8cabc')+'">'+fmt(v)+'</td>':'<td>'+(i===4?fmt(v):v)+'</td>').join('')+'</tr>').join('');
+plot('amp','Error vs forcing scale', [data.heat.map(r=>[r[5],log(r[8]),r[0]])],512,true);
+plot('eta','Error vs step size η', [data.heat.map(r=>[r[4],log(r[8]),r[0]])],.25,true);
+$('times').innerHTML=data.timing.map(([k,v])=>'<div class=bar><span>'+k+'</span><i style="width:'+((log(v)+1)*18)+'%;background:'+(k.startsWith('FPGA')?'#b38a2c':'#126d61')+'"></i><b>'+fmt(v)+'</b></div>').join('');
+</script></html>

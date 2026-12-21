@@ -1,0 +1,6126 @@
+{
+ "cap": 96,
+ "seed": 303000,
+ "cases": [
+  {
+   "id": "W01-000",
+   "work": "W01",
+   "index": 0,
+   "group": "primary",
+   "split": "dev",
+   "seed": 303000,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-001",
+   "work": "W01",
+   "index": 1,
+   "group": "primary",
+   "split": "dev",
+   "seed": 303001,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-002",
+   "work": "W01",
+   "index": 2,
+   "group": "primary",
+   "split": "dev",
+   "seed": 303002,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-003",
+   "work": "W01",
+   "index": 3,
+   "group": "primary",
+   "split": "dev",
+   "seed": 303003,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-004",
+   "work": "W01",
+   "index": 4,
+   "group": "primary",
+   "split": "dev",
+   "seed": 303004,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-005",
+   "work": "W01",
+   "index": 5,
+   "group": "primary",
+   "split": "dev",
+   "seed": 303005,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-006",
+   "work": "W01",
+   "index": 6,
+   "group": "primary",
+   "split": "dev",
+   "seed": 303006,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 512,
+   "coeff": [
+    5,
+    1,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-007",
+   "work": "W01",
+   "index": 7,
+   "group": "primary",
+   "split": "dev",
+   "seed": 303007,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 512,
+   "coeff": [
+    5,
+    1,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-008",
+   "work": "W01",
+   "index": 8,
+   "group": "primary",
+   "split": "dev",
+   "seed": 303008,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 512,
+   "coeff": [
+    5,
+    1,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-009",
+   "work": "W01",
+   "index": 9,
+   "group": "primary",
+   "split": "dev",
+   "seed": 303009,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 512,
+   "coeff": [
+    5,
+    1,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-010",
+   "work": "W01",
+   "index": 10,
+   "group": "primary",
+   "split": "dev",
+   "seed": 303010,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 512,
+   "coeff": [
+    5,
+    1,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-011",
+   "work": "W01",
+   "index": 11,
+   "group": "primary",
+   "split": "dev",
+   "seed": 303011,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 512,
+   "coeff": [
+    5,
+    1,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-012",
+   "work": "W01",
+   "index": 12,
+   "group": "primary",
+   "split": "dev",
+   "seed": 303012,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 256,
+   "coeff": [
+    2,
+    1,
+    2,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-013",
+   "work": "W01",
+   "index": 13,
+   "group": "primary",
+   "split": "dev",
+   "seed": 303013,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 256,
+   "coeff": [
+    2,
+    1,
+    2,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-014",
+   "work": "W01",
+   "index": 14,
+   "group": "primary",
+   "split": "dev",
+   "seed": 303014,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 256,
+   "coeff": [
+    2,
+    1,
+    2,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-015",
+   "work": "W01",
+   "index": 15,
+   "group": "primary",
+   "split": "dev",
+   "seed": 303015,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 256,
+   "coeff": [
+    2,
+    1,
+    2,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-016",
+   "work": "W01",
+   "index": 16,
+   "group": "primary",
+   "split": "dev",
+   "seed": 303016,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 256,
+   "coeff": [
+    2,
+    1,
+    2,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-017",
+   "work": "W01",
+   "index": 17,
+   "group": "primary",
+   "split": "dev",
+   "seed": 303017,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 256,
+   "coeff": [
+    2,
+    1,
+    2,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-018",
+   "work": "W01",
+   "index": 18,
+   "group": "primary",
+   "split": "dev",
+   "seed": 303018,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 512,
+   "coeff": [
+    6,
+    0.5,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-019",
+   "work": "W01",
+   "index": 19,
+   "group": "primary",
+   "split": "dev",
+   "seed": 303019,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 512,
+   "coeff": [
+    6,
+    0.5,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-020",
+   "work": "W01",
+   "index": 20,
+   "group": "primary",
+   "split": "dev",
+   "seed": 303020,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 512,
+   "coeff": [
+    6,
+    0.5,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-021",
+   "work": "W01",
+   "index": 21,
+   "group": "primary",
+   "split": "dev",
+   "seed": 303021,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 512,
+   "coeff": [
+    6,
+    0.5,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-022",
+   "work": "W01",
+   "index": 22,
+   "group": "primary",
+   "split": "dev",
+   "seed": 303022,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 512,
+   "coeff": [
+    6,
+    0.5,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-023",
+   "work": "W01",
+   "index": 23,
+   "group": "primary",
+   "split": "dev",
+   "seed": 303023,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 512,
+   "coeff": [
+    6,
+    0.5,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-024",
+   "work": "W01",
+   "index": 24,
+   "group": "small",
+   "split": "dev",
+   "seed": 303024,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 0.25,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-025",
+   "work": "W01",
+   "index": 25,
+   "group": "small",
+   "split": "dev",
+   "seed": 303025,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 0.25,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-026",
+   "work": "W01",
+   "index": 26,
+   "group": "small",
+   "split": "dev",
+   "seed": 303026,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 0.25,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-027",
+   "work": "W01",
+   "index": 27,
+   "group": "small",
+   "split": "dev",
+   "seed": 303027,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 0.25,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-028",
+   "work": "W01",
+   "index": 28,
+   "group": "small",
+   "split": "dev",
+   "seed": 303028,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 0.25,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-029",
+   "work": "W01",
+   "index": 29,
+   "group": "small",
+   "split": "dev",
+   "seed": 303029,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 0.25,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-030",
+   "work": "W01",
+   "index": 30,
+   "group": "composed",
+   "split": "dev",
+   "seed": 303030,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.0625
+   ]
+  },
+  {
+   "id": "W01-031",
+   "work": "W01",
+   "index": 31,
+   "group": "composed",
+   "split": "dev",
+   "seed": 303031,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.0625
+   ]
+  },
+  {
+   "id": "W01-032",
+   "work": "W01",
+   "index": 32,
+   "group": "composed",
+   "split": "dev",
+   "seed": 303032,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.0625
+   ]
+  },
+  {
+   "id": "W01-033",
+   "work": "W01",
+   "index": 33,
+   "group": "composed",
+   "split": "dev",
+   "seed": 303033,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.0625
+   ]
+  },
+  {
+   "id": "W01-034",
+   "work": "W01",
+   "index": 34,
+   "group": "composed",
+   "split": "dev",
+   "seed": 303034,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.0625
+   ]
+  },
+  {
+   "id": "W01-035",
+   "work": "W01",
+   "index": 35,
+   "group": "composed",
+   "split": "dev",
+   "seed": 303035,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.0625
+   ]
+  },
+  {
+   "id": "W01-036",
+   "work": "W01",
+   "index": 36,
+   "group": "rounded",
+   "split": "dev",
+   "seed": 303036,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 32,
+   "coeff": [
+    3,
+    1,
+    1,
+    0.14285714285714285
+   ]
+  },
+  {
+   "id": "W01-037",
+   "work": "W01",
+   "index": 37,
+   "group": "rounded",
+   "split": "dev",
+   "seed": 303037,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 32,
+   "coeff": [
+    3,
+    1,
+    1,
+    0.14285714285714285
+   ]
+  },
+  {
+   "id": "W01-038",
+   "work": "W01",
+   "index": 38,
+   "group": "rounded",
+   "split": "dev",
+   "seed": 303038,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 32,
+   "coeff": [
+    3,
+    1,
+    1,
+    0.14285714285714285
+   ]
+  },
+  {
+   "id": "W01-039",
+   "work": "W01",
+   "index": 39,
+   "group": "rounded",
+   "split": "dev",
+   "seed": 303039,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 32,
+   "coeff": [
+    3,
+    1,
+    1,
+    0.14285714285714285
+   ]
+  },
+  {
+   "id": "W01-040",
+   "work": "W01",
+   "index": 40,
+   "group": "rounded",
+   "split": "dev",
+   "seed": 303040,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 32,
+   "coeff": [
+    3,
+    1,
+    1,
+    0.14285714285714285
+   ]
+  },
+  {
+   "id": "W01-041",
+   "work": "W01",
+   "index": 41,
+   "group": "rounded",
+   "split": "dev",
+   "seed": 303041,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 32,
+   "coeff": [
+    3,
+    1,
+    1,
+    0.14285714285714285
+   ]
+  },
+  {
+   "id": "W01-042",
+   "work": "W01",
+   "index": 42,
+   "group": "near",
+   "split": "dev",
+   "seed": 303042,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.165
+   ]
+  },
+  {
+   "id": "W01-043",
+   "work": "W01",
+   "index": 43,
+   "group": "near",
+   "split": "dev",
+   "seed": 303043,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.165
+   ]
+  },
+  {
+   "id": "W01-044",
+   "work": "W01",
+   "index": 44,
+   "group": "near",
+   "split": "dev",
+   "seed": 303044,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.165
+   ]
+  },
+  {
+   "id": "W01-045",
+   "work": "W01",
+   "index": 45,
+   "group": "near",
+   "split": "dev",
+   "seed": 303045,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.165
+   ]
+  },
+  {
+   "id": "W01-046",
+   "work": "W01",
+   "index": 46,
+   "group": "near",
+   "split": "dev",
+   "seed": 303046,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.165
+   ]
+  },
+  {
+   "id": "W01-047",
+   "work": "W01",
+   "index": 47,
+   "group": "near",
+   "split": "dev",
+   "seed": 303047,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.165
+   ]
+  },
+  {
+   "id": "W01-048",
+   "work": "W01",
+   "index": 48,
+   "group": "unstable",
+   "split": "dev",
+   "seed": 303048,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W01-049",
+   "work": "W01",
+   "index": 49,
+   "group": "unstable",
+   "split": "dev",
+   "seed": 303049,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W01-050",
+   "work": "W01",
+   "index": 50,
+   "group": "unstable",
+   "split": "dev",
+   "seed": 303050,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W01-051",
+   "work": "W01",
+   "index": 51,
+   "group": "unstable",
+   "split": "dev",
+   "seed": 303051,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W01-052",
+   "work": "W01",
+   "index": 52,
+   "group": "unstable",
+   "split": "dev",
+   "seed": 303052,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W01-053",
+   "work": "W01",
+   "index": 53,
+   "group": "unstable",
+   "split": "dev",
+   "seed": 303053,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W01-054",
+   "work": "W01",
+   "index": 54,
+   "group": "poor",
+   "split": "dev",
+   "seed": 303054,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 2,
+   "coeff": [
+    0.01,
+    1,
+    1,
+    0.24937655860349128
+   ]
+  },
+  {
+   "id": "W01-055",
+   "work": "W01",
+   "index": 55,
+   "group": "poor",
+   "split": "dev",
+   "seed": 303055,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 2,
+   "coeff": [
+    0.01,
+    1,
+    1,
+    0.24937655860349128
+   ]
+  },
+  {
+   "id": "W01-056",
+   "work": "W01",
+   "index": 56,
+   "group": "poor",
+   "split": "dev",
+   "seed": 303056,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 2,
+   "coeff": [
+    0.01,
+    1,
+    1,
+    0.24937655860349128
+   ]
+  },
+  {
+   "id": "W01-057",
+   "work": "W01",
+   "index": 57,
+   "group": "poor",
+   "split": "dev",
+   "seed": 303057,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 2,
+   "coeff": [
+    0.01,
+    1,
+    1,
+    0.24937655860349128
+   ]
+  },
+  {
+   "id": "W01-058",
+   "work": "W01",
+   "index": 58,
+   "group": "poor",
+   "split": "dev",
+   "seed": 303058,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 2,
+   "coeff": [
+    0.01,
+    1,
+    1,
+    0.24937655860349128
+   ]
+  },
+  {
+   "id": "W01-059",
+   "work": "W01",
+   "index": 59,
+   "group": "poor",
+   "split": "dev",
+   "seed": 303059,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 2,
+   "coeff": [
+    0.01,
+    1,
+    1,
+    0.24937655860349128
+   ]
+  },
+  {
+   "id": "W01-060",
+   "work": "W01",
+   "index": 60,
+   "group": "primary",
+   "split": "held",
+   "seed": 303060,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-061",
+   "work": "W01",
+   "index": 61,
+   "group": "primary",
+   "split": "held",
+   "seed": 303061,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-062",
+   "work": "W01",
+   "index": 62,
+   "group": "primary",
+   "split": "held",
+   "seed": 303062,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-063",
+   "work": "W01",
+   "index": 63,
+   "group": "primary",
+   "split": "held",
+   "seed": 303063,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-064",
+   "work": "W01",
+   "index": 64,
+   "group": "primary",
+   "split": "held",
+   "seed": 303064,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-065",
+   "work": "W01",
+   "index": 65,
+   "group": "primary",
+   "split": "held",
+   "seed": 303065,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-066",
+   "work": "W01",
+   "index": 66,
+   "group": "primary",
+   "split": "held",
+   "seed": 303066,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 512,
+   "coeff": [
+    5,
+    1,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-067",
+   "work": "W01",
+   "index": 67,
+   "group": "primary",
+   "split": "held",
+   "seed": 303067,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 512,
+   "coeff": [
+    5,
+    1,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-068",
+   "work": "W01",
+   "index": 68,
+   "group": "primary",
+   "split": "held",
+   "seed": 303068,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 512,
+   "coeff": [
+    5,
+    1,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-069",
+   "work": "W01",
+   "index": 69,
+   "group": "primary",
+   "split": "held",
+   "seed": 303069,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 512,
+   "coeff": [
+    5,
+    1,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-070",
+   "work": "W01",
+   "index": 70,
+   "group": "primary",
+   "split": "held",
+   "seed": 303070,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 512,
+   "coeff": [
+    5,
+    1,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-071",
+   "work": "W01",
+   "index": 71,
+   "group": "primary",
+   "split": "held",
+   "seed": 303071,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 512,
+   "coeff": [
+    5,
+    1,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-072",
+   "work": "W01",
+   "index": 72,
+   "group": "primary",
+   "split": "held",
+   "seed": 303072,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 256,
+   "coeff": [
+    2,
+    1,
+    2,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-073",
+   "work": "W01",
+   "index": 73,
+   "group": "primary",
+   "split": "held",
+   "seed": 303073,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 256,
+   "coeff": [
+    2,
+    1,
+    2,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-074",
+   "work": "W01",
+   "index": 74,
+   "group": "primary",
+   "split": "held",
+   "seed": 303074,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 256,
+   "coeff": [
+    2,
+    1,
+    2,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-075",
+   "work": "W01",
+   "index": 75,
+   "group": "primary",
+   "split": "held",
+   "seed": 303075,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 256,
+   "coeff": [
+    2,
+    1,
+    2,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-076",
+   "work": "W01",
+   "index": 76,
+   "group": "primary",
+   "split": "held",
+   "seed": 303076,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 256,
+   "coeff": [
+    2,
+    1,
+    2,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-077",
+   "work": "W01",
+   "index": 77,
+   "group": "primary",
+   "split": "held",
+   "seed": 303077,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 256,
+   "coeff": [
+    2,
+    1,
+    2,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-078",
+   "work": "W01",
+   "index": 78,
+   "group": "primary",
+   "split": "held",
+   "seed": 303078,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 512,
+   "coeff": [
+    6,
+    0.5,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-079",
+   "work": "W01",
+   "index": 79,
+   "group": "primary",
+   "split": "held",
+   "seed": 303079,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 512,
+   "coeff": [
+    6,
+    0.5,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-080",
+   "work": "W01",
+   "index": 80,
+   "group": "primary",
+   "split": "held",
+   "seed": 303080,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 512,
+   "coeff": [
+    6,
+    0.5,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-081",
+   "work": "W01",
+   "index": 81,
+   "group": "primary",
+   "split": "held",
+   "seed": 303081,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 512,
+   "coeff": [
+    6,
+    0.5,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-082",
+   "work": "W01",
+   "index": 82,
+   "group": "primary",
+   "split": "held",
+   "seed": 303082,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 512,
+   "coeff": [
+    6,
+    0.5,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-083",
+   "work": "W01",
+   "index": 83,
+   "group": "primary",
+   "split": "held",
+   "seed": 303083,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 512,
+   "coeff": [
+    6,
+    0.5,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-084",
+   "work": "W01",
+   "index": 84,
+   "group": "small",
+   "split": "held",
+   "seed": 303084,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 0.25,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-085",
+   "work": "W01",
+   "index": 85,
+   "group": "small",
+   "split": "held",
+   "seed": 303085,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 0.25,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-086",
+   "work": "W01",
+   "index": 86,
+   "group": "small",
+   "split": "held",
+   "seed": 303086,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 0.25,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-087",
+   "work": "W01",
+   "index": 87,
+   "group": "small",
+   "split": "held",
+   "seed": 303087,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 0.25,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-088",
+   "work": "W01",
+   "index": 88,
+   "group": "small",
+   "split": "held",
+   "seed": 303088,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 0.25,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-089",
+   "work": "W01",
+   "index": 89,
+   "group": "small",
+   "split": "held",
+   "seed": 303089,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 0.25,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-090",
+   "work": "W01",
+   "index": 90,
+   "group": "composed",
+   "split": "held",
+   "seed": 303090,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.0625
+   ]
+  },
+  {
+   "id": "W01-091",
+   "work": "W01",
+   "index": 91,
+   "group": "composed",
+   "split": "held",
+   "seed": 303091,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.0625
+   ]
+  },
+  {
+   "id": "W01-092",
+   "work": "W01",
+   "index": 92,
+   "group": "composed",
+   "split": "held",
+   "seed": 303092,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.0625
+   ]
+  },
+  {
+   "id": "W01-093",
+   "work": "W01",
+   "index": 93,
+   "group": "composed",
+   "split": "held",
+   "seed": 303093,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.0625
+   ]
+  },
+  {
+   "id": "W01-094",
+   "work": "W01",
+   "index": 94,
+   "group": "composed",
+   "split": "held",
+   "seed": 303094,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.0625
+   ]
+  },
+  {
+   "id": "W01-095",
+   "work": "W01",
+   "index": 95,
+   "group": "composed",
+   "split": "held",
+   "seed": 303095,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.0625
+   ]
+  },
+  {
+   "id": "W01-096",
+   "work": "W01",
+   "index": 96,
+   "group": "rounded",
+   "split": "held",
+   "seed": 303096,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 32,
+   "coeff": [
+    3,
+    1,
+    1,
+    0.14285714285714285
+   ]
+  },
+  {
+   "id": "W01-097",
+   "work": "W01",
+   "index": 97,
+   "group": "rounded",
+   "split": "held",
+   "seed": 303097,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 32,
+   "coeff": [
+    3,
+    1,
+    1,
+    0.14285714285714285
+   ]
+  },
+  {
+   "id": "W01-098",
+   "work": "W01",
+   "index": 98,
+   "group": "rounded",
+   "split": "held",
+   "seed": 303098,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 32,
+   "coeff": [
+    3,
+    1,
+    1,
+    0.14285714285714285
+   ]
+  },
+  {
+   "id": "W01-099",
+   "work": "W01",
+   "index": 99,
+   "group": "rounded",
+   "split": "held",
+   "seed": 303099,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 32,
+   "coeff": [
+    3,
+    1,
+    1,
+    0.14285714285714285
+   ]
+  },
+  {
+   "id": "W01-100",
+   "work": "W01",
+   "index": 100,
+   "group": "rounded",
+   "split": "held",
+   "seed": 303100,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 32,
+   "coeff": [
+    3,
+    1,
+    1,
+    0.14285714285714285
+   ]
+  },
+  {
+   "id": "W01-101",
+   "work": "W01",
+   "index": 101,
+   "group": "rounded",
+   "split": "held",
+   "seed": 303101,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 32,
+   "coeff": [
+    3,
+    1,
+    1,
+    0.14285714285714285
+   ]
+  },
+  {
+   "id": "W01-102",
+   "work": "W01",
+   "index": 102,
+   "group": "near",
+   "split": "held",
+   "seed": 303102,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.165
+   ]
+  },
+  {
+   "id": "W01-103",
+   "work": "W01",
+   "index": 103,
+   "group": "near",
+   "split": "held",
+   "seed": 303103,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.165
+   ]
+  },
+  {
+   "id": "W01-104",
+   "work": "W01",
+   "index": 104,
+   "group": "near",
+   "split": "held",
+   "seed": 303104,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.165
+   ]
+  },
+  {
+   "id": "W01-105",
+   "work": "W01",
+   "index": 105,
+   "group": "near",
+   "split": "held",
+   "seed": 303105,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.165
+   ]
+  },
+  {
+   "id": "W01-106",
+   "work": "W01",
+   "index": 106,
+   "group": "near",
+   "split": "held",
+   "seed": 303106,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.165
+   ]
+  },
+  {
+   "id": "W01-107",
+   "work": "W01",
+   "index": 107,
+   "group": "near",
+   "split": "held",
+   "seed": 303107,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.165
+   ]
+  },
+  {
+   "id": "W01-108",
+   "work": "W01",
+   "index": 108,
+   "group": "unstable",
+   "split": "held",
+   "seed": 303108,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W01-109",
+   "work": "W01",
+   "index": 109,
+   "group": "unstable",
+   "split": "held",
+   "seed": 303109,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W01-110",
+   "work": "W01",
+   "index": 110,
+   "group": "unstable",
+   "split": "held",
+   "seed": 303110,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W01-111",
+   "work": "W01",
+   "index": 111,
+   "group": "unstable",
+   "split": "held",
+   "seed": 303111,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W01-112",
+   "work": "W01",
+   "index": 112,
+   "group": "unstable",
+   "split": "held",
+   "seed": 303112,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W01-113",
+   "work": "W01",
+   "index": 113,
+   "group": "unstable",
+   "split": "held",
+   "seed": 303113,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W01-114",
+   "work": "W01",
+   "index": 114,
+   "group": "poor",
+   "split": "held",
+   "seed": 303114,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 2,
+   "coeff": [
+    0.01,
+    1,
+    1,
+    0.24937655860349128
+   ]
+  },
+  {
+   "id": "W01-115",
+   "work": "W01",
+   "index": 115,
+   "group": "poor",
+   "split": "held",
+   "seed": 303115,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 2,
+   "coeff": [
+    0.01,
+    1,
+    1,
+    0.24937655860349128
+   ]
+  },
+  {
+   "id": "W01-116",
+   "work": "W01",
+   "index": 116,
+   "group": "poor",
+   "split": "held",
+   "seed": 303116,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 2,
+   "coeff": [
+    0.01,
+    1,
+    1,
+    0.24937655860349128
+   ]
+  },
+  {
+   "id": "W01-117",
+   "work": "W01",
+   "index": 117,
+   "group": "poor",
+   "split": "held",
+   "seed": 303117,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 2,
+   "coeff": [
+    0.01,
+    1,
+    1,
+    0.24937655860349128
+   ]
+  },
+  {
+   "id": "W01-118",
+   "work": "W01",
+   "index": 118,
+   "group": "poor",
+   "split": "held",
+   "seed": 303118,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 2,
+   "coeff": [
+    0.01,
+    1,
+    1,
+    0.24937655860349128
+   ]
+  },
+  {
+   "id": "W01-119",
+   "work": "W01",
+   "index": 119,
+   "group": "poor",
+   "split": "held",
+   "seed": 303119,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 2,
+   "coeff": [
+    0.01,
+    1,
+    1,
+    0.24937655860349128
+   ]
+  },
+  {
+   "id": "W01-120",
+   "work": "W01",
+   "index": 120,
+   "group": "primary",
+   "split": "held",
+   "seed": 303120,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-121",
+   "work": "W01",
+   "index": 121,
+   "group": "primary",
+   "split": "held",
+   "seed": 303121,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-122",
+   "work": "W01",
+   "index": 122,
+   "group": "primary",
+   "split": "held",
+   "seed": 303122,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-123",
+   "work": "W01",
+   "index": 123,
+   "group": "primary",
+   "split": "held",
+   "seed": 303123,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-124",
+   "work": "W01",
+   "index": 124,
+   "group": "primary",
+   "split": "held",
+   "seed": 303124,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-125",
+   "work": "W01",
+   "index": 125,
+   "group": "primary",
+   "split": "held",
+   "seed": 303125,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-126",
+   "work": "W01",
+   "index": 126,
+   "group": "primary",
+   "split": "held",
+   "seed": 303126,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 512,
+   "coeff": [
+    5,
+    1,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-127",
+   "work": "W01",
+   "index": 127,
+   "group": "primary",
+   "split": "held",
+   "seed": 303127,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 512,
+   "coeff": [
+    5,
+    1,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-128",
+   "work": "W01",
+   "index": 128,
+   "group": "primary",
+   "split": "held",
+   "seed": 303128,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 512,
+   "coeff": [
+    5,
+    1,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-129",
+   "work": "W01",
+   "index": 129,
+   "group": "primary",
+   "split": "held",
+   "seed": 303129,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 512,
+   "coeff": [
+    5,
+    1,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-130",
+   "work": "W01",
+   "index": 130,
+   "group": "primary",
+   "split": "held",
+   "seed": 303130,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 512,
+   "coeff": [
+    5,
+    1,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-131",
+   "work": "W01",
+   "index": 131,
+   "group": "primary",
+   "split": "held",
+   "seed": 303131,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 512,
+   "coeff": [
+    5,
+    1,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-132",
+   "work": "W01",
+   "index": 132,
+   "group": "primary",
+   "split": "held",
+   "seed": 303132,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 256,
+   "coeff": [
+    2,
+    1,
+    2,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-133",
+   "work": "W01",
+   "index": 133,
+   "group": "primary",
+   "split": "held",
+   "seed": 303133,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 256,
+   "coeff": [
+    2,
+    1,
+    2,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-134",
+   "work": "W01",
+   "index": 134,
+   "group": "primary",
+   "split": "held",
+   "seed": 303134,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 256,
+   "coeff": [
+    2,
+    1,
+    2,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-135",
+   "work": "W01",
+   "index": 135,
+   "group": "primary",
+   "split": "held",
+   "seed": 303135,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 256,
+   "coeff": [
+    2,
+    1,
+    2,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-136",
+   "work": "W01",
+   "index": 136,
+   "group": "primary",
+   "split": "held",
+   "seed": 303136,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 256,
+   "coeff": [
+    2,
+    1,
+    2,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-137",
+   "work": "W01",
+   "index": 137,
+   "group": "primary",
+   "split": "held",
+   "seed": 303137,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 256,
+   "coeff": [
+    2,
+    1,
+    2,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-138",
+   "work": "W01",
+   "index": 138,
+   "group": "primary",
+   "split": "held",
+   "seed": 303138,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 512,
+   "coeff": [
+    6,
+    0.5,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-139",
+   "work": "W01",
+   "index": 139,
+   "group": "primary",
+   "split": "held",
+   "seed": 303139,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 512,
+   "coeff": [
+    6,
+    0.5,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-140",
+   "work": "W01",
+   "index": 140,
+   "group": "primary",
+   "split": "held",
+   "seed": 303140,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 512,
+   "coeff": [
+    6,
+    0.5,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-141",
+   "work": "W01",
+   "index": 141,
+   "group": "primary",
+   "split": "held",
+   "seed": 303141,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 512,
+   "coeff": [
+    6,
+    0.5,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-142",
+   "work": "W01",
+   "index": 142,
+   "group": "primary",
+   "split": "held",
+   "seed": 303142,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 512,
+   "coeff": [
+    6,
+    0.5,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-143",
+   "work": "W01",
+   "index": 143,
+   "group": "primary",
+   "split": "held",
+   "seed": 303143,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 512,
+   "coeff": [
+    6,
+    0.5,
+    0.5,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-144",
+   "work": "W01",
+   "index": 144,
+   "group": "small",
+   "split": "held",
+   "seed": 303144,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 0.25,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-145",
+   "work": "W01",
+   "index": 145,
+   "group": "small",
+   "split": "held",
+   "seed": 303145,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 0.25,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-146",
+   "work": "W01",
+   "index": 146,
+   "group": "small",
+   "split": "held",
+   "seed": 303146,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 0.25,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-147",
+   "work": "W01",
+   "index": 147,
+   "group": "small",
+   "split": "held",
+   "seed": 303147,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 0.25,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-148",
+   "work": "W01",
+   "index": 148,
+   "group": "small",
+   "split": "held",
+   "seed": 303148,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 0.25,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-149",
+   "work": "W01",
+   "index": 149,
+   "group": "small",
+   "split": "held",
+   "seed": 303149,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 0.25,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W01-150",
+   "work": "W01",
+   "index": 150,
+   "group": "composed",
+   "split": "held",
+   "seed": 303150,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.0625
+   ]
+  },
+  {
+   "id": "W01-151",
+   "work": "W01",
+   "index": 151,
+   "group": "composed",
+   "split": "held",
+   "seed": 303151,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.0625
+   ]
+  },
+  {
+   "id": "W01-152",
+   "work": "W01",
+   "index": 152,
+   "group": "composed",
+   "split": "held",
+   "seed": 303152,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.0625
+   ]
+  },
+  {
+   "id": "W01-153",
+   "work": "W01",
+   "index": 153,
+   "group": "composed",
+   "split": "held",
+   "seed": 303153,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.0625
+   ]
+  },
+  {
+   "id": "W01-154",
+   "work": "W01",
+   "index": 154,
+   "group": "composed",
+   "split": "held",
+   "seed": 303154,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.0625
+   ]
+  },
+  {
+   "id": "W01-155",
+   "work": "W01",
+   "index": 155,
+   "group": "composed",
+   "split": "held",
+   "seed": 303155,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 128,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.0625
+   ]
+  },
+  {
+   "id": "W01-156",
+   "work": "W01",
+   "index": 156,
+   "group": "rounded",
+   "split": "held",
+   "seed": 303156,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 32,
+   "coeff": [
+    3,
+    1,
+    1,
+    0.14285714285714285
+   ]
+  },
+  {
+   "id": "W01-157",
+   "work": "W01",
+   "index": 157,
+   "group": "rounded",
+   "split": "held",
+   "seed": 303157,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 32,
+   "coeff": [
+    3,
+    1,
+    1,
+    0.14285714285714285
+   ]
+  },
+  {
+   "id": "W01-158",
+   "work": "W01",
+   "index": 158,
+   "group": "rounded",
+   "split": "held",
+   "seed": 303158,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 32,
+   "coeff": [
+    3,
+    1,
+    1,
+    0.14285714285714285
+   ]
+  },
+  {
+   "id": "W01-159",
+   "work": "W01",
+   "index": 159,
+   "group": "rounded",
+   "split": "held",
+   "seed": 303159,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 32,
+   "coeff": [
+    3,
+    1,
+    1,
+    0.14285714285714285
+   ]
+  },
+  {
+   "id": "W01-160",
+   "work": "W01",
+   "index": 160,
+   "group": "rounded",
+   "split": "held",
+   "seed": 303160,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 32,
+   "coeff": [
+    3,
+    1,
+    1,
+    0.14285714285714285
+   ]
+  },
+  {
+   "id": "W01-161",
+   "work": "W01",
+   "index": 161,
+   "group": "rounded",
+   "split": "held",
+   "seed": 303161,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 32,
+   "coeff": [
+    3,
+    1,
+    1,
+    0.14285714285714285
+   ]
+  },
+  {
+   "id": "W01-162",
+   "work": "W01",
+   "index": 162,
+   "group": "near",
+   "split": "held",
+   "seed": 303162,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.165
+   ]
+  },
+  {
+   "id": "W01-163",
+   "work": "W01",
+   "index": 163,
+   "group": "near",
+   "split": "held",
+   "seed": 303163,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.165
+   ]
+  },
+  {
+   "id": "W01-164",
+   "work": "W01",
+   "index": 164,
+   "group": "near",
+   "split": "held",
+   "seed": 303164,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.165
+   ]
+  },
+  {
+   "id": "W01-165",
+   "work": "W01",
+   "index": 165,
+   "group": "near",
+   "split": "held",
+   "seed": 303165,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.165
+   ]
+  },
+  {
+   "id": "W01-166",
+   "work": "W01",
+   "index": 166,
+   "group": "near",
+   "split": "held",
+   "seed": 303166,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.165
+   ]
+  },
+  {
+   "id": "W01-167",
+   "work": "W01",
+   "index": 167,
+   "group": "near",
+   "split": "held",
+   "seed": 303167,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.165
+   ]
+  },
+  {
+   "id": "W01-168",
+   "work": "W01",
+   "index": 168,
+   "group": "unstable",
+   "split": "held",
+   "seed": 303168,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W01-169",
+   "work": "W01",
+   "index": 169,
+   "group": "unstable",
+   "split": "held",
+   "seed": 303169,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W01-170",
+   "work": "W01",
+   "index": 170,
+   "group": "unstable",
+   "split": "held",
+   "seed": 303170,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W01-171",
+   "work": "W01",
+   "index": 171,
+   "group": "unstable",
+   "split": "held",
+   "seed": 303171,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W01-172",
+   "work": "W01",
+   "index": 172,
+   "group": "unstable",
+   "split": "held",
+   "seed": 303172,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W01-173",
+   "work": "W01",
+   "index": 173,
+   "group": "unstable",
+   "split": "held",
+   "seed": 303173,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W01-174",
+   "work": "W01",
+   "index": 174,
+   "group": "poor",
+   "split": "held",
+   "seed": 303174,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 2,
+   "coeff": [
+    0.01,
+    1,
+    1,
+    0.24937655860349128
+   ]
+  },
+  {
+   "id": "W01-175",
+   "work": "W01",
+   "index": 175,
+   "group": "poor",
+   "split": "held",
+   "seed": 303175,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 2,
+   "coeff": [
+    0.01,
+    1,
+    1,
+    0.24937655860349128
+   ]
+  },
+  {
+   "id": "W01-176",
+   "work": "W01",
+   "index": 176,
+   "group": "poor",
+   "split": "held",
+   "seed": 303176,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 2,
+   "coeff": [
+    0.01,
+    1,
+    1,
+    0.24937655860349128
+   ]
+  },
+  {
+   "id": "W01-177",
+   "work": "W01",
+   "index": 177,
+   "group": "poor",
+   "split": "held",
+   "seed": 303177,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 2,
+   "coeff": [
+    0.01,
+    1,
+    1,
+    0.24937655860349128
+   ]
+  },
+  {
+   "id": "W01-178",
+   "work": "W01",
+   "index": 178,
+   "group": "poor",
+   "split": "held",
+   "seed": 303178,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 2,
+   "coeff": [
+    0.01,
+    1,
+    1,
+    0.24937655860349128
+   ]
+  },
+  {
+   "id": "W01-179",
+   "work": "W01",
+   "index": 179,
+   "group": "poor",
+   "split": "held",
+   "seed": 303179,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 2,
+   "coeff": [
+    0.01,
+    1,
+    1,
+    0.24937655860349128
+   ]
+  },
+  {
+   "id": "W02-000",
+   "work": "W02",
+   "index": 0,
+   "group": "singular",
+   "split": "evaluation",
+   "seed": 303180,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W03-000",
+   "work": "W03",
+   "index": 0,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303181,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 0.125,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W04-000",
+   "work": "W04",
+   "index": 0,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303182,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    -0.5
+   ]
+  },
+  {
+   "id": "W02-001",
+   "work": "W02",
+   "index": 1,
+   "group": "singular",
+   "split": "evaluation",
+   "seed": 303183,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W03-001",
+   "work": "W03",
+   "index": 1,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303184,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W04-001",
+   "work": "W04",
+   "index": 1,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303185,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    -0.5
+   ]
+  },
+  {
+   "id": "W02-002",
+   "work": "W02",
+   "index": 2,
+   "group": "singular",
+   "split": "evaluation",
+   "seed": 303186,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W03-002",
+   "work": "W03",
+   "index": 2,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303187,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W04-002",
+   "work": "W04",
+   "index": 2,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303188,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    -0.5
+   ]
+  },
+  {
+   "id": "W02-003",
+   "work": "W02",
+   "index": 3,
+   "group": "singular",
+   "split": "evaluation",
+   "seed": 303189,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W03-003",
+   "work": "W03",
+   "index": 3,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303190,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 0.125,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W04-003",
+   "work": "W04",
+   "index": 3,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303191,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    -0.5
+   ]
+  },
+  {
+   "id": "W02-004",
+   "work": "W02",
+   "index": 4,
+   "group": "singular",
+   "split": "evaluation",
+   "seed": 303192,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W03-004",
+   "work": "W03",
+   "index": 4,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303193,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W04-004",
+   "work": "W04",
+   "index": 4,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303194,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    -0.5
+   ]
+  },
+  {
+   "id": "W02-005",
+   "work": "W02",
+   "index": 5,
+   "group": "singular",
+   "split": "evaluation",
+   "seed": 303195,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W03-005",
+   "work": "W03",
+   "index": 5,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303196,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W04-005",
+   "work": "W04",
+   "index": 5,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303197,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    -0.5
+   ]
+  },
+  {
+   "id": "W02-006",
+   "work": "W02",
+   "index": 6,
+   "group": "damped",
+   "split": "evaluation",
+   "seed": 303198,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W03-006",
+   "work": "W03",
+   "index": 6,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303199,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 0.125,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W04-006",
+   "work": "W04",
+   "index": 6,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303200,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    -0.25
+   ]
+  },
+  {
+   "id": "W02-007",
+   "work": "W02",
+   "index": 7,
+   "group": "damped",
+   "split": "evaluation",
+   "seed": 303201,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W03-007",
+   "work": "W03",
+   "index": 7,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303202,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W04-007",
+   "work": "W04",
+   "index": 7,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303203,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    -0.25
+   ]
+  },
+  {
+   "id": "W02-008",
+   "work": "W02",
+   "index": 8,
+   "group": "damped",
+   "split": "evaluation",
+   "seed": 303204,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W03-008",
+   "work": "W03",
+   "index": 8,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303205,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W04-008",
+   "work": "W04",
+   "index": 8,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303206,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    -0.25
+   ]
+  },
+  {
+   "id": "W02-009",
+   "work": "W02",
+   "index": 9,
+   "group": "damped",
+   "split": "evaluation",
+   "seed": 303207,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W03-009",
+   "work": "W03",
+   "index": 9,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303208,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 0.125,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W04-009",
+   "work": "W04",
+   "index": 9,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303209,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    -0.25
+   ]
+  },
+  {
+   "id": "W02-010",
+   "work": "W02",
+   "index": 10,
+   "group": "damped",
+   "split": "evaluation",
+   "seed": 303210,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W03-010",
+   "work": "W03",
+   "index": 10,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303211,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W04-010",
+   "work": "W04",
+   "index": 10,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303212,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    -0.25
+   ]
+  },
+  {
+   "id": "W02-011",
+   "work": "W02",
+   "index": 11,
+   "group": "damped",
+   "split": "evaluation",
+   "seed": 303213,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W03-011",
+   "work": "W03",
+   "index": 11,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303214,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W04-011",
+   "work": "W04",
+   "index": 11,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303215,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    -0.25
+   ]
+  },
+  {
+   "id": "W02-012",
+   "work": "W02",
+   "index": 12,
+   "group": "screened",
+   "split": "evaluation",
+   "seed": 303216,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W03-012",
+   "work": "W03",
+   "index": 12,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303217,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 0.125,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.07
+   ]
+  },
+  {
+   "id": "W04-012",
+   "work": "W04",
+   "index": 12,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303218,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W02-013",
+   "work": "W02",
+   "index": 13,
+   "group": "screened",
+   "split": "evaluation",
+   "seed": 303219,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W03-013",
+   "work": "W03",
+   "index": 13,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303220,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.07
+   ]
+  },
+  {
+   "id": "W04-013",
+   "work": "W04",
+   "index": 13,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303221,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W02-014",
+   "work": "W02",
+   "index": 14,
+   "group": "screened",
+   "split": "evaluation",
+   "seed": 303222,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W03-014",
+   "work": "W03",
+   "index": 14,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303223,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.07
+   ]
+  },
+  {
+   "id": "W04-014",
+   "work": "W04",
+   "index": 14,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303224,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W02-015",
+   "work": "W02",
+   "index": 15,
+   "group": "screened",
+   "split": "evaluation",
+   "seed": 303225,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W03-015",
+   "work": "W03",
+   "index": 15,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303226,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 0.125,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.07
+   ]
+  },
+  {
+   "id": "W04-015",
+   "work": "W04",
+   "index": 15,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303227,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W02-016",
+   "work": "W02",
+   "index": 16,
+   "group": "screened",
+   "split": "evaluation",
+   "seed": 303228,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W03-016",
+   "work": "W03",
+   "index": 16,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303229,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.07
+   ]
+  },
+  {
+   "id": "W04-016",
+   "work": "W04",
+   "index": 16,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303230,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W02-017",
+   "work": "W02",
+   "index": 17,
+   "group": "screened",
+   "split": "evaluation",
+   "seed": 303231,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W03-017",
+   "work": "W03",
+   "index": 17,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303232,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.07
+   ]
+  },
+  {
+   "id": "W04-017",
+   "work": "W04",
+   "index": 17,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303233,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W02-018",
+   "work": "W02",
+   "index": 18,
+   "group": "incompatible",
+   "split": "evaluation",
+   "seed": 303234,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W03-018",
+   "work": "W03",
+   "index": 18,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303235,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 0.125,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.3
+   ]
+  },
+  {
+   "id": "W04-018",
+   "work": "W04",
+   "index": 18,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303236,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W02-019",
+   "work": "W02",
+   "index": 19,
+   "group": "incompatible",
+   "split": "evaluation",
+   "seed": 303237,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W03-019",
+   "work": "W03",
+   "index": 19,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303238,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.3
+   ]
+  },
+  {
+   "id": "W04-019",
+   "work": "W04",
+   "index": 19,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303239,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W02-020",
+   "work": "W02",
+   "index": 20,
+   "group": "incompatible",
+   "split": "evaluation",
+   "seed": 303240,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W03-020",
+   "work": "W03",
+   "index": 20,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303241,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.3
+   ]
+  },
+  {
+   "id": "W04-020",
+   "work": "W04",
+   "index": 20,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303242,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W02-021",
+   "work": "W02",
+   "index": 21,
+   "group": "incompatible",
+   "split": "evaluation",
+   "seed": 303243,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W03-021",
+   "work": "W03",
+   "index": 21,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303244,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 0.125,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.3
+   ]
+  },
+  {
+   "id": "W04-021",
+   "work": "W04",
+   "index": 21,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303245,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W02-022",
+   "work": "W02",
+   "index": 22,
+   "group": "incompatible",
+   "split": "evaluation",
+   "seed": 303246,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W03-022",
+   "work": "W03",
+   "index": 22,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303247,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.3
+   ]
+  },
+  {
+   "id": "W04-022",
+   "work": "W04",
+   "index": 22,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303248,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W02-023",
+   "work": "W02",
+   "index": 23,
+   "group": "incompatible",
+   "split": "evaluation",
+   "seed": 303249,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W03-023",
+   "work": "W03",
+   "index": 23,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303250,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.3
+   ]
+  },
+  {
+   "id": "W04-023",
+   "work": "W04",
+   "index": 23,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303251,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W02-024",
+   "work": "W02",
+   "index": 24,
+   "group": "singular",
+   "split": "evaluation",
+   "seed": 303252,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W03-024",
+   "work": "W03",
+   "index": 24,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303253,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 0.125,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W04-024",
+   "work": "W04",
+   "index": 24,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303254,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.375
+   ]
+  },
+  {
+   "id": "W02-025",
+   "work": "W02",
+   "index": 25,
+   "group": "singular",
+   "split": "evaluation",
+   "seed": 303255,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W03-025",
+   "work": "W03",
+   "index": 25,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303256,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W04-025",
+   "work": "W04",
+   "index": 25,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303257,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.375
+   ]
+  },
+  {
+   "id": "W02-026",
+   "work": "W02",
+   "index": 26,
+   "group": "singular",
+   "split": "evaluation",
+   "seed": 303258,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W03-026",
+   "work": "W03",
+   "index": 26,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303259,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W04-026",
+   "work": "W04",
+   "index": 26,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303260,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.375
+   ]
+  },
+  {
+   "id": "W02-027",
+   "work": "W02",
+   "index": 27,
+   "group": "singular",
+   "split": "evaluation",
+   "seed": 303261,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W03-027",
+   "work": "W03",
+   "index": 27,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303262,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 0.125,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W04-027",
+   "work": "W04",
+   "index": 27,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303263,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.375
+   ]
+  },
+  {
+   "id": "W02-028",
+   "work": "W02",
+   "index": 28,
+   "group": "singular",
+   "split": "evaluation",
+   "seed": 303264,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W03-028",
+   "work": "W03",
+   "index": 28,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303265,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W04-028",
+   "work": "W04",
+   "index": 28,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303266,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.375
+   ]
+  },
+  {
+   "id": "W02-029",
+   "work": "W02",
+   "index": 29,
+   "group": "singular",
+   "split": "evaluation",
+   "seed": 303267,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W03-029",
+   "work": "W03",
+   "index": 29,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303268,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W04-029",
+   "work": "W04",
+   "index": 29,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303269,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.375
+   ]
+  },
+  {
+   "id": "W02-030",
+   "work": "W02",
+   "index": 30,
+   "group": "damped",
+   "split": "evaluation",
+   "seed": 303270,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W03-030",
+   "work": "W03",
+   "index": 30,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303271,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 0.125,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W04-030",
+   "work": "W04",
+   "index": 30,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303272,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.5
+   ]
+  },
+  {
+   "id": "W02-031",
+   "work": "W02",
+   "index": 31,
+   "group": "damped",
+   "split": "evaluation",
+   "seed": 303273,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W03-031",
+   "work": "W03",
+   "index": 31,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303274,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W04-031",
+   "work": "W04",
+   "index": 31,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303275,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.5
+   ]
+  },
+  {
+   "id": "W02-032",
+   "work": "W02",
+   "index": 32,
+   "group": "damped",
+   "split": "evaluation",
+   "seed": 303276,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W03-032",
+   "work": "W03",
+   "index": 32,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303277,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W04-032",
+   "work": "W04",
+   "index": 32,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303278,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.5
+   ]
+  },
+  {
+   "id": "W02-033",
+   "work": "W02",
+   "index": 33,
+   "group": "damped",
+   "split": "evaluation",
+   "seed": 303279,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W03-033",
+   "work": "W03",
+   "index": 33,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303280,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 0.125,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W04-033",
+   "work": "W04",
+   "index": 33,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303281,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.5
+   ]
+  },
+  {
+   "id": "W02-034",
+   "work": "W02",
+   "index": 34,
+   "group": "damped",
+   "split": "evaluation",
+   "seed": 303282,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W03-034",
+   "work": "W03",
+   "index": 34,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303283,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W04-034",
+   "work": "W04",
+   "index": 34,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303284,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.5
+   ]
+  },
+  {
+   "id": "W02-035",
+   "work": "W02",
+   "index": 35,
+   "group": "damped",
+   "split": "evaluation",
+   "seed": 303285,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W03-035",
+   "work": "W03",
+   "index": 35,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303286,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W04-035",
+   "work": "W04",
+   "index": 35,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303287,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.5
+   ]
+  },
+  {
+   "id": "W02-036",
+   "work": "W02",
+   "index": 36,
+   "group": "screened",
+   "split": "evaluation",
+   "seed": 303288,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W03-036",
+   "work": "W03",
+   "index": 36,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303289,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 0.125,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.07
+   ]
+  },
+  {
+   "id": "W04-036",
+   "work": "W04",
+   "index": 36,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303290,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    -0.5
+   ]
+  },
+  {
+   "id": "W02-037",
+   "work": "W02",
+   "index": 37,
+   "group": "screened",
+   "split": "evaluation",
+   "seed": 303291,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W03-037",
+   "work": "W03",
+   "index": 37,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303292,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.07
+   ]
+  },
+  {
+   "id": "W04-037",
+   "work": "W04",
+   "index": 37,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303293,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    -0.5
+   ]
+  },
+  {
+   "id": "W02-038",
+   "work": "W02",
+   "index": 38,
+   "group": "screened",
+   "split": "evaluation",
+   "seed": 303294,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W03-038",
+   "work": "W03",
+   "index": 38,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303295,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.07
+   ]
+  },
+  {
+   "id": "W04-038",
+   "work": "W04",
+   "index": 38,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303296,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    -0.5
+   ]
+  },
+  {
+   "id": "W02-039",
+   "work": "W02",
+   "index": 39,
+   "group": "screened",
+   "split": "evaluation",
+   "seed": 303297,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W03-039",
+   "work": "W03",
+   "index": 39,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303298,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 0.125,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.07
+   ]
+  },
+  {
+   "id": "W04-039",
+   "work": "W04",
+   "index": 39,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303299,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    -0.5
+   ]
+  },
+  {
+   "id": "W02-040",
+   "work": "W02",
+   "index": 40,
+   "group": "screened",
+   "split": "evaluation",
+   "seed": 303300,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W03-040",
+   "work": "W03",
+   "index": 40,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303301,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.07
+   ]
+  },
+  {
+   "id": "W04-040",
+   "work": "W04",
+   "index": 40,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303302,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    -0.5
+   ]
+  },
+  {
+   "id": "W02-041",
+   "work": "W02",
+   "index": 41,
+   "group": "screened",
+   "split": "evaluation",
+   "seed": 303303,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W03-041",
+   "work": "W03",
+   "index": 41,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303304,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.07
+   ]
+  },
+  {
+   "id": "W04-041",
+   "work": "W04",
+   "index": 41,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303305,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    -0.5
+   ]
+  },
+  {
+   "id": "W02-042",
+   "work": "W02",
+   "index": 42,
+   "group": "incompatible",
+   "split": "evaluation",
+   "seed": 303306,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W03-042",
+   "work": "W03",
+   "index": 42,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303307,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 0.125,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.3
+   ]
+  },
+  {
+   "id": "W04-042",
+   "work": "W04",
+   "index": 42,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303308,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    -0.25
+   ]
+  },
+  {
+   "id": "W02-043",
+   "work": "W02",
+   "index": 43,
+   "group": "incompatible",
+   "split": "evaluation",
+   "seed": 303309,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W03-043",
+   "work": "W03",
+   "index": 43,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303310,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.3
+   ]
+  },
+  {
+   "id": "W04-043",
+   "work": "W04",
+   "index": 43,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303311,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    -0.25
+   ]
+  },
+  {
+   "id": "W02-044",
+   "work": "W02",
+   "index": 44,
+   "group": "incompatible",
+   "split": "evaluation",
+   "seed": 303312,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W03-044",
+   "work": "W03",
+   "index": 44,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303313,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.3
+   ]
+  },
+  {
+   "id": "W04-044",
+   "work": "W04",
+   "index": 44,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303314,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    -0.25
+   ]
+  },
+  {
+   "id": "W02-045",
+   "work": "W02",
+   "index": 45,
+   "group": "incompatible",
+   "split": "evaluation",
+   "seed": 303315,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W03-045",
+   "work": "W03",
+   "index": 45,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303316,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 0.125,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.3
+   ]
+  },
+  {
+   "id": "W04-045",
+   "work": "W04",
+   "index": 45,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303317,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    -0.25
+   ]
+  },
+  {
+   "id": "W02-046",
+   "work": "W02",
+   "index": 46,
+   "group": "incompatible",
+   "split": "evaluation",
+   "seed": 303318,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W03-046",
+   "work": "W03",
+   "index": 46,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303319,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.3
+   ]
+  },
+  {
+   "id": "W04-046",
+   "work": "W04",
+   "index": 46,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303320,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    -0.25
+   ]
+  },
+  {
+   "id": "W02-047",
+   "work": "W02",
+   "index": 47,
+   "group": "incompatible",
+   "split": "evaluation",
+   "seed": 303321,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W03-047",
+   "work": "W03",
+   "index": 47,
+   "group": "heat",
+   "split": "evaluation",
+   "seed": 303322,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 16,
+   "coeff": [
+    0,
+    1,
+    1,
+    0.3
+   ]
+  },
+  {
+   "id": "W04-047",
+   "work": "W04",
+   "index": 47,
+   "group": "recurrent",
+   "split": "evaluation",
+   "seed": 303323,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 1,
+   "coeff": [
+    0,
+    1,
+    1,
+    -0.25
+   ]
+  },
+  {
+   "id": "W05-000",
+   "work": "W05",
+   "index": 0,
+   "group": "box",
+   "split": "evaluation",
+   "seed": 303324,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 1,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W05-001",
+   "work": "W05",
+   "index": 1,
+   "group": "box",
+   "split": "evaluation",
+   "seed": 303325,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 1,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W05-002",
+   "work": "W05",
+   "index": 2,
+   "group": "box",
+   "split": "evaluation",
+   "seed": 303326,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 1,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W05-003",
+   "work": "W05",
+   "index": 3,
+   "group": "box",
+   "split": "evaluation",
+   "seed": 303327,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 1,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W05-004",
+   "work": "W05",
+   "index": 4,
+   "group": "box",
+   "split": "evaluation",
+   "seed": 303328,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 1,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W05-005",
+   "work": "W05",
+   "index": 5,
+   "group": "box",
+   "split": "evaluation",
+   "seed": 303329,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 1,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W06-000",
+   "work": "W06",
+   "index": 0,
+   "group": "dense",
+   "split": "evaluation",
+   "seed": 303330,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W06-001",
+   "work": "W06",
+   "index": 1,
+   "group": "dense",
+   "split": "evaluation",
+   "seed": 303331,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W06-002",
+   "work": "W06",
+   "index": 2,
+   "group": "dense",
+   "split": "evaluation",
+   "seed": 303332,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W06-003",
+   "work": "W06",
+   "index": 3,
+   "group": "heterogeneous",
+   "split": "evaluation",
+   "seed": 303333,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W06-004",
+   "work": "W06",
+   "index": 4,
+   "group": "heterogeneous",
+   "split": "evaluation",
+   "seed": 303334,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W06-005",
+   "work": "W06",
+   "index": 5,
+   "group": "heterogeneous",
+   "split": "evaluation",
+   "seed": 303335,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W06-006",
+   "work": "W06",
+   "index": 6,
+   "group": "Dirichlet",
+   "split": "evaluation",
+   "seed": 303336,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W06-007",
+   "work": "W06",
+   "index": 7,
+   "group": "Dirichlet",
+   "split": "evaluation",
+   "seed": 303337,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W06-008",
+   "work": "W06",
+   "index": 8,
+   "group": "Dirichlet",
+   "split": "evaluation",
+   "seed": 303338,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W06-009",
+   "work": "W06",
+   "index": 9,
+   "group": "long-range",
+   "split": "evaluation",
+   "seed": 303339,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W06-010",
+   "work": "W06",
+   "index": 10,
+   "group": "long-range",
+   "split": "evaluation",
+   "seed": 303340,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W06-011",
+   "work": "W06",
+   "index": 11,
+   "group": "long-range",
+   "split": "evaluation",
+   "seed": 303341,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W06-012",
+   "work": "W06",
+   "index": 12,
+   "group": "reduction",
+   "split": "evaluation",
+   "seed": 303342,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W06-013",
+   "work": "W06",
+   "index": 13,
+   "group": "reduction",
+   "split": "evaluation",
+   "seed": 303343,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W06-014",
+   "work": "W06",
+   "index": 14,
+   "group": "reduction",
+   "split": "evaluation",
+   "seed": 303344,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W06-015",
+   "work": "W06",
+   "index": 15,
+   "group": "indefinite",
+   "split": "evaluation",
+   "seed": 303345,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    -4,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W06-016",
+   "work": "W06",
+   "index": 16,
+   "group": "indefinite",
+   "split": "evaluation",
+   "seed": 303346,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    -4,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W06-017",
+   "work": "W06",
+   "index": 17,
+   "group": "indefinite",
+   "split": "evaluation",
+   "seed": 303347,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    -4,
+    1,
+    1,
+    0.25
+   ]
+  },
+  {
+   "id": "W06-018",
+   "work": "W06",
+   "index": 18,
+   "group": "overflow",
+   "split": "evaluation",
+   "seed": 303348,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 400000,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W06-019",
+   "work": "W06",
+   "index": 19,
+   "group": "overflow",
+   "split": "evaluation",
+   "seed": 303349,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 400000,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W06-020",
+   "work": "W06",
+   "index": 20,
+   "group": "overflow",
+   "split": "evaluation",
+   "seed": 303350,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 400000,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W06-021",
+   "work": "W06",
+   "index": 21,
+   "group": "zero-weight",
+   "split": "evaluation",
+   "seed": 303351,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    30,
+    0.5,
+    0.5,
+    0.03125
+   ]
+  },
+  {
+   "id": "W06-022",
+   "work": "W06",
+   "index": 22,
+   "group": "zero-weight",
+   "split": "evaluation",
+   "seed": 303352,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    30,
+    0.5,
+    0.5,
+    0.03125
+   ]
+  },
+  {
+   "id": "W06-023",
+   "work": "W06",
+   "index": 23,
+   "group": "zero-weight",
+   "split": "evaluation",
+   "seed": 303353,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    30,
+    0.5,
+    0.5,
+    0.03125
+   ]
+  },
+  {
+   "id": "W06-024",
+   "work": "W06",
+   "index": 24,
+   "group": "small-scale",
+   "split": "evaluation",
+   "seed": 303354,
+   "pattern": "impulse",
+   "init": "zero",
+   "scale": 0.001,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W06-025",
+   "work": "W06",
+   "index": 25,
+   "group": "small-scale",
+   "split": "evaluation",
+   "seed": 303355,
+   "pattern": "impulse",
+   "init": "signed",
+   "scale": 0.001,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W06-026",
+   "work": "W06",
+   "index": 26,
+   "group": "small-scale",
+   "split": "evaluation",
+   "seed": 303356,
+   "pattern": "smooth",
+   "init": "zero",
+   "scale": 0.001,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.125
+   ]
+  },
+  {
+   "id": "W06-027",
+   "work": "W06",
+   "index": 27,
+   "group": "unstable",
+   "split": "evaluation",
+   "seed": 303357,
+   "pattern": "smooth",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.375
+   ]
+  },
+  {
+   "id": "W06-028",
+   "work": "W06",
+   "index": 28,
+   "group": "unstable",
+   "split": "evaluation",
+   "seed": 303358,
+   "pattern": "signed",
+   "init": "zero",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.375
+   ]
+  },
+  {
+   "id": "W06-029",
+   "work": "W06",
+   "index": 29,
+   "group": "unstable",
+   "split": "evaluation",
+   "seed": 303359,
+   "pattern": "signed",
+   "init": "signed",
+   "scale": 64,
+   "coeff": [
+    4,
+    1,
+    1,
+    0.375
+   ]
+  }
+ ]
+}

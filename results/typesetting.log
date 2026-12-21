@@ -1,0 +1,38 @@
+texlive-latex-base pool/universe/t/texlive-base/texlive-latex-base_2025.20260124-1_all.deb f18bdba64de8dd509c27561a46da2b3cf83b391f82ba12f47165d84cf15a2584
+texlive-latex-base.deb: OK
+texlive-latex-recommended pool/universe/t/texlive-base/texlive-latex-recommended_2025.20260124-1_all.deb 580efe1bfdccb1290e0126b334fb66740b3584833259fd059891793b747720a6
+texlive-latex-recommended.deb: OK
+texlive-pictures pool/universe/t/texlive-base/texlive-pictures_2025.20260124-1_all.deb 8458d97a3a4684783817305f8383d2e6c252b6594ba7b8b39dbaefb85efc63f6
+texlive-pictures.deb: OK
+texlive-luatex pool/universe/t/texlive-base/texlive-luatex_2025.20260124-1_all.deb e4f16717b3a249eb5d6e5cec0a2a63120367172a9b1e7404581b8b642a835059
+texlive-luatex.deb: OK
+Using CPython 3.14.4 interpreter at: /usr/bin/python3
+Creating virtual environment at: venv
+Activate with: source venv/bin/activate
+Using Python 3.14.4 environment at: venv
+Resolved 13 packages in 310ms
+Downloading numpy (15.0MiB)
+Downloading pymupdf (65.8MiB)
+Downloading pillow (6.8MiB)
+Downloading networkx (2.0MiB)
+Downloading onnxruntime (26.5MiB)
+ Downloaded networkx
+ Downloaded pillow
+ Downloaded numpy
+ Downloaded onnxruntime
+ Downloaded pymupdf
+Prepared 12 packages in 1.46s
+Installed 13 packages in 8ms
+ + flatbuffers==26.12.11
+ + networkx==3.7
+ + numpy==2.5.5
+ + onnxruntime==1.32.0
+ + packaging==26.4
+ + pillow==13.0.0
+ + protobuf==7.37.1
+ + psutil==7.2.2
+ + pymupdf==2.3
+ + pymupdf-layout==2.3
+ + pymupdf4llm==2.3
+ + pyyaml==6.0.5
+ + tabulate==0.10.0

@@ -1,0 +1,101 @@
+Running as unit: run-p78337-i69071.scope; invocation ID: e40ff6d6be8c49f797563ba770cfaaf9
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Lake version 5.0.0-6caaee8 (Lean version 4.19.0)
+✔ [2/339] Built Machine
+ℹ [1505/1506] Built TCFPFormal
+info: ././././TCFPFormal.lean:50:0: 'MAC.extend' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: ././././TCFPFormal.lean:51:0: 'MAC.range32' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:52:0: 'MAC.resetClears' depends on axioms: [propext, Quot.sound]
+info: ././././TCFPFormal.lean:53:0: 'MAC.timing' depends on axioms: [propext, Quot.sound]
+info: ././././TCFPFormal.lean:54:0: 'Ideal.composition' depends on axioms: [propext, Quot.sound]
+info: ././././TCFPFormal.lean:55:0: 'Ideal.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:56:0: 'Ideal.forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:57:0: 'Ideal.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:58:0: 'Ideal.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:59:0: 'MAC.roundtrip' depends on axioms: [propext, Quot.sound]
+info: ././././TCFPFormal.lean:60:0: 'MAC.clipping' depends on axioms: [propext, Quot.sound]
+info: ././././TCFPFormal.lean:61:0: 'MAC.floorBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:62:0: 'MAC.zeroMul' depends on axioms: [propext]
+info: ././././TCFPFormal.lean:63:0: 'MAC.fullIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:64:0: 'MAC.addZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:65:0: 'MAC.startZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:66:0: 'MAC.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:67:0: 'MAC.stall' depends on axioms: [propext]
+info: ././././TCFPFormal.lean:68:0: 'MAC.notAdditive' depends on axioms: [propext]
+info: ././././TCFPFormal.lean:84:0: 'accumulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:85:0: 'MAC.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:86:0: 'MAC.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:87:0: 'MAC.halve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:88:0: 'MAC.halfFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:100:0: 'repeats' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:136:0: 'Prefix.ready' depends on axioms: [propext, Quot.sound]
+info: ././././TCFPFormal.lean:137:0: 'Prefix.exactSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:138:0: 'MAC.drained' depends on axioms: [propext, Quot.sound]
+info: ././././TCFPFormal.lean:150:0: 'disjoint' depends on axioms: [propext, Quot.sound]
+Build completed successfully.
+PASS NER-05 build and audit
+✔ [2/250] Built Machine
+ℹ [1505/1514] Built TCFPFormal
+info: ././././TCFPFormal.lean:50:0: 'MAC.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:51:0: 'MAC.range32' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:52:0: 'MAC.resetClears' depends on axioms: [propext, Quot.sound]
+info: ././././TCFPFormal.lean:53:0: 'MAC.timing' depends on axioms: [propext, Quot.sound]
+info: ././././TCFPFormal.lean:54:0: 'Ideal.composition' depends on axioms: [propext, Quot.sound]
+info: ././././TCFPFormal.lean:55:0: 'Ideal.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:56:0: 'Ideal.forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:57:0: 'Ideal.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:58:0: 'Ideal.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:59:0: 'MAC.roundtrip' depends on axioms: [propext, Quot.sound]
+info: ././././TCFPFormal.lean:60:0: 'MAC.clipping' depends on axioms: [propext, Quot.sound]
+info: ././././TCFPFormal.lean:61:0: 'MAC.floorBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:62:0: 'MAC.zeroMul' depends on axioms: [propext]
+info: ././././TCFPFormal.lean:63:0: 'MAC.fullIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:64:0: 'MAC.addZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:65:0: 'MAC.startZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:66:0: 'MAC.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:67:0: 'MAC.stall' depends on axioms: [propext]
+info: ././././TCFPFormal.lean:68:0: 'MAC.notAdditive' depends on axioms: [propext]
+info: ././././TCFPFormal.lean:84:0: 'accumulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:85:0: 'MAC.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:86:0: 'MAC.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:87:0: 'MAC.halve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:88:0: 'MAC.halfFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:100:0: 'repeats' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:136:0: 'Prefix.ready' depends on axioms: [propext, Quot.sound]
+info: ././././TCFPFormal.lean:137:0: 'Prefix.exactSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././TCFPFormal.lean:138:0: 'MAC.drained' depends on axioms: [propext, Quot.sound]
+info: ././././TCFPFormal.lean:150:0: 'disjoint' depends on axioms: [propext, Quot.sound]
+✔ [1507/1514] Built Scan
+✔ [1509/1514] Built Clock
+✔ [1511/1514] Built More
+✔ [1513/1514] Built Bounds
+Build completed successfully.
+Traceback (most recent call last):
+  File "/home/daron/TCFP/verification/differential/prefix/audit.py", line 20, in <module>
+    assert len(names)==len(set(names))==54
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+Command exited with non-zero status 1
+	Command being timed: "timeout -k 10 1200 bash tools/reproduce/lean.sh"
+	User time (seconds): 31.20
+	System time (seconds): 2.37
+	Percent of CPU this job got: 104%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:32.22
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1863020
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 552904
+	Voluntary context switches: 50041
+	Involuntary context switches: 764
+	Swaps: 0
+	File system inputs: 16
+	File system outputs: 2645408
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

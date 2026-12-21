@@ -1,0 +1,29 @@
+MAC.extend native propext, Classical.choice, Lean.ofReduceBool, Quot.sound
+MAC.range32 standard propext, Classical.choice, Quot.sound
+MAC.resetClears standard propext, Quot.sound
+MAC.timing standard propext, Quot.sound
+Ideal.composition standard propext, Quot.sound
+Ideal.expand standard propext, Classical.choice, Quot.sound
+Ideal.forget standard propext, Classical.choice, Quot.sound
+Ideal.solve standard propext, Classical.choice, Quot.sound
+Ideal.certificate standard propext, Classical.choice, Quot.sound
+MAC.roundtrip standard propext, Quot.sound
+MAC.clipping standard propext, Quot.sound
+MAC.floorBound standard propext, Classical.choice, Quot.sound
+MAC.zeroMul standard propext
+MAC.fullIdentity standard propext, Classical.choice, Quot.sound
+MAC.addZero standard propext, Classical.choice, Quot.sound
+MAC.startZero standard propext, Classical.choice, Quot.sound
+MAC.shift standard propext, Classical.choice, Quot.sound
+MAC.stall standard propext
+MAC.notAdditive standard propext
+accumulation standard propext, Classical.choice, Quot.sound
+MAC.route standard propext, Classical.choice, Quot.sound
+MAC.period standard propext, Classical.choice, Quot.sound
+MAC.halve standard propext, Classical.choice, Quot.sound
+MAC.halfFixed standard propext, Classical.choice, Quot.sound
+repeats standard propext, Classical.choice, Quot.sound
+Prefix.ready standard propext, Quot.sound
+Prefix.exactSum standard propext, Classical.choice, Quot.sound
+MAC.drained standard propext, Quot.sound
+disjoint standard propext, Quot.sound

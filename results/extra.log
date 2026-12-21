@@ -1,0 +1,12 @@
+6232822 nodes 78468 inputs 109672 flops 6517 outputs
+15827 edges 7 commands 792 replies
+result.cnf vars 28280 differences 3808
+f317c14b7bdfddc62b6ee09d620a3a5530c4961326f66807692fba0f4ab46878  result.cnf
+0fd239cc65031ebc55e4bc4ae36cbbcee68d01c971d766c9fd0868ba507c2768  proof.drat
+s VERIFIED
+6232822 nodes 78468 inputs 109672 flops 6517 outputs
+15859 edges 21 commands 792 replies
+result.cnf vars 108380 differences 2689
+0380fed997d1469f6aba1ca0883e52ea65cc8ae99f672991c89ae1510b3ca98f  result.cnf
+08a07590f035991aef0556d39762d05e57b8b3b52e40146f3df41e9d0ae3b57b  proof.drat
+s VERIFIED

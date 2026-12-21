@@ -1,0 +1,17 @@
+[tasks]
+bmc
+cover
+[options]
+bmc: mode bmc
+cover: mode cover
+depth 10
+[engines]
+smtbmc z3
+[script]
+read -formal *.v shift.sv
+prep -top shift
+[files]
+verification/shift.sv
+../NER-04/rtl/core/tcfp_coupling_unit.v
+../NER-04/rtl/math/q16_16_adder.v
+../NER-04/rtl/math/q16_16_multiplier_pipe.v

@@ -1,0 +1,18 @@
+clause,contract,RTL under hardware/rtl,Lean,emulator under software/emulator/src,regression,formal RTL,open
+A-TOPO,7x7 cardinal periodic,top/tcfp_a200t_top.v and top/tcfp_toroidal_array.v,MAC.route for north and Other.westCopy,model.cpp,north.hex,Q-PREFIX north and Q-EXTRA west,other dimensions
+A-CYCLE,sticky receipts and check,top/tcfp_toroidal_array.v:211-269,Slot.tick abstract only,model.cpp,mixed_grid,Q-MAC barrier PDR with stubs,general progress
+A-CYCLE,load and commit,core/tcfp_core_tile.v,Slot.commitOnce phase only,model.cpp,prefix17.hex,Q-PREFIX and depth 17 loaded tile,concurrent host
+A-ISA,registers 00..1D and nine packet types,io/tcfp_cmd_interface.v,none,host.cpp,contracts,Q-PREFIX fixed B L P Y Q,arbitrary traffic
+A-ISA,program decode,io/tcfp_cmd_interface.v:657-666,Scan.code three words only,host.cpp,prefix17.hex,Q-PREFIX,all remaining words
+A-ALU,0 add saturate 8,core/tcfp_iterative_core.v,MAC.add,model.cpp:55,4c8 prefix,Q-PREFIX,other selectors
+A-ALU,1 subtract saturate 8,core/tcfp_iterative_core.v,Other.spread abstract,model.cpp:58,401 broadcast,Q-EXTRA broadcast only,general sub
+A-ALU,2 multiply floor clip 9,core/tcfp_iterative_core.v,MAC.mul,model.cpp:61,44a prefix and 442 filter,Q-MAC multiply and Q-PREFIX,full affine transaction
+A-ALU,3 pass A 8,core/tcfp_iterative_core.v,Scan.cmd copy,model.cpp:97,42b prefix,Q-PREFIX,other passes
+A-ALU,4 divide toward zero 11 or 60,math/q16_16_divider_pipe.v,none,model.cpp:65,mixed_grid,none claimed,shaping and duration proof
+A-ALU,5 default A 8,core/tcfp_iterative_core.v,none,model.cpp:97,unallocated in R01,none claimed,alias stability
+A-ALU,6 default A 8,core/tcfp_iterative_core.v,none,model.cpp:97,unallocated in R01,none claimed,alias stability
+A-ALU,7 default A 8,core/tcfp_iterative_core.v,none,model.cpp:97,unallocated in R01,none claimed,alias stability
+A-ALU,tag shaping and modulation,core/tcfp_iterative_core.v:254-335,none,model.cpp:42-103,NER-04 qualification,none claimed,tag composition
+Q-EDGES,linear N S E W ordered clips,core/tcfp_coupling_unit.v,MAC.retire and MAC.drained,model.cpp:126-144,NER-05 results/streams.log,Q-MAC partial,nonlinear source
+A-ISA,source nonlinearity,math/q16_16_tanh_lut.v,none,model.cpp:11,NER-02 snapshot traces,none claimed,LUT accuracy proof
+Q-RX,8N1 serial,io/uart_rx.v and io/uart_tx.v,none,host.cpp byte scope,NER-06 results/uart.log,none claimed,pin timing

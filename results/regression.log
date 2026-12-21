@@ -1,0 +1,128 @@
+Running as unit: run-p79957-i74875.scope; invocation ID: 98e511c12c55426aaa901039039b4724
+/home/daron/.cache/tcfp-r01/replay.hBmF4X
+-- The CXX compiler identification is GNU 15.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/daron/.cache/tcfp-r01/replay.hBmF4X/NER-04/build/r01
+[  8%] Building CXX object CMakeFiles/fabric.dir/src/model.cpp.o
+[ 16%] Building CXX object CMakeFiles/fabric.dir/src/host.cpp.o
+[ 25%] Building CXX object CMakeFiles/fabric.dir/src/alternate.cpp.o
+[ 33%] Linking CXX static library libfabric.a
+[ 33%] Built target fabric
+[ 41%] Building CXX object CMakeFiles/tcfp.dir/cli/main.cpp.o
+[ 50%] Linking CXX executable tcfp
+[ 50%] Built target tcfp
+[ 58%] Building CXX object CMakeFiles/replay.dir/tests/replay.cpp.o
+[ 66%] Linking CXX executable replay
+[ 66%] Built target replay
+[ 75%] Building CXX object CMakeFiles/bench.dir/tools/benchmark.cpp.o
+[ 83%] Linking CXX executable bench
+[ 83%] Built target bench
+[ 91%] Building CXX object CMakeFiles/contracts.dir/tests/contracts.cpp.o
+[100%] Linking CXX executable contracts
+[100%] Built target contracts
+Test project /home/daron/.cache/tcfp-r01/replay.hBmF4X/NER-04/build/r01
+    Start 1: smoke
+1/6 Test #1: smoke ............................   Passed    0.00 sec
+    Start 2: add_grid
+2/6 Test #2: add_grid .........................   Passed    0.00 sec
+    Start 3: mixed_grid
+3/6 Test #3: mixed_grid .......................   Passed    0.00 sec
+    Start 4: mapped
+4/6 Test #4: mapped ...........................   Passed    0.00 sec
+    Start 5: invalid
+5/6 Test #5: invalid ..........................   Passed    0.00 sec
+    Start 6: contracts
+6/6 Test #6: contracts ........................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Total Test time (real) =   0.02 sec
+frozen 420 mapped 387 records 37539
+7be6bbab7b0526d3212a28f38bd03d949dd45fded89d6cca9d0e2638e4dc8605  build/new/convergence-results.csv
+7be6bbab7b0526d3212a28f38bd03d949dd45fded89d6cca9d0e2638e4dc8605  /home/daron/tcfp-revision-2026/NER-04/research/evaluation/convergence-results.csv
+-- The CXX compiler identification is GNU 15.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/daron/.cache/tcfp-r01/replay.hBmF4X/NER-03/build/r01
+[  8%] Building CXX object CMakeFiles/fabric.dir/src/model.cpp.o
+[ 16%] Building CXX object CMakeFiles/fabric.dir/src/host.cpp.o
+[ 25%] Building CXX object CMakeFiles/fabric.dir/src/alternate.cpp.o
+[ 33%] Linking CXX static library libfabric.a
+[ 33%] Built target fabric
+[ 41%] Building CXX object CMakeFiles/tcfp.dir/cli/main.cpp.o
+[ 50%] Linking CXX executable tcfp
+[ 50%] Built target tcfp
+[ 58%] Building CXX object CMakeFiles/replay.dir/tests/replay.cpp.o
+[ 66%] Linking CXX executable replay
+[ 66%] Built target replay
+[ 75%] Building CXX object CMakeFiles/bench.dir/tools/benchmark.cpp.o
+[ 83%] Linking CXX executable bench
+[ 83%] Built target bench
+[ 91%] Building CXX object CMakeFiles/contracts.dir/tests/contracts.cpp.o
+[100%] Linking CXX executable contracts
+[100%] Built target contracts
+Test project /home/daron/.cache/tcfp-r01/replay.hBmF4X/NER-03/build/r01
+    Start 1: smoke
+1/6 Test #1: smoke ............................   Passed    0.00 sec
+    Start 2: add_grid
+2/6 Test #2: add_grid .........................   Passed    0.00 sec
+    Start 3: mixed_grid
+3/6 Test #3: mixed_grid .......................   Passed    0.00 sec
+    Start 4: mapped
+4/6 Test #4: mapped ...........................   Passed    0.00 sec
+    Start 5: invalid
+5/6 Test #5: invalid ..........................   Passed    0.00 sec
+    Start 6: contracts
+6/6 Test #6: contracts ........................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Total Test time (real) =   0.01 sec
+frozen 360 mapped 327 records 31719
+61a89491cd5701f61403b254b3ef871c8687f4a74c2667974d5e47551433c113  build/new/convergence-results.csv
+61a89491cd5701f61403b254b3ef871c8687f4a74c2667974d5e47551433c113  /home/daron/tcfp-revision-2026/NER-03/qualification/convergence-results.csv
+fixtures/north.hex 7 941 792 164 PASS
+fixtures/half0.hex 16 941 792 380 PASS
+fixtures/half1.hex 16 941 792 380 PASS
+fixtures/half2.hex 16 941 792 380 PASS
+fixtures/half3.hex 16 941 792 380 PASS
+fixtures/half4.hex 16 941 792 380 PASS
+fixtures/half5.hex 16 941 792 380 PASS
+fixtures/prefix17.hex 21 949 792 507 PASS
+fixtures/prefix-77.hex 21 949 792 507 PASS
+/dev/fd/63 /dev/fd/62 differ: byte 282628, line 7428
+Command exited with non-zero status 1
+	Command being timed: "timeout -k 10 1200 bash tools/reproduce/regress.sh"
+	User time (seconds): 53.36
+	System time (seconds): 1.81
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:55.03
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 265904
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 174
+	Minor (reclaiming a frame) page faults: 954978
+	Voluntary context switches: 38857
+	Involuntary context switches: 1048
+	Swaps: 0
+	File system inputs: 27184
+	File system outputs: 175240
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

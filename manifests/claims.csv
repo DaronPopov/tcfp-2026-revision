@@ -1,0 +1,262 @@
+ID,statement,revision,evidence,scope,locator,SHA256,status,limitations,origin,reference
+A-TOPO,A200T default 109 clocks per bit and 7x7 array,b3254b77334a04bc099562a36b9255db0a174ecd,REPORTED,"source inspection, active build",/home/daron/tcfp-revision-2026/NER-04/rtl/top/tcfp_a200t_top.v,7237980217ed42406b73915adebf7b3dd06957ef0ecf969f63784e94deb32842,source checked,partial mathematical coverage,NER-04,TR-001
+A-ISA,Nine packet formats and 512 program words,b3254b77334a04bc099562a36b9255db0a174ecd,REPORTED,"source inspection, active build",/home/daron/tcfp-revision-2026/NER-04/rtl/io/tcfp_cmd_interface.v,b7bb02a3118657e10be9d39668ccb54454219fcf6a56119dd53c0e6fdcbced50,source checked,partial mathematical coverage,NER-04,TR-001
+A-CYCLE,"Periodic cardinal inputs, snapshot and sticky RUN receipts",b3254b77334a04bc099562a36b9255db0a174ecd,REPORTED,"source inspection, active build",/home/daron/tcfp-revision-2026/NER-04/rtl/top/tcfp_toroidal_array.v,0e5e332aeffe9e82e2ff4d19b7e8de274ba33ba3d7b96189de7b11cca24bfb4c,source checked,partial mathematical coverage,NER-04,TR-001
+A-ALU,Tag-zero opcode outcomes in coverage.csv,b3254b77334a04bc099562a36b9255db0a174ecd,REPORTED,"source inspection, active build",/home/daron/tcfp-revision-2026/NER-04/rtl/core/tcfp_iterative_core.v,0b451aeb9496aa836b69c0b860e1f253c7bd0fc501aa281a1d1690d0cb2d96d3,source checked,partial mathematical coverage,NER-04,TR-001
+Q-MAC,"Multiplier induction, tile BMC and barrier safety",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,RTL-PROVED,"Z3 depth 3 multiply, 17 tile, ABC PDR barrier, depth 12 cover",/home/daron/tcfp-revision-2026/NER-06/results/recheck2.log,6640cc4dc49e091c9e41c82ad397d50eb41c9012d7fc11e46d833d1efec95c20,historical,"tile bounded, abstract responders",NER-06,TR-001
+Q-GRID,Two 21-command prefixes each span 507 clocks,tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,SIM-OBSERVED,"17 and -77, issue to done",/home/daron/tcfp-revision-2026/NER-05/results/grid.log,b5cc9ce9038d766dcaaf334da47d02815c8574a90c95f03de6a76ff98fe3fd7b,historical,no setup/readout,NER-05,TR-003
+Q-EDGES,"113724 plus 24000 differential edges, zero unexplained differences",tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,SIM-OBSERVED,"linear MAC, distinct corpora",/home/daron/tcfp-revision-2026/NER-05/REPORT.md,d000db28a9878445e8ad2eac4fa46db6d902a5f1bae0c2433ef9f64e02f69264,historical,no host,NER-05,TR-002
+Q-MUT,4020 changed retirements,tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,SIM-OBSERVED,precision inversion,/home/daron/tcfp-revision-2026/NER-05/results/mutant.log,48565a59bc0957a976c2a3d07851e377751546f1d2f262c8fdfe29a443a5b926,historical,not 4020 independent mutations,NER-05,TR-002
+Q-HALF,Unique zero endpoint for word halving is false,tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,REFUTED,raw -1 and zero,/home/daron/tcfp-revision-2026/NER-05/REPORT.md,d000db28a9878445e8ad2eac4fa46db6d902a5f1bae0c2433ef9f64e02f69264,historical,specific scalar map,NER-05,TR-002
+Q-NUM,W01 held endpoints 58/120 to 100/120,tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,SIM-OBSERVED,paired historical CSV cases,/home/daron/tcfp-revision-2026/NER-05/REPORT.md,d000db28a9878445e8ad2eac4fa46db6d902a5f1bae0c2433ef9f64e02f69264,historical,no population claim,NER-05,TR-002
+Q-PREFIX,792 output bytes and checks across 21 commands,tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,RTL-BOUNDED,"PROOF.md, 3136 free bits, 15859 edges, fixed packets, no stalls, Yosys AIG and DRAT",/home/daron/tcfp-revision-2026/NER-06/results/proof.log,d3a910814c6d0ed5bab548b6c124bdd0bf94a6f42dd4ee90c9c9323618d63443,historical,no UART or Lean translation,NER-06,TR-003
+Q-WINDOW,"3631 through 4138 inclusive, observation 4139",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,SIM-OBSERVED,fixed transaction,/home/daron/tcfp-revision-2026/NER-06/COMMAND_TRACE.csv,1a74ea09004a8fce9eeef431b23c0eb738fe17fad0f30f93606543fb37f746bf,historical,payload later,NER-06,TR-003
+Q-DIFF,"1052 cases, 440 safe grids, 38120 safe sites",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,SIM-OBSERVED,49 sites per grid,/home/daron/tcfp-revision-2026/NER-06/REPORT.md,cfc76df368f147c61b28c047095f095cc980b2e14c8d2a8c9e34d64a9b1730bf,historical,finite sample,NER-06,TR-003
+Q-OTHER,112 zero-error cases,tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,SIM-OBSERVED,"16 per family, seed 60602",/home/daron/tcfp-revision-2026/NER-06/results/algvl.csv,1956f4a9d5012604650b55fa01e7eb696ca314af19168abdf7d855cb8e3cb85f,historical,retained events,NER-06,TR-005
+Q-EXTRA,Row and broadcast output refutations checked,tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,RTL-BOUNDED,"Yosys graph, DRAT, 15859 and 15827 edges respectively",/home/daron/tcfp-revision-2026/NER-06/results/extra.log,35ee8c6edcd2a7f15871e1b590aa322495257e64fd8641d2c3f6c42b254f0333,historical,"fixed service, output scope",NER-06,TR-005
+Q-ROUTE,"204927 routed, setup +0.038 ns hold +0.031 ns",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,IMPLEMENTED,Vivado 2025.2 A200T 11.765 ns,/home/daron/tcfp-revision-2026/NER-06/vivado/FINDINGS.md,ecd0255e6eb3ceda80c92659f5f6ba38390e2b43aa431352e47fca6dd43d246c,historical,I/O unqualified,NER-06,TR-004
+Q-RX,Received 42 and 07 hex,tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,SIM-OBSERVED,routed startup,/home/daron/tcfp-revision-2026/NER-06/results/routed.log,95cc7a2d2e33b38467175722f903417a011d79c05d183d76d0180afd0232b8e5,historical,no launch,NER-06,TR-004
+Q-TIME,Full serial and both timing corners timed out,tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,BLOCKED,300 seconds simulation and 1200 per elaboration,/home/daron/tcfp-revision-2026/NER-06/vivado/FINDINGS.md,ecd0255e6eb3ceda80c92659f5f6ba38390e2b43aa431352e47fca6dd43d246c,historical,physical gate open,NER-06,TR-004
+Q-BOARD,No physical result,tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,BLOCKED,A200T,/home/daron/tcfp-revision-2026/NER-06/vivado/FINDINGS.md,ecd0255e6eb3ceda80c92659f5f6ba38390e2b43aa431352e47fca6dd43d246c,historical,I/O constraints absent,NER-06,TR-004
+05-THM-Ideal-certificate,"∀ {X : Type} [inst : MetricSpace X] [inst_1 : CompleteSpace X] [inst_2 : Nonempty X]
+  {f : X → X} {q : NNReal},
+  ContractingWith q f →
+    ∀ (u : X),
+      ∃ p,
+        Function.IsFixedPt f p ∧
+          (∀ (y : X), Function.IsFixedPt f y → y = p) ∧
+            Filter.Tendsto (fun n => f^[n] u) Filter.atTop (nhds p) ∧
+              dist u p ≤ dist u (f u) / (1 - ↑q)",tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,MATH-PROVED,"Ideal.certificate Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-05/TCFPFormal/TCFPFormal.lean,79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e,rebuilt,model only,NER-05,Atlas A L-Ideal-certificate
+05-THM-Ideal-composition,"∀ {V : Type} [inst : AddCommGroup V] (A B : V →+ V) (b c x : V),
+  Ideal.affine B c (Ideal.affine A b x) = Ideal.affine (B.comp A) (B b + c) x",tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,MATH-PROVED,"Ideal.composition Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-05/TCFPFormal/TCFPFormal.lean,79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e,rebuilt,model only,NER-05,Atlas A L-Ideal-composition
+05-THM-Ideal-expand,"∀ {V : Type} [inst : AddCommGroup V] (A : V →+ V) (b x : V) (n : ℕ),
+  (Ideal.affine A b)^[n] x = (⇑A)^[n] x + ∑ i ∈ Finset.range n, (⇑A)^[i] b",tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,MATH-PROVED,"Ideal.expand Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-05/TCFPFormal/TCFPFormal.lean,79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e,rebuilt,model only,NER-05,Atlas A L-Ideal-expand
+05-THM-Ideal-forget,"∀ {V : Type} [inst : AddCommGroup V] (A : V →+ V) (b : V) (n : ℕ),
+  (∀ (y z : V), (Ideal.affine A b)^[n] y = (Ideal.affine A b)^[n] z) ↔
+    ∀ (y : V), (⇑A)^[n] y = 0",tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,MATH-PROVED,"Ideal.forget Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-05/TCFPFormal/TCFPFormal.lean,79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e,rebuilt,model only,NER-05,Atlas A L-Ideal-forget
+05-THM-Ideal-solve,"∀ {V : Type} [inst : AddCommGroup V] (A : V →+ V) (b x : V) (n : ℕ),
+  (∀ (y : V), (⇑A)^[n] y = 0) →
+    Function.IsFixedPt (Ideal.affine A b) ((Ideal.affine A b)^[n] x) ∧
+      ∀ (y : V), Function.IsFixedPt (Ideal.affine A b) y → y = (Ideal.affine A b)^[n] x",tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,MATH-PROVED,"Ideal.solve Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-05/TCFPFormal/TCFPFormal.lean,79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e,rebuilt,model only,NER-05,Atlas A L-Ideal-solve
+05-THM-MAC-addZero,"∀ (x : MAC.W), MAC.add x 0 = x",tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,MATH-PROVED,"MAC.addZero Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-05/TCFPFormal/Machine.lean,2561b03961a9da6f566ef52461795689ab7ae7267f20cbc678549eb8db5453a5,rebuilt,model only,NER-05,Atlas A L-MAC-addZero
+05-THM-MAC-clipping,"∀ (z : ℤ), BitVec.toInt (MAC.clip z) = max (-2147483648) (min 2147483647 z)",tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,MATH-PROVED,"MAC.clipping Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-05/TCFPFormal/Machine.lean,2561b03961a9da6f566ef52461795689ab7ae7267f20cbc678549eb8db5453a5,rebuilt,model only,NER-05,Atlas A L-MAC-clipping
+05-THM-MAC-drained,"∀ (v : MAC.W) (i a b c d e f : MAC.Input),
+  let j := { reset := false, start := true, full := i.full, words := i.words };
+  let run := fun k =>
+    List.foldl (fun s x => MAC.cycle s (MAC.live x)) (MAC.cycle (MAC.idle v) j)
+      (List.take k [a, b, c, d, e, f]);
+  (∀ (k : Fin 6), ((run ↑k).done, (run ↑k).out) = (false, v)) ∧
+    run 6 =
+      let __src := MAC.idle (MAC.retire j);
+      { job := __src.job, index := __src.index, product := __src.product,
+        capture := __src.capture, acc := __src.acc, out := __src.out, done := true }",tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,MATH-PROVED,"MAC.drained Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-05/TCFPFormal/Machine.lean,2561b03961a9da6f566ef52461795689ab7ae7267f20cbc678549eb8db5453a5,rebuilt,model only,NER-05,Atlas A L-MAC-drained
+05-THM-MAC-extend,"∀ (x : MAC.W), BitVec.truncate 32 (BitVec.signExtend 64 x) = x",tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,MATH-NATIVE-ASSISTED,"MAC.extend Classical.choice,Lean.ofReduceBool,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-05/TCFPFormal/Machine.lean,2561b03961a9da6f566ef52461795689ab7ae7267f20cbc678549eb8db5453a5,rebuilt,model only,NER-05,Atlas A L-MAC-extend
+05-THM-MAC-floorBound,"∀ (x y : MAC.W),
+  -2147483648 ≤ BitVec.toInt x * BitVec.toInt y / 65536 →
+    BitVec.toInt x * BitVec.toInt y / 65536 ≤ 2147483647 →
+      let e := BitVec.toInt x * BitVec.toInt y - 65536 * BitVec.toInt (MAC.mul x y);
+      0 ≤ e ∧ e < 65536",tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,MATH-PROVED,"MAC.floorBound Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-05/TCFPFormal/Machine.lean,2561b03961a9da6f566ef52461795689ab7ae7267f20cbc678549eb8db5453a5,rebuilt,model only,NER-05,Atlas A L-MAC-floorBound
+05-THM-MAC-fullIdentity,"∀ (x : MAC.W), MAC.mul x 65536 = x",tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,MATH-PROVED,"MAC.fullIdentity Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-05/TCFPFormal/Machine.lean,2561b03961a9da6f566ef52461795689ab7ae7267f20cbc678549eb8db5453a5,rebuilt,model only,NER-05,Atlas A L-MAC-fullIdentity
+05-THM-MAC-halfFixed,"∀ (x : MAC.W), MAC.mul x 32768 = x ↔ BitVec.toInt x = -1 ∨ BitVec.toInt x = 0",tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,MATH-PROVED,"MAC.halfFixed Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-05/TCFPFormal/Machine.lean,2561b03961a9da6f566ef52461795689ab7ae7267f20cbc678549eb8db5453a5,rebuilt,model only,NER-05,Atlas A L-MAC-halfFixed
+05-THM-MAC-halve,"∀ (x : MAC.W), BitVec.toInt (MAC.mul x 32768) = BitVec.toInt x / 2",tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,MATH-PROVED,"MAC.halve Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-05/TCFPFormal/Machine.lean,2561b03961a9da6f566ef52461795689ab7ae7267f20cbc678549eb8db5453a5,rebuilt,model only,NER-05,Atlas A L-MAC-halve
+05-THM-MAC-notAdditive,MAC.mul (MAC.add 1 1) 32768 ≠ MAC.add (MAC.mul 1 32768) (MAC.mul 1 32768),tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,MATH-PROVED,MAC.notAdditive propext,/home/daron/tcfp-revision-2026/NER-05/TCFPFormal/Machine.lean,2561b03961a9da6f566ef52461795689ab7ae7267f20cbc678549eb8db5453a5,rebuilt,model only,NER-05,Atlas A L-MAC-notAdditive
+05-THM-MAC-period,"∀ (g : MAC.Grid),
+  MAC.move (MAC.move (MAC.move (MAC.move (MAC.move (MAC.move (MAC.move g)))))) = g",tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,MATH-PROVED,"MAC.period Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-05/TCFPFormal/Machine.lean,2561b03961a9da6f566ef52461795689ab7ae7267f20cbc678549eb8db5453a5,rebuilt,model only,NER-05,Atlas A L-MAC-period
+05-THM-MAC-range32,"∀ (x : MAC.W), -2147483648 ≤ BitVec.toInt x ∧ BitVec.toInt x ≤ 2147483647",tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,MATH-PROVED,"MAC.range32 Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-05/TCFPFormal/Machine.lean,2561b03961a9da6f566ef52461795689ab7ae7267f20cbc678549eb8db5453a5,rebuilt,model only,NER-05,Atlas A L-MAC-range32
+05-THM-MAC-resetClears,"∀ (s : MAC.State) (i : MAC.Input),
+  MAC.step s { reset := true, start := i.start, full := i.full, words := i.words } =
+    MAC.init",tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,MATH-PROVED,"MAC.resetClears Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-05/TCFPFormal/Machine.lean,2561b03961a9da6f566ef52461795689ab7ae7267f20cbc678549eb8db5453a5,rebuilt,model only,NER-05,Atlas A L-MAC-resetClears
+05-THM-MAC-roundtrip,"∀ (x : MAC.W), BitVec.ofInt 32 (BitVec.toInt x) = x",tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,MATH-PROVED,"MAC.roundtrip Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-05/TCFPFormal/Machine.lean,2561b03961a9da6f566ef52461795689ab7ae7267f20cbc678549eb8db5453a5,rebuilt,model only,NER-05,Atlas A L-MAC-roundtrip
+05-THM-MAC-route,"∀ (g : MAC.Grid) (r c : Fin 7), MAC.move g (r, c) = g (MAC.prev r, c)",tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,MATH-PROVED,"MAC.route Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-05/TCFPFormal/Machine.lean,2561b03961a9da6f566ef52461795689ab7ae7267f20cbc678549eb8db5453a5,rebuilt,model only,NER-05,Atlas A L-MAC-route
+05-THM-MAC-shift,"∀ (p s e w : MAC.W), MAC.retire (MAC.north p s e w) = p",tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,MATH-PROVED,"MAC.shift Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-05/TCFPFormal/Machine.lean,2561b03961a9da6f566ef52461795689ab7ae7267f20cbc678549eb8db5453a5,rebuilt,model only,NER-05,Atlas A L-MAC-shift
+05-THM-MAC-stall,MAC.mul 4294967295 32768 = 4294967295 ∧ MAC.mul 1 32768 = 0,tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,MATH-PROVED,MAC.stall propext,/home/daron/tcfp-revision-2026/NER-05/TCFPFormal/Machine.lean,2561b03961a9da6f566ef52461795689ab7ae7267f20cbc678549eb8db5453a5,rebuilt,model only,NER-05,Atlas A L-MAC-stall
+05-THM-MAC-startZero,"∀ (x : MAC.W), MAC.add 0 x = x",tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,MATH-PROVED,"MAC.startZero Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-05/TCFPFormal/Machine.lean,2561b03961a9da6f566ef52461795689ab7ae7267f20cbc678549eb8db5453a5,rebuilt,model only,NER-05,Atlas A L-MAC-startZero
+05-THM-MAC-timing,"∀ (i a b c d e f : MAC.Input) (old : MAC.W),
+  let j := { reset := false, start := true, full := i.full, words := i.words };
+  let s :=
+    MAC.step
+      (let __src := MAC.init;
+      { pending := __src.pending, acc := __src.acc, out := old, done := __src.done })
+      j;
+  let t := List.foldl (fun x y => MAC.step x (MAC.live y)) s [a, b, c, d, e];
+  (t.out, t.done) = (old, false) ∧
+    MAC.step t (MAC.live f) =
+      { pending := none, acc := MAC.retire j, out := MAC.retire j, done := true }",tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,MATH-PROVED,"MAC.timing Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-05/TCFPFormal/Machine.lean,2561b03961a9da6f566ef52461795689ab7ae7267f20cbc678549eb8db5453a5,rebuilt,model only,NER-05,Atlas A L-MAC-timing
+05-THM-MAC-zeroMul,"∀ (x : MAC.W), MAC.mul x 0 = 0",tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,MATH-PROVED,MAC.zeroMul propext,/home/daron/tcfp-revision-2026/NER-05/TCFPFormal/Machine.lean,2561b03961a9da6f566ef52461795689ab7ae7267f20cbc678549eb8db5453a5,rebuilt,model only,NER-05,Atlas A L-MAC-zeroMul
+05-THM-Prefix-exactSum,"∀ (b : ℕ → MAC.W) (r : ℕ),
+  (∀ k ≤ r,
+      let s := ∑ i ∈ Finset.range (k + 1), BitVec.toInt (b i);
+      -2147483648 ≤ s ∧ s ≤ 2147483647) →
+    BitVec.toInt (Prefix.total b r) = ∑ i ∈ Finset.range (r + 1), BitVec.toInt (b i)",tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,MATH-PROVED,"Prefix.exactSum Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-05/TCFPFormal/TCFPFormal.lean,79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e,rebuilt,model only,NER-05,Atlas A L-Prefix-exactSum
+05-THM-Prefix-ready,"∀ (b x : ℕ → MAC.W) (r n : ℕ), r < n → (Prefix.sweep b)^[n] x r = Prefix.total b r",tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,MATH-PROVED,"Prefix.ready Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-05/TCFPFormal/TCFPFormal.lean,79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e,rebuilt,model only,NER-05,Atlas A L-Prefix-ready
+05-THM-accumulation,"∀ (E : ℕ → ℝ) (q ε : ℝ),
+  0 ≤ q →
+    q < 1 →
+      (∀ (n : ℕ), E (n + 1) ≤ q * E n + ε) →
+        ∀ (t : ℕ), E t ≤ q ^ t * E 0 + ε * (1 - q ^ t) / (1 - q)",tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,MATH-PROVED,"accumulation Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-05/TCFPFormal/TCFPFormal.lean,79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e,rebuilt,model only,NER-05,Atlas A L-accumulation
+05-THM-disjoint,"∀ (g : MAC.Grid) (a b : MAC.Site) (x y : MAC.W),
+  a ≠ b →
+    Function.update (Function.update g a x) b y =
+      Function.update (Function.update g b y) a x",tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,MATH-PROVED,"disjoint Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-05/TCFPFormal/TCFPFormal.lean,79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e,rebuilt,model only,NER-05,Atlas A L-disjoint
+05-THM-repeats,"∀ {S : Type} [inst : Finite S] (f : S → S) (x : S),
+  ∃ i j, i < j ∧ ∀ (n : ℕ), f^[n + i] x = f^[n + j] x",tree:100b56b0911f4f47f29fefc1c2a1cf8ced634ba6aca9290b57e98ec904e3ad1a,MATH-PROVED,"repeats Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-05/TCFPFormal/TCFPFormal.lean,79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e,rebuilt,model only,NER-05,Atlas A L-repeats
+THM-Bounds-broadcastEarly,"∀ n < 7,
+  ∀ (c : Scan.Row) (v : Scan.Row → MAC.W),
+    v c ≠ 0 → (Other.spread v)^[n] (fun x => 0) (6, c) ≠ v c",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Bounds.broadcastEarly Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Bounds.lean,1edeeb1ce0157b964cc5c819d7e2ebcd25ddf7bdeada2143ae8d9bda59128791,rebuilt,model only,NER-06,Atlas A L-Bounds-broadcastEarly
+THM-Bounds-broadcastWrap,"∀ (v : Scan.Row → MAC.W) (c : Scan.Row),
+  (Other.spread v)^[8] (fun x => 0) (0, c) = MAC.add (v c) (v c)",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Bounds.broadcastWrap Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Bounds.lean,1edeeb1ce0157b964cc5c819d7e2ebcd25ddf7bdeada2143ae8d9bda59128791,rebuilt,model only,NER-06,Atlas A L-Bounds-broadcastWrap
+THM-Bounds-diagonal,"∀ (v : MAC.W),
+  ∀ n < 7, ∀ (c : Scan.Row), Scan.col ((Scan.group fun x => 0)^[n] fun x => v) c n = v",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Bounds.diagonal Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Bounds.lean,1edeeb1ce0157b964cc5c819d7e2ebcd25ddf7bdeada2143ae8d9bda59128791,rebuilt,model only,NER-06,Atlas A L-Bounds-diagonal
+THM-Bounds-fixed,"∀ (b x : MAC.Grid),
+  let y := (Scan.group b)^[7] x;
+  Scan.group b y = y ∧ ∀ (z : MAC.Grid), Scan.group b z = z → z = y",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Bounds.fixed Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Bounds.lean,1edeeb1ce0157b964cc5c819d7e2ebcd25ddf7bdeada2143ae8d9bda59128791,rebuilt,model only,NER-06,Atlas A L-Bounds-fixed
+THM-Bounds-sharp,"∀ n < 7, ∃ b x y, (Scan.group b)^[n] x ≠ (Scan.group b)^[n] y",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Bounds.sharp Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Bounds.lean,1edeeb1ce0157b964cc5c819d7e2ebcd25ddf7bdeada2143ae8d9bda59128791,rebuilt,model only,NER-06,Atlas A L-Bounds-sharp
+THM-Ideal-certificate,"∀ {X : Type} [inst : MetricSpace X] [inst_1 : CompleteSpace X] [inst_2 : Nonempty X]
+  {f : X → X} {q : NNReal},
+  ContractingWith q f →
+    ∀ (u : X),
+      ∃ p,
+        Function.IsFixedPt f p ∧
+          (∀ (y : X), Function.IsFixedPt f y → y = p) ∧
+            Filter.Tendsto (fun n => f^[n] u) Filter.atTop (nhds p) ∧
+              dist u p ≤ dist u (f u) / (1 - ↑q)",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Ideal.certificate Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/TCFPFormal.lean,79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e,rebuilt,model only,NER-06,Atlas A L-Ideal-certificate
+THM-Ideal-composition,"∀ {V : Type} [inst : AddCommGroup V] (A B : V →+ V) (b c x : V),
+  Ideal.affine B c (Ideal.affine A b x) = Ideal.affine (B.comp A) (B b + c) x",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Ideal.composition Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/TCFPFormal.lean,79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e,rebuilt,model only,NER-06,Atlas A L-Ideal-composition
+THM-Ideal-expand,"∀ {V : Type} [inst : AddCommGroup V] (A : V →+ V) (b x : V) (n : ℕ),
+  (Ideal.affine A b)^[n] x = (⇑A)^[n] x + ∑ i ∈ Finset.range n, (⇑A)^[i] b",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Ideal.expand Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/TCFPFormal.lean,79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e,rebuilt,model only,NER-06,Atlas A L-Ideal-expand
+THM-Ideal-forget,"∀ {V : Type} [inst : AddCommGroup V] (A : V →+ V) (b : V) (n : ℕ),
+  (∀ (y z : V), (Ideal.affine A b)^[n] y = (Ideal.affine A b)^[n] z) ↔
+    ∀ (y : V), (⇑A)^[n] y = 0",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Ideal.forget Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/TCFPFormal.lean,79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e,rebuilt,model only,NER-06,Atlas A L-Ideal-forget
+THM-Ideal-solve,"∀ {V : Type} [inst : AddCommGroup V] (A : V →+ V) (b x : V) (n : ℕ),
+  (∀ (y : V), (⇑A)^[n] y = 0) →
+    Function.IsFixedPt (Ideal.affine A b) ((Ideal.affine A b)^[n] x) ∧
+      ∀ (y : V), Function.IsFixedPt (Ideal.affine A b) y → y = (Ideal.affine A b)^[n] x",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Ideal.solve Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/TCFPFormal.lean,79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e,rebuilt,model only,NER-06,Atlas A L-Ideal-solve
+THM-MAC-addZero,"∀ (x : MAC.W), MAC.add x 0 = x",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"MAC.addZero Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Machine.lean,b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7,rebuilt,model only,NER-06,Atlas A L-MAC-addZero
+THM-MAC-clipping,"∀ (z : ℤ), BitVec.toInt (MAC.clip z) = max (-2147483648) (min 2147483647 z)",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"MAC.clipping Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Machine.lean,b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7,rebuilt,model only,NER-06,Atlas A L-MAC-clipping
+THM-MAC-drained,"∀ (v : MAC.W) (i a b c d e f : MAC.Input),
+  let j := { reset := false, start := true, full := i.full, words := i.words };
+  let run := fun k =>
+    List.foldl (fun s x => MAC.cycle s (MAC.live x)) (MAC.cycle (MAC.idle v) j)
+      (List.take k [a, b, c, d, e, f]);
+  (∀ (k : Fin 6), ((run ↑k).done, (run ↑k).out) = (false, v)) ∧
+    run 6 =
+      let __src := MAC.idle (MAC.retire j);
+      { job := __src.job, index := __src.index, product := __src.product,
+        capture := __src.capture, acc := __src.acc, out := __src.out, done := true }",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"MAC.drained Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Machine.lean,b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7,rebuilt,model only,NER-06,Atlas A L-MAC-drained
+THM-MAC-extend,"∀ (x : MAC.W), BitVec.truncate 32 (BitVec.signExtend 64 x) = x",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"MAC.extend Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Machine.lean,b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7,rebuilt,model only,NER-06,Atlas A L-MAC-extend
+THM-MAC-floorBound,"∀ (x y : MAC.W),
+  -2147483648 ≤ BitVec.toInt x * BitVec.toInt y / 65536 →
+    BitVec.toInt x * BitVec.toInt y / 65536 ≤ 2147483647 →
+      let e := BitVec.toInt x * BitVec.toInt y - 65536 * BitVec.toInt (MAC.mul x y);
+      0 ≤ e ∧ e < 65536",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"MAC.floorBound Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Machine.lean,b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7,rebuilt,model only,NER-06,Atlas A L-MAC-floorBound
+THM-MAC-fullIdentity,"∀ (x : MAC.W), MAC.mul x 65536 = x",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"MAC.fullIdentity Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Machine.lean,b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7,rebuilt,model only,NER-06,Atlas A L-MAC-fullIdentity
+THM-MAC-halfFixed,"∀ (x : MAC.W), MAC.mul x 32768 = x ↔ BitVec.toInt x = -1 ∨ BitVec.toInt x = 0",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"MAC.halfFixed Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Machine.lean,b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7,rebuilt,model only,NER-06,Atlas A L-MAC-halfFixed
+THM-MAC-halve,"∀ (x : MAC.W), BitVec.toInt (MAC.mul x 32768) = BitVec.toInt x / 2",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"MAC.halve Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Machine.lean,b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7,rebuilt,model only,NER-06,Atlas A L-MAC-halve
+THM-MAC-notAdditive,MAC.mul (MAC.add 1 1) 32768 ≠ MAC.add (MAC.mul 1 32768) (MAC.mul 1 32768),tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,MAC.notAdditive propext,/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Machine.lean,b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7,rebuilt,model only,NER-06,Atlas A L-MAC-notAdditive
+THM-MAC-period,"∀ (g : MAC.Grid),
+  MAC.move (MAC.move (MAC.move (MAC.move (MAC.move (MAC.move (MAC.move g)))))) = g",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"MAC.period Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Machine.lean,b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7,rebuilt,model only,NER-06,Atlas A L-MAC-period
+THM-MAC-range32,"∀ (x : MAC.W), -2147483648 ≤ BitVec.toInt x ∧ BitVec.toInt x ≤ 2147483647",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"MAC.range32 Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Machine.lean,b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7,rebuilt,model only,NER-06,Atlas A L-MAC-range32
+THM-MAC-resetClears,"∀ (s : MAC.State) (i : MAC.Input),
+  MAC.step s { reset := true, start := i.start, full := i.full, words := i.words } =
+    MAC.init",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"MAC.resetClears Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Machine.lean,b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7,rebuilt,model only,NER-06,Atlas A L-MAC-resetClears
+THM-MAC-roundtrip,"∀ (x : MAC.W), BitVec.ofInt 32 (BitVec.toInt x) = x",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"MAC.roundtrip Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Machine.lean,b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7,rebuilt,model only,NER-06,Atlas A L-MAC-roundtrip
+THM-MAC-route,"∀ (g : MAC.Grid) (r c : Fin 7), MAC.move g (r, c) = g (MAC.prev r, c)",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"MAC.route Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Machine.lean,b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7,rebuilt,model only,NER-06,Atlas A L-MAC-route
+THM-MAC-shift,"∀ (p s e w : MAC.W), MAC.retire (MAC.north p s e w) = p",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"MAC.shift Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Machine.lean,b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7,rebuilt,model only,NER-06,Atlas A L-MAC-shift
+THM-MAC-stall,MAC.mul 4294967295 32768 = 4294967295 ∧ MAC.mul 1 32768 = 0,tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,MAC.stall propext,/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Machine.lean,b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7,rebuilt,model only,NER-06,Atlas A L-MAC-stall
+THM-MAC-startZero,"∀ (x : MAC.W), MAC.add 0 x = x",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"MAC.startZero Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Machine.lean,b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7,rebuilt,model only,NER-06,Atlas A L-MAC-startZero
+THM-MAC-timing,"∀ (i a b c d e f : MAC.Input) (old : MAC.W),
+  let j := { reset := false, start := true, full := i.full, words := i.words };
+  let s :=
+    MAC.step
+      (let __src := MAC.init;
+      { pending := __src.pending, acc := __src.acc, out := old, done := __src.done })
+      j;
+  let t := List.foldl (fun x y => MAC.step x (MAC.live y)) s [a, b, c, d, e];
+  (t.out, t.done) = (old, false) ∧
+    MAC.step t (MAC.live f) =
+      { pending := none, acc := MAC.retire j, out := MAC.retire j, done := true }",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"MAC.timing Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Machine.lean,b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7,rebuilt,model only,NER-06,Atlas A L-MAC-timing
+THM-MAC-zeroMul,"∀ (x : MAC.W), MAC.mul x 0 = 0",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,MAC.zeroMul propext,/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Machine.lean,b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7,rebuilt,model only,NER-06,Atlas A L-MAC-zeroMul
+THM-Ordered-split,"∀ {V : Type} [inst : AddCommGroup V] (stages : List (Ordered.Stage V)) (x : V),
+  Ordered.run stages x = (Ordered.linear stages) x + Ordered.run stages 0",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Ordered.split Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Bounds.lean,1edeeb1ce0157b964cc5c819d7e2ebcd25ddf7bdeada2143ae8d9bda59128791,rebuilt,model only,NER-06,Atlas A L-Ordered-split
+THM-Other-broadcast,"∀ (v : Scan.Row → MAC.W) (r c : Scan.Row), (Other.spread v)^[7] (fun x => 0) (r, c) = v c",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Other.broadcast Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/More.lean,adc1863c59e794ee7cbb6715802efd3746b0823a26a124cfdec7fbd6ffbb3d52,rebuilt,model only,NER-06,Atlas A L-Other-broadcast
+THM-Other-rowScan,"∀ (b x : MAC.Grid) (r c : Scan.Row),
+  (Other.rowBlock b)^[7] x (r, c) = Scan.spec (Other.transpose b) c r",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Other.rowScan Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/More.lean,adc1863c59e794ee7cbb6715802efd3746b0823a26a124cfdec7fbd6ffbb3d52,rebuilt,model only,NER-06,Atlas A L-Other-rowScan
+THM-Other-transposeStep,"∀ (b x : MAC.Grid),
+  Other.transpose (Other.rowBlock b x) =
+    Scan.group (Other.transpose b) (Other.transpose x)",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Other.transposeStep Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/More.lean,adc1863c59e794ee7cbb6715802efd3746b0823a26a124cfdec7fbd6ffbb3d52,rebuilt,model only,NER-06,Atlas A L-Other-transposeStep
+THM-Other-wave,"∀ (v : Scan.Row → MAC.W),
+  ∀ n ≤ 7,
+    ∀ (r c : Scan.Row),
+      (Other.spread v)^[n] (fun x => 0) (r, c) = if ↑r < n then v c else 0",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Other.wave Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/More.lean,adc1863c59e794ee7cbb6715802efd3746b0823a26a124cfdec7fbd6ffbb3d52,rebuilt,model only,NER-06,Atlas A L-Other-wave
+THM-Other-westCopy,"∀ (x : MAC.Grid) (r c : Scan.Row), Other.west x (r, c) = x (r, MAC.prev c)",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Other.westCopy Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/More.lean,adc1863c59e794ee7cbb6715802efd3746b0823a26a124cfdec7fbd6ffbb3d52,rebuilt,model only,NER-06,Atlas A L-Other-westCopy
+THM-Prefix-exactSum,"∀ (b : ℕ → MAC.W) (r : ℕ),
+  (∀ k ≤ r,
+      let s := ∑ i ∈ Finset.range (k + 1), BitVec.toInt (b i);
+      -2147483648 ≤ s ∧ s ≤ 2147483647) →
+    BitVec.toInt (Prefix.total b r) = ∑ i ∈ Finset.range (r + 1), BitVec.toInt (b i)",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Prefix.exactSum Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/TCFPFormal.lean,79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e,rebuilt,model only,NER-06,Atlas A L-Prefix-exactSum
+THM-Prefix-ready,"∀ (b x : ℕ → MAC.W) (r n : ℕ), r < n → (Prefix.sweep b)^[n] x r = Prefix.total b r",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Prefix.ready Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/TCFPFormal.lean,79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e,rebuilt,model only,NER-06,Atlas A L-Prefix-ready
+THM-Scan-code,"∀ (o : Scan.Op), Scan.decode (Scan.encode o) = some o",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,Scan.code propext,/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Scan.lean,6bcb958fc1324295c2efc345f707cec71ff913d48e9db0f61183ffe295feef37,rebuilt,model only,NER-06,Atlas A L-Scan-code
+THM-Scan-cut,"∀ (b x : MAC.Grid) (c : Scan.Row), Scan.group b x (0, c) = b (0, c)",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Scan.cut Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Scan.lean,6bcb958fc1324295c2efc345f707cec71ff913d48e9db0f61183ffe295feef37,rebuilt,model only,NER-06,Atlas A L-Scan-cut
+THM-Scan-exact,"∀ (b x : MAC.Grid) (r c : Scan.Row),
+  (∀ k ≤ ↑r,
+      let s := ∑ i ∈ Finset.range (k + 1), BitVec.toInt (Scan.col b c i);
+      -2147483648 ≤ s ∧ s ≤ 2147483647) →
+    BitVec.toInt ((Scan.group b)^[7] x (r, c)) =
+      ∑ i ∈ Finset.range (↑r + 1), BitVec.toInt (Scan.col b c i)",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Scan.exact Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Scan.lean,6bcb958fc1324295c2efc345f707cec71ff913d48e9db0f61183ffe295feef37,rebuilt,model only,NER-06,Atlas A L-Scan-exact
+THM-Scan-isolated,"∀ (b d x y : MAC.Grid) (r c : Scan.Row),
+  (∀ (i : Fin 7), b (i, c) = d (i, c)) →
+    (Scan.group b)^[7] x (r, c) = (Scan.group d)^[7] y (r, c)",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Scan.isolated Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Scan.lean,6bcb958fc1324295c2efc345f707cec71ff913d48e9db0f61183ffe295feef37,rebuilt,model only,NER-06,Atlas A L-Scan-isolated
+THM-Scan-link,"∀ (b x : MAC.Grid) (c : Scan.Row) (r : ℕ),
+  r + 1 < 7 →
+    Scan.col (Scan.group b x) c (r + 1) = MAC.add (Scan.col x c r) (Scan.col b c (r + 1))",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Scan.link Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Scan.lean,6bcb958fc1324295c2efc345f707cec71ff913d48e9db0f61183ffe295feef37,rebuilt,model only,NER-06,Atlas A L-Scan-link
+THM-Scan-scan,"∀ (b x : MAC.Grid) (r c : Scan.Row), (Scan.group b)^[7] x (r, c) = Scan.spec b r c",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Scan.scan Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Scan.lean,6bcb958fc1324295c2efc345f707cec71ff913d48e9db0f61183ffe295feef37,rebuilt,model only,NER-06,Atlas A L-Scan-scan
+THM-Scan-simulation,"∀ (b x : MAC.Grid) (c : Scan.Row) (n k : ℕ),
+  k < 7 →
+    Scan.col ((Scan.group b)^[n] x) c k =
+      (Prefix.sweep (Scan.col b c))^[n] (Scan.col x c) k",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Scan.simulation Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Scan.lean,6bcb958fc1324295c2efc345f707cec71ff913d48e9db0f61183ffe295feef37,rebuilt,model only,NER-06,Atlas A L-Scan-simulation
+THM-Slot-beforeCommit,"∀ (b x : MAC.Grid) (o : Scan.Op) (rest : List Scan.Op) (t : ℕ),
+  t + 1 < Slot.duration o →
+    Slot.slot b x o rest t = { todo := o :: rest, age := t, phase := x }",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Slot.beforeCommit Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Clock.lean,27f8961f3854deb1292f626518e8b6fccbd1754747802550c7759b703b987799,rebuilt,model only,NER-06,Atlas A L-Slot-beforeCommit
+THM-Slot-block,"∀ (b x : MAC.Grid) (rest : List Scan.Op),
+  (Slot.tick b)^[73]
+      { todo := Scan.Op.mask :: Scan.Op.copy :: Scan.Op.inc :: rest, age := 0,
+        phase := x } =
+    { todo := rest, age := 0, phase := Scan.group b x }",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Slot.block Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Clock.lean,27f8961f3854deb1292f626518e8b6fccbd1754747802550c7759b703b987799,rebuilt,model only,NER-06,Atlas A L-Slot-block
+THM-Slot-blocks,"∀ (n : ℕ) (b x : MAC.Grid) (rest : List Scan.Op),
+  (Slot.tick b)^[73 * n] { todo := Slot.program n ++ rest, age := 0, phase := x } =
+    { todo := rest, age := 0, phase := (Scan.group b)^[n] x }",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Slot.blocks Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Clock.lean,27f8961f3854deb1292f626518e8b6fccbd1754747802550c7759b703b987799,rebuilt,model only,NER-06,Atlas A L-Slot-blocks
+THM-Slot-commitOnce,"∀ (b x : MAC.Grid) (o : Scan.Op) (rest : List Scan.Op),
+  Slot.slot b x o rest (Slot.duration o - 1) =
+    { todo := o :: rest, age := Slot.duration o - 1, phase := Scan.cmd b o x }",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Slot.commitOnce Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Clock.lean,27f8961f3854deb1292f626518e8b6fccbd1754747802550c7759b703b987799,rebuilt,model only,NER-06,Atlas A L-Slot-commitOnce
+THM-Slot-completes,"∀ (b x : MAC.Grid),
+  (Slot.tick b)^[507] { todo := Slot.program 7, age := 0, phase := x } =
+    { todo := [Scan.Op.inc], age := 20, phase := (Scan.group b)^[7] x }",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Slot.completes Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Clock.lean,27f8961f3854deb1292f626518e8b6fccbd1754747802550c7759b703b987799,rebuilt,model only,NER-06,Atlas A L-Slot-completes
+THM-Slot-endToEnd,"∀ (b x : MAC.Grid) (r c : Scan.Row),
+  let out := (Slot.tick b)^[507] { todo := Slot.program 7, age := 0, phase := x };
+  Slot.observe out = Slot.Stage.done ∧ out.phase (r, c) = Scan.spec b r c",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Slot.endToEnd Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Clock.lean,27f8961f3854deb1292f626518e8b6fccbd1754747802550c7759b703b987799,rebuilt,model only,NER-06,Atlas A L-Slot-endToEnd
+THM-Slot-retireSlot,"∀ (b x : MAC.Grid) (o : Scan.Op) (rest : List Scan.Op),
+  (Slot.tick b)^[Slot.duration o] { todo := o :: rest, age := 0, phase := x } =
+      { todo := o :: rest, age := Slot.duration o, phase := Scan.cmd b o x } ∧
+    (Slot.tick b)^[Slot.duration o + 4] { todo := o :: rest, age := 0, phase := x } =
+      { todo := rest, age := 0, phase := Scan.cmd b o x }",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"Slot.retireSlot Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/Clock.lean,27f8961f3854deb1292f626518e8b6fccbd1754747802550c7759b703b987799,rebuilt,model only,NER-06,Atlas A L-Slot-retireSlot
+THM-accumulation,"∀ (E : ℕ → ℝ) (q ε : ℝ),
+  0 ≤ q →
+    q < 1 →
+      (∀ (n : ℕ), E (n + 1) ≤ q * E n + ε) →
+        ∀ (t : ℕ), E t ≤ q ^ t * E 0 + ε * (1 - q ^ t) / (1 - q)",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"accumulation Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/TCFPFormal.lean,79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e,rebuilt,model only,NER-06,Atlas A L-accumulation
+THM-disjoint,"∀ (g : MAC.Grid) (a b : MAC.Site) (x y : MAC.W),
+  a ≠ b →
+    Function.update (Function.update g a x) b y =
+      Function.update (Function.update g b y) a x",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"disjoint Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/TCFPFormal.lean,79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e,rebuilt,model only,NER-06,Atlas A L-disjoint
+THM-repeats,"∀ {S : Type} [inst : Finite S] (f : S → S) (x : S),
+  ∃ i j, i < j ∧ ∀ (n : ℕ), f^[n + i] x = f^[n + j] x",tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,MATH-PROVED,"repeats Classical.choice,Quot.sound,propext",/home/daron/tcfp-revision-2026/NER-06/TCFPFormal/TCFPFormal.lean,79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e,rebuilt,model only,NER-06,Atlas A L-repeats
+TCFP-ALG-ROW-01,inclusive row matches 16 cases,tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,SIM-OBSERVED,"west, F zero col 6 P1 seed 60602 raw [-4096,4096]",/home/daron/tcfp-revision-2026/NER-06/fixtures/row,f9c0a4d2c176d75b98a7616af98589cdb7a80bc1fd5a12b4ec688182b1572009,historical,"Q-OTHER, compare final phase",NER-06,TR-005
+TCFP-ALG-REVERSE-01,suffix matches 16 cases,tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,SIM-OBSERVED,"south, F zero row 0 P1 seed 60602 raw [-4096,4096]",/home/daron/tcfp-revision-2026/NER-06/fixtures/reverse,2806824204f22a67eab8f24e169bb356e2e6622fcb111dd470ea381df589dd92,historical,"Q-OTHER, compare final phase",NER-06,TR-005
+TCFP-ALG-SEGMENT-01,two scans matches 16 cases,tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,SIM-OBSERVED,"north, F zero rows 2 and 6 P1 seed 60602 raw [-4096,4096]",/home/daron/tcfp-revision-2026/NER-06/fixtures/segment,295aaf02f62102a33f94170aa64fea2c2ca3194108fdf0c9e725d913bbba3f87,historical,"Q-OTHER, compare final phase",NER-06,TR-005
+TCFP-ALG-BROADCAST-01,copy down matches 16 cases,tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,SIM-OBSERVED,"north, zero phase and F, b top only P1 seed 60602 raw [-4096,4096]",/home/daron/tcfp-revision-2026/NER-06/fixtures/broadcast,180a0edcd66f510f0c764ca4bd320bfabec73b69b7439dfef11487c48519fcec,historical,"Q-OTHER, compare final phase",NER-06,TR-005
+TCFP-ALG-FILTER-01,circular 1 3 3 1 matches 16 cases,tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,SIM-OBSERVED,"east, unit F, zero b P1 seed 60602 raw [-4096,4096]",/home/daron/tcfp-revision-2026/NER-06/fixtures/filter,86bd9e93e5665accaea724a1f04945d9c11d14f7dd3b23e5bb949d483c277c6a,historical,"Q-OTHER, compare final phase",NER-06,TR-005
+TCFP-ALG-TRIANGULAR-01,forward floor half matches 16 cases,tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,SIM-OBSERVED,"north, half F except zero row 6 P1 seed 60602 raw [-4096,4096]",/home/daron/tcfp-revision-2026/NER-06/fixtures/triangular,1d799f9c9a233a1fe1ef025eba17130c208b210a06438c1bf96477f04c64df0f,historical,"Q-OTHER, compare final phase",NER-06,TR-005
+TCFP-ALG-POLYNOMIAL-01,four Horner stages matches 16 cases,tree:1847779afdb78adb3d7dfb5ba59874c9768fbbba8bd7dc98fae24501af7a9b17,SIM-OBSERVED,"zero weights and phase, F cycling -2 to 2 P1 seed 60602 raw [-4096,4096]",/home/daron/tcfp-revision-2026/NER-06/fixtures/polynomial,70eeccb46dd8a089a4c36f54b95c7f735d1dade7661b98c9d8ecf122dd7e6aa9,historical,"Q-OTHER, compare final phase",NER-06,TR-005
+R01-CERT,DRAT replay,R01,REPORTED,Linux staged against frozen inputs,results/certificates.log,bb49e6ae168e6ac7611abb876924bbfbc9a8e7a334797214268aed05662f4a08,replayed,no new route,R01,STATUS.md
+R01-REPLAY,"CSV, grid and event comparison",R01,REPORTED,Linux staged against frozen inputs,results/replay.log,387403104aa9c42433597e48e734e995949a998d39c2f280829ec811d6bb1f23,replayed,no new route,R01,STATUS.md
+R01-STUDIES,112 retained event comparisons,R01,REPORTED,Linux staged against frozen inputs,results/studies.log,6d7aa7fcd9db00881ede243e8415cdf47a1265fefb655e9f4d1f651b0ed30a46,replayed,no new route,R01,STATUS.md

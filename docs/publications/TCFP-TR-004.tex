@@ -1,0 +1,43 @@
+\input{style}
+\def\code{TCFP-TR-004}
+\begin{document}
+\opening{Digital implementation and pre-bring-up qualification}{The retained Artix-7 route closed internal setup and hold at the specified clock. The constraints leave board interfaces open. Routed functional simulation saw two receive bytes. Full post-synthesis serial simulation and both timing corners remain incomplete. R01 checks existing implementation identities without rebuilding the netlist.}
+\parthead{What was implemented}
+Vivado 2025.2 build 6299465 ran the in-memory flow for \texttt{tcfp\_a200t\_top} on \texttt{xc7a200tfbg484-1}. The launcher used two threads. The ordered closure contains 37 Verilog files, one XDC and one Tcl script. The top binds the seven by seven array. The only timing constraint creates a clock of period 11.765 ns (84.998 MHz as reported). The source manifest preserves order and hashes \claim{Q-ROUTE}.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule &\multicolumn{2}{c}{Setup (ns)}&\multicolumn{2}{c}{Hold (ns)}\\
+Stage&Worst&Total negative&Worst&Total negative\\\midrule
+Synthesized&$+2.506$&0&$+0.134$&0\\
+Placed&$+0.173$&0&$-0.132$&$-2.046$\\
+Routed&$+0.038$&0&$+0.031$&0\\\bottomrule
+\end{tabular}
+\end{center}
+Placement had 57 failing hold endpoints. At route there were no failing setup or hold endpoints, pulse-width slack was $+5.382$ ns and all 204,927 routable nets were routed with zero routing errors. The final report lists 112,636 LUTs (84.18\%), 87,352 registers (32.64\%), 637 DSPs (86.08\%) and one RAMB18. No frequency sweep was attempted.
+\lead{Interpreting the clock.} The phase observation in \decl{Slot.endToEnd} gives an illustrative interval at the constrained period \cite{formal}.
+\formula{V1}
+This excludes setup, host transfers, readback and all service variation. No wall-clock board latency was measured.
+\lead{Notation.} Timing values are in nanoseconds. Worst slack is the minimum margin across the reported endpoints. Total negative slack sums the failing margins. RX means receive. SDF denotes Standard Delay Format.\par
+\lead{Identity.} The routed checkpoint digest appears below. The XDC digest begins \texttt{5df31428672a}. The complete list is under NER-06 results/implementation/checksums \cite{src}.
+
+{\small\texttt{c5acc2767ca1179de686d730c1c084d71427c763cde20650fa2c8bf9fa3e9fd3}}
+\newpage
+\parthead{A boundary for each test}
+\begin{center}
+\begin{tikzpicture}[font=\small\sffamily]
+\foreach \y/\a/\b in {3/RTL command interface/792 reply bytes under fixed service,2/Serial RTL simulation/792 transmitted bytes for one fixture,1/Routed functional netlist/Two internal RX bytes only,0/Slow max and fast min/No timed snapshot}{
+\node[anchor=west,fill=sea!8,minimum width=60mm,align=left] at (0,\y){\a};
+\draw[->,sea] (6.1,\y)--(6.7,\y);\node[anchor=west] at (6.8,\y){\b};}
+\end{tikzpicture}
+\end{center}
+The multiplier induction (Z3, depth three), loaded tile check (depth 17) and barrier safety proof (ABC PDR with abstract responders and depth-12 covers) have narrower boundaries than the complete schedule. TR-003 describes its two certificate checks. The historical 1,052 differential cases sample the command path. The serial RTL bench covers one fixed exchange \claim{Q-MAC}, \claim{Q-DIFF}.
+
+\lead{Routed startup.} The functional bench asserts reset for 30 falling edges and settles for 20 clocks. It drives 8N1 at 109 clocks per bit with 20 idle clocks between bytes. Clock low and high times were 5,882 and 5,883 ps. Sampling internal receive signals on falling edges found hex 42 and 07 at 12,812,085 and 25,871,235 ps. No program launched or returned a result \claim{Q-RX}.
+
+\lead{Incomplete attempts.} The post-synthesis snapshot built with optimization disabled and two workers. Simulation confirmed progress through 111.001 microseconds before the 300-second wall limit. Slow maximum and fast minimum used 1 ps SDF at \texttt{/serial06/dut}. Each reached static elaboration and expired at 1,200 seconds before snapshot generation. Neither has annotation coverage or timed waveform. Timeouts leave these questions open \claim{Q-TIME}.
+
+\lead{Physical limitations.} Input delays are absent for btnC and UART RX. Eleven LEDs and UART TX lack output delays in check timing. NSTD-1 and UCIO-1 concern all twenty ports. Configuration voltage, pin locations and standards remain unspecified. Methodology warnings include asynchronous drivers, RAM timing and wide multipliers. A board needs an independent pin and clock review. There is no reduced-target result.
+
+\lead{Local reproduction.} From the R01 root run \texttt{python3 tools/reproduce/integrity.py} for retained reports. Use the capped certificates script in the reader guide for the graph check. NER-06 REPLAY.md and vivado/FINDINGS.md identify the historical launcher and failed runs. Those jobs are outside R01.
+\input{refs}
+\end{document}

@@ -1,0 +1,17 @@
+[tasks]
+prove
+reach
+[options]
+prove: mode prove
+reach: mode cover
+depth 12
+[engines]
+prove: abc pdr
+reach: smtbmc z3
+[script]
+read -formal array.sv q16_16_tanh_lut.v
+chparam -set ROWS 7 -set COLS 7 tcfp_toroidal_array
+prep -top tcfp_toroidal_array
+[files]
+array.sv
+q16_16_tanh_lut.v

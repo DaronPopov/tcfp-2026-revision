@@ -1,0 +1,5 @@
+profile,f_state,f_weight,dev_residual_median_original_program,MAC_clocks,synthesis_LUT,DSP,routed_LUT,routed_WNS_ns,scope
+P0,4,4,.026471394,6,113827,637,112524,.020,NER02 matched reference
+P2,16,8,.000043415,6,113907,637,,,synthesized only
+P1,16,16,.000013197,6,113993,637,112636,.038,routed with retention capability
+P4,16,16,.000009869,,,,,,counterfactual extended accumulator

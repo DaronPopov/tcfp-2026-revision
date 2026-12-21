@@ -1,0 +1,257 @@
+\input{style}
+\def\code{TCFP-TR-002 / Atlas A}
+\begin{document}
+\opening{Formal statement atlas}{All 54 audited NER-06 theorem types, arranged by Lean name. The proofs concern specific mathematical objects. No theorem imports Verilog or asserts physical behavior.}
+\parthead{Reading a record}
+The statement includes its binders, including implicit arguments in braces and instance parameters in brackets. Line breaks and spaces are editorial. The explanation is a reading aid. The name prefixed by THM with dots changed to hyphens is its permanent ID. The corresponding L key indexes the exact statement. TR numbers point to the related report. Direct dependencies use the same name convention. The registry distinguishes generated constants and external lemmas.
+\gloss
+\lead{Trust.} P denotes propext, C denotes Classical.choice and Q denotes Quot.sound. A dash indicates no recorded axioms. Each entry shows its transitive subset. The header hash is the first twelve digits of the source declaration digest. Full digests, raw source and proof dependencies are available in the registry \cite{formal}.
+\begin{center}\begin{tabular}{lrr}
+\toprule Family & Theorems & First page\\\midrule
+Bounds & 5 & \pageref{th0}\\
+General & 3 & \pageref{th51}\\
+Ideal & 5 & \pageref{th5}\\
+MAC & 19 & \pageref{th10}\\
+Ordered & 1 & \pageref{th29}\\
+Other & 5 & \pageref{th30}\\
+Prefix & 2 & \pageref{th35}\\
+Scan & 7 & \pageref{th37}\\
+Slot & 7 & \pageref{th44}\\
+\bottomrule\end{tabular}\end{center}
+All 29 NER-05 theorem names recur with equal printed types. Only the earlier MAC.extend uses Lean.ofReduceBool. Compare overlap.csv and declarations05.json for the earlier audit. The count here excludes Mathlib, compiler auxiliaries and the 51 named model or executable declarations \cite{src}.
+\input{refs}
+\newpage
+\phantomsection\label{th0}\pdfbookmark[1]{Bounds.broadcastEarly}{t0}\noindent{\large\color{ink}\sffamily\bfseries THM-Bounds-broadcastEarly}\hfill{\small\color{sea}C Q P}\par
+{\small Before launch seven, row six cannot equal a nonzero column source.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ n < 7, ∀ (c : Scan.Row) (v : Scan.Row → MAC.W), v c ≠ 0 → (Other.spread\\v)\textasciicircum{}[n] (fun x => 0) (6, c) ≠ v c\par}
+{\small\sffamily\color{sea}Bounds.broadcastEarly  /  Bounds.lean 37  /  106d1c735c0e  /  TR-003\\L-Bounds-broadcastEarly\\Direct project dependencies: MAC.Grid, MAC.Site, MAC.W, Other.spread, Other.wave, Scan.Row\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th1}\pdfbookmark[1]{Bounds.broadcastWrap}{t1}\noindent{\large\color{ink}\sffamily\bfseries THM-Bounds-broadcastWrap}\hfill{\small\color{sea}C Q P}\par
+{\small The eighth injection at row zero adds the source to itself with clipping.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (v : Scan.Row → MAC.W) (c : Scan.Row), (Other.spread v)\textasciicircum{}[8] (fun x => 0)\\(0, c) = MAC.add (v c) (v c)\par}
+{\small\sffamily\color{sea}Bounds.broadcastWrap  /  Bounds.lean 44  /  9cf0a67a3234  /  TR-003\\L-Bounds-broadcastWrap\\Direct project dependencies: MAC.Grid, MAC.Site, MAC.W, MAC.add, MAC.move, MAC.prev, MAC.route, Other.broadcast, Other.spread, Scan.Row\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th2}\pdfbookmark[1]{Bounds.diagonal}{t2}\noindent{\large\color{ink}\sffamily\bfseries THM-Bounds-diagonal}\hfill{\small\color{sea}C Q P}\par
+{\small With zero bias and constant start, row n still carries the start word after n rounds below seven.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (v : MAC.W), ∀ n < 7, ∀ (c : Scan.Row), Scan.col ((Scan.group fun x =>\\0)\textasciicircum{}[n] fun x => v) c n = v\par}
+{\small\sffamily\color{sea}Bounds.diagonal  /  Bounds.lean 19  /  9193d3aea9a8  /  TR-003\\L-Bounds-diagonal\\Direct project dependencies: MAC.Grid, MAC.Site, MAC.W, MAC.add, MAC.addZero, Scan.Row, Scan.col, Scan.group, Scan.link\par}\vspace{5pt}\hrule\vspace{19pt}
+\newpage
+\phantomsection\label{th3}\pdfbookmark[1]{Bounds.fixed}{t3}\noindent{\large\color{ink}\sffamily\bfseries THM-Bounds-fixed}\hfill{\small\color{sea}C Q P}\par
+{\small Seven complete groups reach the unique fixed grid for the given bias, even with clipping.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (b x : MAC.Grid), let y := (Scan.group b)\textasciicircum{}[7] x; Scan.group b y = y ∧ ∀\\(z : MAC.Grid), Scan.group b z = z → z = y\par}
+{\small\sffamily\color{sea}Bounds.fixed  /  Bounds.lean 6  /  e2259dc4e5c8  /  TR-003\\L-Bounds-fixed\\Direct project dependencies: MAC.Grid, MAC.Site, MAC.W, Scan.group, Scan.scan, Scan.spec\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th4}\pdfbookmark[1]{Bounds.sharp}{t4}\noindent{\large\color{ink}\sffamily\bfseries THM-Bounds-sharp}\hfill{\small\color{sea}C Q P}\par
+{\small For every shorter count there are two starts that the same group fails to merge.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ n < 7, ∃ b x y, (Scan.group b)\textasciicircum{}[n] x ≠ (Scan.group b)\textasciicircum{}[n] y\par}
+{\small\sffamily\color{sea}Bounds.sharp  /  Bounds.lean 27  /  0fd0ae754482  /  TR-003\\L-Bounds-sharp\\Direct project dependencies: Bounds.diagonal, MAC.Grid, MAC.Site, MAC.W, Scan.Row, Scan.col, Scan.group\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th5}\pdfbookmark[1]{Ideal.certificate}{t5}\noindent{\large\color{ink}\sffamily\bfseries THM-Ideal-certificate}\hfill{\small\color{sea}C Q P}\par
+{\small A contraction on a nonempty complete metric space has a unique attracting fixed point and a residual bound.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ \{X : Type\} [inst : MetricSpace X] [inst\_1 : CompleteSpace X] [inst\_2 :\\Nonempty X] \{f : X → X\} \{q : NNReal\}, ContractingWith q f → ∀ (u : X), ∃ p,\\Function.IsFixedPt f p ∧ (∀ (y : X), Function.IsFixedPt f y → y = p) ∧\\Filter.Tendsto (fun n => f\textasciicircum{}[n] u) Filter.atTop (nhds p) ∧ dist u p ≤ dist u\\(f u) / (1 - ↑q)\par}
+{\small\sffamily\color{sea}Ideal.certificate  /  TCFPFormal.lean 43  /  5fb443f48f63  /  TR-002\\L-Ideal-certificate   M3\\Direct project dependencies: none\par}\vspace{5pt}\hrule\vspace{19pt}
+\newpage
+\phantomsection\label{th6}\pdfbookmark[1]{Ideal.composition}{t6}\noindent{\large\color{ink}\sffamily\bfseries THM-Ideal-composition}\hfill{\small\color{sea}Q P}\par
+{\small A second affine stage acts on both the first map and its offset.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ \{V : Type\} [inst : AddCommGroup V] (A B : V →+ V) (b c x : V),\\Ideal.affine B c (Ideal.affine A b x) = Ideal.affine (B.comp A) (B b + c) x\par}
+{\small\sffamily\color{sea}Ideal.composition  /  TCFPFormal.lean 9  /  31862debb6f7  /  TR-002\\L-Ideal-composition\\Direct project dependencies: Ideal.affine\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th7}\pdfbookmark[1]{Ideal.expand}{t7}\noindent{\large\color{ink}\sffamily\bfseries THM-Ideal-expand}\hfill{\small\color{sea}C Q P}\par
+{\small Iteration splits into the homogeneous iterate and a finite sum of propagated offsets.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ \{V : Type\} [inst : AddCommGroup V] (A : V →+ V) (b x : V) (n : ℕ),\\(Ideal.affine A b)\textasciicircum{}[n] x = (⇑A)\textasciicircum{}[n] x + ∑ i ∈ Finset.range n, (⇑A)\textasciicircum{}[i] b\par}
+{\small\sffamily\color{sea}Ideal.expand  /  TCFPFormal.lean 11  /  21895785e271  /  TR-002\\L-Ideal-expand   M1\\Direct project dependencies: Ideal.affine\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th8}\pdfbookmark[1]{Ideal.forget}{t8}\noindent{\large\color{ink}\sffamily\bfseries THM-Ideal-forget}\hfill{\small\color{sea}C Q P}\par
+{\small Independence of all initial states at a given count is equivalent to vanishing of the homogeneous iterate.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ \{V : Type\} [inst : AddCommGroup V] (A : V →+ V) (b : V) (n : ℕ), (∀ (y z\\: V), (Ideal.affine A b)\textasciicircum{}[n] y = (Ideal.affine A b)\textasciicircum{}[n] z) ↔ ∀ (y : V),\\(⇑A)\textasciicircum{}[n] y = 0\par}
+{\small\sffamily\color{sea}Ideal.forget  /  TCFPFormal.lean 25  /  352c90a8236e  /  TR-002\\L-Ideal-forget   M2\\Direct project dependencies: Ideal.affine, Ideal.expand\par}\vspace{5pt}\hrule\vspace{19pt}
+\newpage
+\phantomsection\label{th9}\pdfbookmark[1]{Ideal.solve}{t9}\noindent{\large\color{ink}\sffamily\bfseries THM-Ideal-solve}\hfill{\small\color{sea}C Q P}\par
+{\small When the homogeneous iterate vanishes, the affine iterate gives the unique fixed point.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ \{V : Type\} [inst : AddCommGroup V] (A : V →+ V) (b x : V) (n : ℕ), (∀ (y\\: V), (⇑A)\textasciicircum{}[n] y = 0) → Function.IsFixedPt (Ideal.affine A b)\\((Ideal.affine A b)\textasciicircum{}[n] x) ∧ ∀ (y : V), Function.IsFixedPt (Ideal.affine A\\b) y → y = (Ideal.affine A b)\textasciicircum{}[n] x\par}
+{\small\sffamily\color{sea}Ideal.solve  /  TCFPFormal.lean 34  /  9793005c4e88  /  TR-002\\L-Ideal-solve\\Direct project dependencies: Ideal.affine, Ideal.forget\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th10}\pdfbookmark[1]{MAC.addZero}{t10}\noindent{\large\color{ink}\sffamily\bfseries THM-MAC-addZero}\hfill{\small\color{sea}C Q P}\par
+{\small Adding the zero word on the right preserves every input word.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (x : MAC.W), MAC.add x 0 = x\par}
+{\small\sffamily\color{sea}MAC.addZero  /  Machine.lean 74  /  fed8fa13e77a  /  TR-002\\L-MAC-addZero\\Direct project dependencies: MAC.W, MAC.add, MAC.clip, MAC.clipping, MAC.range32\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th11}\pdfbookmark[1]{MAC.clipping}{t11}\noindent{\large\color{ink}\sffamily\bfseries THM-MAC-clipping}\hfill{\small\color{sea}Q P}\par
+{\small Signed decoding after clipping is exactly the indicated integer clamp.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (z : ℤ), BitVec.toInt (MAC.clip z) = max (-2147483648) (min 2147483647 z)\par}
+{\small\sffamily\color{sea}MAC.clipping  /  Machine.lean 50  /  a19b7b97f223  /  TR-002\\L-MAC-clipping   A1\\Direct project dependencies: MAC.clip\par}\vspace{5pt}\hrule\vspace{19pt}
+\newpage
+\phantomsection\label{th12}\pdfbookmark[1]{MAC.drained}{t12}\noindent{\large\color{ink}\sffamily\bfseries THM-MAC-drained}\hfill{\small\color{sea}Q P}\par
+{\small The explicit valid-data pipeline holds its output until retirement and then drains after six live edges.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (v : MAC.W) (i a b c d e f : MAC.Input), let j := \{ reset := false, start\\:= true, full := i.full, words := i.words \}; let run := fun k => List.foldl\\(fun s x => MAC.cycle s (MAC.live x)) (MAC.cycle (MAC.idle v) j) (List.take\\k [a, b, c, d, e, f]); (∀ (k : Fin 6), ((run ↑k).done, (run ↑k).out) =\\(false, v)) ∧ run 6 = let \_\_src := MAC.idle (MAC.retire j); \{ job :=\\\_\_src.job, index := \_\_src.index, product := \_\_src.product, capture :=\\\_\_src.capture, acc := \_\_src.acc, out := \_\_src.out, done := true \}\par}
+{\small\sffamily\color{sea}MAC.drained  /  Machine.lean 147  /  f56b19ac3f64  /  TR-002\\L-MAC-drained\\Direct project dependencies: MAC.Input, MAC.Pipe, MAC.W, MAC.cycle, MAC.idle, MAC.live, MAC.retire\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th13}\pdfbookmark[1]{MAC.extend}{t13}\noindent{\large\color{ink}\sffamily\bfseries THM-MAC-extend}\hfill{\small\color{sea}C Q P}\par
+{\small Truncating a 64-bit sign extension to the original 32 bits recovers the word.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (x : MAC.W), BitVec.truncate 32 (BitVec.signExtend 64 x) = x\par}
+{\small\sffamily\color{sea}MAC.extend  /  Machine.lean 38  /  bbbfb29888e7  /  TR-002\\L-MAC-extend\\Direct project dependencies: MAC.W\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th14}\pdfbookmark[1]{MAC.floorBound}{t14}\noindent{\large\color{ink}\sffamily\bfseries THM-MAC-floorBound}\hfill{\small\color{sea}C Q P}\par
+{\small When the scaled product fits, the discarded integer remainder is between zero and 65535 inclusive.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (x y : MAC.W), -2147483648 ≤ BitVec.toInt x * BitVec.toInt y / 65536 →\\BitVec.toInt x * BitVec.toInt y / 65536 ≤ 2147483647 → let e :=\\BitVec.toInt x * BitVec.toInt y - 65536 * BitVec.toInt (MAC.mul x y); 0 ≤ e\\∧ e < 65536\par}
+{\small\sffamily\color{sea}MAC.floorBound  /  Machine.lean 53  /  47c0fb9ae340  /  TR-002\\L-MAC-floorBound\\Direct project dependencies: MAC.W, MAC.clip, MAC.clipping, MAC.mul\par}\vspace{5pt}\hrule\vspace{19pt}
+\newpage
+\phantomsection\label{th15}\pdfbookmark[1]{MAC.fullIdentity}{t15}\noindent{\large\color{ink}\sffamily\bfseries THM-MAC-fullIdentity}\hfill{\small\color{sea}C Q P}\par
+{\small The full-precision word for one multiplies every word exactly.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (x : MAC.W), MAC.mul x 65536 = x\par}
+{\small\sffamily\color{sea}MAC.fullIdentity  /  Machine.lean 64  /  a648f0ef2862  /  TR-002\\L-MAC-fullIdentity\\Direct project dependencies: MAC.W, MAC.clip, MAC.clipping, MAC.mul, MAC.range32\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th16}\pdfbookmark[1]{MAC.halfFixed}{t16}\noindent{\large\color{ink}\sffamily\bfseries THM-MAC-halfFixed}\hfill{\small\color{sea}C Q P}\par
+{\small The only fixed words of multiplication by one half decode to raw minus one and zero.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (x : MAC.W), MAC.mul x 32768 = x ↔ BitVec.toInt x = -1 ∨ BitVec.toInt x =\\0\par}
+{\small\sffamily\color{sea}MAC.halfFixed  /  Machine.lean 113  /  2e7b61370ec5  /  TR-002\\L-MAC-halfFixed   M5\\Direct project dependencies: MAC.W, MAC.halve, MAC.mul\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th17}\pdfbookmark[1]{MAC.halve}{t17}\noindent{\large\color{ink}\sffamily\bfseries THM-MAC-halve}\hfill{\small\color{sea}C Q P}\par
+{\small Signed decoding of a half-product equals integer floor division by two.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (x : MAC.W), BitVec.toInt (MAC.mul x 32768) = BitVec.toInt x / 2\par}
+{\small\sffamily\color{sea}MAC.halve  /  Machine.lean 108  /  ee552e0bc4fa  /  TR-002\\L-MAC-halve   M5\\Direct project dependencies: MAC.W, MAC.clip, MAC.clipping, MAC.mul, MAC.range32\par}\vspace{5pt}\hrule\vspace{19pt}
+\newpage
+\phantomsection\label{th18}\pdfbookmark[1]{MAC.notAdditive}{t18}\noindent{\large\color{ink}\sffamily\bfseries THM-MAC-notAdditive}\hfill{\small\color{sea}P}\par
+{\small Two raw ones give a counterexample to additivity of halving.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont MAC.mul (MAC.add 1 1) 32768 ≠ MAC.add (MAC.mul 1 32768) (MAC.mul 1 32768)\par}
+{\small\sffamily\color{sea}MAC.notAdditive  /  Machine.lean 89  /  48451b69a230  /  TR-002\\L-MAC-notAdditive\\Direct project dependencies: MAC.W, MAC.add, MAC.mul\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th19}\pdfbookmark[1]{MAC.period}{t19}\noindent{\large\color{ink}\sffamily\bfseries THM-MAC-period}\hfill{\small\color{sea}C Q P}\par
+{\small Seven north copies return the entire grid. The minimal period may be shorter.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (g : MAC.Grid), MAC.move (MAC.move (MAC.move (MAC.move (MAC.move\\(MAC.move (MAC.move g)))))) = g\par}
+{\small\sffamily\color{sea}MAC.period  /  Machine.lean 104  /  0c81245a9553  /  TR-002\\L-MAC-period\\Direct project dependencies: MAC.Grid, MAC.Site, MAC.W, MAC.move, MAC.prev, MAC.route\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th20}\pdfbookmark[1]{MAC.range32}{t20}\noindent{\large\color{ink}\sffamily\bfseries THM-MAC-range32}\hfill{\small\color{sea}C Q P}\par
+{\small Every signed decoding lies within the two inclusive 32-bit endpoints.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (x : MAC.W), -2147483648 ≤ BitVec.toInt x ∧ BitVec.toInt x ≤ 2147483647\par}
+{\small\sffamily\color{sea}MAC.range32  /  Machine.lean 43  /  1842de9a1a37  /  TR-002\\L-MAC-range32\\Direct project dependencies: MAC.W\par}\vspace{5pt}\hrule\vspace{19pt}
+\newpage
+\phantomsection\label{th21}\pdfbookmark[1]{MAC.resetClears}{t21}\noindent{\large\color{ink}\sffamily\bfseries THM-MAC-resetClears}\hfill{\small\color{sea}Q P}\par
+{\small Reset overrides every pending transaction in the abstract observer.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (s : MAC.State) (i : MAC.Input), MAC.step s \{ reset := true, start :=\\i.start, full := i.full, words := i.words \} = MAC.init\par}
+{\small\sffamily\color{sea}MAC.resetClears  /  Machine.lean 29  /  7409923ddaaf  /  TR-002\\L-MAC-resetClears\\Direct project dependencies: MAC.Input, MAC.State, MAC.init, MAC.step\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th22}\pdfbookmark[1]{MAC.roundtrip}{t22}\noindent{\large\color{ink}\sffamily\bfseries THM-MAC-roundtrip}\hfill{\small\color{sea}Q P}\par
+{\small Re-encoding a signed word interpretation recovers the original bits.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (x : MAC.W), BitVec.ofInt 32 (BitVec.toInt x) = x\par}
+{\small\sffamily\color{sea}MAC.roundtrip  /  Machine.lean 49  /  dc8063532370  /  TR-002\\L-MAC-roundtrip\\Direct project dependencies: MAC.W\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th23}\pdfbookmark[1]{MAC.route}{t23}\noindent{\large\color{ink}\sffamily\bfseries THM-MAC-route}\hfill{\small\color{sea}C Q P}\par
+{\small The north-copy result reads the predecessor row at the same column.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (g : MAC.Grid) (r c : Fin 7), MAC.move g (r, c) = g (MAC.prev r, c)\par}
+{\small\sffamily\color{sea}MAC.route  /  Machine.lean 102  /  5403e6fc8fd3  /  TR-002\\L-MAC-route\\Direct project dependencies: MAC.Grid, MAC.W, MAC.move, MAC.next, MAC.prev, MAC.shift\par}\vspace{5pt}\hrule\vspace{19pt}
+\newpage
+\phantomsection\label{th24}\pdfbookmark[1]{MAC.shift}{t24}\noindent{\large\color{ink}\sffamily\bfseries THM-MAC-shift}\hfill{\small\color{sea}C Q P}\par
+{\small A full unit north tap and three zero taps copy the north operand.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (p s e w : MAC.W), MAC.retire (MAC.north p s e w) = p\par}
+{\small\sffamily\color{sea}MAC.shift  /  Machine.lean 85  /  06e07395c820  /  TR-002\\L-MAC-shift\\Direct project dependencies: MAC.W, MAC.add, MAC.addZero, MAC.fullIdentity, MAC.mul, MAC.north, MAC.retire, MAC.startZero, MAC.zeroMul\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th25}\pdfbookmark[1]{MAC.stall}{t25}\noindent{\large\color{ink}\sffamily\bfseries THM-MAC-stall}\hfill{\small\color{sea}P}\par
+{\small Raw minus one stays fixed while raw plus one rounds to zero.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont MAC.mul 4294967295 32768 = 4294967295 ∧ MAC.mul 1 32768 = 0\par}
+{\small\sffamily\color{sea}MAC.stall  /  Machine.lean 88  /  9112ba84d64b  /  TR-002\\L-MAC-stall\\Direct project dependencies: MAC.W, MAC.mul\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th26}\pdfbookmark[1]{MAC.startZero}{t26}\noindent{\large\color{ink}\sffamily\bfseries THM-MAC-startZero}\hfill{\small\color{sea}C Q P}\par
+{\small Starting a saturated sum at zero preserves the first addend.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (x : MAC.W), MAC.add 0 x = x\par}
+{\small\sffamily\color{sea}MAC.startZero  /  Machine.lean 80  /  e8325fb836a0  /  TR-002\\L-MAC-startZero\\Direct project dependencies: MAC.W, MAC.add, MAC.addZero, MAC.clip\par}\vspace{5pt}\hrule\vspace{19pt}
+\newpage
+\phantomsection\label{th27}\pdfbookmark[1]{MAC.timing}{t27}\noindent{\large\color{ink}\sffamily\bfseries THM-MAC-timing}\hfill{\small\color{sea}Q P}\par
+{\small The idle-start observer holds the previous output after five live inputs and retires on the sixth.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (i a b c d e f : MAC.Input) (old : MAC.W), let j := \{ reset := false,\\start := true, full := i.full, words := i.words \}; let s := MAC.step (let\\\_\_src := MAC.init; \{ pending := \_\_src.pending, acc := \_\_src.acc, out :=\\old, done := \_\_src.done \}) j; let t := List.foldl (fun x y => MAC.step x\\(MAC.live y)) s [a, b, c, d, e]; (t.out, t.done) = (old, false) ∧ MAC.step\\t (MAC.live f) = \{ pending := none, acc := MAC.retire j, out := MAC.retire\\j, done := true \}\par}
+{\small\sffamily\color{sea}MAC.timing  /  Machine.lean 31  /  0261f23829d2  /  TR-002\\L-MAC-timing\\Direct project dependencies: MAC.Input, MAC.State, MAC.W, MAC.init, MAC.live, MAC.retire, MAC.step\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th28}\pdfbookmark[1]{MAC.zeroMul}{t28}\noindent{\large\color{ink}\sffamily\bfseries THM-MAC-zeroMul}\hfill{\small\color{sea}P}\par
+{\small A zero weight removes the contribution for every phase word.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (x : MAC.W), MAC.mul x 0 = 0\par}
+{\small\sffamily\color{sea}MAC.zeroMul  /  Machine.lean 61  /  07ef6bc2b95e  /  TR-002\\L-MAC-zeroMul\\Direct project dependencies: MAC.W, MAC.clip, MAC.mul\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th29}\pdfbookmark[1]{Ordered.split}{t29}\noindent{\large\color{ink}\sffamily\bfseries THM-Ordered-split}\hfill{\small\color{sea}Q P}\par
+{\small A finite ordered list of affine stages splits into its ordered homogeneous action and its response to zero.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ \{V : Type\} [inst : AddCommGroup V] (stages : List (Ordered.Stage V)) (x :\\V), Ordered.run stages x = (Ordered.linear stages) x + Ordered.run stages 0\par}
+{\small\sffamily\color{sea}Ordered.split  /  Bounds.lean 61  /  efe252b61b43  /  TR-002\\L-Ordered-split\\Direct project dependencies: Ordered.Stage, Ordered.linear, Ordered.run\par}\vspace{5pt}\hrule\vspace{19pt}
+\newpage
+\phantomsection\label{th30}\pdfbookmark[1]{Other.broadcast}{t30}\noindent{\large\color{ink}\sffamily\bfseries THM-Other-broadcast}\hfill{\small\color{sea}C Q P}\par
+{\small Seven injections into an initially zero grid replicate every top source down its column.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (v : Scan.Row → MAC.W) (r c : Scan.Row), (Other.spread v)\textasciicircum{}[7] (fun x =>\\0) (r, c) = v c\par}
+{\small\sffamily\color{sea}Other.broadcast  /  More.lean 44  /  28f947870952  /  TR-003\\L-Other-broadcast\\Direct project dependencies: MAC.Grid, MAC.Site, MAC.W, Other.spread, Other.wave, Scan.Row\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th31}\pdfbookmark[1]{Other.rowScan}{t31}\noindent{\large\color{ink}\sffamily\bfseries THM-Other-rowScan}\hfill{\small\color{sea}C Q P}\par
+{\small Seven west-oriented blocks compute the transposed column specification.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (b x : MAC.Grid) (r c : Scan.Row), (Other.rowBlock b)\textasciicircum{}[7] x (r, c) =\\Scan.spec (Other.transpose b) c r\par}
+{\small\sffamily\color{sea}Other.rowScan  /  More.lean 18  /  4fd6be50bd79  /  TR-003\\L-Other-rowScan\\Direct project dependencies: MAC.Grid, MAC.W, Other.rowBlock, Other.transpose, Other.transposeStep, Scan.Row, Scan.group, Scan.scan, Scan.spec\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th32}\pdfbookmark[1]{Other.transposeStep}{t32}\noindent{\large\color{ink}\sffamily\bfseries THM-Other-transposeStep}\hfill{\small\color{sea}C Q P}\par
+{\small Transposing one row block gives one column group on the transposed data.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (b x : MAC.Grid), Other.transpose (Other.rowBlock b x) = Scan.group\\(Other.transpose b) (Other.transpose x)\par}
+{\small\sffamily\color{sea}Other.transposeStep  /  More.lean 12  /  03cd95566239  /  TR-003\\L-Other-transposeStep\\Direct project dependencies: MAC.Grid, MAC.Site, MAC.W, MAC.add, MAC.move, MAC.mul, MAC.prev, MAC.route, Other.rowBlock, Other.transpose, Other.west, Other.westCopy, Scan.cmd, Scan.field, Scan.group\par}\vspace{5pt}\hrule\vspace{19pt}
+\newpage
+\phantomsection\label{th33}\pdfbookmark[1]{Other.wave}{t33}\noindent{\large\color{ink}\sffamily\bfseries THM-Other-wave}\hfill{\small\color{sea}C Q P}\par
+{\small After at most seven injections the first n rows carry the source and all later rows remain zero.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (v : Scan.Row → MAC.W), ∀ n ≤ 7, ∀ (r c : Scan.Row), (Other.spread v)\textasciicircum{}[n]\\(fun x => 0) (r, c) = if ↑r < n then v c else 0\par}
+{\small\sffamily\color{sea}Other.wave  /  More.lean 30  /  a484fae9a980  /  TR-003\\L-Other-wave\\Direct project dependencies: MAC.Grid, MAC.Site, MAC.W, MAC.add, MAC.addZero, MAC.move, MAC.prev, MAC.route, MAC.startZero, Other.spread, Scan.Row\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th34}\pdfbookmark[1]{Other.westCopy}{t34}\noindent{\large\color{ink}\sffamily\bfseries THM-Other-westCopy}\hfill{\small\color{sea}C Q P}\par
+{\small The unit west tap returns the predecessor column on the same row.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (x : MAC.Grid) (r c : Scan.Row), Other.west x (r, c) = x (r, MAC.prev c)\par}
+{\small\sffamily\color{sea}Other.westCopy  /  More.lean 6  /  af7c382609e6  /  TR-003\\L-Other-westCopy\\Direct project dependencies: MAC.Grid, MAC.W, MAC.add, MAC.addZero, MAC.fullIdentity, MAC.mul, MAC.next, MAC.prev, MAC.startZero, MAC.zeroMul, Other.west, Scan.Row\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th35}\pdfbookmark[1]{Prefix.exactSum}{t35}\noindent{\large\color{ink}\sffamily\bfseries THM-Prefix-exactSum}\hfill{\small\color{sea}C Q P}\par
+{\small If all intermediate integer sums through r fit, the decoded total equals the ordinary sum.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (b : ℕ → MAC.W) (r : ℕ), (∀ k ≤ r, let s := ∑ i ∈ Finset.range (k + 1),\\BitVec.toInt (b i); -2147483648 ≤ s ∧ s ≤ 2147483647) → BitVec.toInt\\(Prefix.total b r) = ∑ i ∈ Finset.range (r + 1), BitVec.toInt (b i)\par}
+{\small\sffamily\color{sea}Prefix.exactSum  /  TCFPFormal.lean 123  /  f8aeb8a3d53a  /  TR-003\\L-Prefix-exactSum\\Direct project dependencies: MAC.W, MAC.add, MAC.clip, MAC.clipping, Prefix.total\par}\vspace{5pt}\hrule\vspace{19pt}
+\newpage
+\phantomsection\label{th36}\pdfbookmark[1]{Prefix.ready}{t36}\noindent{\large\color{ink}\sffamily\bfseries THM-Prefix-ready}\hfill{\small\color{sea}Q P}\par
+{\small The one-dimensional recurrence has settled at row r after any n strictly greater than r.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (b x : ℕ → MAC.W) (r n : ℕ), r < n → (Prefix.sweep b)\textasciicircum{}[n] x r =\\Prefix.total b r\par}
+{\small\sffamily\color{sea}Prefix.ready  /  TCFPFormal.lean 111  /  7ba56b483912  /  TR-003\\L-Prefix-ready\\Direct project dependencies: MAC.W, MAC.add, Prefix.sweep, Prefix.total\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th37}\pdfbookmark[1]{Scan.code}{t37}\noindent{\large\color{ink}\sffamily\bfseries THM-Scan-code}\hfill{\small\color{sea}P}\par
+{\small Each of the three encoded operations decodes back to itself.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (o : Scan.Op), Scan.decode (Scan.encode o) = some o\par}
+{\small\sffamily\color{sea}Scan.code  /  Scan.lean 14  /  da59c42bbaeb  /  TR-003\\L-Scan-code\\Direct project dependencies: Scan.Op, Scan.decode, Scan.encode\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th38}\pdfbookmark[1]{Scan.cut}{t38}\noindent{\large\color{ink}\sffamily\bfseries THM-Scan-cut}\hfill{\small\color{sea}C Q P}\par
+{\small One group replaces the first row by its bias regardless of the previous grid.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (b x : MAC.Grid) (c : Scan.Row), Scan.group b x (0, c) = b (0, c)\par}
+{\small\sffamily\color{sea}Scan.cut  /  Scan.lean 24  /  0849b2cec0d3  /  TR-003\\L-Scan-cut   P1\\Direct project dependencies: MAC.Grid, MAC.W, MAC.add, MAC.move, MAC.mul, MAC.prev, MAC.route, MAC.startZero, MAC.zeroMul, Scan.Row, Scan.cmd, Scan.group\par}\vspace{5pt}\hrule\vspace{19pt}
+\newpage
+\phantomsection\label{th39}\pdfbookmark[1]{Scan.exact}{t39}\noindent{\large\color{ink}\sffamily\bfseries THM-Scan-exact}\hfill{\small\color{sea}C Q P}\par
+{\small The decoded seven-group output equals the mathematical sum under the safe-prefix condition.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (b x : MAC.Grid) (r c : Scan.Row), (∀ k ≤ ↑r, let s := ∑ i ∈ Finset.range\\(k + 1), BitVec.toInt (Scan.col b c i); -2147483648 ≤ s ∧ s ≤ 2147483647) →\\BitVec.toInt ((Scan.group b)\textasciicircum{}[7] x (r, c)) = ∑ i ∈ Finset.range (↑r + 1),\\BitVec.toInt (Scan.col b c i)\par}
+{\small\sffamily\color{sea}Scan.exact  /  Scan.lean 61  /  ca1cd96a9833  /  TR-003\\L-Scan-exact   P3\\Direct project dependencies: MAC.Grid, MAC.W, Prefix.exactSum, Prefix.total, Scan.Row, Scan.col, Scan.group, Scan.scan, Scan.spec\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th40}\pdfbookmark[1]{Scan.isolated}{t40}\noindent{\large\color{ink}\sffamily\bfseries THM-Scan-isolated}\hfill{\small\color{sea}C Q P}\par
+{\small Identical biases in one column force identical final values there despite arbitrary initial grids.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (b d x y : MAC.Grid) (r c : Scan.Row), (∀ (i : Fin 7), b (i, c) = d (i,\\c)) → (Scan.group b)\textasciicircum{}[7] x (r, c) = (Scan.group d)\textasciicircum{}[7] y (r, c)\par}
+{\small\sffamily\color{sea}Scan.isolated  /  Scan.lean 57  /  2ca73fa68715  /  TR-003\\L-Scan-isolated\\Direct project dependencies: MAC.Grid, MAC.W, Prefix.total, Scan.Row, Scan.col, Scan.group, Scan.scan, Scan.spec\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th41}\pdfbookmark[1]{Scan.link}{t41}\noindent{\large\color{ink}\sffamily\bfseries THM-Scan-link}\hfill{\small\color{sea}C Q P}\par
+{\small Each row after the first uses the preceding phase plus the local bias, with clamping.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (b x : MAC.Grid) (c : Scan.Row) (r : ℕ), r + 1 < 7 → Scan.col (Scan.group\\b x) c (r + 1) = MAC.add (Scan.col x c r) (Scan.col b c (r + 1))\par}
+{\small\sffamily\color{sea}Scan.link  /  Scan.lean 29  /  060fbaf3a4ff  /  TR-003\\L-Scan-link   P1\\Direct project dependencies: MAC.Grid, MAC.W, MAC.add, MAC.fullIdentity, MAC.move, MAC.mul, MAC.prev, MAC.route, Scan.Row, Scan.cmd, Scan.col, Scan.field, Scan.group\par}\vspace{5pt}\hrule\vspace{19pt}
+\newpage
+\phantomsection\label{th42}\pdfbookmark[1]{Scan.scan}{t42}\noindent{\large\color{ink}\sffamily\bfseries THM-Scan-scan}\hfill{\small\color{sea}C Q P}\par
+{\small Seven complete groups realize the ordered saturated column specification.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (b x : MAC.Grid) (r c : Scan.Row), (Scan.group b)\textasciicircum{}[7] x (r, c) =\\Scan.spec b r c\par}
+{\small\sffamily\color{sea}Scan.scan  /  Scan.lean 53  /  8b10035709ee  /  TR-003\\L-Scan-scan   P2\\Direct project dependencies: MAC.Grid, MAC.W, Prefix.ready, Prefix.sweep, Prefix.total, Scan.Row, Scan.col, Scan.group, Scan.simulation, Scan.spec\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th43}\pdfbookmark[1]{Scan.simulation}{t43}\noindent{\large\color{ink}\sffamily\bfseries THM-Scan-simulation}\hfill{\small\color{sea}C Q P}\par
+{\small At each valid row, any number of grid groups agrees with the one-dimensional sweep.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (b x : MAC.Grid) (c : Scan.Row) (n k : ℕ), k < 7 → Scan.col ((Scan.group\\b)\textasciicircum{}[n] x) c k = (Prefix.sweep (Scan.col b c))\textasciicircum{}[n] (Scan.col x c) k\par}
+{\small\sffamily\color{sea}Scan.simulation  /  Scan.lean 44  /  db7dd32eec7a  /  TR-003\\L-Scan-simulation\\Direct project dependencies: MAC.Grid, MAC.W, MAC.add, Prefix.sweep, Scan.Row, Scan.col, Scan.cut, Scan.group, Scan.link\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th44}\pdfbookmark[1]{Slot.beforeCommit}{t44}\noindent{\large\color{ink}\sffamily\bfseries THM-Slot-beforeCommit}\hfill{\small\color{sea}C Q P}\par
+{\small Before the commit offset, the pending instruction remains at the head and the phase is unchanged.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (b x : MAC.Grid) (o : Scan.Op) (rest : List Scan.Op) (t : ℕ), t + 1 <\\Slot.duration o → Slot.slot b x o rest t = \{ todo := o :: rest, age := t,\\phase := x \}\par}
+{\small\sffamily\color{sea}Slot.beforeCommit  /  Clock.lean 34  /  2544e4023fdb  /  TR-003\\L-Slot-beforeCommit\\Direct project dependencies: MAC.Grid, Scan.Op, Scan.cmd, Slot.State, Slot.duration, Slot.slot, Slot.tick\par}\vspace{5pt}\hrule\vspace{19pt}
+\newpage
+\phantomsection\label{th45}\pdfbookmark[1]{Slot.block}{t45}\noindent{\large\color{ink}\sffamily\bfseries THM-Slot-block}\hfill{\small\color{sea}C Q P}\par
+{\small A three-operation group including its trailing handoff takes 73 ticks.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (b x : MAC.Grid) (rest : List Scan.Op), (Slot.tick b)\textasciicircum{}[73] \{ todo :=\\Scan.Op.mask :: Scan.Op.copy :: Scan.Op.inc :: rest, age := 0, phase := x \}\\= \{ todo := rest, age := 0, phase := Scan.group b x \}\par}
+{\small\sffamily\color{sea}Slot.block  /  Clock.lean 63  /  bdb981982159  /  TR-003\\L-Slot-block   P4\\Direct project dependencies: MAC.Grid, Scan.Op, Scan.cmd, Scan.group, Slot.State, Slot.duration, Slot.retireSlot, Slot.tick\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th46}\pdfbookmark[1]{Slot.blocks}{t46}\noindent{\large\color{ink}\sffamily\bfseries THM-Slot-blocks}\hfill{\small\color{sea}C Q P}\par
+{\small Concatenating n full groups with their handoffs takes 73 times n ticks.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (n : ℕ) (b x : MAC.Grid) (rest : List Scan.Op), (Slot.tick b)\textasciicircum{}[73 * n] \{\\todo := Slot.program n ++ rest, age := 0, phase := x \} = \{ todo := rest,\\age := 0, phase := (Scan.group b)\textasciicircum{}[n] x \}\par}
+{\small\sffamily\color{sea}Slot.blocks  /  Clock.lean 68  /  9bcca11ab1bd  /  TR-003\\L-Slot-blocks\\Direct project dependencies: MAC.Grid, Scan.Op, Scan.group, Slot.State, Slot.block, Slot.program, Slot.tick\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th47}\pdfbookmark[1]{Slot.commitOnce}{t47}\noindent{\large\color{ink}\sffamily\bfseries THM-Slot-commitOnce}\hfill{\small\color{sea}C Q P}\par
+{\small At duration minus one the phase contains the instruction result.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (b x : MAC.Grid) (o : Scan.Op) (rest : List Scan.Op), Slot.slot b x o\\rest (Slot.duration o - 1) = \{ todo := o :: rest, age := Slot.duration o -\\1, phase := Scan.cmd b o x \}\par}
+{\small\sffamily\color{sea}Slot.commitOnce  /  Clock.lean 42  /  4595501d9772  /  TR-003\\L-Slot-commitOnce\\Direct project dependencies: MAC.Grid, Scan.Op, Scan.cmd, Slot.State, Slot.beforeCommit, Slot.duration, Slot.slot, Slot.tick\par}\vspace{5pt}\hrule\vspace{19pt}
+\newpage
+\phantomsection\label{th48}\pdfbookmark[1]{Slot.completes}{t48}\noindent{\large\color{ink}\sffamily\bfseries THM-Slot-completes}\hfill{\small\color{sea}C Q P}\par
+{\small Tick 507 reaches the last increment at age 20 with all seven groups applied.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (b x : MAC.Grid), (Slot.tick b)\textasciicircum{}[507] \{ todo := Slot.program 7, age := 0,\\phase := x \} = \{ todo := [Scan.Op.inc], age := 20, phase := (Scan.group\\b)\textasciicircum{}[7] x \}\par}
+{\small\sffamily\color{sea}Slot.completes  /  Clock.lean 76  /  12a650ddb3d2  /  TR-003\\L-Slot-completes   P4\\Direct project dependencies: MAC.Grid, Scan.Op, Scan.cmd, Scan.group, Slot.State, Slot.blocks, Slot.duration, Slot.program, Slot.retireSlot, Slot.tick\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th49}\pdfbookmark[1]{Slot.endToEnd}{t49}\noindent{\large\color{ink}\sffamily\bfseries THM-Slot-endToEnd}\hfill{\small\color{sea}C Q P}\par
+{\small The clocked model shows done and the specified phase at tick 507.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (b x : MAC.Grid) (r c : Scan.Row), let out := (Slot.tick b)\textasciicircum{}[507] \{ todo\\:= Slot.program 7, age := 0, phase := x \}; Slot.observe out =\\Slot.Stage.done ∧ out.phase (r, c) = Scan.spec b r c\par}
+{\small\sffamily\color{sea}Slot.endToEnd  /  Clock.lean 84  /  6dced6746318  /  TR-003\\L-Slot-endToEnd   P4, V1\\Direct project dependencies: MAC.Grid, MAC.W, Scan.Op, Scan.Row, Scan.group, Scan.scan, Scan.spec, Slot.Stage, Slot.State, Slot.completes, Slot.observe, Slot.program, Slot.tick\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th50}\pdfbookmark[1]{Slot.retireSlot}{t50}\noindent{\large\color{ink}\sffamily\bfseries THM-Slot-retireSlot}\hfill{\small\color{sea}C Q P}\par
+{\small The result is unchanged between retirement and removal of the instruction four ticks later.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (b x : MAC.Grid) (o : Scan.Op) (rest : List Scan.Op), (Slot.tick\\b)\textasciicircum{}[Slot.duration o] \{ todo := o :: rest, age := 0, phase := x \} = \{ todo\\:= o :: rest, age := Slot.duration o, phase := Scan.cmd b o x \} ∧\\(Slot.tick b)\textasciicircum{}[Slot.duration o + 4] \{ todo := o :: rest, age := 0, phase :=\\x \} = \{ todo := rest, age := 0, phase := Scan.cmd b o x \}\par}
+{\small\sffamily\color{sea}Slot.retireSlot  /  Clock.lean 48  /  466a1146c26a  /  TR-003\\L-Slot-retireSlot\\Direct project dependencies: MAC.Grid, Scan.Op, Scan.cmd, Slot.State, Slot.commitOnce, Slot.duration, Slot.slot, Slot.tick\par}\vspace{5pt}\hrule\vspace{19pt}
+\newpage
+\phantomsection\label{th51}\pdfbookmark[1]{accumulation}{t51}\noindent{\large\color{ink}\sffamily\bfseries THM-accumulation}\hfill{\small\color{sea}C Q P}\par
+{\small Geometric propagation bounds an error sequence satisfying the displayed one-step inequality.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (E : ℕ → ℝ) (q ε : ℝ), 0 ≤ q → q < 1 → (∀ (n : ℕ), E (n + 1) ≤ q * E n +\\ε) → ∀ (t : ℕ), E t ≤ q \textasciicircum{} t * E 0 + ε * (1 - q \textasciicircum{} t) / (1 - q)\par}
+{\small\sffamily\color{sea}accumulation  /  TCFPFormal.lean 70  /  72c3233e9ae5  /  TR-002\\L-accumulation   M4\\Direct project dependencies: none\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th52}\pdfbookmark[1]{disjoint}{t52}\noindent{\large\color{ink}\sffamily\bfseries THM-disjoint}\hfill{\small\color{sea}Q P}\par
+{\small Functional writes to distinct grid sites commute.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ (g : MAC.Grid) (a b : MAC.Site) (x y : MAC.W), a ≠ b → Function.update\\(Function.update g a x) b y = Function.update (Function.update g b y) a x\par}
+{\small\sffamily\color{sea}disjoint  /  TCFPFormal.lean 139  /  f33c273d141e  /  TR-002\\L-disjoint\\Direct project dependencies: MAC.Grid, MAC.Site, MAC.W\par}\vspace{5pt}\hrule\vspace{19pt}
+\phantomsection\label{th53}\pdfbookmark[1]{repeats}{t53}\noindent{\large\color{ink}\sffamily\bfseries THM-repeats}\hfill{\small\color{sea}C Q P}\par
+{\small Two positions in a finite deterministic orbit coincide and their entire futures agree.\par}
+{\logic\fontsize{10.3}{14.2}\selectfont ∀ \{S : Type\} [inst : Finite S] (f : S → S) (x : S), ∃ i j, i < j ∧ ∀ (n :\\ℕ), f\textasciicircum{}[n + i] x = f\textasciicircum{}[n + j] x\par}
+{\small\sffamily\color{sea}repeats  /  TCFPFormal.lean 90  /  2ab3dabd4bbd  /  TR-002\\L-repeats\\Direct project dependencies: none\par}\vspace{5pt}\hrule\vspace{19pt}
+\end{document}

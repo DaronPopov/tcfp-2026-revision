@@ -1,0 +1,24 @@
+[tasks]
+prove
+cover
+wrong
+[options]
+prove: mode prove
+cover: mode cover
+wrong: mode bmc
+depth 10
+wrong: expect fail
+[engines]
+prove: abc pdr
+cover: smtbmc z3
+wrong: smtbmc z3
+[script]
+wrong: read -formal -DWRONG *.v check.sv
+prove: read -formal *.v check.sv
+cover: read -formal *.v check.sv
+prep -top check
+[files]
+verification/check.sv
+../NER-04/rtl/core/tcfp_coupling_unit.v
+../NER-04/rtl/math/q16_16_adder.v
+../NER-04/rtl/math/q16_16_multiplier_pipe.v

@@ -1,0 +1,8 @@
+replica,authoritative,hash
+/home/daron/tcfp-revision-2026/NER-02/build/frozen/qualification/SHA256SUMS,/home/daron/tcfp-revision-2026/NER-01/qualification/SHA256SUMS,ef8fe83d82e35f409025894381b5ad1c12e79d92ea929a8ae7b86831821eeffe
+/home/daron/tcfp-revision-2026/NER-02/build/frozen/qualification/checkpoints.sha256,/home/daron/tcfp-revision-2026/NER-01/qualification/checkpoints.sha256,2abc67b81e4619e6fe0f0f4691234aa0555580bf1cf3cd85bc7134995d58f04b
+/home/daron/tcfp-revision-2026/NER-02/build/legacy/qualification/SHA256SUMS,/home/daron/tcfp-revision-2026/NER-01/qualification/SHA256SUMS,ef8fe83d82e35f409025894381b5ad1c12e79d92ea929a8ae7b86831821eeffe
+/home/daron/tcfp-revision-2026/NER-02/build/legacy/qualification/checkpoints.sha256,/home/daron/tcfp-revision-2026/NER-01/qualification/checkpoints.sha256,2abc67b81e4619e6fe0f0f4691234aa0555580bf1cf3cd85bc7134995d58f04b
+/home/daron/tcfp-revision-2026/NER-03/build/base/qualification/manifest.sha256,/home/daron/tcfp-revision-2026/NER-03/qualification/manifests/NER02/manifest.sha256,fed74f95e26bb259d49a5d0abc2519c9f31bb8e99e5bb35fc040161ff078129d
+/home/daron/tcfp-revision-2026/NER-03/build/standalone/qualification/manifests/generated.sha256,/home/daron/tcfp-revision-2026/NER-03/qualification/manifests/generated.sha256,cd72a3f60be6872647a8997170b9ffd3d8c7b437348c14f4304e70a71f002b71
+/home/daron/tcfp-revision-2026/NER-03/build/standalone/qualification/manifests/NER02/manifest.sha256,/home/daron/tcfp-revision-2026/NER-03/qualification/manifests/NER02/manifest.sha256,fed74f95e26bb259d49a5d0abc2519c9f31bb8e99e5bb35fc040161ff078129d

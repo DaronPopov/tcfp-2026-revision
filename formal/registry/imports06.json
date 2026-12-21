@@ -1,0 +1,25 @@
+{
+ "Bounds": [
+  "More"
+ ],
+ "Clock": [
+  "Scan"
+ ],
+ "Execute": [
+  "Scan"
+ ],
+ "Machine": [
+  "Std"
+ ],
+ "More": [
+  "Clock"
+ ],
+ "Scan": [
+  "TCFPFormal"
+ ],
+ "TCFPFormal": [
+  "Machine",
+  "Mathlib.Topology.MetricSpace.Contracting",
+  "Mathlib.Data.Matrix.Mul"
+ ]
+}

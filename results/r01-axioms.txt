@@ -1,0 +1,54 @@
+Bounds.fixed standard propext, Classical.choice, Quot.sound
+Bounds.diagonal standard propext, Classical.choice, Quot.sound
+Bounds.sharp standard propext, Classical.choice, Quot.sound
+Bounds.broadcastEarly standard propext, Classical.choice, Quot.sound
+Bounds.broadcastWrap standard propext, Classical.choice, Quot.sound
+Ordered.split standard propext, Quot.sound
+Slot.beforeCommit standard propext, Classical.choice, Quot.sound
+Slot.commitOnce standard propext, Classical.choice, Quot.sound
+Slot.retireSlot standard propext, Classical.choice, Quot.sound
+Slot.block standard propext, Classical.choice, Quot.sound
+Slot.blocks standard propext, Classical.choice, Quot.sound
+Slot.completes standard propext, Classical.choice, Quot.sound
+Slot.endToEnd standard propext, Classical.choice, Quot.sound
+MAC.resetClears standard propext, Quot.sound
+MAC.timing standard propext, Quot.sound
+MAC.extend standard propext, Classical.choice, Quot.sound
+MAC.range32 standard propext, Classical.choice, Quot.sound
+MAC.roundtrip standard propext, Quot.sound
+MAC.clipping standard propext, Quot.sound
+MAC.floorBound standard propext, Classical.choice, Quot.sound
+MAC.zeroMul standard propext
+MAC.fullIdentity standard propext, Classical.choice, Quot.sound
+MAC.addZero standard propext, Classical.choice, Quot.sound
+MAC.startZero standard propext, Classical.choice, Quot.sound
+MAC.shift standard propext, Classical.choice, Quot.sound
+MAC.stall standard propext
+MAC.notAdditive standard propext
+MAC.route standard propext, Classical.choice, Quot.sound
+MAC.period standard propext, Classical.choice, Quot.sound
+MAC.halve standard propext, Classical.choice, Quot.sound
+MAC.halfFixed standard propext, Classical.choice, Quot.sound
+MAC.drained standard propext, Quot.sound
+Other.westCopy standard propext, Classical.choice, Quot.sound
+Other.transposeStep standard propext, Classical.choice, Quot.sound
+Other.rowScan standard propext, Classical.choice, Quot.sound
+Other.wave standard propext, Classical.choice, Quot.sound
+Other.broadcast standard propext, Classical.choice, Quot.sound
+Scan.code standard propext
+Scan.cut standard propext, Classical.choice, Quot.sound
+Scan.link standard propext, Classical.choice, Quot.sound
+Scan.simulation standard propext, Classical.choice, Quot.sound
+Scan.scan standard propext, Classical.choice, Quot.sound
+Scan.isolated standard propext, Classical.choice, Quot.sound
+Scan.exact standard propext, Classical.choice, Quot.sound
+Ideal.composition standard propext, Quot.sound
+Ideal.expand standard propext, Classical.choice, Quot.sound
+Ideal.forget standard propext, Classical.choice, Quot.sound
+Ideal.solve standard propext, Classical.choice, Quot.sound
+Ideal.certificate standard propext, Classical.choice, Quot.sound
+accumulation standard propext, Classical.choice, Quot.sound
+repeats standard propext, Classical.choice, Quot.sound
+Prefix.ready standard propext, Quot.sound
+Prefix.exactSum standard propext, Classical.choice, Quot.sound
+disjoint standard propext, Quot.sound

@@ -1,0 +1,54 @@
+\input{style}
+\def\code{TCFP-TR-002}
+\begin{document}
+\opening{Mathematical foundations and formal semantics of TCFP}{The formal package gives two ways for iteration to settle. An additive action can forget its inputs in finitely many steps. A metric contraction can approach a limit without ever reaching it. We derive the distinction relevant to signed words and exhibit the two fixed points of the encoded half multiplier. These statements concern the models specified below. The RTL connection for one program is examined separately in TR-003.}
+\parthead{Exactly when initial conditions disappear}
+Take an additive commutative group $V$, an additive endomorphism $A$, and elements $b,x\in V$. Write $F(x)=A(x)+b$. Exponents count function iterations, starting with the identity. No scalar field, norm or inverse matrix is required. For each natural $n$, \decl{Ideal.expand} gives
+\formula{M1}
+\begin{theorem}[Finite forgetting, \decl{Ideal.forget}]
+With these same data, the following are equivalent.
+\formula{M2}
+\end{theorem}
+\begin{proof}[Argument]
+In M1 induction generalizes the starting point. The successor argument applies the induction hypothesis at $F(x)$, splits the additive iterate over a sum and appends the term of index $n$. For M2 compare the common result with the one at zero. Cancellation removes the entire offset sum. Conversely, setting the first term to zero leaves a result independent of the input. See the checked proofs in TCFPFormal.lean \cite{formal}.
+\end{proof}
+If the right side holds, the common value is fixed. Indeed applying $F$ to it gives the same iterate started at $F(x)$. Every fixed point must reproduce itself on iteration and thus equals that value (\decl{Ideal.solve}). The condition at $n=0$ is restrictive too. It forces every element to equal zero.
+\lead{Changing stages.} For additive $B$ and offset $c$, applying the second stage after the first transforms the earlier offset into $B(b)+c$ (\decl{Ideal.composition}). For a list, \decl{Ordered.split} separates the ordered homogeneous action from the response to zero. Changing the order can change either part. Transferring this reasoning to clipped words would first require additivity.
+\newpage
+\parthead{Residuals and accumulated error}
+Let $X$ be a nonempty complete metric space, $f:X\to X$, and $q$ a nonnegative real. Require Mathlib's \texttt{ContractingWith} $q\,f$, including $q<1$ and the Lipschitz bound with constant $q$. Given any $u\in X$, there exists a fixed point $p$ of $f$, every fixed point is $p$, and
+\formula{M3}
+Convergence uses the metric topology as $n$ tends to infinity.\par The proof of \decl{Ideal.certificate} packages Mathlib's fixed point, uniqueness, convergence and distance lemmas. The denominator is positive. This is the classical contraction principle \cite{banach}. A measured decrease on a finite dataset cannot supply the universal Lipschitz hypothesis.
+
+\lead{An independent comparison.} For $E:\mathbb N\to\mathbb R$ and real $q,\varepsilon$ suppose $0\le q<1$ and $E(n+1)\le q E(n)+\varepsilon$ at every natural $n$. Then for every natural $t$, \decl{accumulation} gives
+\formula{M4}
+The base case has a zero geometric term. The inductive step uses nonnegativity of $q$ to multiply the previous inequality and adds the one-step term. Collecting powers using $1-q>0$ yields M4. The declaration imposes no sign requirement on $\varepsilon$ or $E$. Using the bound as a numerical error estimate requires identifying an error sequence and proving its step inequality. In particular, saturation far outside the word range can dominate a small quantization error.
+
+\parthead{Moving to finite arithmetic}
+\gloss
+
+The carrier \decl{MAC.W} is a 32-bit vector. Signed interpretation followed by encoding recovers the original bits (\decl{MAC.roundtrip}). Apply A1 in TR-001 to full products. If the floor quotient lies between both signed endpoints inclusively, \decl{MAC.floorBound} puts the integer remainder after rescaling between 0 and 65535. The lower bound holds even for negative products because the division is floor division. The result says nothing about the discarded magnitude when clipping intervenes.
+\lead{Recurrence versus convergence.} The finite-orbit theorem \decl{repeats} gives matching future tails from two positions. A repeated state can belong to a longer cycle. Seven applications of the north permutation return the grid (\decl{MAC.period}), and constant columns can return earlier.
+\newpage
+\parthead{Half a word below zero}
+The ideal map $z\mapsto z/2$ on the real line has exactly one fixed point, since $2z=z$ forces $z=0$. Its coefficient is represented exactly by raw 32768. Put $H(x)=\texttt{MAC.mul}\ x\ 32768$.
+\begin{theorem}[Discrete endpoints, \decl{MAC.halve} and \decl{MAC.halfFixed}]
+Every word $x$ satisfies
+\formula{M5}
+\end{theorem}
+\begin{proof}[Argument]
+The scaled half-product always fits. The first identity reduces the fixed-word condition to integer division. For $a=d(x)$ the equation $\lfloor a/2\rfloor=a$ means $2a\le a<2a+2$, leaving just $-1,0$. The checked forward argument uses integer arithmetic automation after rewriting by the fixed-word hypothesis. The reverse direction checks the endpoint readings and recovers word equality.
+\end{proof}
+\begin{center}
+\begin{tabular}{lrrl}
+\toprule Input bits (hex)&Raw input&Raw output&Scaled output\\\midrule
+\texttt{ffffffff}&$-1$&$-1$&$-1/65536$\\
+\texttt{00000000}&0&0&0\\
+\texttt{00000001}&1&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+The distance between the first two decoded values is preserved. Thus a strict contraction in the ordinary decoded metric is impossible. Two copies of the last input give a second diagnostic. Halving them separately gives zero, whereas halving their sum gives raw one (\decl{MAC.notAdditive}). Neither example needs overflow. The NER-05 half fixtures reproduce the stall at the grid boundary \cite{src}. The scalar theorem alone does not count all fixed grids.
+
+\lead{Trust and limitations.} Atlas A lists the 54 current theorems. The historical 29 include one native-assisted statement, \decl{MAC.extend}. Its current proof compares individual bits, eliminating that dependency. The accepted transitive assumptions are subsets of propext, Classical.choice and Quot.sound. The unrolled hardware certificates rely on a separate toolchain. No general finite-word contraction, arbitrary-program refinement or expressivity theorem is inferred.
+\input{mathrefs}
+\end{document}

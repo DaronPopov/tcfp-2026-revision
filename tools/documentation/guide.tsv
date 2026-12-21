@@ -1,0 +1,54 @@
+Bounds.broadcastEarly|Before launch seven, row six cannot equal a nonzero column source.
+Bounds.broadcastWrap|The eighth injection at row zero adds the source to itself with clipping.
+Bounds.diagonal|With zero bias and constant start, row n still carries the start word after n rounds below seven.
+Bounds.fixed|Seven complete groups reach the unique fixed grid for the given bias, even with clipping.
+Bounds.sharp|For every shorter count there are two starts that the same group fails to merge.
+Ideal.certificate|A contraction on a nonempty complete metric space has a unique attracting fixed point and a residual bound.
+Ideal.composition|A second affine stage acts on both the first map and its offset.
+Ideal.expand|Iteration splits into the homogeneous iterate and a finite sum of propagated offsets.
+Ideal.forget|Independence of all initial states at a given count is equivalent to vanishing of the homogeneous iterate.
+Ideal.solve|When the homogeneous iterate vanishes, the affine iterate gives the unique fixed point.
+MAC.addZero|Adding the zero word on the right preserves every input word.
+MAC.clipping|Signed decoding after clipping is exactly the indicated integer clamp.
+MAC.drained|The explicit valid-data pipeline holds its output until retirement and then drains after six live edges.
+MAC.extend|Truncating a 64-bit sign extension to the original 32 bits recovers the word.
+MAC.floorBound|When the scaled product fits, the discarded integer remainder is between zero and 65535 inclusive.
+MAC.fullIdentity|The full-precision word for one multiplies every word exactly.
+MAC.halfFixed|The only fixed words of multiplication by one half decode to raw minus one and zero.
+MAC.halve|Signed decoding of a half-product equals integer floor division by two.
+MAC.notAdditive|Two raw ones give a counterexample to additivity of halving.
+MAC.period|Seven north copies return the entire grid. The minimal period may be shorter.
+MAC.range32|Every signed decoding lies within the two inclusive 32-bit endpoints.
+MAC.resetClears|Reset overrides every pending transaction in the abstract observer.
+MAC.roundtrip|Re-encoding a signed word interpretation recovers the original bits.
+MAC.route|The north-copy result reads the predecessor row at the same column.
+MAC.shift|A full unit north tap and three zero taps copy the north operand.
+MAC.stall|Raw minus one stays fixed while raw plus one rounds to zero.
+MAC.startZero|Starting a saturated sum at zero preserves the first addend.
+MAC.timing|The idle-start observer holds the previous output after five live inputs and retires on the sixth.
+MAC.zeroMul|A zero weight removes the contribution for every phase word.
+Ordered.split|A finite ordered list of affine stages splits into its ordered homogeneous action and its response to zero.
+Other.broadcast|Seven injections into an initially zero grid replicate every top source down its column.
+Other.rowScan|Seven west-oriented blocks compute the transposed column specification.
+Other.transposeStep|Transposing one row block gives one column group on the transposed data.
+Other.wave|After at most seven injections the first n rows carry the source and all later rows remain zero.
+Other.westCopy|The unit west tap returns the predecessor column on the same row.
+Prefix.exactSum|If all intermediate integer sums through r fit, the decoded total equals the ordinary sum.
+Prefix.ready|The one-dimensional recurrence has settled at row r after any n strictly greater than r.
+Scan.code|Each of the three encoded operations decodes back to itself.
+Scan.cut|One group replaces the first row by its bias regardless of the previous grid.
+Scan.exact|The decoded seven-group output equals the mathematical sum under the safe-prefix condition.
+Scan.isolated|Identical biases in one column force identical final values there despite arbitrary initial grids.
+Scan.link|Each row after the first uses the preceding phase plus the local bias, with clamping.
+Scan.scan|Seven complete groups realize the ordered saturated column specification.
+Scan.simulation|At each valid row, any number of grid groups agrees with the one-dimensional sweep.
+Slot.beforeCommit|Before the commit offset, the pending instruction remains at the head and the phase is unchanged.
+Slot.block|A three-operation group including its trailing handoff takes 73 ticks.
+Slot.blocks|Concatenating n full groups with their handoffs takes 73 times n ticks.
+Slot.commitOnce|At duration minus one the phase contains the instruction result.
+Slot.completes|Tick 507 reaches the last increment at age 20 with all seven groups applied.
+Slot.endToEnd|The clocked model shows done and the specified phase at tick 507.
+Slot.retireSlot|The result is unchanged between retirement and removal of the instruction four ticks later.
+accumulation|Geometric propagation bounds an error sequence satisfying the displayed one-step inequality.
+disjoint|Functional writes to distinct grid sites commute.
+repeats|Two positions in a finite deterministic orbit coincide and their entire futures agree.

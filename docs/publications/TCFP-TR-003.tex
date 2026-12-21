@@ -1,0 +1,63 @@
+\input{style}
+\def\code{TCFP-TR-003}
+\begin{document}
+\opening{Finite-step computation on TCFP}{The formally qualified prefix program computes seven inclusive column scans that settle in seven groups. Lean proves the ordered word recurrence and a 507-tick observation. A separate hardware check covers a fixed 15,859-edge transaction with symbolic phases and biases. The scope fixes transport and initialization and excludes the serial pins.}
+\parthead{Making a cut in a periodic array}
+\gloss
+
+Let $b,x$ be arbitrary word grids of shape seven by seven. Load $x$ into phase, zero into scratch, $U$ into fields except zero on row six. Enable full linear arithmetic, unit north weight, all other weights zero, tag zero, one iteration, sine and convergence off. Each group $G_b$ masks phase by field (\texttt{44a}), copies the freshly computed north operand (\texttt{42b}), then adds bias (\texttt{4c8}). These are the three cases of \decl{Scan.code}.
+\formula{P1}
+Indeed, \decl{Scan.cut} routes row six through multiplication by zero. For every successor row \decl{Scan.link} uses multiplication by unity on its predecessor. The top therefore injects a new value each round.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\foreach \i in {0,...,6}{
+\node[draw=sea,fill=sea!5] (r\i) at (1.85*\i,0) {$y_{\i,c}$};
+\node (b\i) at (1.85*\i,1) {$b_{\i,c}$};
+\draw[->] (b\i)--(r\i);}
+\foreach \i/\j in {0/1,1/2,2/3,3/4,4/5,5/6}{\draw[->,sea,thick] (r\i)--(r\j);}
+\end{tikzpicture}
+
+{\small Logical dependencies after the cut, one column. Each horizontal edge consumes one prior round.}
+\end{center}
+\begin{theorem}[Ordered inclusive result, \decl{Scan.scan}]
+For all $b,x$ and every valid $r,c$, with successors taken only up to row six,
+\formula{P2}
+\end{theorem}
+\decl{Scan.simulation} matches every group count at valid rows to the one-dimensional sweep. The sweep has settled at row $r$ once the count exceeds $r$ (\decl{Prefix.ready}). Substituting seven gives P2. Matching biases in one column force identical output there for any two starts (\decl{Scan.isolated}). \decl{Bounds.fixed} gives uniqueness of the fixed grid. For every smaller count, \decl{Bounds.sharp} supplies starts that still differ. This lower bound is specific to this group.
+\newpage
+\parthead{Exactness and elapsed time}
+For fixed $b,x,r,c$, require for every $0\le k\le r$ that the integer sum of the decoded biases from row zero to $k$ inclusive lies in $[-2^{31},2^{31}-1]$. Then \decl{Scan.exact} yields
+\formula{P3}
+Checking only the last sum fails. In raw units the sequence maximum, one, minus one ends one below maximum after ordered clipping. In the 1,052-case corpus, 440 grids stayed safe throughout and 38,120 of 51,548 sites met the prefix hypothesis. The remaining sites still admit P2 \claim{Q-DIFF}.
+
+\lead{Measured command trace.} Each row gives absolute sampled interface edges from NER-06, in hexadecimal only for the command. Setup, drain and payload transfer are outside the elapsed interval.
+\begin{center}\small\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{rrrrrrrr}
+\toprule ID&Word&Issue&Accept&Start&Check&Done&Observed\\\midrule
+\rawinput trace.tex 
+\bottomrule
+\end{tabular}
+\end{center}
+\formula{P4}
+There are twenty handoffs, each four clocks. The last done precedes runner observation by one edge. Including both endpoints gives 508 samples. The payload spans edges 11849--13463. The earlier two NER-05 initializations use the same elapsed window. The wider symbolic check also includes reset, idle, setup, launch padding and readout.
+\newpage
+\parthead{Where the two arguments meet}
+\begin{center}
+\begin{tikzpicture}[font=\small\sffamily]
+\foreach \y/\a/\b/\c in {1/Cut and link/Sweep settles/Slot at tick 507,0/37 HDL inputs/Lowered graph/CNF and DRAT}{
+\node[draw=sea,minimum width=36mm] (a) at (0,\y) {\a};
+\node[draw=sea,minimum width=36mm] (b) at (5,\y) {\b};
+\node[draw=sea,minimum width=36mm] (c) at (10,\y) {\c};
+\draw[->] (a)--(b);\draw[->] (b)--(c);}
+\end{tikzpicture}
+\end{center}
+\lead{Clocked model.} Starting with seven groups, age zero and phase $x$, \decl{Slot.commitOnce} puts the instruction result at duration minus one. \decl{Slot.retireSlot} preserves that value through handoff. A full group with its trailing handoff consumes 73 ticks. The final group needs no trailing four. \decl{Slot.completes} reduces the final state, then \decl{Slot.endToEnd} applies P2 and observes done \cite{formal}.
+
+\lead{Hardware.} The golden packet fixes all but 98 independently symbolic 32-bit words (3,136 bits). Sample reset twice, idle once, assert RX valid one edge in four, allow no RX errors or TX stalls. Add twelve edges per packet plus 8,000 after launch and 4,000 after readback. The checker requires the controls to resolve. It checks four lanes at issue, commit check and done, 395,136 bit comparisons, with stability outside commits during the command window. Scratch holds the pre-command north phase even on the final addition. The earlier oracle missed this refresh. All 792 reply bytes are compared, including metadata \claim{Q-PREFIX}.
+
+\lead{Certificate.} Yosys expands memories and lowers the wrapper to an AIG with 6,232,822 nodes and 109,672 flops. The C++ evaluator samples D before updating Q, propagates unknowns and rejects unresolved differences. The output has 2,689 residual comparisons. Internal checks split into seven columns of 23,328 each. Identical serialized column formulas permit reuse of one checked refutation. The monolithic attempt timed out. R01 rebuilt formulas from the retained graph, compared bytes and verified both DRAT proofs. Trust includes frontend, lowering, edge evaluator, reference adder, clause generation and proof checker. No mechanized Verilog-to-Lean translation joins the rows.
+
+\lead{Relation to prefix scans.} In scan terminology the result is inclusive. Each column propagates one predecessor per round. Ordered clipping rules out freely regrouping the additions as a tree. A prefix of maximum, one, minus one already distinguishes the two associations. No comparison of physical throughput is available.\par
+\lead{Beyond this schedule.} Of 112 further samples, sixteen per family, row scan and broadcast also have bounded output certificates. Reverse, segmented, filter, triangular and polynomial programs have sample comparisons only. TR-005 gives their inputs and schedules. Neither the fixed schedule nor these comparisons establishes speedup or arbitrary-program correctness \cite{src}.
+\input{refs}
+\end{document}

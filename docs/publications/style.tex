@@ -1,0 +1,33 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,booktabs,tikz,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\newfontfamily\logic{DejaVu Sans}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{sea}{HTML}{056E70}
+\makeatletter\let\rawinput\@@input\makeatother
+\hypersetup{hypertexnames=false,colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={Daron Popov}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea}TCFP\quad / \quad PROCESSOR RESEARCH}
+\fancyhead[R]{\small\sffamily\color{ink}\code}
+\fancyfoot[L]{\small\sffamily\color{sea}PRIVATE TECHNICAL DRAFT\qquad R01\quad / \quad 21 DEC 2026}
+\fancyfoot[R]{\sffamily Daron Popov\qquad\thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newcommand{\opening}[2]{\pdfbookmark[0]{\code}{title}\hypersetup{pdftitle={\code\space #1}}
+{\LARGE\sffamily\bfseries\color{ink}#1\par}
+{\sffamily\color{sea}Daron Popov\quad / \quad Private research draft\quad / \quad Not peer reviewed\par}
+\begin{quote}\small\textbf{Abstract.} #2\end{quote}\hrule}
+\newcommand{\parthead}[1]{\section{\texorpdfstring{\color{ink}\sffamily}{}#1}}
+\newcommand{\lead}[1]{\par\textbf{\color{sea}#1}\enspace}
+\newcommand{\decl}[1]{\texttt{#1}}
+\newcommand{\claim}[1]{\textsf{\color{sea}#1}}
+\newcommand{\formula}[1]{\csname math#1\endcsname}
+\input{notation}
+\input{math}

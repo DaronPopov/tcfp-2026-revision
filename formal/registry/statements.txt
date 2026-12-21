@@ -1,0 +1,410 @@
+THM-Bounds-broadcastEarly
+∀ n < 7,
+  ∀ (c : Scan.Row) (v : Scan.Row → MAC.W),
+    v c ≠ 0 → (Other.spread v)^[n] (fun x => 0) (6, c) ≠ v c
+
+THM-Bounds-broadcastWrap
+∀ (v : Scan.Row → MAC.W) (c : Scan.Row),
+  (Other.spread v)^[8] (fun x => 0) (0, c) = MAC.add (v c) (v c)
+
+THM-Bounds-diagonal
+∀ (v : MAC.W),
+  ∀ n < 7, ∀ (c : Scan.Row), Scan.col ((Scan.group fun x => 0)^[n] fun x => v) c n = v
+
+THM-Bounds-fixed
+∀ (b x : MAC.Grid),
+  let y := (Scan.group b)^[7] x;
+  Scan.group b y = y ∧ ∀ (z : MAC.Grid), Scan.group b z = z → z = y
+
+THM-Bounds-sharp
+∀ n < 7, ∃ b x y, (Scan.group b)^[n] x ≠ (Scan.group b)^[n] y
+
+DEF-Ideal-affine
+{V : Type} → [inst : AddCommGroup V] → (V →+ V) → V → V → V
+
+THM-Ideal-certificate
+∀ {X : Type} [inst : MetricSpace X] [inst_1 : CompleteSpace X] [inst_2 : Nonempty X]
+  {f : X → X} {q : NNReal},
+  ContractingWith q f →
+    ∀ (u : X),
+      ∃ p,
+        Function.IsFixedPt f p ∧
+          (∀ (y : X), Function.IsFixedPt f y → y = p) ∧
+            Filter.Tendsto (fun n => f^[n] u) Filter.atTop (nhds p) ∧
+              dist u p ≤ dist u (f u) / (1 - ↑q)
+
+THM-Ideal-composition
+∀ {V : Type} [inst : AddCommGroup V] (A B : V →+ V) (b c x : V),
+  Ideal.affine B c (Ideal.affine A b x) = Ideal.affine (B.comp A) (B b + c) x
+
+THM-Ideal-expand
+∀ {V : Type} [inst : AddCommGroup V] (A : V →+ V) (b x : V) (n : ℕ),
+  (Ideal.affine A b)^[n] x = (⇑A)^[n] x + ∑ i ∈ Finset.range n, (⇑A)^[i] b
+
+THM-Ideal-forget
+∀ {V : Type} [inst : AddCommGroup V] (A : V →+ V) (b : V) (n : ℕ),
+  (∀ (y z : V), (Ideal.affine A b)^[n] y = (Ideal.affine A b)^[n] z) ↔
+    ∀ (y : V), (⇑A)^[n] y = 0
+
+THM-Ideal-solve
+∀ {V : Type} [inst : AddCommGroup V] (A : V →+ V) (b x : V) (n : ℕ),
+  (∀ (y : V), (⇑A)^[n] y = 0) →
+    Function.IsFixedPt (Ideal.affine A b) ((Ideal.affine A b)^[n] x) ∧
+      ∀ (y : V), Function.IsFixedPt (Ideal.affine A b) y → y = (Ideal.affine A b)^[n] x
+
+DEF-MAC-Grid
+Type
+
+DEF-MAC-Input
+Type
+
+DEF-MAC-Pipe
+Type
+
+DEF-MAC-Site
+Type
+
+DEF-MAC-State
+Type
+
+DEF-MAC-W
+Type
+
+DEF-MAC-add
+MAC.W → MAC.W → MAC.W
+
+THM-MAC-addZero
+∀ (x : MAC.W), MAC.add x 0 = x
+
+DEF-MAC-clip
+ℤ → MAC.W
+
+THM-MAC-clipping
+∀ (z : ℤ), BitVec.toInt (MAC.clip z) = max (-2147483648) (min 2147483647 z)
+
+DEF-MAC-cycle
+MAC.Pipe → MAC.Input → MAC.Pipe
+
+THM-MAC-drained
+∀ (v : MAC.W) (i a b c d e f : MAC.Input),
+  let j := { reset := false, start := true, full := i.full, words := i.words };
+  let run := fun k =>
+    List.foldl (fun s x => MAC.cycle s (MAC.live x)) (MAC.cycle (MAC.idle v) j)
+      (List.take k [a, b, c, d, e, f]);
+  (∀ (k : Fin 6), ((run ↑k).done, (run ↑k).out) = (false, v)) ∧
+    run 6 =
+      let __src := MAC.idle (MAC.retire j);
+      { job := __src.job, index := __src.index, product := __src.product,
+        capture := __src.capture, acc := __src.acc, out := __src.out, done := true }
+
+DEF-MAC-epoch
+MAC.Grid → MAC.W × MAC.W × MAC.W × MAC.W → Bool → MAC.Grid
+
+THM-MAC-extend
+∀ (x : MAC.W), BitVec.truncate 32 (BitVec.signExtend 64 x) = x
+
+THM-MAC-floorBound
+∀ (x y : MAC.W),
+  -2147483648 ≤ BitVec.toInt x * BitVec.toInt y / 65536 →
+    BitVec.toInt x * BitVec.toInt y / 65536 ≤ 2147483647 →
+      let e := BitVec.toInt x * BitVec.toInt y - 65536 * BitVec.toInt (MAC.mul x y);
+      0 ≤ e ∧ e < 65536
+
+THM-MAC-fullIdentity
+∀ (x : MAC.W), MAC.mul x 65536 = x
+
+THM-MAC-halfFixed
+∀ (x : MAC.W), MAC.mul x 32768 = x ↔ BitVec.toInt x = -1 ∨ BitVec.toInt x = 0
+
+THM-MAC-halve
+∀ (x : MAC.W), BitVec.toInt (MAC.mul x 32768) = BitVec.toInt x / 2
+
+DEF-MAC-idle
+MAC.W → MAC.Pipe
+
+DEF-MAC-init
+MAC.State
+
+DEF-MAC-live
+MAC.Input → MAC.Input
+
+DEF-MAC-move
+MAC.Grid → MAC.Grid
+
+DEF-MAC-mul
+MAC.W → MAC.W → MAC.W
+
+DEF-MAC-next
+Fin 7 → Fin 7
+
+DEF-MAC-north
+MAC.W → MAC.W → MAC.W → MAC.W → MAC.Input
+
+THM-MAC-notAdditive
+MAC.mul (MAC.add 1 1) 32768 ≠ MAC.add (MAC.mul 1 32768) (MAC.mul 1 32768)
+
+THM-MAC-period
+∀ (g : MAC.Grid),
+  MAC.move (MAC.move (MAC.move (MAC.move (MAC.move (MAC.move (MAC.move g)))))) = g
+
+DEF-MAC-prev
+Fin 7 → Fin 7
+
+THM-MAC-range32
+∀ (x : MAC.W), -2147483648 ≤ BitVec.toInt x ∧ BitVec.toInt x ≤ 2147483647
+
+THM-MAC-resetClears
+∀ (s : MAC.State) (i : MAC.Input),
+  MAC.step s { reset := true, start := i.start, full := i.full, words := i.words } =
+    MAC.init
+
+DEF-MAC-retire
+MAC.Input → MAC.W
+
+THM-MAC-roundtrip
+∀ (x : MAC.W), BitVec.ofInt 32 (BitVec.toInt x) = x
+
+THM-MAC-route
+∀ (g : MAC.Grid) (r c : Fin 7), MAC.move g (r, c) = g (MAC.prev r, c)
+
+THM-MAC-shift
+∀ (p s e w : MAC.W), MAC.retire (MAC.north p s e w) = p
+
+THM-MAC-stall
+MAC.mul 4294967295 32768 = 4294967295 ∧ MAC.mul 1 32768 = 0
+
+THM-MAC-startZero
+∀ (x : MAC.W), MAC.add 0 x = x
+
+DEF-MAC-step
+MAC.State → MAC.Input → MAC.State
+
+DEF-MAC-tap
+MAC.Input → ℕ → MAC.W
+
+THM-MAC-timing
+∀ (i a b c d e f : MAC.Input) (old : MAC.W),
+  let j := { reset := false, start := true, full := i.full, words := i.words };
+  let s :=
+    MAC.step
+      (let __src := MAC.init;
+      { pending := __src.pending, acc := __src.acc, out := old, done := __src.done })
+      j;
+  let t := List.foldl (fun x y => MAC.step x (MAC.live y)) s [a, b, c, d, e];
+  (t.out, t.done) = (old, false) ∧
+    MAC.step t (MAC.live f) =
+      { pending := none, acc := MAC.retire j, out := MAC.retire j, done := true }
+
+THM-MAC-zeroMul
+∀ (x : MAC.W), MAC.mul x 0 = 0
+
+DEF-Ordered-Stage
+(U : Type) → [inst : AddCommGroup U] → Type
+
+DEF-Ordered-linear
+{V : Type} → [inst : AddCommGroup V] → List (Ordered.Stage V) → V →+ V
+
+DEF-Ordered-run
+{V : Type} → [inst : AddCommGroup V] → List (Ordered.Stage V) → V → V
+
+THM-Ordered-split
+∀ {V : Type} [inst : AddCommGroup V] (stages : List (Ordered.Stage V)) (x : V),
+  Ordered.run stages x = (Ordered.linear stages) x + Ordered.run stages 0
+
+THM-Other-broadcast
+∀ (v : Scan.Row → MAC.W) (r c : Scan.Row), (Other.spread v)^[7] (fun x => 0) (r, c) = v c
+
+DEF-Other-rowBlock
+MAC.Grid → MAC.Grid → MAC.Grid
+
+THM-Other-rowScan
+∀ (b x : MAC.Grid) (r c : Scan.Row),
+  (Other.rowBlock b)^[7] x (r, c) = Scan.spec (Other.transpose b) c r
+
+DEF-Other-spread
+(Scan.Row → MAC.W) → MAC.Grid → MAC.Grid
+
+DEF-Other-transpose
+MAC.Grid → MAC.Grid
+
+THM-Other-transposeStep
+∀ (b x : MAC.Grid),
+  Other.transpose (Other.rowBlock b x) =
+    Scan.group (Other.transpose b) (Other.transpose x)
+
+THM-Other-wave
+∀ (v : Scan.Row → MAC.W),
+  ∀ n ≤ 7,
+    ∀ (r c : Scan.Row),
+      (Other.spread v)^[n] (fun x => 0) (r, c) = if ↑r < n then v c else 0
+
+DEF-Other-west
+MAC.Grid → MAC.Grid
+
+THM-Other-westCopy
+∀ (x : MAC.Grid) (r c : Scan.Row), Other.west x (r, c) = x (r, MAC.prev c)
+
+THM-Prefix-exactSum
+∀ (b : ℕ → MAC.W) (r : ℕ),
+  (∀ k ≤ r,
+      let s := ∑ i ∈ Finset.range (k + 1), BitVec.toInt (b i);
+      -2147483648 ≤ s ∧ s ≤ 2147483647) →
+    BitVec.toInt (Prefix.total b r) = ∑ i ∈ Finset.range (r + 1), BitVec.toInt (b i)
+
+THM-Prefix-ready
+∀ (b x : ℕ → MAC.W) (r n : ℕ), r < n → (Prefix.sweep b)^[n] x r = Prefix.total b r
+
+DEF-Prefix-sweep
+(ℕ → MAC.W) → (ℕ → MAC.W) → ℕ → MAC.W
+
+DEF-Prefix-total
+(ℕ → MAC.W) → ℕ → MAC.W
+
+DEF-Scan-Op
+Type
+
+DEF-Scan-Row
+Type
+
+DEF-Scan-cmd
+MAC.Grid → Scan.Op → MAC.Grid → MAC.Grid
+
+THM-Scan-code
+∀ (o : Scan.Op), Scan.decode (Scan.encode o) = some o
+
+DEF-Scan-col
+MAC.Grid → Scan.Row → ℕ → MAC.W
+
+THM-Scan-cut
+∀ (b x : MAC.Grid) (c : Scan.Row), Scan.group b x (0, c) = b (0, c)
+
+DEF-Scan-decode
+BitVec 32 → Option Scan.Op
+
+DEF-Scan-encode
+Scan.Op → BitVec 32
+
+THM-Scan-exact
+∀ (b x : MAC.Grid) (r c : Scan.Row),
+  (∀ k ≤ ↑r,
+      let s := ∑ i ∈ Finset.range (k + 1), BitVec.toInt (Scan.col b c i);
+      -2147483648 ≤ s ∧ s ≤ 2147483647) →
+    BitVec.toInt ((Scan.group b)^[7] x (r, c)) =
+      ∑ i ∈ Finset.range (↑r + 1), BitVec.toInt (Scan.col b c i)
+
+DEF-Scan-field
+Scan.Row → MAC.W
+
+DEF-Scan-group
+MAC.Grid → MAC.Grid → MAC.Grid
+
+THM-Scan-isolated
+∀ (b d x y : MAC.Grid) (r c : Scan.Row),
+  (∀ (i : Fin 7), b (i, c) = d (i, c)) →
+    (Scan.group b)^[7] x (r, c) = (Scan.group d)^[7] y (r, c)
+
+THM-Scan-link
+∀ (b x : MAC.Grid) (c : Scan.Row) (r : ℕ),
+  r + 1 < 7 →
+    Scan.col (Scan.group b x) c (r + 1) = MAC.add (Scan.col x c r) (Scan.col b c (r + 1))
+
+THM-Scan-scan
+∀ (b x : MAC.Grid) (r c : Scan.Row), (Scan.group b)^[7] x (r, c) = Scan.spec b r c
+
+THM-Scan-simulation
+∀ (b x : MAC.Grid) (c : Scan.Row) (n k : ℕ),
+  k < 7 →
+    Scan.col ((Scan.group b)^[n] x) c k =
+      (Prefix.sweep (Scan.col b c))^[n] (Scan.col x c) k
+
+DEF-Scan-spec
+MAC.Grid → Scan.Row → Scan.Row → MAC.W
+
+DEF-Slot-Stage
+Type
+
+DEF-Slot-State
+Type
+
+THM-Slot-beforeCommit
+∀ (b x : MAC.Grid) (o : Scan.Op) (rest : List Scan.Op) (t : ℕ),
+  t + 1 < Slot.duration o →
+    Slot.slot b x o rest t = { todo := o :: rest, age := t, phase := x }
+
+THM-Slot-block
+∀ (b x : MAC.Grid) (rest : List Scan.Op),
+  (Slot.tick b)^[73]
+      { todo := Scan.Op.mask :: Scan.Op.copy :: Scan.Op.inc :: rest, age := 0,
+        phase := x } =
+    { todo := rest, age := 0, phase := Scan.group b x }
+
+THM-Slot-blocks
+∀ (n : ℕ) (b x : MAC.Grid) (rest : List Scan.Op),
+  (Slot.tick b)^[73 * n] { todo := Slot.program n ++ rest, age := 0, phase := x } =
+    { todo := rest, age := 0, phase := (Scan.group b)^[n] x }
+
+THM-Slot-commitOnce
+∀ (b x : MAC.Grid) (o : Scan.Op) (rest : List Scan.Op),
+  Slot.slot b x o rest (Slot.duration o - 1) =
+    { todo := o :: rest, age := Slot.duration o - 1, phase := Scan.cmd b o x }
+
+THM-Slot-completes
+∀ (b x : MAC.Grid),
+  (Slot.tick b)^[507] { todo := Slot.program 7, age := 0, phase := x } =
+    { todo := [Scan.Op.inc], age := 20, phase := (Scan.group b)^[7] x }
+
+DEF-Slot-duration
+Scan.Op → ℕ
+
+THM-Slot-endToEnd
+∀ (b x : MAC.Grid) (r c : Scan.Row),
+  let out := (Slot.tick b)^[507] { todo := Slot.program 7, age := 0, phase := x };
+  Slot.observe out = Slot.Stage.done ∧ out.phase (r, c) = Scan.spec b r c
+
+DEF-Slot-observe
+Slot.State → Slot.Stage
+
+DEF-Slot-program
+ℕ → List Scan.Op
+
+THM-Slot-retireSlot
+∀ (b x : MAC.Grid) (o : Scan.Op) (rest : List Scan.Op),
+  (Slot.tick b)^[Slot.duration o] { todo := o :: rest, age := 0, phase := x } =
+      { todo := o :: rest, age := Slot.duration o, phase := Scan.cmd b o x } ∧
+    (Slot.tick b)^[Slot.duration o + 4] { todo := o :: rest, age := 0, phase := x } =
+      { todo := rest, age := 0, phase := Scan.cmd b o x }
+
+DEF-Slot-slot
+MAC.Grid → MAC.Grid → Scan.Op → List Scan.Op → ℕ → Slot.State
+
+DEF-Slot-tick
+MAC.Grid → Slot.State → Slot.State
+
+THM-accumulation
+∀ (E : ℕ → ℝ) (q ε : ℝ),
+  0 ≤ q →
+    q < 1 →
+      (∀ (n : ℕ), E (n + 1) ≤ q * E n + ε) →
+        ∀ (t : ℕ), E t ≤ q ^ t * E 0 + ε * (1 - q ^ t) / (1 - q)
+
+THM-disjoint
+∀ (g : MAC.Grid) (a b : MAC.Site) (x y : MAC.W),
+  a ≠ b →
+    Function.update (Function.update g a x) b y =
+      Function.update (Function.update g b y) a x
+
+DEF-evaluateScan
+IO Unit
+
+DEF-fromWords
+Array MAC.W → ℕ → MAC.Grid
+
+DEF-main
+List String → IO Unit
+
+THM-repeats
+∀ {S : Type} [inst : Finite S] (f : S → S) (x : S),
+  ∃ i j, i < j ∧ ∀ (n : ℕ), f^[n + i] x = f^[n + j] x
+
+DEF-tabulate
+MAC.Grid → Array MAC.W

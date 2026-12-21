@@ -1,0 +1,12 @@
+{
+  "NER-01": "/home/daron/tcfp-revision-2026/NER-01",
+  "NER-02": "/home/daron/tcfp-revision-2026/NER-02",
+  "NER-03": "/home/daron/tcfp-revision-2026/NER-03",
+  "NER-04": "/home/daron/tcfp-revision-2026/NER-04",
+  "NER-05": "/home/daron/tcfp-revision-2026/NER-05",
+  "NER-06": "/home/daron/tcfp-revision-2026/NER-06",
+  "archive": "/home/daron/tcfp-revision-2026/archive",
+  "tcfp-49core-a200t-repro": "/home/daron/tcfp-49core-a200t-repro",
+  "tcfp40core90mhz": "/home/daron/tcfp40core90mhz",
+  "ner06": "/home/daron/.cache/ner06"
+}

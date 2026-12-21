@@ -1,0 +1,91 @@
+{
+  "compatibility": "P1 full linear, fixed schedule only for three-word refinement. No portable target or full ISA equivalence. Mapping included in SW.",
+  "components": {
+    "ARCH": "TCFP-ARCH-0.1-draft",
+    "FORMAL": {
+      "area": "formal/TCFPFormal/",
+      "count": 10,
+      "digest": "35b4fd6589f7f057d2fa5f391eb19b7820e73d66c13b329d86fa239741fb8a7e",
+      "version": "TCFP-FORMAL-0.1"
+    },
+    "ISA": "TCFP-ISA-0.1-draft",
+    "RTL": {
+      "area": "hardware/rtl/",
+      "count": 37,
+      "digest": "9650352cf029781337b52ea72a82d800d565346d01aa42090eb382dba3fad2d5",
+      "version": "TCFP-RTL-0.1"
+    },
+    "SW": {
+      "area": "software/",
+      "count": 56,
+      "digest": "adf130b18421d31d46ed3758ccf2e82c3457cb2c26f0fe0852961d6297f49e2e",
+      "version": "TCFP-SW-0.1"
+    }
+  },
+  "formal": "ba8e7127feb9df7261f828c9aaf343bceb6f4b6a275d22d5e2c4a0a1a3067b84",
+  "inputs": "e7330ced38b2d335a46d48d3c55f5694ffb182cea4c00a18c61c14a8c7494980",
+  "lean": "92c3d35b5bfaa5e0fea413a775d504cf46cd95e1345df61c2274f76779e7e023",
+  "manifests": {
+    "historical-index.json": "dac6698147e1c96eae94807ac647d5e44adf3f3591b69a893d9ac7cd2e61797e",
+    "migration-map.csv": "c8549e8b83b89ab891dabc95cb66282968b247cac65ef82c06de30e0dcf0070a",
+    "source-closure.json": "0f1fff26a8b4205cfa20327a74b49b445c7adafbeeaa9ba8170785ecde1f7a86"
+  },
+  "pins": {
+    "lake-manifest.json": "21d2e45bf6e124ffd5d3ab0573e716eae1d269ce024542542c4cc1f339e2a034",
+    "lakefile.toml": "ab141a08c00cbb2faeb7c5c097bf80b7f34982730b4c67a8ddd5c1c9b80b5148",
+    "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+  },
+  "qualifications": [
+    "TCFP-Q-PREFIX",
+    "TCFP-Q-MAC",
+    "TCFP-Q-OTHER",
+    "TCFP-Q-GRID",
+    "TCFP-Q-DIFF",
+    "TCFP-Q-ROUTE",
+    "TCFP-Q-RX",
+    "TCFP-Q-TIME"
+  ],
+  "release": "R01 private staging",
+  "reports": [
+    "TCFP-TR-001 r1",
+    "TCFP-TR-002 r1",
+    "TCFP-TR-003 r1",
+    "TCFP-TR-004 r1",
+    "TCFP-TR-005 r1",
+    "TCFP-TR-002 Atlas A r1"
+  ],
+  "routed": "2fa2dc69aa836732588cd370c7aa30652b46888d",
+  "rtl": "b3254b77334a04bc099562a36b9255db0a174ecd",
+  "target": {
+    "BATCH_DEPTH": 16,
+    "CLKS_PER_BIT": 109,
+    "COLS": 7,
+    "PROG_DEPTH": 512,
+    "ROWS": 7,
+    "clock_ns": "11.765",
+    "explicitDefines": [],
+    "explicitIncludes": [],
+    "externalIP": [],
+    "id": "TCFP-A200T-P1",
+    "library": "xil_defaultlib",
+    "memoryFiles": [],
+    "otherTopFiles": [
+      "tcfp_basys3_top.v",
+      "tcfp_hierarchical_top.v",
+      "tcfp_iterative_hierarchical_top.v",
+      "tcfp_k7_160t_top.v",
+      "tcfp_kernelized_top.v",
+      "tcfp_programmed_top.v",
+      "tcfp_projected_top.v",
+      "tcfp_top.v",
+      "tcfp_wave_managed_programmed_top.v"
+    ],
+    "part": "xc7a200tfbg484-1",
+    "top": "tcfp_a200t_top"
+  },
+  "xdc": {
+    "canonical": "hardware/targets/tcfp_a200t_top.xdc",
+    "original": "tcfp_a200t_top.xdc",
+    "sha256": "5df31428672ab2abb09a9304f2bd15a74a7b6f447d30a068a9297a02ab0ab4f9"
+  }
+}

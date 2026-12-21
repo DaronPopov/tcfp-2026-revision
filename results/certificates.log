@@ -1,0 +1,70 @@
+Running as unit: run-p81092-i86696.scope; invocation ID: 168a194827ed4b8ab0f1f0b6db6ed40a
+design.il: OK
+full.aag: OK
+col0.cnf: OK
+col1.cnf: OK
+col2.cnf: OK
+col3.cnf: OK
+col4.cnf: OK
+col5.cnf: OK
+col6.cnf: OK
+result.cnf: OK
+steps.cnf: OK
+result.drat: OK
+col0.drat: OK
+6232822 nodes 78468 inputs 109672 flops 6517 outputs
+edge 1000 symbolic nodes 32318
+edge 2000 symbolic nodes 49098
+edge 3000 symbolic nodes 66603
+edge 4000 symbolic nodes 4907918
+edge 5000 symbolic nodes 5548761
+edge 6000 symbolic nodes 5548761
+edge 7000 symbolic nodes 5548761
+edge 8000 symbolic nodes 5548761
+edge 9000 symbolic nodes 5548761
+edge 10000 symbolic nodes 5548761
+edge 11000 symbolic nodes 5548761
+edge 12000 symbolic nodes 5548761
+edge 13000 symbolic nodes 5548761
+edge 14000 symbolic nodes 5548761
+edge 15000 symbolic nodes 5548761
+15859 edges 792 bytes 21 done
+result.cnf vars 108380 differences 2689
+steps.cnf vars 445431 differences 163296
+col0.cnf vars 63633 differences 23328
+col1.cnf vars 63633 differences 23328
+col2.cnf vars 63633 differences 23328
+col3.cnf vars 63633 differences 23328
+col4.cnf vars 63633 differences 23328
+col5.cnf vars 63633 differences 23328
+col6.cnf vars 63633 differences 23328
+63016b80c8c6e6352900e933f7801417d3b7d230569084fd1eee9b28b287a989  result.cnf
+dfc7f3604aa27db0be770dcbfd3b7f74ac773f16d4e956468016627197242e52  /home/daron/.cache/ner06/rtl.C9aJm6xF/replay.NLiOZzdw/result.drat
+s VERIFIED
+9b9fcf80e3b156dab76ad779d629bee3c73ba23e630324288604cfa0d75cd5a7  col0.cnf
+c0ee86e4b352a94b86a5a50b4543d482fa210f47ace16c6152ec0ea265a85e5f  /home/daron/.cache/ner06/rtl.C9aJm6xF/replay.NLiOZzdw/col0.drat
+s VERIFIED
+PASS regenerated formulas, output and seven column obligations against retained AIG
+	Command being timed: "timeout -k 10 1200 bash tools/reproduce/certificates.sh"
+	User time (seconds): 25.89
+	System time (seconds): 0.91
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:26.81
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 831244
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 534456
+	Voluntary context switches: 93
+	Involuntary context switches: 246
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 145808
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

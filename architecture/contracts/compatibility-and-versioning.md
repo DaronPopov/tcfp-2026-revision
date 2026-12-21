@@ -1,0 +1,5 @@
+# Profile discovery
+
+Read 0x1d after reset and require 0x04010000 before using this version. NER-02 returned deadbeef. In the low two bits, 1 requests full linear, 2 requests affine field retention. A write with other upper bits leaves flags unchanged. Old programs run after reset or keyed disable. Register 13 still controls nonlinear independently. Program upload does not clear flags. Use the compiled packets from reset and hold configuration stable through done. The interface still blocks configuration changes while busy. The internal tanh_enable bus now carries {retain,full,nonlinear}, including through the other board wrappers. The C++ Config.nonlinear uses this same three-bit encoding. Serial encoding and public top pins unchanged. Alternate wave and affine-projection tops have no such extension.
+
+P2 is a synthesis-only branch point using a different linear coefficient floor. Its experimental register readback is identical, so use source revision to distinguish it. Do not deploy P2 or infer its numerical qualification. Only P1 is the release candidate. Keep NER-02 as fallback.

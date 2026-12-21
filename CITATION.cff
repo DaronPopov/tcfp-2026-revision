@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Private technical drafts for internal reference only."
+title: "TCFP processor research platform"
+authors:
+  - family-names: Popov
+    given-names: Daron
+version: "R01"

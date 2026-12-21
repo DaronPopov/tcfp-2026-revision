@@ -1,0 +1,8 @@
+--- /dev/fd/63	2026-12-21 10:05:37.707476533 -0800
++++ /dev/fd/62	2026-12-21 10:05:37.707476533 -0800
+@@ -7425,4 +7425,4 @@
+ tx 00
+ tx 00
+ tx 18
+-/home/daron/tcfp-revision-2026/NER-04/emulator/tests/mapped.sv:88: $finish called at 1425070 (1s)
++/home/daron/.cache/tcfp-r01/replay.hBmF4X/NER-04/emulator/tests/mapped.sv:88: $finish called at 1425070 (1s)

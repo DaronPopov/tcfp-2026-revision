@@ -1,0 +1,24 @@
+137 /home/daron/tcfp-revision-2026/NER-01/qualification/SHA256SUMS relative to /home/daron/tcfp-revision-2026/NER-01
+2 /home/daron/tcfp-revision-2026/NER-01/qualification/checkpoints.sha256 relative to /home/daron/tcfp-revision-2026/NER-01
+311 /home/daron/tcfp-revision-2026/NER-02/qualification/manifest.sha256 relative to /home/daron/tcfp-revision-2026/NER-02
+11 /home/daron/tcfp-revision-2026/NER-03/qualification/manifests/generated.sha256 relative to /home/daron/tcfp-revision-2026/NER-03
+180 /home/daron/tcfp-revision-2026/NER-03/qualification/manifests/delivery.sha256 relative to /home/daron/tcfp-revision-2026/NER-03
+647 /home/daron/tcfp-revision-2026/NER-04/qualification/manifest.sha256 relative to /home/daron/tcfp-revision-2026/NER-04
+311 /home/daron/tcfp-revision-2026/NER-03/qualification/manifests/NER02/manifest.sha256 relative to /home/daron/tcfp-revision-2026/NER-02
+45 /home/daron/tcfp-revision-2026/NER-01/baseline/manifest.csv relative to /home/daron/tcfp-revision-2026/archive
+45 /home/daron/tcfp-revision-2026/NER-02/baseline/manifest.csv relative to /home/daron/tcfp-revision-2026/archive
+4 /home/daron/tcfp-revision-2026/NER-02/qualification/checkpoints.csv relative to /home/daron/tcfp-revision-2026/NER-02
+45 /home/daron/tcfp-revision-2026/NER-04/baseline/manifest.csv relative to /home/daron/tcfp-revision-2026/archive
+4 /home/daron/tcfp-revision-2026/NER-04/qualification/checkpoints.csv relative to /home/daron/tcfp-revision-2026/NER-04
+4 /home/daron/tcfp-revision-2026/NER-04/qualification/checkpoints-manifest.csv relative to /home/daron/tcfp-revision-2026/NER-04
+3836 /home/daron/tcfp-revision-2026/NER-05/BASELINE_MANIFEST.sha256 relative to /home/daron/tcfp-revision-2026
+120 /home/daron/tcfp-revision-2026/NER-05/artifacts.manifest relative to /home/daron/tcfp-revision-2026/NER-05
+39 /home/daron/tcfp-revision-2026/NER-05/results/closure relative to /home/daron/tcfp-revision-2026/NER-04/build/final
+11874 /home/daron/tcfp-revision-2026/NER-06/BASELINE_MANIFEST.sha256 relative to /home/daron/tcfp-revision-2026
+216 /home/daron/tcfp-revision-2026/NER-06/artifacts.manifest relative to /home/daron/tcfp-revision-2026/NER-06
+39 /home/daron/tcfp-revision-2026/NER-06/results/closure relative to /home/daron/tcfp-revision-2026/NER-04/build/final
+135 /home/daron/tcfp-revision-2026/NER-06/results/pre-resume/manifest.sha256 relative to /home/daron/tcfp-revision-2026/NER-06
+15 /home/daron/tcfp-revision-2026/NER-06/results/implementation/checksums relative to /home/daron/.cache/ner06/implementation.1PHadgOG
+iv.log 514ea24e503a325e42b8f808a4afd7483d0372a265120a2a540573d15c09a8a0
+xs.log 929b9c96fc8344d6fb7019a24f799740385d9b99b2946a4646ef05a60e900681
+PASS

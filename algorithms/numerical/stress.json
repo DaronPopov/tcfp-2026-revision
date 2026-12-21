@@ -1,0 +1,1022 @@
+[
+ {
+  "id": "S04-000",
+  "work": "W01",
+  "index": 0,
+  "group": "primary",
+  "split": "stress",
+  "seed": 404000,
+  "pattern": "impulse",
+  "init": "signed",
+  "scale": 0.001,
+  "coeff": [
+   4,
+   1,
+   1,
+   0.125
+  ]
+ },
+ {
+  "id": "S04-001",
+  "work": "W01",
+  "index": 1,
+  "group": "primary",
+  "split": "stress",
+  "seed": 404001,
+  "pattern": "impulse",
+  "init": "signed",
+  "scale": 1,
+  "coeff": [
+   4,
+   1,
+   1,
+   0.125
+  ]
+ },
+ {
+  "id": "S04-002",
+  "work": "W01",
+  "index": 2,
+  "group": "primary",
+  "split": "stress",
+  "seed": 404002,
+  "pattern": "smooth",
+  "init": "signed",
+  "scale": 128,
+  "coeff": [
+   4,
+   1,
+   1,
+   0.125
+  ]
+ },
+ {
+  "id": "S04-003",
+  "work": "W01",
+  "index": 3,
+  "group": "primary",
+  "split": "stress",
+  "seed": 404003,
+  "pattern": "smooth",
+  "init": "signed",
+  "scale": 126000,
+  "coeff": [
+   4,
+   1,
+   1,
+   0.125
+  ]
+ },
+ {
+  "id": "S04-004",
+  "work": "W01",
+  "index": 4,
+  "group": "primary",
+  "split": "stress",
+  "seed": 404004,
+  "pattern": "signed",
+  "init": "signed",
+  "scale": 0.001,
+  "coeff": [
+   4,
+   1,
+   1,
+   0.125
+  ]
+ },
+ {
+  "id": "S04-005",
+  "work": "W01",
+  "index": 5,
+  "group": "primary",
+  "split": "stress",
+  "seed": 404005,
+  "pattern": "signed",
+  "init": "signed",
+  "scale": 1,
+  "coeff": [
+   4,
+   1,
+   1,
+   0.125
+  ]
+ },
+ {
+  "id": "S04-006",
+  "work": "W01",
+  "index": 6,
+  "group": "primary",
+  "split": "stress",
+  "seed": 404006,
+  "pattern": "impulse",
+  "init": "signed",
+  "scale": 128,
+  "coeff": [
+   5,
+   1,
+   0.5,
+   0.125
+  ]
+ },
+ {
+  "id": "S04-007",
+  "work": "W01",
+  "index": 7,
+  "group": "primary",
+  "split": "stress",
+  "seed": 404007,
+  "pattern": "impulse",
+  "init": "signed",
+  "scale": 126000,
+  "coeff": [
+   5,
+   1,
+   0.5,
+   0.125
+  ]
+ },
+ {
+  "id": "S04-008",
+  "work": "W01",
+  "index": 8,
+  "group": "primary",
+  "split": "stress",
+  "seed": 404008,
+  "pattern": "smooth",
+  "init": "signed",
+  "scale": 0.001,
+  "coeff": [
+   5,
+   1,
+   0.5,
+   0.125
+  ]
+ },
+ {
+  "id": "S04-009",
+  "work": "W01",
+  "index": 9,
+  "group": "primary",
+  "split": "stress",
+  "seed": 404009,
+  "pattern": "smooth",
+  "init": "signed",
+  "scale": 1,
+  "coeff": [
+   5,
+   1,
+   0.5,
+   0.125
+  ]
+ },
+ {
+  "id": "S04-010",
+  "work": "W01",
+  "index": 10,
+  "group": "primary",
+  "split": "stress",
+  "seed": 404010,
+  "pattern": "signed",
+  "init": "signed",
+  "scale": 128,
+  "coeff": [
+   5,
+   1,
+   0.5,
+   0.125
+  ]
+ },
+ {
+  "id": "S04-011",
+  "work": "W01",
+  "index": 11,
+  "group": "primary",
+  "split": "stress",
+  "seed": 404011,
+  "pattern": "signed",
+  "init": "signed",
+  "scale": 126000,
+  "coeff": [
+   5,
+   1,
+   0.5,
+   0.125
+  ]
+ },
+ {
+  "id": "S04-012",
+  "work": "W01",
+  "index": 12,
+  "group": "primary",
+  "split": "stress",
+  "seed": 404012,
+  "pattern": "impulse",
+  "init": "signed",
+  "scale": 0.001,
+  "coeff": [
+   2,
+   1,
+   2,
+   0.125
+  ]
+ },
+ {
+  "id": "S04-013",
+  "work": "W01",
+  "index": 13,
+  "group": "primary",
+  "split": "stress",
+  "seed": 404013,
+  "pattern": "impulse",
+  "init": "signed",
+  "scale": 1,
+  "coeff": [
+   2,
+   1,
+   2,
+   0.125
+  ]
+ },
+ {
+  "id": "S04-014",
+  "work": "W01",
+  "index": 14,
+  "group": "primary",
+  "split": "stress",
+  "seed": 404014,
+  "pattern": "smooth",
+  "init": "signed",
+  "scale": 128,
+  "coeff": [
+   2,
+   1,
+   2,
+   0.125
+  ]
+ },
+ {
+  "id": "S04-015",
+  "work": "W01",
+  "index": 15,
+  "group": "primary",
+  "split": "stress",
+  "seed": 404015,
+  "pattern": "smooth",
+  "init": "signed",
+  "scale": 126000,
+  "coeff": [
+   2,
+   1,
+   2,
+   0.125
+  ]
+ },
+ {
+  "id": "S04-016",
+  "work": "W01",
+  "index": 16,
+  "group": "primary",
+  "split": "stress",
+  "seed": 404016,
+  "pattern": "signed",
+  "init": "signed",
+  "scale": 0.001,
+  "coeff": [
+   2,
+   1,
+   2,
+   0.125
+  ]
+ },
+ {
+  "id": "S04-017",
+  "work": "W01",
+  "index": 17,
+  "group": "primary",
+  "split": "stress",
+  "seed": 404017,
+  "pattern": "signed",
+  "init": "signed",
+  "scale": 1,
+  "coeff": [
+   2,
+   1,
+   2,
+   0.125
+  ]
+ },
+ {
+  "id": "S04-018",
+  "work": "W01",
+  "index": 18,
+  "group": "primary",
+  "split": "stress",
+  "seed": 404018,
+  "pattern": "impulse",
+  "init": "signed",
+  "scale": 128,
+  "coeff": [
+   6,
+   0.5,
+   0.5,
+   0.125
+  ]
+ },
+ {
+  "id": "S04-019",
+  "work": "W01",
+  "index": 19,
+  "group": "primary",
+  "split": "stress",
+  "seed": 404019,
+  "pattern": "impulse",
+  "init": "signed",
+  "scale": 126000,
+  "coeff": [
+   6,
+   0.5,
+   0.5,
+   0.125
+  ]
+ },
+ {
+  "id": "S04-020",
+  "work": "W01",
+  "index": 20,
+  "group": "primary",
+  "split": "stress",
+  "seed": 404020,
+  "pattern": "smooth",
+  "init": "signed",
+  "scale": 0.001,
+  "coeff": [
+   6,
+   0.5,
+   0.5,
+   0.125
+  ]
+ },
+ {
+  "id": "S04-021",
+  "work": "W01",
+  "index": 21,
+  "group": "primary",
+  "split": "stress",
+  "seed": 404021,
+  "pattern": "smooth",
+  "init": "signed",
+  "scale": 1,
+  "coeff": [
+   6,
+   0.5,
+   0.5,
+   0.125
+  ]
+ },
+ {
+  "id": "S04-022",
+  "work": "W01",
+  "index": 22,
+  "group": "primary",
+  "split": "stress",
+  "seed": 404022,
+  "pattern": "signed",
+  "init": "signed",
+  "scale": 128,
+  "coeff": [
+   6,
+   0.5,
+   0.5,
+   0.125
+  ]
+ },
+ {
+  "id": "S04-023",
+  "work": "W01",
+  "index": 23,
+  "group": "primary",
+  "split": "stress",
+  "seed": 404023,
+  "pattern": "signed",
+  "init": "signed",
+  "scale": 126000,
+  "coeff": [
+   6,
+   0.5,
+   0.5,
+   0.125
+  ]
+ },
+ {
+  "id": "S04-024",
+  "work": "W01",
+  "index": 24,
+  "group": "small",
+  "split": "stress",
+  "seed": 404024,
+  "pattern": "impulse",
+  "init": "signed",
+  "scale": 0.001,
+  "coeff": [
+   4,
+   1,
+   1,
+   0.125
+  ]
+ },
+ {
+  "id": "S04-025",
+  "work": "W01",
+  "index": 25,
+  "group": "small",
+  "split": "stress",
+  "seed": 404025,
+  "pattern": "impulse",
+  "init": "signed",
+  "scale": 1,
+  "coeff": [
+   4,
+   1,
+   1,
+   0.125
+  ]
+ },
+ {
+  "id": "S04-026",
+  "work": "W01",
+  "index": 26,
+  "group": "small",
+  "split": "stress",
+  "seed": 404026,
+  "pattern": "smooth",
+  "init": "signed",
+  "scale": 128,
+  "coeff": [
+   4,
+   1,
+   1,
+   0.125
+  ]
+ },
+ {
+  "id": "S04-027",
+  "work": "W01",
+  "index": 27,
+  "group": "small",
+  "split": "stress",
+  "seed": 404027,
+  "pattern": "smooth",
+  "init": "signed",
+  "scale": 126000,
+  "coeff": [
+   4,
+   1,
+   1,
+   0.125
+  ]
+ },
+ {
+  "id": "S04-028",
+  "work": "W01",
+  "index": 28,
+  "group": "small",
+  "split": "stress",
+  "seed": 404028,
+  "pattern": "signed",
+  "init": "signed",
+  "scale": 0.001,
+  "coeff": [
+   4,
+   1,
+   1,
+   0.125
+  ]
+ },
+ {
+  "id": "S04-029",
+  "work": "W01",
+  "index": 29,
+  "group": "small",
+  "split": "stress",
+  "seed": 404029,
+  "pattern": "signed",
+  "init": "signed",
+  "scale": 1,
+  "coeff": [
+   4,
+   1,
+   1,
+   0.125
+  ]
+ },
+ {
+  "id": "S04-030",
+  "work": "W01",
+  "index": 30,
+  "group": "composed",
+  "split": "stress",
+  "seed": 404030,
+  "pattern": "impulse",
+  "init": "signed",
+  "scale": 128,
+  "coeff": [
+   4,
+   1,
+   1,
+   0.0625
+  ]
+ },
+ {
+  "id": "S04-031",
+  "work": "W01",
+  "index": 31,
+  "group": "composed",
+  "split": "stress",
+  "seed": 404031,
+  "pattern": "impulse",
+  "init": "signed",
+  "scale": 126000,
+  "coeff": [
+   4,
+   1,
+   1,
+   0.0625
+  ]
+ },
+ {
+  "id": "S04-032",
+  "work": "W01",
+  "index": 32,
+  "group": "composed",
+  "split": "stress",
+  "seed": 404032,
+  "pattern": "smooth",
+  "init": "signed",
+  "scale": 0.001,
+  "coeff": [
+   4,
+   1,
+   1,
+   0.0625
+  ]
+ },
+ {
+  "id": "S04-033",
+  "work": "W01",
+  "index": 33,
+  "group": "composed",
+  "split": "stress",
+  "seed": 404033,
+  "pattern": "smooth",
+  "init": "signed",
+  "scale": 1,
+  "coeff": [
+   4,
+   1,
+   1,
+   0.0625
+  ]
+ },
+ {
+  "id": "S04-034",
+  "work": "W01",
+  "index": 34,
+  "group": "composed",
+  "split": "stress",
+  "seed": 404034,
+  "pattern": "signed",
+  "init": "signed",
+  "scale": 128,
+  "coeff": [
+   4,
+   1,
+   1,
+   0.0625
+  ]
+ },
+ {
+  "id": "S04-035",
+  "work": "W01",
+  "index": 35,
+  "group": "composed",
+  "split": "stress",
+  "seed": 404035,
+  "pattern": "signed",
+  "init": "signed",
+  "scale": 126000,
+  "coeff": [
+   4,
+   1,
+   1,
+   0.0625
+  ]
+ },
+ {
+  "id": "S04-036",
+  "work": "W01",
+  "index": 36,
+  "group": "rounded",
+  "split": "stress",
+  "seed": 404036,
+  "pattern": "impulse",
+  "init": "signed",
+  "scale": 0.001,
+  "coeff": [
+   3,
+   1,
+   1,
+   0.14285714285714285
+  ]
+ },
+ {
+  "id": "S04-037",
+  "work": "W01",
+  "index": 37,
+  "group": "rounded",
+  "split": "stress",
+  "seed": 404037,
+  "pattern": "impulse",
+  "init": "signed",
+  "scale": 1,
+  "coeff": [
+   3,
+   1,
+   1,
+   0.14285714285714285
+  ]
+ },
+ {
+  "id": "S04-038",
+  "work": "W01",
+  "index": 38,
+  "group": "rounded",
+  "split": "stress",
+  "seed": 404038,
+  "pattern": "smooth",
+  "init": "signed",
+  "scale": 128,
+  "coeff": [
+   3,
+   1,
+   1,
+   0.14285714285714285
+  ]
+ },
+ {
+  "id": "S04-039",
+  "work": "W01",
+  "index": 39,
+  "group": "rounded",
+  "split": "stress",
+  "seed": 404039,
+  "pattern": "smooth",
+  "init": "signed",
+  "scale": 126000,
+  "coeff": [
+   3,
+   1,
+   1,
+   0.14285714285714285
+  ]
+ },
+ {
+  "id": "S04-040",
+  "work": "W01",
+  "index": 40,
+  "group": "rounded",
+  "split": "stress",
+  "seed": 404040,
+  "pattern": "signed",
+  "init": "signed",
+  "scale": 0.001,
+  "coeff": [
+   3,
+   1,
+   1,
+   0.14285714285714285
+  ]
+ },
+ {
+  "id": "S04-041",
+  "work": "W01",
+  "index": 41,
+  "group": "rounded",
+  "split": "stress",
+  "seed": 404041,
+  "pattern": "signed",
+  "init": "signed",
+  "scale": 1,
+  "coeff": [
+   3,
+   1,
+   1,
+   0.14285714285714285
+  ]
+ },
+ {
+  "id": "S04-042",
+  "work": "W01",
+  "index": 42,
+  "group": "near",
+  "split": "stress",
+  "seed": 404042,
+  "pattern": "impulse",
+  "init": "signed",
+  "scale": 128,
+  "coeff": [
+   4,
+   1,
+   1,
+   0.165
+  ]
+ },
+ {
+  "id": "S04-043",
+  "work": "W01",
+  "index": 43,
+  "group": "near",
+  "split": "stress",
+  "seed": 404043,
+  "pattern": "impulse",
+  "init": "signed",
+  "scale": 126000,
+  "coeff": [
+   4,
+   1,
+   1,
+   0.165
+  ]
+ },
+ {
+  "id": "S04-044",
+  "work": "W01",
+  "index": 44,
+  "group": "near",
+  "split": "stress",
+  "seed": 404044,
+  "pattern": "smooth",
+  "init": "signed",
+  "scale": 0.001,
+  "coeff": [
+   4,
+   1,
+   1,
+   0.165
+  ]
+ },
+ {
+  "id": "S04-045",
+  "work": "W01",
+  "index": 45,
+  "group": "near",
+  "split": "stress",
+  "seed": 404045,
+  "pattern": "smooth",
+  "init": "signed",
+  "scale": 1,
+  "coeff": [
+   4,
+   1,
+   1,
+   0.165
+  ]
+ },
+ {
+  "id": "S04-046",
+  "work": "W01",
+  "index": 46,
+  "group": "near",
+  "split": "stress",
+  "seed": 404046,
+  "pattern": "signed",
+  "init": "signed",
+  "scale": 128,
+  "coeff": [
+   4,
+   1,
+   1,
+   0.165
+  ]
+ },
+ {
+  "id": "S04-047",
+  "work": "W01",
+  "index": 47,
+  "group": "near",
+  "split": "stress",
+  "seed": 404047,
+  "pattern": "signed",
+  "init": "signed",
+  "scale": 126000,
+  "coeff": [
+   4,
+   1,
+   1,
+   0.165
+  ]
+ },
+ {
+  "id": "S04-048",
+  "work": "W01",
+  "index": 48,
+  "group": "unstable",
+  "split": "stress",
+  "seed": 404048,
+  "pattern": "impulse",
+  "init": "signed",
+  "scale": 0.001,
+  "coeff": [
+   4,
+   1,
+   1,
+   0.25
+  ]
+ },
+ {
+  "id": "S04-049",
+  "work": "W01",
+  "index": 49,
+  "group": "unstable",
+  "split": "stress",
+  "seed": 404049,
+  "pattern": "impulse",
+  "init": "signed",
+  "scale": 1,
+  "coeff": [
+   4,
+   1,
+   1,
+   0.25
+  ]
+ },
+ {
+  "id": "S04-050",
+  "work": "W01",
+  "index": 50,
+  "group": "unstable",
+  "split": "stress",
+  "seed": 404050,
+  "pattern": "smooth",
+  "init": "signed",
+  "scale": 128,
+  "coeff": [
+   4,
+   1,
+   1,
+   0.25
+  ]
+ },
+ {
+  "id": "S04-051",
+  "work": "W01",
+  "index": 51,
+  "group": "unstable",
+  "split": "stress",
+  "seed": 404051,
+  "pattern": "smooth",
+  "init": "signed",
+  "scale": 126000,
+  "coeff": [
+   4,
+   1,
+   1,
+   0.25
+  ]
+ },
+ {
+  "id": "S04-052",
+  "work": "W01",
+  "index": 52,
+  "group": "unstable",
+  "split": "stress",
+  "seed": 404052,
+  "pattern": "signed",
+  "init": "signed",
+  "scale": 0.001,
+  "coeff": [
+   4,
+   1,
+   1,
+   0.25
+  ]
+ },
+ {
+  "id": "S04-053",
+  "work": "W01",
+  "index": 53,
+  "group": "unstable",
+  "split": "stress",
+  "seed": 404053,
+  "pattern": "signed",
+  "init": "signed",
+  "scale": 1,
+  "coeff": [
+   4,
+   1,
+   1,
+   0.25
+  ]
+ },
+ {
+  "id": "S04-054",
+  "work": "W01",
+  "index": 54,
+  "group": "poor",
+  "split": "stress",
+  "seed": 404054,
+  "pattern": "impulse",
+  "init": "signed",
+  "scale": 128,
+  "coeff": [
+   0.01,
+   1,
+   1,
+   0.24937655860349128
+  ]
+ },
+ {
+  "id": "S04-055",
+  "work": "W01",
+  "index": 55,
+  "group": "poor",
+  "split": "stress",
+  "seed": 404055,
+  "pattern": "impulse",
+  "init": "signed",
+  "scale": 126000,
+  "coeff": [
+   0.01,
+   1,
+   1,
+   0.24937655860349128
+  ]
+ },
+ {
+  "id": "S04-056",
+  "work": "W01",
+  "index": 56,
+  "group": "poor",
+  "split": "stress",
+  "seed": 404056,
+  "pattern": "smooth",
+  "init": "signed",
+  "scale": 0.001,
+  "coeff": [
+   0.01,
+   1,
+   1,
+   0.24937655860349128
+  ]
+ },
+ {
+  "id": "S04-057",
+  "work": "W01",
+  "index": 57,
+  "group": "poor",
+  "split": "stress",
+  "seed": 404057,
+  "pattern": "smooth",
+  "init": "signed",
+  "scale": 1,
+  "coeff": [
+   0.01,
+   1,
+   1,
+   0.24937655860349128
+  ]
+ },
+ {
+  "id": "S04-058",
+  "work": "W01",
+  "index": 58,
+  "group": "poor",
+  "split": "stress",
+  "seed": 404058,
+  "pattern": "signed",
+  "init": "signed",
+  "scale": 128,
+  "coeff": [
+   0.01,
+   1,
+   1,
+   0.24937655860349128
+  ]
+ },
+ {
+  "id": "S04-059",
+  "work": "W01",
+  "index": 59,
+  "group": "poor",
+  "split": "stress",
+  "seed": 404059,
+  "pattern": "signed",
+  "init": "signed",
+  "scale": 126000,
+  "coeff": [
+   0.01,
+   1,
+   1,
+   0.24937655860349128
+  ]
+ }
+]

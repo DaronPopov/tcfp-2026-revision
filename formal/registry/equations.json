@@ -1,0 +1,2614 @@
+{
+ "A1": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.W"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "y",
+      "type": "MAC.W"
+     }
+    ],
+    "declarationHash": "939b6af044e26a631653fc24b8bee962c7cceea021ac6ee993424532b90636bf",
+    "id": "DEF-MAC-mul",
+    "name": "MAC.mul",
+    "sourceHash": "b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7",
+    "statementHash": "fdc2adf3d42b47d98594f200329f3933d5d128c15ce453ed59bacb075439e5b3",
+    "status": "DEFINITION",
+    "type": "MAC.W → MAC.W → MAC.W"
+   },
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.W"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "y",
+      "type": "MAC.W"
+     }
+    ],
+    "declarationHash": "aee097c24096fbaee49f28050f73bcfd2be9292c070f9c273172fba0712f1295",
+    "id": "DEF-MAC-add",
+    "name": "MAC.add",
+    "sourceHash": "b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7",
+    "statementHash": "fdc2adf3d42b47d98594f200329f3933d5d128c15ce453ed59bacb075439e5b3",
+    "status": "DEFINITION",
+    "type": "MAC.W → MAC.W → MAC.W"
+   },
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "ℤ"
+     }
+    ],
+    "declarationHash": "bd9b3eec9226e530c853b9d95fae2147621e90de4db1f8fbaa7c77c1fd8cad40",
+    "id": "DEF-MAC-clip",
+    "name": "MAC.clip",
+    "sourceHash": "b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7",
+    "statementHash": "19cb2c41401a300a9f077043c41ac5aa4138ecc9677ee1ae6e5cb6c5712b70a2",
+    "status": "DEFINITION",
+    "type": "ℤ → MAC.W"
+   },
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "z",
+      "type": "ℤ"
+     }
+    ],
+    "declarationHash": "a19b7b97f2239d2ba7be6dc7844ff2f495d4e9de7d4c29463f07a523e36e582a",
+    "id": "THM-MAC-clipping",
+    "name": "MAC.clipping",
+    "sourceHash": "b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7",
+    "statementHash": "230f272e0171532cece9c836d02f6fd50211cfe04866e83478098afa911f5022",
+    "status": "MATH-PROVED",
+    "type": "∀ (z : ℤ), BitVec.toInt (MAC.clip z) = max (-2147483648) (min 2147483647 z)"
+   }
+  ],
+  "notation": "d(x\\otimes y)=S(\\lfloor d(x)d(y)/U\\rfloor),\\qquad d(x\\oplus y)=S(d(x)+d(y))",
+  "review": "decoded definitions, positive scale gives floor"
+ },
+ "C1": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "r",
+      "type": "Scan.Row"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "c",
+      "type": "Scan.Row"
+     }
+    ],
+    "declarationHash": "100dd994d05931ddc597a70d47b6dba12735bf365f7b4c3017e0a380f46c2db9",
+    "id": "DEF-Scan-spec",
+    "name": "Scan.spec",
+    "sourceHash": "6bcb958fc1324295c2efc345f707cec71ff913d48e9db0f61183ffe295feef37",
+    "statementHash": "78b250dd695d69bf56152e6f1edbed71a2e854e3e9b96195833269f18388a355",
+    "status": "DEFINITION",
+    "type": "MAC.Grid → Scan.Row → Scan.Row → MAC.W"
+   },
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "ℕ → MAC.W"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "a._@.TCFPFormal._hyg.666",
+      "type": "ℕ"
+     }
+    ],
+    "declarationHash": "142c37a37176cab4a0ac17eb9a4f63188d4ab2efd0349cc102ea4f875c14e8aa",
+    "id": "DEF-Prefix-total",
+    "name": "Prefix.total",
+    "sourceHash": "79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e",
+    "statementHash": "ed68d2ca4a5b05dabebcc9616111e87f1a41b0f0f0b290633ec5eb07ce0ca108",
+    "status": "DEFINITION",
+    "type": "(ℕ → MAC.W) → ℕ → MAC.W"
+   }
+  ],
+  "notation": "(-24)\\oplus(-17)=-41",
+  "review": "example on signed raw readings from prefix17.hex, column zero"
+ },
+ "L-Bounds-broadcastEarly": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "n",
+      "type": "ℕ"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "hn",
+      "type": "n < 7"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "c",
+      "type": "Scan.Row"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "v",
+      "type": "Scan.Row → MAC.W"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "h",
+      "type": "v c ≠ 0"
+     }
+    ],
+    "declarationHash": "106d1c735c0eb187ff3e73d377943fd44a6df390ff38677a2ac6d0100894fcaa",
+    "id": "THM-Bounds-broadcastEarly",
+    "name": "Bounds.broadcastEarly",
+    "sourceHash": "1edeeb1ce0157b964cc5c819d7e2ebcd25ddf7bdeada2143ae8d9bda59128791",
+    "statementHash": "00e89113258aeba836d2ef539355064613a4839eef53a320567d54ac44e812cb",
+    "status": "MATH-PROVED",
+    "type": "∀ n < 7,\n  ∀ (c : Scan.Row) (v : Scan.Row → MAC.W),\n    v c ≠ 0 → (Other.spread v)^[n] (fun x => 0) (6, c) ≠ v c"
+   }
+  ],
+  "notation": "∀ n < 7,\n  ∀ (c : Scan.Row) (v : Scan.Row → MAC.W),\n    v c ≠ 0 → (Other.spread v)^[n] (fun x => 0) (6, c) ≠ v c",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Bounds-broadcastWrap": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "v",
+      "type": "Scan.Row → MAC.W"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "c",
+      "type": "Scan.Row"
+     }
+    ],
+    "declarationHash": "9cf0a67a32346fc332637148b1f24f7029ee95a38fd9d6aef4177ca836c075cd",
+    "id": "THM-Bounds-broadcastWrap",
+    "name": "Bounds.broadcastWrap",
+    "sourceHash": "1edeeb1ce0157b964cc5c819d7e2ebcd25ddf7bdeada2143ae8d9bda59128791",
+    "statementHash": "000e45d413b7115210caf2eddce0ff58a937f5513e82f3b88a495ffeaf8c3389",
+    "status": "MATH-PROVED",
+    "type": "∀ (v : Scan.Row → MAC.W) (c : Scan.Row),\n  (Other.spread v)^[8] (fun x => 0) (0, c) = MAC.add (v c) (v c)"
+   }
+  ],
+  "notation": "∀ (v : Scan.Row → MAC.W) (c : Scan.Row),\n  (Other.spread v)^[8] (fun x => 0) (0, c) = MAC.add (v c) (v c)",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Bounds-diagonal": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "v",
+      "type": "MAC.W"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "n",
+      "type": "ℕ"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "hn",
+      "type": "n < 7"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "c",
+      "type": "Scan.Row"
+     }
+    ],
+    "declarationHash": "9193d3aea9a8573eb33b0ecad89ac176140770aeae96efd3bd674a9a73fdaa99",
+    "id": "THM-Bounds-diagonal",
+    "name": "Bounds.diagonal",
+    "sourceHash": "1edeeb1ce0157b964cc5c819d7e2ebcd25ddf7bdeada2143ae8d9bda59128791",
+    "statementHash": "4920ad54440665450ffe3c7bf85f5b97157fc8f99247c109a33bb36cb66064c2",
+    "status": "MATH-PROVED",
+    "type": "∀ (v : MAC.W),\n  ∀ n < 7, ∀ (c : Scan.Row), Scan.col ((Scan.group fun x => 0)^[n] fun x => v) c n = v"
+   }
+  ],
+  "notation": "∀ (v : MAC.W),\n  ∀ n < 7, ∀ (c : Scan.Row), Scan.col ((Scan.group fun x => 0)^[n] fun x => v) c n = v",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Bounds-fixed": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.Grid"
+     }
+    ],
+    "declarationHash": "e2259dc4e5c84ac20ca506b7d6506305782db6743fb867e07037c446dbde52a2",
+    "id": "THM-Bounds-fixed",
+    "name": "Bounds.fixed",
+    "sourceHash": "1edeeb1ce0157b964cc5c819d7e2ebcd25ddf7bdeada2143ae8d9bda59128791",
+    "statementHash": "9c342b528a99aa3e57f0e5c8d357047b954e0e66f4d3173623353bbccc4d8b66",
+    "status": "MATH-PROVED",
+    "type": "∀ (b x : MAC.Grid),\n  let y := (Scan.group b)^[7] x;\n  Scan.group b y = y ∧ ∀ (z : MAC.Grid), Scan.group b z = z → z = y"
+   }
+  ],
+  "notation": "∀ (b x : MAC.Grid),\n  let y := (Scan.group b)^[7] x;\n  Scan.group b y = y ∧ ∀ (z : MAC.Grid), Scan.group b z = z → z = y",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Bounds-sharp": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "n",
+      "type": "ℕ"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "hn",
+      "type": "n < 7"
+     }
+    ],
+    "declarationHash": "0fd0ae7544821314af29f97e661bb1caf4ea8ac253f2a346225bd4a420f85402",
+    "id": "THM-Bounds-sharp",
+    "name": "Bounds.sharp",
+    "sourceHash": "1edeeb1ce0157b964cc5c819d7e2ebcd25ddf7bdeada2143ae8d9bda59128791",
+    "statementHash": "c0c890e4367adccaf8fcc540106a14fa576db31486d0dc1f05dcad165da68c09",
+    "status": "MATH-PROVED",
+    "type": "∀ n < 7, ∃ b x y, (Scan.group b)^[n] x ≠ (Scan.group b)^[n] y"
+   }
+  ],
+  "notation": "∀ n < 7, ∃ b x y, (Scan.group b)^[n] x ≠ (Scan.group b)^[n] y",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Ideal-certificate": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.implicit",
+      "name": "X",
+      "type": "Type"
+     },
+     {
+      "mode": "Lean.BinderInfo.instImplicit",
+      "name": "inst._@.TCFPFormal._hyg.349",
+      "type": "MetricSpace X"
+     },
+     {
+      "mode": "Lean.BinderInfo.instImplicit",
+      "name": "inst._@.TCFPFormal._hyg.352",
+      "type": "CompleteSpace X"
+     },
+     {
+      "mode": "Lean.BinderInfo.instImplicit",
+      "name": "inst._@.TCFPFormal._hyg.355",
+      "type": "Nonempty X"
+     },
+     {
+      "mode": "Lean.BinderInfo.implicit",
+      "name": "f",
+      "type": "X → X"
+     },
+     {
+      "mode": "Lean.BinderInfo.implicit",
+      "name": "q",
+      "type": "NNReal"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "h",
+      "type": "ContractingWith q f"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "u",
+      "type": "X"
+     }
+    ],
+    "declarationHash": "5fb443f48f6372dafb2e958d07eb97a20abd580e25d78f7fab5ebffecfd00802",
+    "id": "THM-Ideal-certificate",
+    "name": "Ideal.certificate",
+    "sourceHash": "79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e",
+    "statementHash": "27611b7c532e7cff983ddff65c2073b0843d338b7f8e7ee2c19c183b5e35c6f4",
+    "status": "MATH-PROVED",
+    "type": "∀ {X : Type} [inst : MetricSpace X] [inst_1 : CompleteSpace X] [inst_2 : Nonempty X]\n  {f : X → X} {q : NNReal},\n  ContractingWith q f →\n    ∀ (u : X),\n      ∃ p,\n        Function.IsFixedPt f p ∧\n          (∀ (y : X), Function.IsFixedPt f y → y = p) ∧\n            Filter.Tendsto (fun n => f^[n] u) Filter.atTop (nhds p) ∧\n              dist u p ≤ dist u (f u) / (1 - ↑q)"
+   }
+  ],
+  "notation": "∀ {X : Type} [inst : MetricSpace X] [inst_1 : CompleteSpace X] [inst_2 : Nonempty X]\n  {f : X → X} {q : NNReal},\n  ContractingWith q f →\n    ∀ (u : X),\n      ∃ p,\n        Function.IsFixedPt f p ∧\n          (∀ (y : X), Function.IsFixedPt f y → y = p) ∧\n            Filter.Tendsto (fun n => f^[n] u) Filter.atTop (nhds p) ∧\n              dist u p ≤ dist u (f u) / (1 - ↑q)",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Ideal-composition": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.implicit",
+      "name": "V",
+      "type": "Type"
+     },
+     {
+      "mode": "Lean.BinderInfo.instImplicit",
+      "name": "inst._@.TCFPFormal._hyg.67",
+      "type": "AddCommGroup V"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "A",
+      "type": "V →+ V"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "B",
+      "type": "V →+ V"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "V"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "c",
+      "type": "V"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "V"
+     }
+    ],
+    "declarationHash": "31862debb6f78e696eebaad7e65e303c90a510be66d28d537b92c67d8259fd36",
+    "id": "THM-Ideal-composition",
+    "name": "Ideal.composition",
+    "sourceHash": "79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e",
+    "statementHash": "afbdabc4b016d93bf9bb3690ffb8b53253067508096d4798c70afe3f94799037",
+    "status": "MATH-PROVED",
+    "type": "∀ {V : Type} [inst : AddCommGroup V] (A B : V →+ V) (b c x : V),\n  Ideal.affine B c (Ideal.affine A b x) = Ideal.affine (B.comp A) (B b + c) x"
+   }
+  ],
+  "notation": "∀ {V : Type} [inst : AddCommGroup V] (A B : V →+ V) (b c x : V),\n  Ideal.affine B c (Ideal.affine A b x) = Ideal.affine (B.comp A) (B b + c) x",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Ideal-expand": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.implicit",
+      "name": "V",
+      "type": "Type"
+     },
+     {
+      "mode": "Lean.BinderInfo.instImplicit",
+      "name": "inst._@.TCFPFormal._hyg.113",
+      "type": "AddCommGroup V"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "A",
+      "type": "V →+ V"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "V"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "V"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "n",
+      "type": "ℕ"
+     }
+    ],
+    "declarationHash": "21895785e27163bace472cb33d383c966882149e3379c7be49aef5fa31b030cb",
+    "id": "THM-Ideal-expand",
+    "name": "Ideal.expand",
+    "sourceHash": "79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e",
+    "statementHash": "f9223377390643c96d6995866e2635cc60f56b2efcddf7bf40e47475cb97ebeb",
+    "status": "MATH-PROVED",
+    "type": "∀ {V : Type} [inst : AddCommGroup V] (A : V →+ V) (b x : V) (n : ℕ),\n  (Ideal.affine A b)^[n] x = (⇑A)^[n] x + ∑ i ∈ Finset.range n, (⇑A)^[i] b"
+   }
+  ],
+  "notation": "∀ {V : Type} [inst : AddCommGroup V] (A : V →+ V) (b x : V) (n : ℕ),\n  (Ideal.affine A b)^[n] x = (⇑A)^[n] x + ∑ i ∈ Finset.range n, (⇑A)^[i] b",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Ideal-forget": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.implicit",
+      "name": "V",
+      "type": "Type"
+     },
+     {
+      "mode": "Lean.BinderInfo.instImplicit",
+      "name": "inst._@.TCFPFormal._hyg.176",
+      "type": "AddCommGroup V"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "A",
+      "type": "V →+ V"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "V"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "n",
+      "type": "ℕ"
+     }
+    ],
+    "declarationHash": "352c90a8236ec09a34cf8f94b8015b4f53d376ca673630625be9c42ef26bd653",
+    "id": "THM-Ideal-forget",
+    "name": "Ideal.forget",
+    "sourceHash": "79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e",
+    "statementHash": "51200684bb8efe341a73738accdf4bebd5c61ccb8e1945d382d44d98afcb7fca",
+    "status": "MATH-PROVED",
+    "type": "∀ {V : Type} [inst : AddCommGroup V] (A : V →+ V) (b : V) (n : ℕ),\n  (∀ (y z : V), (Ideal.affine A b)^[n] y = (Ideal.affine A b)^[n] z) ↔\n    ∀ (y : V), (⇑A)^[n] y = 0"
+   }
+  ],
+  "notation": "∀ {V : Type} [inst : AddCommGroup V] (A : V →+ V) (b : V) (n : ℕ),\n  (∀ (y z : V), (Ideal.affine A b)^[n] y = (Ideal.affine A b)^[n] z) ↔\n    ∀ (y : V), (⇑A)^[n] y = 0",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Ideal-solve": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.implicit",
+      "name": "V",
+      "type": "Type"
+     },
+     {
+      "mode": "Lean.BinderInfo.instImplicit",
+      "name": "inst._@.TCFPFormal._hyg.247",
+      "type": "AddCommGroup V"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "A",
+      "type": "V →+ V"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "V"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "V"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "n",
+      "type": "ℕ"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "h",
+      "type": "∀ (y : V), (⇑A)^[n] y = 0"
+     }
+    ],
+    "declarationHash": "9793005c4e883d4869084a9c4dcc8fb34c2e7c3ee6709b7a6f81732f6ff11b93",
+    "id": "THM-Ideal-solve",
+    "name": "Ideal.solve",
+    "sourceHash": "79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e",
+    "statementHash": "e9aa03031cc1b5f3095488e9701f475ac8e1226e18138086b947836811e64a30",
+    "status": "MATH-PROVED",
+    "type": "∀ {V : Type} [inst : AddCommGroup V] (A : V →+ V) (b x : V) (n : ℕ),\n  (∀ (y : V), (⇑A)^[n] y = 0) →\n    Function.IsFixedPt (Ideal.affine A b) ((Ideal.affine A b)^[n] x) ∧\n      ∀ (y : V), Function.IsFixedPt (Ideal.affine A b) y → y = (Ideal.affine A b)^[n] x"
+   }
+  ],
+  "notation": "∀ {V : Type} [inst : AddCommGroup V] (A : V →+ V) (b x : V) (n : ℕ),\n  (∀ (y : V), (⇑A)^[n] y = 0) →\n    Function.IsFixedPt (Ideal.affine A b) ((Ideal.affine A b)^[n] x) ∧\n      ∀ (y : V), Function.IsFixedPt (Ideal.affine A b) y → y = (Ideal.affine A b)^[n] x",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-MAC-addZero": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.W"
+     }
+    ],
+    "declarationHash": "fed8fa13e77a440f67b65b07c905bb179b2d377eb97fbe5f5518c386bbf6ee77",
+    "id": "THM-MAC-addZero",
+    "name": "MAC.addZero",
+    "sourceHash": "b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7",
+    "statementHash": "8c8c7aa9b3ac7b89991b310bab0b5b9a8671dd28f94a12fabd8bfe7597098590",
+    "status": "MATH-PROVED",
+    "type": "∀ (x : MAC.W), MAC.add x 0 = x"
+   }
+  ],
+  "notation": "∀ (x : MAC.W), MAC.add x 0 = x",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-MAC-clipping": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "z",
+      "type": "ℤ"
+     }
+    ],
+    "declarationHash": "a19b7b97f2239d2ba7be6dc7844ff2f495d4e9de7d4c29463f07a523e36e582a",
+    "id": "THM-MAC-clipping",
+    "name": "MAC.clipping",
+    "sourceHash": "b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7",
+    "statementHash": "230f272e0171532cece9c836d02f6fd50211cfe04866e83478098afa911f5022",
+    "status": "MATH-PROVED",
+    "type": "∀ (z : ℤ), BitVec.toInt (MAC.clip z) = max (-2147483648) (min 2147483647 z)"
+   }
+  ],
+  "notation": "∀ (z : ℤ), BitVec.toInt (MAC.clip z) = max (-2147483648) (min 2147483647 z)",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-MAC-drained": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "v",
+      "type": "MAC.W"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "i",
+      "type": "MAC.Input"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "a",
+      "type": "MAC.Input"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "MAC.Input"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "c",
+      "type": "MAC.Input"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "d",
+      "type": "MAC.Input"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "e",
+      "type": "MAC.Input"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "f",
+      "type": "MAC.Input"
+     }
+    ],
+    "declarationHash": "f56b19ac3f64a5ce92fc32b6742f737b889354630effd3649ebc1153cb737027",
+    "id": "THM-MAC-drained",
+    "name": "MAC.drained",
+    "sourceHash": "b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7",
+    "statementHash": "38e21c1dee3e2d978ee7f7ee7ef1691ce1a499d227172e9943ceb314fec89923",
+    "status": "MATH-PROVED",
+    "type": "∀ (v : MAC.W) (i a b c d e f : MAC.Input),\n  let j := { reset := false, start := true, full := i.full, words := i.words };\n  let run := fun k =>\n    List.foldl (fun s x => MAC.cycle s (MAC.live x)) (MAC.cycle (MAC.idle v) j)\n      (List.take k [a, b, c, d, e, f]);\n  (∀ (k : Fin 6), ((run ↑k).done, (run ↑k).out) = (false, v)) ∧\n    run 6 =\n      let __src := MAC.idle (MAC.retire j);\n      { job := __src.job, index := __src.index, product := __src.product,\n        capture := __src.capture, acc := __src.acc, out := __src.out, done := true }"
+   }
+  ],
+  "notation": "∀ (v : MAC.W) (i a b c d e f : MAC.Input),\n  let j := { reset := false, start := true, full := i.full, words := i.words };\n  let run := fun k =>\n    List.foldl (fun s x => MAC.cycle s (MAC.live x)) (MAC.cycle (MAC.idle v) j)\n      (List.take k [a, b, c, d, e, f]);\n  (∀ (k : Fin 6), ((run ↑k).done, (run ↑k).out) = (false, v)) ∧\n    run 6 =\n      let __src := MAC.idle (MAC.retire j);\n      { job := __src.job, index := __src.index, product := __src.product,\n        capture := __src.capture, acc := __src.acc, out := __src.out, done := true }",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-MAC-extend": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.W"
+     }
+    ],
+    "declarationHash": "bbbfb29888e71255b0aebce61f3716d5d15a07d392f87ebd6b68fef8f861e8bb",
+    "id": "THM-MAC-extend",
+    "name": "MAC.extend",
+    "sourceHash": "b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7",
+    "statementHash": "43f1e6939bae65f2a53f5c75e34a6f3eb69678f598f11e5abefb967c3bf04838",
+    "status": "MATH-PROVED",
+    "type": "∀ (x : MAC.W), BitVec.truncate 32 (BitVec.signExtend 64 x) = x"
+   }
+  ],
+  "notation": "∀ (x : MAC.W), BitVec.truncate 32 (BitVec.signExtend 64 x) = x",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-MAC-floorBound": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.W"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "y",
+      "type": "MAC.W"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "lo",
+      "type": "-2147483648 ≤ BitVec.toInt x * BitVec.toInt y / 65536"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "hi",
+      "type": "BitVec.toInt x * BitVec.toInt y / 65536 ≤ 2147483647"
+     }
+    ],
+    "declarationHash": "47c0fb9ae3401cbdc865fbfef6402064eac99d1f9b1fab07c931268aa54e46e8",
+    "id": "THM-MAC-floorBound",
+    "name": "MAC.floorBound",
+    "sourceHash": "b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7",
+    "statementHash": "83160ed5121a03fff378444e84a23b028e7679e65780dc7594e947059123a431",
+    "status": "MATH-PROVED",
+    "type": "∀ (x y : MAC.W),\n  -2147483648 ≤ BitVec.toInt x * BitVec.toInt y / 65536 →\n    BitVec.toInt x * BitVec.toInt y / 65536 ≤ 2147483647 →\n      let e := BitVec.toInt x * BitVec.toInt y - 65536 * BitVec.toInt (MAC.mul x y);\n      0 ≤ e ∧ e < 65536"
+   }
+  ],
+  "notation": "∀ (x y : MAC.W),\n  -2147483648 ≤ BitVec.toInt x * BitVec.toInt y / 65536 →\n    BitVec.toInt x * BitVec.toInt y / 65536 ≤ 2147483647 →\n      let e := BitVec.toInt x * BitVec.toInt y - 65536 * BitVec.toInt (MAC.mul x y);\n      0 ≤ e ∧ e < 65536",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-MAC-fullIdentity": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.W"
+     }
+    ],
+    "declarationHash": "a648f0ef28620bd51f5ac29b5ceaf7159c9d3f94361a445bc9a5c4f18a5d2a73",
+    "id": "THM-MAC-fullIdentity",
+    "name": "MAC.fullIdentity",
+    "sourceHash": "b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7",
+    "statementHash": "08cba872bfacca7ee49d07b082d83e383b0ccf564d316b65a6ca976d14be6c00",
+    "status": "MATH-PROVED",
+    "type": "∀ (x : MAC.W), MAC.mul x 65536 = x"
+   }
+  ],
+  "notation": "∀ (x : MAC.W), MAC.mul x 65536 = x",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-MAC-halfFixed": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.W"
+     }
+    ],
+    "declarationHash": "2e7b61370ec51dbe03094cf070df5404656280faf7ead6e97a4cd0cd5ef29062",
+    "id": "THM-MAC-halfFixed",
+    "name": "MAC.halfFixed",
+    "sourceHash": "b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7",
+    "statementHash": "9bfbba7e1a6bcd9497d0c53d61a2964b108f8c2a92bb9f9ae8e71d29983e4406",
+    "status": "MATH-PROVED",
+    "type": "∀ (x : MAC.W), MAC.mul x 32768 = x ↔ BitVec.toInt x = -1 ∨ BitVec.toInt x = 0"
+   }
+  ],
+  "notation": "∀ (x : MAC.W), MAC.mul x 32768 = x ↔ BitVec.toInt x = -1 ∨ BitVec.toInt x = 0",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-MAC-halve": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.W"
+     }
+    ],
+    "declarationHash": "ee552e0bc4faa71b141fc6280f6bfe01103f1d03cf9724e804cf9ba61e8d06d8",
+    "id": "THM-MAC-halve",
+    "name": "MAC.halve",
+    "sourceHash": "b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7",
+    "statementHash": "578e7ae9d64eb7238bc3a94e9077b641a13e512e0f2c304fe831f46d96e7ebec",
+    "status": "MATH-PROVED",
+    "type": "∀ (x : MAC.W), BitVec.toInt (MAC.mul x 32768) = BitVec.toInt x / 2"
+   }
+  ],
+  "notation": "∀ (x : MAC.W), BitVec.toInt (MAC.mul x 32768) = BitVec.toInt x / 2",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-MAC-notAdditive": {
+  "authority": [
+   {
+    "assumptions": [],
+    "declarationHash": "48451b69a2301088e5f3d382298a80cc0549b618f2a84d167184f3a2aa39404e",
+    "id": "THM-MAC-notAdditive",
+    "name": "MAC.notAdditive",
+    "sourceHash": "b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7",
+    "statementHash": "c2dd88d80d17a3a840cc272da93389081620d3e9b12ed2d61d345b5e996e78d3",
+    "status": "MATH-PROVED",
+    "type": "MAC.mul (MAC.add 1 1) 32768 ≠ MAC.add (MAC.mul 1 32768) (MAC.mul 1 32768)"
+   }
+  ],
+  "notation": "MAC.mul (MAC.add 1 1) 32768 ≠ MAC.add (MAC.mul 1 32768) (MAC.mul 1 32768)",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-MAC-period": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "g",
+      "type": "MAC.Grid"
+     }
+    ],
+    "declarationHash": "0c81245a955348f4916591330395be83a370f9b6ee55fc393168f6b28fe08da7",
+    "id": "THM-MAC-period",
+    "name": "MAC.period",
+    "sourceHash": "b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7",
+    "statementHash": "16f588045d04431efc7804683b7ce33828ac69f2f0d87d74341b05bb327d2688",
+    "status": "MATH-PROVED",
+    "type": "∀ (g : MAC.Grid),\n  MAC.move (MAC.move (MAC.move (MAC.move (MAC.move (MAC.move (MAC.move g)))))) = g"
+   }
+  ],
+  "notation": "∀ (g : MAC.Grid),\n  MAC.move (MAC.move (MAC.move (MAC.move (MAC.move (MAC.move (MAC.move g)))))) = g",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-MAC-range32": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.W"
+     }
+    ],
+    "declarationHash": "1842de9a1a3732f77a436edf856418eb770b77ba60b2c33b67391f7f72a29983",
+    "id": "THM-MAC-range32",
+    "name": "MAC.range32",
+    "sourceHash": "b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7",
+    "statementHash": "1618200e36815908b445eff359d979e1cd5aa942a2bd593f5403e83b55f13c99",
+    "status": "MATH-PROVED",
+    "type": "∀ (x : MAC.W), -2147483648 ≤ BitVec.toInt x ∧ BitVec.toInt x ≤ 2147483647"
+   }
+  ],
+  "notation": "∀ (x : MAC.W), -2147483648 ≤ BitVec.toInt x ∧ BitVec.toInt x ≤ 2147483647",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-MAC-resetClears": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "s",
+      "type": "MAC.State"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "i",
+      "type": "MAC.Input"
+     }
+    ],
+    "declarationHash": "7409923ddaaf3dffa69c6f5f9eb04689b9952874fadbdb881249f967ec0c549e",
+    "id": "THM-MAC-resetClears",
+    "name": "MAC.resetClears",
+    "sourceHash": "b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7",
+    "statementHash": "f7a024ba940b4dde32017ac58041ec4d536e1394c9fae9e160e679428e92c3db",
+    "status": "MATH-PROVED",
+    "type": "∀ (s : MAC.State) (i : MAC.Input),\n  MAC.step s { reset := true, start := i.start, full := i.full, words := i.words } =\n    MAC.init"
+   }
+  ],
+  "notation": "∀ (s : MAC.State) (i : MAC.Input),\n  MAC.step s { reset := true, start := i.start, full := i.full, words := i.words } =\n    MAC.init",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-MAC-roundtrip": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.W"
+     }
+    ],
+    "declarationHash": "dc8063532370c0f224b4db66849064c51c252fe57713b22657915c7ebd1d6c9a",
+    "id": "THM-MAC-roundtrip",
+    "name": "MAC.roundtrip",
+    "sourceHash": "b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7",
+    "statementHash": "a887c41531dedf49995f4937435f063857fd5ee25a6409529477564b03437216",
+    "status": "MATH-PROVED",
+    "type": "∀ (x : MAC.W), BitVec.ofInt 32 (BitVec.toInt x) = x"
+   }
+  ],
+  "notation": "∀ (x : MAC.W), BitVec.ofInt 32 (BitVec.toInt x) = x",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-MAC-route": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "g",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "r",
+      "type": "Fin 7"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "c",
+      "type": "Fin 7"
+     }
+    ],
+    "declarationHash": "5403e6fc8fd3317e047a55ebc81062e259e2a74276837272879c23fb622a1fca",
+    "id": "THM-MAC-route",
+    "name": "MAC.route",
+    "sourceHash": "b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7",
+    "statementHash": "e275055f9738d26ef36cfe8ba1aed633abd0a187abebff918ff3fc86f2d5db3e",
+    "status": "MATH-PROVED",
+    "type": "∀ (g : MAC.Grid) (r c : Fin 7), MAC.move g (r, c) = g (MAC.prev r, c)"
+   }
+  ],
+  "notation": "∀ (g : MAC.Grid) (r c : Fin 7), MAC.move g (r, c) = g (MAC.prev r, c)",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-MAC-shift": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "p",
+      "type": "MAC.W"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "s",
+      "type": "MAC.W"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "e",
+      "type": "MAC.W"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "w",
+      "type": "MAC.W"
+     }
+    ],
+    "declarationHash": "06e07395c820ef8811ae5cf778757908cd2cc71b9e0711bbb7aae7499787c875",
+    "id": "THM-MAC-shift",
+    "name": "MAC.shift",
+    "sourceHash": "b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7",
+    "statementHash": "e34d23f906e2fc93141be750474f1aaf183075e1a0150f1b87b1e5f894c64fee",
+    "status": "MATH-PROVED",
+    "type": "∀ (p s e w : MAC.W), MAC.retire (MAC.north p s e w) = p"
+   }
+  ],
+  "notation": "∀ (p s e w : MAC.W), MAC.retire (MAC.north p s e w) = p",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-MAC-stall": {
+  "authority": [
+   {
+    "assumptions": [],
+    "declarationHash": "9112ba84d64bca6771f668161b271f9c3ab57ada5f6fe9fd2849e1c5bfcbf173",
+    "id": "THM-MAC-stall",
+    "name": "MAC.stall",
+    "sourceHash": "b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7",
+    "statementHash": "6f823ac472a222a9b3e0f3b04a75fffaa3bb35efaec20e705beeb5c9df886b90",
+    "status": "MATH-PROVED",
+    "type": "MAC.mul 4294967295 32768 = 4294967295 ∧ MAC.mul 1 32768 = 0"
+   }
+  ],
+  "notation": "MAC.mul 4294967295 32768 = 4294967295 ∧ MAC.mul 1 32768 = 0",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-MAC-startZero": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.W"
+     }
+    ],
+    "declarationHash": "e8325fb836a0e51c2de23d122f3d0774f1dc507cf86f7aab17eb10203113a92b",
+    "id": "THM-MAC-startZero",
+    "name": "MAC.startZero",
+    "sourceHash": "b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7",
+    "statementHash": "cc7ac01d63b3f5070b3eade4455860e3576471d038e23be423b6962d50b8193f",
+    "status": "MATH-PROVED",
+    "type": "∀ (x : MAC.W), MAC.add 0 x = x"
+   }
+  ],
+  "notation": "∀ (x : MAC.W), MAC.add 0 x = x",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-MAC-timing": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "i",
+      "type": "MAC.Input"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "a",
+      "type": "MAC.Input"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "MAC.Input"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "c",
+      "type": "MAC.Input"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "d",
+      "type": "MAC.Input"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "e",
+      "type": "MAC.Input"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "f",
+      "type": "MAC.Input"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "old",
+      "type": "MAC.W"
+     }
+    ],
+    "declarationHash": "0261f23829d2daa5b5d8376bfcdbdbc2d8b293c05c8a604caf82c4af6d21bb47",
+    "id": "THM-MAC-timing",
+    "name": "MAC.timing",
+    "sourceHash": "b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7",
+    "statementHash": "5630c123ba517d07fa6c48f1fc9827400723c4ee15498ecf92a73598031c64f2",
+    "status": "MATH-PROVED",
+    "type": "∀ (i a b c d e f : MAC.Input) (old : MAC.W),\n  let j := { reset := false, start := true, full := i.full, words := i.words };\n  let s :=\n    MAC.step\n      (let __src := MAC.init;\n      { pending := __src.pending, acc := __src.acc, out := old, done := __src.done })\n      j;\n  let t := List.foldl (fun x y => MAC.step x (MAC.live y)) s [a, b, c, d, e];\n  (t.out, t.done) = (old, false) ∧\n    MAC.step t (MAC.live f) =\n      { pending := none, acc := MAC.retire j, out := MAC.retire j, done := true }"
+   }
+  ],
+  "notation": "∀ (i a b c d e f : MAC.Input) (old : MAC.W),\n  let j := { reset := false, start := true, full := i.full, words := i.words };\n  let s :=\n    MAC.step\n      (let __src := MAC.init;\n      { pending := __src.pending, acc := __src.acc, out := old, done := __src.done })\n      j;\n  let t := List.foldl (fun x y => MAC.step x (MAC.live y)) s [a, b, c, d, e];\n  (t.out, t.done) = (old, false) ∧\n    MAC.step t (MAC.live f) =\n      { pending := none, acc := MAC.retire j, out := MAC.retire j, done := true }",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-MAC-zeroMul": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.W"
+     }
+    ],
+    "declarationHash": "07ef6bc2b95e85f4f94e0c1d836d3b9c988805350fb6698fe581220a67e8d078",
+    "id": "THM-MAC-zeroMul",
+    "name": "MAC.zeroMul",
+    "sourceHash": "b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7",
+    "statementHash": "537b867184c1d9e280b18f0c0e6bce6543f23fdfcd9668401420be53ccd6b3bc",
+    "status": "MATH-PROVED",
+    "type": "∀ (x : MAC.W), MAC.mul x 0 = 0"
+   }
+  ],
+  "notation": "∀ (x : MAC.W), MAC.mul x 0 = 0",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Ordered-split": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.implicit",
+      "name": "V",
+      "type": "Type"
+     },
+     {
+      "mode": "Lean.BinderInfo.instImplicit",
+      "name": "inst._@.Bounds._hyg.412",
+      "type": "AddCommGroup V"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "stages",
+      "type": "List (Ordered.Stage V)"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "V"
+     }
+    ],
+    "declarationHash": "efe252b61b43b791467f32d527338bb1c30aa83df50408bc6df7c4e767285ce8",
+    "id": "THM-Ordered-split",
+    "name": "Ordered.split",
+    "sourceHash": "1edeeb1ce0157b964cc5c819d7e2ebcd25ddf7bdeada2143ae8d9bda59128791",
+    "statementHash": "03f09f27259495690cddefef2f4e2f1baf7083ea0d6aaa9ff09397df286d7d88",
+    "status": "MATH-PROVED",
+    "type": "∀ {V : Type} [inst : AddCommGroup V] (stages : List (Ordered.Stage V)) (x : V),\n  Ordered.run stages x = (Ordered.linear stages) x + Ordered.run stages 0"
+   }
+  ],
+  "notation": "∀ {V : Type} [inst : AddCommGroup V] (stages : List (Ordered.Stage V)) (x : V),\n  Ordered.run stages x = (Ordered.linear stages) x + Ordered.run stages 0",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Other-broadcast": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "v",
+      "type": "Scan.Row → MAC.W"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "r",
+      "type": "Scan.Row"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "c",
+      "type": "Scan.Row"
+     }
+    ],
+    "declarationHash": "28f9478709528776d3143e37a141c9f12fd79d93339d7f83553b12f338d2ec34",
+    "id": "THM-Other-broadcast",
+    "name": "Other.broadcast",
+    "sourceHash": "adc1863c59e794ee7cbb6715802efd3746b0823a26a124cfdec7fbd6ffbb3d52",
+    "statementHash": "6de6d88a15b2a0f191735ed77b93d77af9335a7acb8d055722309e955402bd88",
+    "status": "MATH-PROVED",
+    "type": "∀ (v : Scan.Row → MAC.W) (r c : Scan.Row), (Other.spread v)^[7] (fun x => 0) (r, c) = v c"
+   }
+  ],
+  "notation": "∀ (v : Scan.Row → MAC.W) (r c : Scan.Row), (Other.spread v)^[7] (fun x => 0) (r, c) = v c",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Other-rowScan": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "r",
+      "type": "Scan.Row"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "c",
+      "type": "Scan.Row"
+     }
+    ],
+    "declarationHash": "4fd6be50bd79655bd52d5d0b721b8f105056d5efba405ef3146afbdc16a12d99",
+    "id": "THM-Other-rowScan",
+    "name": "Other.rowScan",
+    "sourceHash": "adc1863c59e794ee7cbb6715802efd3746b0823a26a124cfdec7fbd6ffbb3d52",
+    "statementHash": "c5b107529b6a95799322b68ad990baf4d72a2f4bd67f9bf63b6c364b7ba27b16",
+    "status": "MATH-PROVED",
+    "type": "∀ (b x : MAC.Grid) (r c : Scan.Row),\n  (Other.rowBlock b)^[7] x (r, c) = Scan.spec (Other.transpose b) c r"
+   }
+  ],
+  "notation": "∀ (b x : MAC.Grid) (r c : Scan.Row),\n  (Other.rowBlock b)^[7] x (r, c) = Scan.spec (Other.transpose b) c r",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Other-transposeStep": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.Grid"
+     }
+    ],
+    "declarationHash": "03cd95566239a315a10f99b20bd3b0678291333be34013a3a84e39830c9885a8",
+    "id": "THM-Other-transposeStep",
+    "name": "Other.transposeStep",
+    "sourceHash": "adc1863c59e794ee7cbb6715802efd3746b0823a26a124cfdec7fbd6ffbb3d52",
+    "statementHash": "b904676636a6d2afa7d49bc14bb2b94345a553457a1aa30166d9b4cd421b6129",
+    "status": "MATH-PROVED",
+    "type": "∀ (b x : MAC.Grid),\n  Other.transpose (Other.rowBlock b x) =\n    Scan.group (Other.transpose b) (Other.transpose x)"
+   }
+  ],
+  "notation": "∀ (b x : MAC.Grid),\n  Other.transpose (Other.rowBlock b x) =\n    Scan.group (Other.transpose b) (Other.transpose x)",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Other-wave": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "v",
+      "type": "Scan.Row → MAC.W"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "n",
+      "type": "ℕ"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "h",
+      "type": "n ≤ 7"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "r",
+      "type": "Scan.Row"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "c",
+      "type": "Scan.Row"
+     }
+    ],
+    "declarationHash": "a484fae9a98024f0335ff729f11fa56915853d43dff49cf8de321642e4ad4976",
+    "id": "THM-Other-wave",
+    "name": "Other.wave",
+    "sourceHash": "adc1863c59e794ee7cbb6715802efd3746b0823a26a124cfdec7fbd6ffbb3d52",
+    "statementHash": "1397013a3cdd01a19bef6d4c646224d4cfb5a53df4d69a8d1168c28ddc1cbc9e",
+    "status": "MATH-PROVED",
+    "type": "∀ (v : Scan.Row → MAC.W),\n  ∀ n ≤ 7,\n    ∀ (r c : Scan.Row),\n      (Other.spread v)^[n] (fun x => 0) (r, c) = if ↑r < n then v c else 0"
+   }
+  ],
+  "notation": "∀ (v : Scan.Row → MAC.W),\n  ∀ n ≤ 7,\n    ∀ (r c : Scan.Row),\n      (Other.spread v)^[n] (fun x => 0) (r, c) = if ↑r < n then v c else 0",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Other-westCopy": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "r",
+      "type": "Scan.Row"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "c",
+      "type": "Scan.Row"
+     }
+    ],
+    "declarationHash": "af7c382609e61e82a303d4f5b5e8650bd7bb1741d6728900aa077788e7a224c3",
+    "id": "THM-Other-westCopy",
+    "name": "Other.westCopy",
+    "sourceHash": "adc1863c59e794ee7cbb6715802efd3746b0823a26a124cfdec7fbd6ffbb3d52",
+    "statementHash": "1178937b1e82a038c214b96ec67fa3e931b4a25ab597310bb08826169a5321c5",
+    "status": "MATH-PROVED",
+    "type": "∀ (x : MAC.Grid) (r c : Scan.Row), Other.west x (r, c) = x (r, MAC.prev c)"
+   }
+  ],
+  "notation": "∀ (x : MAC.Grid) (r c : Scan.Row), Other.west x (r, c) = x (r, MAC.prev c)",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Prefix-exactSum": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "ℕ → MAC.W"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "r",
+      "type": "ℕ"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "h",
+      "type": "∀ k ≤ r,\n  let s := ∑ i ∈ Finset.range (k + 1), BitVec.toInt (b i);\n  -2147483648 ≤ s ∧ s ≤ 2147483647"
+     }
+    ],
+    "declarationHash": "f8aeb8a3d53a82633b51f7cf9304855af0c03be065f420efd6be83ecc0ef4868",
+    "id": "THM-Prefix-exactSum",
+    "name": "Prefix.exactSum",
+    "sourceHash": "79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e",
+    "statementHash": "a7f93d548c6c95fe962cab888cc78ee3c6e76dc954870cfe8bde307018c3923b",
+    "status": "MATH-PROVED",
+    "type": "∀ (b : ℕ → MAC.W) (r : ℕ),\n  (∀ k ≤ r,\n      let s := ∑ i ∈ Finset.range (k + 1), BitVec.toInt (b i);\n      -2147483648 ≤ s ∧ s ≤ 2147483647) →\n    BitVec.toInt (Prefix.total b r) = ∑ i ∈ Finset.range (r + 1), BitVec.toInt (b i)"
+   }
+  ],
+  "notation": "∀ (b : ℕ → MAC.W) (r : ℕ),\n  (∀ k ≤ r,\n      let s := ∑ i ∈ Finset.range (k + 1), BitVec.toInt (b i);\n      -2147483648 ≤ s ∧ s ≤ 2147483647) →\n    BitVec.toInt (Prefix.total b r) = ∑ i ∈ Finset.range (r + 1), BitVec.toInt (b i)",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Prefix-ready": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "ℕ → MAC.W"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "ℕ → MAC.W"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "r",
+      "type": "ℕ"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "n",
+      "type": "ℕ"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "h",
+      "type": "r < n"
+     }
+    ],
+    "declarationHash": "7ba56b4839128e167d557369e223e48929e7ba3539d79b41d70c28cafa06f6c0",
+    "id": "THM-Prefix-ready",
+    "name": "Prefix.ready",
+    "sourceHash": "79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e",
+    "statementHash": "4fd0a90a5ea193ada218b28d5ec72c19b9527c42b02eaf993df913dfa566b93c",
+    "status": "MATH-PROVED",
+    "type": "∀ (b x : ℕ → MAC.W) (r n : ℕ), r < n → (Prefix.sweep b)^[n] x r = Prefix.total b r"
+   }
+  ],
+  "notation": "∀ (b x : ℕ → MAC.W) (r n : ℕ), r < n → (Prefix.sweep b)^[n] x r = Prefix.total b r",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Scan-code": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "o",
+      "type": "Scan.Op"
+     }
+    ],
+    "declarationHash": "da59c42bbaebaba3ce025dd0ad496f01c9c06d07930c4e9eb4402b187d5f5e1e",
+    "id": "THM-Scan-code",
+    "name": "Scan.code",
+    "sourceHash": "6bcb958fc1324295c2efc345f707cec71ff913d48e9db0f61183ffe295feef37",
+    "statementHash": "fe82feb12b13c01ecf8dce4ccc3ecc306815895229eaeec77c79fcab855831f9",
+    "status": "MATH-PROVED",
+    "type": "∀ (o : Scan.Op), Scan.decode (Scan.encode o) = some o"
+   }
+  ],
+  "notation": "∀ (o : Scan.Op), Scan.decode (Scan.encode o) = some o",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Scan-cut": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "c",
+      "type": "Scan.Row"
+     }
+    ],
+    "declarationHash": "0849b2cec0d3a36eda2fa47c226d980f642a6b73b44391df5d71d5496366ed4c",
+    "id": "THM-Scan-cut",
+    "name": "Scan.cut",
+    "sourceHash": "6bcb958fc1324295c2efc345f707cec71ff913d48e9db0f61183ffe295feef37",
+    "statementHash": "42572f51b5ce50472128808a0e579fd3dc1a34d234a1d8af8ce675f71e02783f",
+    "status": "MATH-PROVED",
+    "type": "∀ (b x : MAC.Grid) (c : Scan.Row), Scan.group b x (0, c) = b (0, c)"
+   }
+  ],
+  "notation": "∀ (b x : MAC.Grid) (c : Scan.Row), Scan.group b x (0, c) = b (0, c)",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Scan-exact": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "r",
+      "type": "Scan.Row"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "c",
+      "type": "Scan.Row"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "safe",
+      "type": "∀ k ≤ ↑r,\n  let s := ∑ i ∈ Finset.range (k + 1), BitVec.toInt (Scan.col b c i);\n  -2147483648 ≤ s ∧ s ≤ 2147483647"
+     }
+    ],
+    "declarationHash": "ca1cd96a98333590810b5388b47f38b1d445fe964c9c21c25b07254d49369e6d",
+    "id": "THM-Scan-exact",
+    "name": "Scan.exact",
+    "sourceHash": "6bcb958fc1324295c2efc345f707cec71ff913d48e9db0f61183ffe295feef37",
+    "statementHash": "74c506e7942c65de34aa0444b970e69ea0e64cd859ea11c7bf62a47ab5682ee0",
+    "status": "MATH-PROVED",
+    "type": "∀ (b x : MAC.Grid) (r c : Scan.Row),\n  (∀ k ≤ ↑r,\n      let s := ∑ i ∈ Finset.range (k + 1), BitVec.toInt (Scan.col b c i);\n      -2147483648 ≤ s ∧ s ≤ 2147483647) →\n    BitVec.toInt ((Scan.group b)^[7] x (r, c)) =\n      ∑ i ∈ Finset.range (↑r + 1), BitVec.toInt (Scan.col b c i)"
+   }
+  ],
+  "notation": "∀ (b x : MAC.Grid) (r c : Scan.Row),\n  (∀ k ≤ ↑r,\n      let s := ∑ i ∈ Finset.range (k + 1), BitVec.toInt (Scan.col b c i);\n      -2147483648 ≤ s ∧ s ≤ 2147483647) →\n    BitVec.toInt ((Scan.group b)^[7] x (r, c)) =\n      ∑ i ∈ Finset.range (↑r + 1), BitVec.toInt (Scan.col b c i)",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Scan-isolated": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "d",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "y",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "r",
+      "type": "Scan.Row"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "c",
+      "type": "Scan.Row"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "h",
+      "type": "∀ (i : Fin 7), b (i, c) = d (i, c)"
+     }
+    ],
+    "declarationHash": "2ca73fa68715cd8675504fed166df728843dc956eecc75a4151931d729090922",
+    "id": "THM-Scan-isolated",
+    "name": "Scan.isolated",
+    "sourceHash": "6bcb958fc1324295c2efc345f707cec71ff913d48e9db0f61183ffe295feef37",
+    "statementHash": "2e92e63d29865eccc399612c01d1b9b10aa7acfc533d1e9efe36991868afefef",
+    "status": "MATH-PROVED",
+    "type": "∀ (b d x y : MAC.Grid) (r c : Scan.Row),\n  (∀ (i : Fin 7), b (i, c) = d (i, c)) →\n    (Scan.group b)^[7] x (r, c) = (Scan.group d)^[7] y (r, c)"
+   }
+  ],
+  "notation": "∀ (b d x y : MAC.Grid) (r c : Scan.Row),\n  (∀ (i : Fin 7), b (i, c) = d (i, c)) →\n    (Scan.group b)^[7] x (r, c) = (Scan.group d)^[7] y (r, c)",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Scan-link": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "c",
+      "type": "Scan.Row"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "r",
+      "type": "ℕ"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "h",
+      "type": "r + 1 < 7"
+     }
+    ],
+    "declarationHash": "060fbaf3a4ff9d8572a87ae86e5cf770b1b20b6668e600adbf0ab170ab045e74",
+    "id": "THM-Scan-link",
+    "name": "Scan.link",
+    "sourceHash": "6bcb958fc1324295c2efc345f707cec71ff913d48e9db0f61183ffe295feef37",
+    "statementHash": "f8a40a7e867ce6e37f7cbce2ef62aed95862c7f26580b32453024a45dc1113b9",
+    "status": "MATH-PROVED",
+    "type": "∀ (b x : MAC.Grid) (c : Scan.Row) (r : ℕ),\n  r + 1 < 7 →\n    Scan.col (Scan.group b x) c (r + 1) = MAC.add (Scan.col x c r) (Scan.col b c (r + 1))"
+   }
+  ],
+  "notation": "∀ (b x : MAC.Grid) (c : Scan.Row) (r : ℕ),\n  r + 1 < 7 →\n    Scan.col (Scan.group b x) c (r + 1) = MAC.add (Scan.col x c r) (Scan.col b c (r + 1))",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Scan-scan": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "r",
+      "type": "Scan.Row"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "c",
+      "type": "Scan.Row"
+     }
+    ],
+    "declarationHash": "8b10035709ee2cc147337e45c5202276603f6bed030ee7511756f77a90c08c01",
+    "id": "THM-Scan-scan",
+    "name": "Scan.scan",
+    "sourceHash": "6bcb958fc1324295c2efc345f707cec71ff913d48e9db0f61183ffe295feef37",
+    "statementHash": "4f9a9710c8b0787f49202f9546ead689261b6eefaa9908778d8662687873d4da",
+    "status": "MATH-PROVED",
+    "type": "∀ (b x : MAC.Grid) (r c : Scan.Row), (Scan.group b)^[7] x (r, c) = Scan.spec b r c"
+   }
+  ],
+  "notation": "∀ (b x : MAC.Grid) (r c : Scan.Row), (Scan.group b)^[7] x (r, c) = Scan.spec b r c",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Scan-simulation": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "c",
+      "type": "Scan.Row"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "n",
+      "type": "ℕ"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "k",
+      "type": "ℕ"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "h",
+      "type": "k < 7"
+     }
+    ],
+    "declarationHash": "db7dd32eec7a0c25ee3295178f2a276172e74ef814963c261eeea9d37555a357",
+    "id": "THM-Scan-simulation",
+    "name": "Scan.simulation",
+    "sourceHash": "6bcb958fc1324295c2efc345f707cec71ff913d48e9db0f61183ffe295feef37",
+    "statementHash": "070eacb90a03af31f721b184b1d62114d057a564771a10e67ea99dc6b4fe6b5a",
+    "status": "MATH-PROVED",
+    "type": "∀ (b x : MAC.Grid) (c : Scan.Row) (n k : ℕ),\n  k < 7 →\n    Scan.col ((Scan.group b)^[n] x) c k =\n      (Prefix.sweep (Scan.col b c))^[n] (Scan.col x c) k"
+   }
+  ],
+  "notation": "∀ (b x : MAC.Grid) (c : Scan.Row) (n k : ℕ),\n  k < 7 →\n    Scan.col ((Scan.group b)^[n] x) c k =\n      (Prefix.sweep (Scan.col b c))^[n] (Scan.col x c) k",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Slot-beforeCommit": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "o",
+      "type": "Scan.Op"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "rest",
+      "type": "List Scan.Op"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "t",
+      "type": "ℕ"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "h",
+      "type": "t + 1 < Slot.duration o"
+     }
+    ],
+    "declarationHash": "2544e4023fdbe949c38f9c79668c8cbfc0af2a7213b44270e978f5630b01b5cf",
+    "id": "THM-Slot-beforeCommit",
+    "name": "Slot.beforeCommit",
+    "sourceHash": "27f8961f3854deb1292f626518e8b6fccbd1754747802550c7759b703b987799",
+    "statementHash": "dfdc72fe1a88ca6a845ded080f2148f2ba518f9d1ae81c227afc2e148e1c9154",
+    "status": "MATH-PROVED",
+    "type": "∀ (b x : MAC.Grid) (o : Scan.Op) (rest : List Scan.Op) (t : ℕ),\n  t + 1 < Slot.duration o →\n    Slot.slot b x o rest t = { todo := o :: rest, age := t, phase := x }"
+   }
+  ],
+  "notation": "∀ (b x : MAC.Grid) (o : Scan.Op) (rest : List Scan.Op) (t : ℕ),\n  t + 1 < Slot.duration o →\n    Slot.slot b x o rest t = { todo := o :: rest, age := t, phase := x }",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Slot-block": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "rest",
+      "type": "List Scan.Op"
+     }
+    ],
+    "declarationHash": "bdb981982159a539a5d4d7cb7151c0c9ce84a93683bbff66ea25123e5bc82a29",
+    "id": "THM-Slot-block",
+    "name": "Slot.block",
+    "sourceHash": "27f8961f3854deb1292f626518e8b6fccbd1754747802550c7759b703b987799",
+    "statementHash": "14fddf0fb8c3be9c8b436d1e238ac5978cd7d447867a582b8c1997f285fc7ba7",
+    "status": "MATH-PROVED",
+    "type": "∀ (b x : MAC.Grid) (rest : List Scan.Op),\n  (Slot.tick b)^[73]\n      { todo := Scan.Op.mask :: Scan.Op.copy :: Scan.Op.inc :: rest, age := 0,\n        phase := x } =\n    { todo := rest, age := 0, phase := Scan.group b x }"
+   }
+  ],
+  "notation": "∀ (b x : MAC.Grid) (rest : List Scan.Op),\n  (Slot.tick b)^[73]\n      { todo := Scan.Op.mask :: Scan.Op.copy :: Scan.Op.inc :: rest, age := 0,\n        phase := x } =\n    { todo := rest, age := 0, phase := Scan.group b x }",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Slot-blocks": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "n",
+      "type": "ℕ"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "rest",
+      "type": "List Scan.Op"
+     }
+    ],
+    "declarationHash": "9bcca11ab1bd6e4f47cb201bebe752dc5378336cc13eeab959bc5a6e3ad22192",
+    "id": "THM-Slot-blocks",
+    "name": "Slot.blocks",
+    "sourceHash": "27f8961f3854deb1292f626518e8b6fccbd1754747802550c7759b703b987799",
+    "statementHash": "0a7bf04f837cb7807dcafb40b9a4fbd6be2e2e348bc408f52abcf6d63f5e217f",
+    "status": "MATH-PROVED",
+    "type": "∀ (n : ℕ) (b x : MAC.Grid) (rest : List Scan.Op),\n  (Slot.tick b)^[73 * n] { todo := Slot.program n ++ rest, age := 0, phase := x } =\n    { todo := rest, age := 0, phase := (Scan.group b)^[n] x }"
+   }
+  ],
+  "notation": "∀ (n : ℕ) (b x : MAC.Grid) (rest : List Scan.Op),\n  (Slot.tick b)^[73 * n] { todo := Slot.program n ++ rest, age := 0, phase := x } =\n    { todo := rest, age := 0, phase := (Scan.group b)^[n] x }",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Slot-commitOnce": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "o",
+      "type": "Scan.Op"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "rest",
+      "type": "List Scan.Op"
+     }
+    ],
+    "declarationHash": "4595501d977233da71f1f73fae6af8208d2229531bdfc6bdc3676e48f4701686",
+    "id": "THM-Slot-commitOnce",
+    "name": "Slot.commitOnce",
+    "sourceHash": "27f8961f3854deb1292f626518e8b6fccbd1754747802550c7759b703b987799",
+    "statementHash": "058e096efd237c36951aaebac2e411ab61054ad5f5729ac8440e6f90b3832001",
+    "status": "MATH-PROVED",
+    "type": "∀ (b x : MAC.Grid) (o : Scan.Op) (rest : List Scan.Op),\n  Slot.slot b x o rest (Slot.duration o - 1) =\n    { todo := o :: rest, age := Slot.duration o - 1, phase := Scan.cmd b o x }"
+   }
+  ],
+  "notation": "∀ (b x : MAC.Grid) (o : Scan.Op) (rest : List Scan.Op),\n  Slot.slot b x o rest (Slot.duration o - 1) =\n    { todo := o :: rest, age := Slot.duration o - 1, phase := Scan.cmd b o x }",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Slot-completes": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.Grid"
+     }
+    ],
+    "declarationHash": "12a650ddb3d2ad71fd2d61acefc8676d980ce087a72ea26d4133b309ba443d9e",
+    "id": "THM-Slot-completes",
+    "name": "Slot.completes",
+    "sourceHash": "27f8961f3854deb1292f626518e8b6fccbd1754747802550c7759b703b987799",
+    "statementHash": "eed68088b0f3e552837cec3fb860d4d0e7e3a3ee6060d87b3d4e8ee3305a59b8",
+    "status": "MATH-PROVED",
+    "type": "∀ (b x : MAC.Grid),\n  (Slot.tick b)^[507] { todo := Slot.program 7, age := 0, phase := x } =\n    { todo := [Scan.Op.inc], age := 20, phase := (Scan.group b)^[7] x }"
+   }
+  ],
+  "notation": "∀ (b x : MAC.Grid),\n  (Slot.tick b)^[507] { todo := Slot.program 7, age := 0, phase := x } =\n    { todo := [Scan.Op.inc], age := 20, phase := (Scan.group b)^[7] x }",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Slot-endToEnd": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "r",
+      "type": "Scan.Row"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "c",
+      "type": "Scan.Row"
+     }
+    ],
+    "declarationHash": "6dced67463184b7a2f9898ed42097d707ac61e9c30d469911d6847111e67495b",
+    "id": "THM-Slot-endToEnd",
+    "name": "Slot.endToEnd",
+    "sourceHash": "27f8961f3854deb1292f626518e8b6fccbd1754747802550c7759b703b987799",
+    "statementHash": "661d8320af1cff0a840a96e5c79eeb63a07a53de7a373522d38f5834dc39a96e",
+    "status": "MATH-PROVED",
+    "type": "∀ (b x : MAC.Grid) (r c : Scan.Row),\n  let out := (Slot.tick b)^[507] { todo := Slot.program 7, age := 0, phase := x };\n  Slot.observe out = Slot.Stage.done ∧ out.phase (r, c) = Scan.spec b r c"
+   }
+  ],
+  "notation": "∀ (b x : MAC.Grid) (r c : Scan.Row),\n  let out := (Slot.tick b)^[507] { todo := Slot.program 7, age := 0, phase := x };\n  Slot.observe out = Slot.Stage.done ∧ out.phase (r, c) = Scan.spec b r c",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-Slot-retireSlot": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "o",
+      "type": "Scan.Op"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "rest",
+      "type": "List Scan.Op"
+     }
+    ],
+    "declarationHash": "466a1146c26ae4098661d54960fa0c2662e7ea0c291ef662ad7ea9009379289c",
+    "id": "THM-Slot-retireSlot",
+    "name": "Slot.retireSlot",
+    "sourceHash": "27f8961f3854deb1292f626518e8b6fccbd1754747802550c7759b703b987799",
+    "statementHash": "200c25ba3038e993d36826b4f423debf9a7b38b4f4c0e732f413697baaed95e7",
+    "status": "MATH-PROVED",
+    "type": "∀ (b x : MAC.Grid) (o : Scan.Op) (rest : List Scan.Op),\n  (Slot.tick b)^[Slot.duration o] { todo := o :: rest, age := 0, phase := x } =\n      { todo := o :: rest, age := Slot.duration o, phase := Scan.cmd b o x } ∧\n    (Slot.tick b)^[Slot.duration o + 4] { todo := o :: rest, age := 0, phase := x } =\n      { todo := rest, age := 0, phase := Scan.cmd b o x }"
+   }
+  ],
+  "notation": "∀ (b x : MAC.Grid) (o : Scan.Op) (rest : List Scan.Op),\n  (Slot.tick b)^[Slot.duration o] { todo := o :: rest, age := 0, phase := x } =\n      { todo := o :: rest, age := Slot.duration o, phase := Scan.cmd b o x } ∧\n    (Slot.tick b)^[Slot.duration o + 4] { todo := o :: rest, age := 0, phase := x } =\n      { todo := rest, age := 0, phase := Scan.cmd b o x }",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-accumulation": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "E",
+      "type": "ℕ → ℝ"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "q",
+      "type": "ℝ"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "ε",
+      "type": "ℝ"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "hq",
+      "type": "0 ≤ q"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "lt",
+      "type": "q < 1"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "step",
+      "type": "∀ (n : ℕ), E (n + 1) ≤ q * E n + ε"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "t",
+      "type": "ℕ"
+     }
+    ],
+    "declarationHash": "72c3233e9ae5ec742860059f21435d0fae5e63ed6a5554ddee1b71971f09056e",
+    "id": "THM-accumulation",
+    "name": "accumulation",
+    "sourceHash": "79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e",
+    "statementHash": "e3e782e457ab80d246a5557de2a87e20281360b7d93ba3b06f253564e32ca143",
+    "status": "MATH-PROVED",
+    "type": "∀ (E : ℕ → ℝ) (q ε : ℝ),\n  0 ≤ q →\n    q < 1 →\n      (∀ (n : ℕ), E (n + 1) ≤ q * E n + ε) →\n        ∀ (t : ℕ), E t ≤ q ^ t * E 0 + ε * (1 - q ^ t) / (1 - q)"
+   }
+  ],
+  "notation": "∀ (E : ℕ → ℝ) (q ε : ℝ),\n  0 ≤ q →\n    q < 1 →\n      (∀ (n : ℕ), E (n + 1) ≤ q * E n + ε) →\n        ∀ (t : ℕ), E t ≤ q ^ t * E 0 + ε * (1 - q ^ t) / (1 - q)",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-disjoint": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "g",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "a",
+      "type": "MAC.Site"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "MAC.Site"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.W"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "y",
+      "type": "MAC.W"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "h",
+      "type": "a ≠ b"
+     }
+    ],
+    "declarationHash": "f33c273d141eded7637b6a52ea6055f560b4042324a28981be0dabaf92555cd2",
+    "id": "THM-disjoint",
+    "name": "disjoint",
+    "sourceHash": "79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e",
+    "statementHash": "4f8a47c465b492d8c3aaf196f749812d96f494f3afae64b732d483dc40035394",
+    "status": "MATH-PROVED",
+    "type": "∀ (g : MAC.Grid) (a b : MAC.Site) (x y : MAC.W),\n  a ≠ b →\n    Function.update (Function.update g a x) b y =\n      Function.update (Function.update g b y) a x"
+   }
+  ],
+  "notation": "∀ (g : MAC.Grid) (a b : MAC.Site) (x y : MAC.W),\n  a ≠ b →\n    Function.update (Function.update g a x) b y =\n      Function.update (Function.update g b y) a x",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "L-repeats": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.implicit",
+      "name": "S",
+      "type": "Type"
+     },
+     {
+      "mode": "Lean.BinderInfo.instImplicit",
+      "name": "inst._@.TCFPFormal._hyg.536",
+      "type": "Finite S"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "f",
+      "type": "S → S"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "S"
+     }
+    ],
+    "declarationHash": "2ab3dabd4bbd1d16307c8c63092e9733ddda3b4aa5843d76bc12fb6433edbf10",
+    "id": "THM-repeats",
+    "name": "repeats",
+    "sourceHash": "79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e",
+    "statementHash": "92b7ac0a79cc6c5441ce6c19dc4141e60ef87d19c794bf39f0084b4b1ce6ea75",
+    "status": "MATH-PROVED",
+    "type": "∀ {S : Type} [inst : Finite S] (f : S → S) (x : S),\n  ∃ i j, i < j ∧ ∀ (n : ℕ), f^[n + i] x = f^[n + j] x"
+   }
+  ],
+  "notation": "∀ {S : Type} [inst : Finite S] (f : S → S) (x : S),\n  ∃ i j, i < j ∧ ∀ (n : ℕ), f^[n + i] x = f^[n + j] x",
+  "review": "checked pretty print, whitespace folded in atlas"
+ },
+ "M1": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.implicit",
+      "name": "V",
+      "type": "Type"
+     },
+     {
+      "mode": "Lean.BinderInfo.instImplicit",
+      "name": "inst._@.TCFPFormal._hyg.113",
+      "type": "AddCommGroup V"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "A",
+      "type": "V →+ V"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "V"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "V"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "n",
+      "type": "ℕ"
+     }
+    ],
+    "declarationHash": "21895785e27163bace472cb33d383c966882149e3379c7be49aef5fa31b030cb",
+    "id": "THM-Ideal-expand",
+    "name": "Ideal.expand",
+    "sourceHash": "79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e",
+    "statementHash": "f9223377390643c96d6995866e2635cc60f56b2efcddf7bf40e47475cb97ebeb",
+    "status": "MATH-PROVED",
+    "type": "∀ {V : Type} [inst : AddCommGroup V] (A : V →+ V) (b x : V) (n : ℕ),\n  (Ideal.affine A b)^[n] x = (⇑A)^[n] x + ∑ i ∈ Finset.range n, (⇑A)^[i] b"
+   },
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.implicit",
+      "name": "V",
+      "type": "Type"
+     },
+     {
+      "mode": "Lean.BinderInfo.instImplicit",
+      "name": "inst._@.TCFPFormal._hyg.33",
+      "type": "AddCommGroup V"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "L",
+      "type": "V →+ V"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "d",
+      "type": "V"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "y",
+      "type": "V"
+     }
+    ],
+    "declarationHash": "64304dca6eee09b51f4ec49716d83974cd025575292096b4a1ee03395560a7f7",
+    "id": "DEF-Ideal-affine",
+    "name": "Ideal.affine",
+    "sourceHash": "79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e",
+    "statementHash": "92dd1b098a97ac9fa0f00d2879ee6aba5815038e2caab1681d828e8bcfbdd2f5",
+    "status": "DEFINITION",
+    "type": "{V : Type} → [inst : AddCommGroup V] → (V →+ V) → V → V → V"
+   }
+  ],
+  "notation": "F^n(x)=A^n(x)+\\sum_{i=0}^{n-1} A^i(b)",
+  "review": "iterate exponents, empty sum at zero"
+ },
+ "M2": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.implicit",
+      "name": "V",
+      "type": "Type"
+     },
+     {
+      "mode": "Lean.BinderInfo.instImplicit",
+      "name": "inst._@.TCFPFormal._hyg.176",
+      "type": "AddCommGroup V"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "A",
+      "type": "V →+ V"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "V"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "n",
+      "type": "ℕ"
+     }
+    ],
+    "declarationHash": "352c90a8236ec09a34cf8f94b8015b4f53d376ca673630625be9c42ef26bd653",
+    "id": "THM-Ideal-forget",
+    "name": "Ideal.forget",
+    "sourceHash": "79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e",
+    "statementHash": "51200684bb8efe341a73738accdf4bebd5c61ccb8e1945d382d44d98afcb7fca",
+    "status": "MATH-PROVED",
+    "type": "∀ {V : Type} [inst : AddCommGroup V] (A : V →+ V) (b : V) (n : ℕ),\n  (∀ (y z : V), (Ideal.affine A b)^[n] y = (Ideal.affine A b)^[n] z) ↔\n    ∀ (y : V), (⇑A)^[n] y = 0"
+   }
+  ],
+  "notation": "(\\forall y,z,\\ F^n(y)=F^n(z))\\iff(\\forall y,\\ A^n(y)=0)",
+  "review": "variables fixed as in M1"
+ },
+ "M3": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.implicit",
+      "name": "X",
+      "type": "Type"
+     },
+     {
+      "mode": "Lean.BinderInfo.instImplicit",
+      "name": "inst._@.TCFPFormal._hyg.349",
+      "type": "MetricSpace X"
+     },
+     {
+      "mode": "Lean.BinderInfo.instImplicit",
+      "name": "inst._@.TCFPFormal._hyg.352",
+      "type": "CompleteSpace X"
+     },
+     {
+      "mode": "Lean.BinderInfo.instImplicit",
+      "name": "inst._@.TCFPFormal._hyg.355",
+      "type": "Nonempty X"
+     },
+     {
+      "mode": "Lean.BinderInfo.implicit",
+      "name": "f",
+      "type": "X → X"
+     },
+     {
+      "mode": "Lean.BinderInfo.implicit",
+      "name": "q",
+      "type": "NNReal"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "h",
+      "type": "ContractingWith q f"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "u",
+      "type": "X"
+     }
+    ],
+    "declarationHash": "5fb443f48f6372dafb2e958d07eb97a20abd580e25d78f7fab5ebffecfd00802",
+    "id": "THM-Ideal-certificate",
+    "name": "Ideal.certificate",
+    "sourceHash": "79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e",
+    "statementHash": "27611b7c532e7cff983ddff65c2073b0843d338b7f8e7ee2c19c183b5e35c6f4",
+    "status": "MATH-PROVED",
+    "type": "∀ {X : Type} [inst : MetricSpace X] [inst_1 : CompleteSpace X] [inst_2 : Nonempty X]\n  {f : X → X} {q : NNReal},\n  ContractingWith q f →\n    ∀ (u : X),\n      ∃ p,\n        Function.IsFixedPt f p ∧\n          (∀ (y : X), Function.IsFixedPt f y → y = p) ∧\n            Filter.Tendsto (fun n => f^[n] u) Filter.atTop (nhds p) ∧\n              dist u p ≤ dist u (f u) / (1 - ↑q)"
+   }
+  ],
+  "notation": "f^n(u)\\longrightarrow p,\\qquad d_X(u,p)\\leq d_X(u,f(u))/(1-q)",
+  "review": "two conclusions under contraction, unique fixed point stated in prose"
+ },
+ "M4": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "E",
+      "type": "ℕ → ℝ"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "q",
+      "type": "ℝ"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "ε",
+      "type": "ℝ"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "hq",
+      "type": "0 ≤ q"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "lt",
+      "type": "q < 1"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "step",
+      "type": "∀ (n : ℕ), E (n + 1) ≤ q * E n + ε"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "t",
+      "type": "ℕ"
+     }
+    ],
+    "declarationHash": "72c3233e9ae5ec742860059f21435d0fae5e63ed6a5554ddee1b71971f09056e",
+    "id": "THM-accumulation",
+    "name": "accumulation",
+    "sourceHash": "79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e",
+    "statementHash": "e3e782e457ab80d246a5557de2a87e20281360b7d93ba3b06f253564e32ca143",
+    "status": "MATH-PROVED",
+    "type": "∀ (E : ℕ → ℝ) (q ε : ℝ),\n  0 ≤ q →\n    q < 1 →\n      (∀ (n : ℕ), E (n + 1) ≤ q * E n + ε) →\n        ∀ (t : ℕ), E t ≤ q ^ t * E 0 + ε * (1 - q ^ t) / (1 - q)"
+   }
+  ],
+  "notation": "E(t)\\le q^t E(0)+\\varepsilon\\,\\frac{1-q^t}{1-q}",
+  "review": "upper bound conclusion under stated recurrence"
+ },
+ "M5": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.W"
+     }
+    ],
+    "declarationHash": "ee552e0bc4faa71b141fc6280f6bfe01103f1d03cf9724e804cf9ba61e8d06d8",
+    "id": "THM-MAC-halve",
+    "name": "MAC.halve",
+    "sourceHash": "b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7",
+    "statementHash": "578e7ae9d64eb7238bc3a94e9077b641a13e512e0f2c304fe831f46d96e7ebec",
+    "status": "MATH-PROVED",
+    "type": "∀ (x : MAC.W), BitVec.toInt (MAC.mul x 32768) = BitVec.toInt x / 2"
+   },
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.W"
+     }
+    ],
+    "declarationHash": "2e7b61370ec51dbe03094cf070df5404656280faf7ead6e97a4cd0cd5ef29062",
+    "id": "THM-MAC-halfFixed",
+    "name": "MAC.halfFixed",
+    "sourceHash": "b7a478f05e76e0d14fb880a49fb430093157cf65c7c4c9664a91e73e3872f4c7",
+    "statementHash": "9bfbba7e1a6bcd9497d0c53d61a2964b108f8c2a92bb9f9ae8e71d29983e4406",
+    "status": "MATH-PROVED",
+    "type": "∀ (x : MAC.W), MAC.mul x 32768 = x ↔ BitVec.toInt x = -1 ∨ BitVec.toInt x = 0"
+   }
+  ],
+  "notation": "d(Hx)=\\lfloor d(x)/2\\rfloor,\\qquad Hx=x\\iff d(x)\\in\\{-1,0\\}",
+  "review": "H fixes second multiplier operand at raw 32768"
+ },
+ "P1": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "c",
+      "type": "Scan.Row"
+     }
+    ],
+    "declarationHash": "0849b2cec0d3a36eda2fa47c226d980f642a6b73b44391df5d71d5496366ed4c",
+    "id": "THM-Scan-cut",
+    "name": "Scan.cut",
+    "sourceHash": "6bcb958fc1324295c2efc345f707cec71ff913d48e9db0f61183ffe295feef37",
+    "statementHash": "42572f51b5ce50472128808a0e579fd3dc1a34d234a1d8af8ce675f71e02783f",
+    "status": "MATH-PROVED",
+    "type": "∀ (b x : MAC.Grid) (c : Scan.Row), Scan.group b x (0, c) = b (0, c)"
+   },
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "c",
+      "type": "Scan.Row"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "r",
+      "type": "ℕ"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "h",
+      "type": "r + 1 < 7"
+     }
+    ],
+    "declarationHash": "060fbaf3a4ff9d8572a87ae86e5cf770b1b20b6668e600adbf0ab170ab045e74",
+    "id": "THM-Scan-link",
+    "name": "Scan.link",
+    "sourceHash": "6bcb958fc1324295c2efc345f707cec71ff913d48e9db0f61183ffe295feef37",
+    "statementHash": "f8a40a7e867ce6e37f7cbce2ef62aed95862c7f26580b32453024a45dc1113b9",
+    "status": "MATH-PROVED",
+    "type": "∀ (b x : MAC.Grid) (c : Scan.Row) (r : ℕ),\n  r + 1 < 7 →\n    Scan.col (Scan.group b x) c (r + 1) = MAC.add (Scan.col x c r) (Scan.col b c (r + 1))"
+   }
+  ],
+  "notation": "(G_b x)_{0,c}=b_{0,c},\\quad (G_b x)_{r+1,c}=x_{r,c}\\oplus b_{r+1,c}\\quad(0\\le r<6)",
+  "review": "finite indices avoid modular wrap"
+ },
+ "P2": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "r",
+      "type": "Scan.Row"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "c",
+      "type": "Scan.Row"
+     }
+    ],
+    "declarationHash": "8b10035709ee2cc147337e45c5202276603f6bed030ee7511756f77a90c08c01",
+    "id": "THM-Scan-scan",
+    "name": "Scan.scan",
+    "sourceHash": "6bcb958fc1324295c2efc345f707cec71ff913d48e9db0f61183ffe295feef37",
+    "statementHash": "4f9a9710c8b0787f49202f9546ead689261b6eefaa9908778d8662687873d4da",
+    "status": "MATH-PROVED",
+    "type": "∀ (b x : MAC.Grid) (r c : Scan.Row), (Scan.group b)^[7] x (r, c) = Scan.spec b r c"
+   },
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "r",
+      "type": "Scan.Row"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "c",
+      "type": "Scan.Row"
+     }
+    ],
+    "declarationHash": "100dd994d05931ddc597a70d47b6dba12735bf365f7b4c3017e0a380f46c2db9",
+    "id": "DEF-Scan-spec",
+    "name": "Scan.spec",
+    "sourceHash": "6bcb958fc1324295c2efc345f707cec71ff913d48e9db0f61183ffe295feef37",
+    "statementHash": "78b250dd695d69bf56152e6f1edbed71a2e854e3e9b96195833269f18388a355",
+    "status": "DEFINITION",
+    "type": "MAC.Grid → Scan.Row → Scan.Row → MAC.W"
+   },
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "ℕ → MAC.W"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "a._@.TCFPFormal._hyg.666",
+      "type": "ℕ"
+     }
+    ],
+    "declarationHash": "142c37a37176cab4a0ac17eb9a4f63188d4ab2efd0349cc102ea4f875c14e8aa",
+    "id": "DEF-Prefix-total",
+    "name": "Prefix.total",
+    "sourceHash": "79c78defca6734771c6db3a47d82a1d3a7aca89a18919931be90146117d66a6e",
+    "statementHash": "ed68d2ca4a5b05dabebcc9616111e87f1a41b0f0f0b290633ec5eb07ce0ca108",
+    "status": "DEFINITION",
+    "type": "(ℕ → MAC.W) → ℕ → MAC.W"
+   }
+  ],
+  "notation": "(G_b^7x)_{r,c}=y_{r,c},\\quad y_{0,c}=b_{0,c},\\quad y_{r+1,c}=y_{r,c}\\oplus b_{r+1,c}",
+  "review": "unfold specification through valid rows"
+ },
+ "P3": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "r",
+      "type": "Scan.Row"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "c",
+      "type": "Scan.Row"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "safe",
+      "type": "∀ k ≤ ↑r,\n  let s := ∑ i ∈ Finset.range (k + 1), BitVec.toInt (Scan.col b c i);\n  -2147483648 ≤ s ∧ s ≤ 2147483647"
+     }
+    ],
+    "declarationHash": "ca1cd96a98333590810b5388b47f38b1d445fe964c9c21c25b07254d49369e6d",
+    "id": "THM-Scan-exact",
+    "name": "Scan.exact",
+    "sourceHash": "6bcb958fc1324295c2efc345f707cec71ff913d48e9db0f61183ffe295feef37",
+    "statementHash": "74c506e7942c65de34aa0444b970e69ea0e64cd859ea11c7bf62a47ab5682ee0",
+    "status": "MATH-PROVED",
+    "type": "∀ (b x : MAC.Grid) (r c : Scan.Row),\n  (∀ k ≤ ↑r,\n      let s := ∑ i ∈ Finset.range (k + 1), BitVec.toInt (Scan.col b c i);\n      -2147483648 ≤ s ∧ s ≤ 2147483647) →\n    BitVec.toInt ((Scan.group b)^[7] x (r, c)) =\n      ∑ i ∈ Finset.range (↑r + 1), BitVec.toInt (Scan.col b c i)"
+   }
+  ],
+  "notation": "d((G_b^7x)_{r,c})=\\sum_{i=0}^r d(b_{i,c})",
+  "review": "requires all partial sums through r to fit"
+ },
+ "P4": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "r",
+      "type": "Scan.Row"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "c",
+      "type": "Scan.Row"
+     }
+    ],
+    "declarationHash": "6dced67463184b7a2f9898ed42097d707ac61e9c30d469911d6847111e67495b",
+    "id": "THM-Slot-endToEnd",
+    "name": "Slot.endToEnd",
+    "sourceHash": "27f8961f3854deb1292f626518e8b6fccbd1754747802550c7759b703b987799",
+    "statementHash": "661d8320af1cff0a840a96e5c79eeb63a07a53de7a373522d38f5834dc39a96e",
+    "status": "MATH-PROVED",
+    "type": "∀ (b x : MAC.Grid) (r c : Scan.Row),\n  let out := (Slot.tick b)^[507] { todo := Slot.program 7, age := 0, phase := x };\n  Slot.observe out = Slot.Stage.done ∧ out.phase (r, c) = Scan.spec b r c"
+   },
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "a._@.Clock._hyg.6",
+      "type": "Scan.Op"
+     }
+    ],
+    "declarationHash": "803b565fe7344108d7924587e51cd74ea6d4ecb7dc1001c74a5121076d6cea8c",
+    "id": "DEF-Slot-duration",
+    "name": "Slot.duration",
+    "sourceHash": "27f8961f3854deb1292f626518e8b6fccbd1754747802550c7759b703b987799",
+    "statementHash": "b2830eee61342523718cc756c3655873de3bb9de1814a4b62324175ac5f87458",
+    "status": "DEFINITION",
+    "type": "Scan.Op → ℕ"
+   },
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "rest",
+      "type": "List Scan.Op"
+     }
+    ],
+    "declarationHash": "bdb981982159a539a5d4d7cb7151c0c9ce84a93683bbff66ea25123e5bc82a29",
+    "id": "THM-Slot-block",
+    "name": "Slot.block",
+    "sourceHash": "27f8961f3854deb1292f626518e8b6fccbd1754747802550c7759b703b987799",
+    "statementHash": "14fddf0fb8c3be9c8b436d1e238ac5978cd7d447867a582b8c1997f285fc7ba7",
+    "status": "MATH-PROVED",
+    "type": "∀ (b x : MAC.Grid) (rest : List Scan.Op),\n  (Slot.tick b)^[73]\n      { todo := Scan.Op.mask :: Scan.Op.copy :: Scan.Op.inc :: rest, age := 0,\n        phase := x } =\n    { todo := rest, age := 0, phase := Scan.group b x }"
+   },
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.Grid"
+     }
+    ],
+    "declarationHash": "12a650ddb3d2ad71fd2d61acefc8676d980ce087a72ea26d4133b309ba443d9e",
+    "id": "THM-Slot-completes",
+    "name": "Slot.completes",
+    "sourceHash": "27f8961f3854deb1292f626518e8b6fccbd1754747802550c7759b703b987799",
+    "statementHash": "eed68088b0f3e552837cec3fb860d4d0e7e3a3ee6060d87b3d4e8ee3305a59b8",
+    "status": "MATH-PROVED",
+    "type": "∀ (b x : MAC.Grid),\n  (Slot.tick b)^[507] { todo := Slot.program 7, age := 0, phase := x } =\n    { todo := [Scan.Op.inc], age := 20, phase := (Scan.group b)^[7] x }"
+   }
+  ],
+  "notation": "7(21+20+20)+20\\cdot4=507=4138-3631",
+  "review": "derived timing, COMMAND_TRACE.csv, issue to done"
+ },
+ "V1": {
+  "authority": [
+   {
+    "assumptions": [
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "b",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "x",
+      "type": "MAC.Grid"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "r",
+      "type": "Scan.Row"
+     },
+     {
+      "mode": "Lean.BinderInfo.default",
+      "name": "c",
+      "type": "Scan.Row"
+     }
+    ],
+    "declarationHash": "6dced67463184b7a2f9898ed42097d707ac61e9c30d469911d6847111e67495b",
+    "id": "THM-Slot-endToEnd",
+    "name": "Slot.endToEnd",
+    "sourceHash": "27f8961f3854deb1292f626518e8b6fccbd1754747802550c7759b703b987799",
+    "statementHash": "661d8320af1cff0a840a96e5c79eeb63a07a53de7a373522d38f5834dc39a96e",
+    "status": "MATH-PROVED",
+    "type": "∀ (b x : MAC.Grid) (r c : Scan.Row),\n  let out := (Slot.tick b)^[507] { todo := Slot.program 7, age := 0, phase := x };\n  Slot.observe out = Slot.Stage.done ∧ out.phase (r, c) = Scan.spec b r c"
+   }
+  ],
+  "notation": "507\\cdot11.765\\,\\mathrm{ns}=5964.855\\,\\mathrm{ns}",
+  "review": "derived illustration with XDC period, no board measurement"
+ }
+}

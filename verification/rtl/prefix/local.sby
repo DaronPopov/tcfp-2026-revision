@@ -1,0 +1,29 @@
+[tasks]
+general
+tile
+reach
+[options]
+general: mode prove
+general: depth 3
+tile: mode bmc
+tile: depth 17
+reach: mode cover
+reach: depth 17
+[engines]
+smtbmc z3
+[script]
+read_verilog -formal -sv *.v local.sv
+general: prep -top multiply
+tile: prep -top single
+reach: prep -top single
+async2sync
+dffunmap
+[files]
+verification/local.sv
+../NER-04/rtl/core/tcfp_core_tile.v
+../NER-04/rtl/core/tcfp_iterative_core.v
+../NER-04/rtl/math/q16_16_multiplier_pipe.v
+../NER-04/rtl/math/q16_16_multiplier_narrow.v
+../NER-04/rtl/math/q16_16_adder.v
+../NER-04/rtl/math/q16_16_divider_pipe.v
+../NER-04/rtl/math/q16_16_sine_lut.v

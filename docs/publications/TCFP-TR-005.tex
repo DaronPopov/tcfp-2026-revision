@@ -1,0 +1,63 @@
+\input{style}
+\def\code{TCFP-TR-005}
+\begin{document}
+\opening{Programmer reference and program catalog}{This guide follows a complete digital packet fixture and seven measured variations. It gives the exact state layout, launch counts and limits of the comparisons. Serial timing on hardware, arbitrary command recovery and a general compiler remain open.}
+\parthead{Packing a request}
+\gloss
+
+Use big-endian words, one byte for a site address (row nibble first), and lane order $p,F,C,b$. The command interface defaults to 512 program words. The table summarizes packet structure from \claim{A-ISA}. A byte count is denoted by $m$, a two-byte count by $n$. Each descriptor has a one-byte type tag followed by two-byte step limit, start, length and repeat fields.
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule Byte&Following fields&Successful reply\\\midrule
+57 W & register, word & 06\\
+52 R & register & word\\
+42 B & $m$, then $m$ register and word pairs & 06\\
+50 P & $n$, then $n$ control words & 06\\
+58 X & tag, step limit, $n$, then $n$ words & status\\
+59 Y & $m$, then $m$ descriptors & status\\
+4C L & $m$, then $m$ addressed states & 06\\
+51 Q & $m$, then $m$ addresses & 06 and states\\
+5A Z & $m$, descriptor, then $m$ addressed states & status and states\\\bottomrule
+\end{tabular}
+\end{center}
+Status bits 31--16 give step count. Bits 3 through 0 mean error, done, converged and busy respectively. A negative acknowledgment is hex 15 on the batch paths that provide one. Check responses before interpreting data. Avoid a busy configuration write. Malformed and concurrent traffic do not inherit the program proof.
+\lead{Register groups, hexadecimal.} 00--06 cover control, status, count, step limit, opcode configuration, tag and iteration count. 07--0A hold weights in N, S, E, W order. 0B is epsilon. 0C--0E control sine. 0F--13 stage a load. 14--18 select and read a site. 19 starts, clears or aborts via bits 0, 1 or 2. Its read bits indicate busy, sticky done and error. 1A--1C give length, index and capabilities. 1D is keyed as in TR-001. Use the source branches in architecture/registers.csv for access behavior.
+\newpage
+\parthead{Replaying a column scan}
+Use algorithms/programs/legacy/prefix17.hex. Each of its five lines is one complete hex request. Keep the load and the query intact. With zero-based row-major index $i$, the initial phase is raw 17, bias is $i-24$, and row six alone has field zero. The scan consumes only the biases once it settles.
+\begin{enumerate}
+\item B writes seven registers. Set 1D to \texttt{04010003}, north to raw unity and other directions, epsilon and sine configuration to zero.
+\item L loads all 49 addresses with scratch zero. The first tile has bias \texttt{ffffffe8}. Lane packing is independent of the internal bus bit order.
+\item P sends \texttt{5000030000044a0000042b000004c8}. These micro words multiply by field, copy coupling and add bias.
+\item Y sends \texttt{5901000001000000030007}. Use tag zero, step limit one, program start zero, length three and seven repeats.
+\item Q asks for all 49 addresses in row-major order. Expect an eight-byte combined reply prefix \texttt{06 06 06 00 01 00 04 06}, then 784 payload bytes. Read the first word of each tuple for the answer.
+\end{enumerate}
+For column zero the second output is the sum of the first two biases, using the decoded convention of TR-001.
+\formula{C1}
+The first two outputs in that column are thus hex \texttt{ffffffe8} and \texttt{ffffffd7}. Changing all initial phases to raw $-77$ leaves the answer unchanged. The nine-fixture regression includes both cases \claim{Q-GRID}. The expected traffic is 949 request and 792 response bytes. Only 507 clocks separate issue and final done. A serial timeout inferred from this interval would omit most of the transaction.
+
+\lead{Local execution.} Run the staged regression from the project root using the following Linux command. The log prints the private stage directory. Inside it the emulator is NER-04/build/r01/tcfp. Its \texttt{program} subcommand accepts the hex file above as the next argument. The same run compares original fixtures and saved event streams.
+\begin{verbatim}
+bash tools/reproduce/run tools/reproduce/regress.sh
+\end{verbatim}
+\newpage
+\parthead{Measured mappings}
+The host generates sixteen trials per family from seed 60602. Draw bias and phase vectors in signed raw $[-4096,4096]$, applying the overrides below. Each trial loads the full grid and reads every lane. No host iteration occurs inside a launch. Fields and weights use full precision, initial scratch is zero. Unlisted weights are zero and each named direction has unit weight. T denotes the three-word program on the preceding page.
+\begin{center}\small
+\begin{tabular}{llrrrl}
+\toprule Family&Program&Launches&Clocks&RX bytes&Scope\\\midrule
+\rawinput families.tex 
+\bottomrule
+\end{tabular}
+\end{center}
+Every reply has 792 bytes. Bounded means a separate symbolic output check and a related Lean theorem. Sample means comparisons on the sixteen cases only. All 112 recorded maximum errors are zero \claim{Q-OTHER}.
+
+\lead{Row, reverse and segment.} With arbitrary sampled initial phases use unit fields except for the cuts. West with column six cleared scans left to right. South with row zero cleared gives bottom-up suffixes. North with rows two and six cleared gives lengths three and four. The row proof transposes the grid (\decl{Other.rowScan}). Its output check varies all phases and biases over full words.
+
+\lead{Broadcast.} Start with zero phases and fields. Put seven sources in the top biases and zeros elsewhere. With north selected, \texttt{401} cancels the local phase before adding coupling and bias. Seven injections copy each source down its column (\decl{Other.broadcast}). The certificate varies the seven sources. An eighth launch adds the source again at the top.
+
+\lead{Filter and triangular.} Three retained \texttt{442} launches with east, unit fields and zero bias give circular weights $1,3,3,1$ at offsets zero through three. The triangular program uses north and half fields with row six cleared. Each row after the first adds the floor of half its predecessor to local bias. Negative odd words distinguish this from rational substitution.
+
+\lead{Polynomial.} Start at zero with no directional contribution. Set the field coefficient $a$ from the repeating row-major sequence $-2,-1,0,1,2$. Four retained updates give $b(1+a+a^2+a^3)$ within the sampled range. The catalog makes no general unsaturated claim \cite{src,formal}.
+\input{refs}
+\end{document}
