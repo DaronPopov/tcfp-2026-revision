@@ -1,0 +1,11 @@
+id,label,scope,evidence
+H02-01,REFUTED,nonzero epoch on first cold boot,manifests/rejected.sha256
+H02-02,PHYSICAL-MEASURED,two reset-qualified calibration sessions,verification/physical
+H02-03,PHYSICAL-MEASURED,1632 accepted issue spans and 63646 retirements,results/program-cycles.csv
+H02-04,PHYSICAL-MEASURED,142 intervals for 111 original column fixtures in epoch 2,results/distributions.csv
+H02-05,PHYSICAL-MEASURED,18684 clocks for 768 commands with rates converted at nominal clock,results/throughput.csv
+H02-06,MATH-PROVED,bounded elapsed arithmetic and ordered composition,results/unit.log
+H02-07,RTL-BOUNDED,10 steps with initial reset and no certificate,results/bounded2.log
+H02-08,SIM-OBSERVED,paired 4306 retirements and independent functional trace,results/comparison.log
+H02-09,IMPLEMENTED,50 MHz target with asynchronous input exceptions,manifests/implementation.sha256
+H02-10,BLOCKED,independent oscillator calibration and exact PCB revision unavailable,docs/LIMITATIONS.md

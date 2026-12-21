@@ -1,0 +1,15 @@
+set -eu
+grep -m1 'model name' /proc/cpuinfo
+g++ --version
+e=$HOME/TCFP/software/emulator
+g++ -std=c++20 -O3 -march=native -I"$e/include" software/cpu.cpp "$e/src/model.cpp" -o "$W/cpu"
+python3 - <<'PY' >"$W/input"
+import sys,json
+sys.path.insert(0,'/home/daron/TCFP-H01/software')
+from vectors import stream
+v=json.load(open('algorithms/2.json'))
+for i,name,h,t,r,w,a,o in stream(2):
+ if i<1000:print(i,h,t,r,len(o),*w,*a,*o,*v[i]['steps'][-1][1:])
+PY
+"$W/cpu" <"$W/input" >results/cpu.csv
+test "$(wc -l <results/cpu.csv)" = 100000

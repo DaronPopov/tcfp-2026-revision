@@ -1,0 +1,721 @@
+2026-12-21T12:26:05-08:00
+Running as unit: run-p105753-i101022.scope; invocation ID: b768157e973b4e959bb3adb1406f653c
+/home/daron/.cache/tcfp-h02/formal.v14l
+Yosys 0.62+55 (git sha1 ac96f318e, clang++ 18.1.8 -fPIC -O3)
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.62+55 (git sha1 ac96f318e, clang++ 18.1.8 -fPIC -O3)
+
+-- Running command `read_verilog -formal -sv timer.v; prep -top h02_timer; flatten; memory_map; chformal -lower; opt_clean; sat -seq 10 -set-assumes -prove-asserts -verify' --
+
+1. Executing Verilog-2005 frontend: timer.v
+Parsing formal SystemVerilog input from `timer.v' to AST representation.
+Generating RTLIL representation for module `\h02_timer'.
+Warning: Replacing memory \cal with list of registers. See timer.v:28
+Warning: Replacing memory \snap with list of registers. See timer.v:26
+Successfully finished Verilog frontend.
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \h02_timer
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \h02_timer
+Removed 0 unused modules.
+Module h02_timer directly or indirectly contains formal properties -> setting "keep" attribute.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$timer.v:15$239 in module h02_timer.
+Marked 1 switch rules as full_case in process $proc$timer.v:15$236 in module h02_timer.
+Marked 3 switch rules as full_case in process $proc$timer.v:86$167 in module h02_timer.
+Marked 6 switch rules as full_case in process $proc$timer.v:18$53 in module h02_timer.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 39 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\h02_timer.$proc$timer.v:85$245'.
+  Set init value: \f_history = 2'00
+Found init rule in `\h02_timer.$proc$timer.v:5$244'.
+  Set init value: \resetting = 1'0
+Found init rule in `\h02_timer.$proc$timer.v:4$243'.
+  Set init value: \epoch = 0
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~29 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\h02_timer.$proc$timer.v:85$245'.
+Creating decoders for process `\h02_timer.$proc$timer.v:5$244'.
+Creating decoders for process `\h02_timer.$proc$timer.v:4$243'.
+Creating decoders for process `\h02_timer.$proc$timer.v:15$239'.
+     1/1: $1$mem2reg_rd$\cal$timer.v:15$22_DATA[13:0]$241
+Creating decoders for process `\h02_timer.$proc$timer.v:15$236'.
+     1/1: $1$mem2reg_rd$\snap$timer.v:15$21_DATA[31:0]$238
+Creating decoders for process `\h02_timer.$proc$timer.v:86$167'.
+     1/13: $assert$timer.v:105$222_EN
+     2/13: $assert$timer.v:104$220_EN
+     3/13: $assert$timer.v:102$218_EN
+     4/13: $assert$timer.v:101$216_EN
+     5/13: $assert$timer.v:100$213_EN
+     6/13: $assert$timer.v:99$211_EN
+     7/13: $assert$timer.v:97$207_EN
+     8/13: $assert$timer.v:96$204_EN
+     9/13: $assert$timer.v:95$202_EN
+    10/13: $assert$timer.v:94$199_EN
+    11/13: $assert$timer.v:93$196_EN
+    12/13: $assert$timer.v:91$186_EN
+    13/13: $assume$timer.v:88$185_EN
+Creating decoders for process `\h02_timer.$proc$timer.v:18$53'.
+     1/82: $0\snap[3][31:0] [31:4]
+     2/82: $0\snap[3][31:0] [3]
+     3/82: $0\snap[3][31:0] [2:0]
+     4/82: $5$memwr$\detail$timer.v:66$35_EN[31:0]$155
+     5/82: $5$memwr$\detail$timer.v:66$35_DATA[31:0]$154
+     6/82: $5$memwr$\detail$timer.v:66$35_ADDR[2:0]$153
+     7/82: $4$memwr$\detail$timer.v:66$35_EN[31:0]$145
+     8/82: $4$memwr$\detail$timer.v:66$35_DATA[31:0]$144
+     9/82: $4$memwr$\detail$timer.v:66$35_ADDR[2:0]$143
+    10/82: $3$memwr$\detail$timer.v:66$35_EN[31:0]$118
+    11/82: $3$memwr$\detail$timer.v:66$35_DATA[31:0]$117
+    12/82: $3$memwr$\detail$timer.v:66$35_ADDR[2:0]$116
+    13/82: $3\k[31:0]
+    14/82: $2\k[31:0]
+    15/82: $2$memwr$\detail$timer.v:45$34_EN[31:0]$102
+    16/82: $2$memwr$\detail$timer.v:45$33_EN[31:0]$101
+    17/82: $2$memwr$\detail$timer.v:45$32_EN[31:0]$100
+    18/82: $2$memwr$\detail$timer.v:45$31_EN[31:0]$99
+    19/82: $2$memwr$\detail$timer.v:45$30_EN[31:0]$98
+    20/82: $2$memwr$\detail$timer.v:45$29_EN[31:0]$97
+    21/82: $2$memwr$\detail$timer.v:66$35_EN[31:0]$105
+    22/82: $2$memwr$\detail$timer.v:66$35_DATA[31:0]$104
+    23/82: $2$memwr$\detail$timer.v:66$35_ADDR[2:0]$103
+    24/82: $1\k[31:0]
+    25/82: $1$memwr$\detail$timer.v:28$28_EN[31:0]$74
+    26/82: $1$memwr$\detail$timer.v:28$27_EN[31:0]$73
+    27/82: $1$memwr$\detail$timer.v:28$26_EN[31:0]$72
+    28/82: $1$memwr$\detail$timer.v:28$25_EN[31:0]$71
+    29/82: $1$memwr$\detail$timer.v:28$24_EN[31:0]$70
+    30/82: $1$memwr$\detail$timer.v:28$23_EN[31:0]$69
+    31/82: $0\prev[0:0]
+    32/82: $0\tick[63:0]
+    33/82: $1$memwr$\detail$timer.v:66$35_EN[31:0]$83
+    34/82: $1$memwr$\detail$timer.v:66$35_DATA[31:0]$82
+    35/82: $1$memwr$\detail$timer.v:66$35_ADDR[2:0]$81
+    36/82: $1$memwr$\detail$timer.v:45$34_EN[31:0]$80
+    37/82: $1$memwr$\detail$timer.v:45$33_EN[31:0]$79
+    38/82: $1$memwr$\detail$timer.v:45$32_EN[31:0]$78
+    39/82: $1$memwr$\detail$timer.v:45$31_EN[31:0]$77
+    40/82: $1$memwr$\detail$timer.v:45$30_EN[31:0]$76
+    41/82: $1$memwr$\detail$timer.v:45$29_EN[31:0]$75
+    42/82: $0\cal[5][13:0]
+    43/82: $0\cal[4][13:0]
+    44/82: $0\cal[3][13:0]
+    45/82: $0\cal[2][13:0]
+    46/82: $0\cal[1][13:0]
+    47/82: $0\cal[0][13:0]
+    48/82: $0\snap[17][31:0]
+    49/82: $0\snap[16][31:0]
+    50/82: $0\snap[15][31:0]
+    51/82: $0\snap[14][31:0]
+    52/82: $0\snap[13][31:0]
+    53/82: $0\snap[12][31:0]
+    54/82: $0\snap[11][31:0]
+    55/82: $0\snap[10][31:0]
+    56/82: $0\snap[9][31:0]
+    57/82: $0\snap[8][31:0]
+    58/82: $0\snap[7][31:0]
+    59/82: $0\snap[6][31:0]
+    60/82: $0\snap[5][31:0]
+    61/82: $0\snap[4][31:0]
+    62/82: $4\k[31:0]
+    63/82: $0\snap[2][31:0]
+    64/82: $0\snap[1][31:0]
+    65/82: $0\snap[0][31:0]
+    66/82: $0\origin[13:0]
+    67/82: $0\delay_count[13:0]
+    68/82: $0\l[7:0]
+    69/82: $0\f[7:0]
+    70/82: $0\s[7:0]
+    71/82: $0\start[7:0]
+    72/82: $0\base[23:0]
+    73/82: $0\mask[3:0]
+    74/82: $0\bad[0:0]
+    75/82: $0\fired[0:0]
+    76/82: $0\active[0:0]
+    77/82: $0\n[31:0]
+    78/82: $0\total[31:0]
+    79/82: $0\seq[31:0]
+    80/82: $0\epoch[31:0]
+    81/82: $0\last[63:0]
+    82/82: $0\first[63:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\h02_timer.$mem2reg_rd$\cal$timer.v:15$22_DATA' from process `\h02_timer.$proc$timer.v:15$239'.
+No latch inferred for signal `\h02_timer.$mem2reg_rd$\snap$timer.v:15$21_DATA' from process `\h02_timer.$proc$timer.v:15$236'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\h02_timer.\f_history' using process `\h02_timer.$proc$timer.v:86$167'.
+  created $dff cell `$procdff$1079' with positive edge clock.
+Creating register for signal `\h02_timer.$past$timer.v:90$5$0' using process `\h02_timer.$proc$timer.v:86$167'.
+  created $dff cell `$procdff$1080' with positive edge clock.
+Creating register for signal `\h02_timer.$past$timer.v:93$6$0' using process `\h02_timer.$proc$timer.v:86$167'.
+  created $dff cell `$procdff$1081' with positive edge clock.
+Creating register for signal `\h02_timer.$past$timer.v:94$7$0' using process `\h02_timer.$proc$timer.v:86$167'.
+  created $dff cell `$procdff$1082' with positive edge clock.
+Creating register for signal `\h02_timer.$past$timer.v:94$8$0' using process `\h02_timer.$proc$timer.v:86$167'.
+  created $dff cell `$procdff$1083' with positive edge clock.
+Creating register for signal `\h02_timer.$past$timer.v:95$9$0' using process `\h02_timer.$proc$timer.v:86$167'.
+  created $dff cell `$procdff$1084' with positive edge clock.
+Creating register for signal `\h02_timer.$past$timer.v:96$10$0' using process `\h02_timer.$proc$timer.v:86$167'.
+  created $dff cell `$procdff$1085' with positive edge clock.
+Creating register for signal `\h02_timer.$past$timer.v:96$11$0' using process `\h02_timer.$proc$timer.v:86$167'.
+  created $dff cell `$procdff$1086' with positive edge clock.
+Creating register for signal `\h02_timer.$past$timer.v:97$12$0' using process `\h02_timer.$proc$timer.v:86$167'.
+  created $dff cell `$procdff$1087' with positive edge clock.
+Creating register for signal `\h02_timer.$past$timer.v:97$13$0' using process `\h02_timer.$proc$timer.v:86$167'.
+  created $dff cell `$procdff$1088' with positive edge clock.
+Creating register for signal `\h02_timer.$past$timer.v:98$14$0' using process `\h02_timer.$proc$timer.v:86$167'.
+  created $dff cell `$procdff$1089' with positive edge clock.
+Creating register for signal `\h02_timer.$past$timer.v:99$15$0' using process `\h02_timer.$proc$timer.v:86$167'.
+  created $dff cell `$procdff$1090' with positive edge clock.
+Creating register for signal `\h02_timer.$past$timer.v:100$16$0' using process `\h02_timer.$proc$timer.v:86$167'.
+  created $dff cell `$procdff$1091' with positive edge clock.
+Creating register for signal `\h02_timer.$past$timer.v:101$17$0' using process `\h02_timer.$proc$timer.v:86$167'.
+  created $dff cell `$procdff$1092' with positive edge clock.
+Creating register for signal `\h02_timer.$past$timer.v:102$18$0' using process `\h02_timer.$proc$timer.v:86$167'.
+  created $dff cell `$procdff$1093' with positive edge clock.
+Creating register for signal `\h02_timer.$past$timer.v:104$19$0' using process `\h02_timer.$proc$timer.v:86$167'.
+  created $dff cell `$procdff$1094' with positive edge clock.
+Creating register for signal `\h02_timer.$past$timer.v:105$20$0' using process `\h02_timer.$proc$timer.v:86$167'.
+  created $dff cell `$procdff$1095' with positive edge clock.
+Creating register for signal `\h02_timer.\first' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1096' with positive edge clock.
+Creating register for signal `\h02_timer.\tick' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1097' with positive edge clock.
+Creating register for signal `\h02_timer.\last' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1098' with positive edge clock.
+Creating register for signal `\h02_timer.\epoch' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1099' with positive edge clock.
+Creating register for signal `\h02_timer.\seq' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1100' with positive edge clock.
+Creating register for signal `\h02_timer.\total' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1101' with positive edge clock.
+Creating register for signal `\h02_timer.\n' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1102' with positive edge clock.
+Creating register for signal `\h02_timer.\resetting' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1103' with positive edge clock.
+Creating register for signal `\h02_timer.\prev' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1104' with positive edge clock.
+Creating register for signal `\h02_timer.\active' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1105' with positive edge clock.
+Creating register for signal `\h02_timer.\fired' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1106' with positive edge clock.
+Creating register for signal `\h02_timer.\bad' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1107' with positive edge clock.
+Creating register for signal `\h02_timer.\mask' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1108' with positive edge clock.
+Creating register for signal `\h02_timer.\base' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1109' with positive edge clock.
+Creating register for signal `\h02_timer.\start' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1110' with positive edge clock.
+Creating register for signal `\h02_timer.\s' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1111' with positive edge clock.
+Creating register for signal `\h02_timer.\f' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1112' with positive edge clock.
+Creating register for signal `\h02_timer.\l' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1113' with positive edge clock.
+Creating register for signal `\h02_timer.\delay_count' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1114' with positive edge clock.
+Creating register for signal `\h02_timer.\origin' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1115' with positive edge clock.
+Creating register for signal `\h02_timer.\k' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1116' with positive edge clock.
+Creating register for signal `\h02_timer.\snap[0]' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1117' with positive edge clock.
+Creating register for signal `\h02_timer.\snap[1]' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1118' with positive edge clock.
+Creating register for signal `\h02_timer.\snap[2]' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1119' with positive edge clock.
+Creating register for signal `\h02_timer.\snap[3]' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1120' with positive edge clock.
+Creating register for signal `\h02_timer.\snap[4]' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1121' with positive edge clock.
+Creating register for signal `\h02_timer.\snap[5]' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1122' with positive edge clock.
+Creating register for signal `\h02_timer.\snap[6]' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1123' with positive edge clock.
+Creating register for signal `\h02_timer.\snap[7]' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1124' with positive edge clock.
+Creating register for signal `\h02_timer.\snap[8]' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1125' with positive edge clock.
+Creating register for signal `\h02_timer.\snap[9]' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1126' with positive edge clock.
+Creating register for signal `\h02_timer.\snap[10]' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1127' with positive edge clock.
+Creating register for signal `\h02_timer.\snap[11]' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1128' with positive edge clock.
+Creating register for signal `\h02_timer.\snap[12]' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1129' with positive edge clock.
+Creating register for signal `\h02_timer.\snap[13]' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1130' with positive edge clock.
+Creating register for signal `\h02_timer.\snap[14]' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1131' with positive edge clock.
+Creating register for signal `\h02_timer.\snap[15]' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1132' with positive edge clock.
+Creating register for signal `\h02_timer.\snap[16]' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1133' with positive edge clock.
+Creating register for signal `\h02_timer.\snap[17]' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1134' with positive edge clock.
+Creating register for signal `\h02_timer.\cal[0]' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1135' with positive edge clock.
+Creating register for signal `\h02_timer.\cal[1]' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1136' with positive edge clock.
+Creating register for signal `\h02_timer.\cal[2]' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1137' with positive edge clock.
+Creating register for signal `\h02_timer.\cal[3]' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1138' with positive edge clock.
+Creating register for signal `\h02_timer.\cal[4]' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1139' with positive edge clock.
+Creating register for signal `\h02_timer.\cal[5]' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1140' with positive edge clock.
+Creating register for signal `\h02_timer.$memwr$\detail$timer.v:28$23_EN' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1141' with positive edge clock.
+Creating register for signal `\h02_timer.$memwr$\detail$timer.v:28$24_EN' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1142' with positive edge clock.
+Creating register for signal `\h02_timer.$memwr$\detail$timer.v:28$25_EN' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1143' with positive edge clock.
+Creating register for signal `\h02_timer.$memwr$\detail$timer.v:28$26_EN' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1144' with positive edge clock.
+Creating register for signal `\h02_timer.$memwr$\detail$timer.v:28$27_EN' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1145' with positive edge clock.
+Creating register for signal `\h02_timer.$memwr$\detail$timer.v:28$28_EN' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1146' with positive edge clock.
+Creating register for signal `\h02_timer.$memwr$\detail$timer.v:45$29_EN' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1147' with positive edge clock.
+Creating register for signal `\h02_timer.$memwr$\detail$timer.v:45$30_EN' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1148' with positive edge clock.
+Creating register for signal `\h02_timer.$memwr$\detail$timer.v:45$31_EN' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1149' with positive edge clock.
+Creating register for signal `\h02_timer.$memwr$\detail$timer.v:45$32_EN' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1150' with positive edge clock.
+Creating register for signal `\h02_timer.$memwr$\detail$timer.v:45$33_EN' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1151' with positive edge clock.
+Creating register for signal `\h02_timer.$memwr$\detail$timer.v:45$34_EN' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1152' with positive edge clock.
+Creating register for signal `\h02_timer.$memwr$\detail$timer.v:66$35_ADDR' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1153' with positive edge clock.
+Creating register for signal `\h02_timer.$memwr$\detail$timer.v:66$35_DATA' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1154' with positive edge clock.
+Creating register for signal `\h02_timer.$memwr$\detail$timer.v:66$35_EN' using process `\h02_timer.$proc$timer.v:18$53'.
+  created $dff cell `$procdff$1155' with positive edge clock.
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `h02_timer.$proc$timer.v:85$245'.
+Removing empty process `h02_timer.$proc$timer.v:5$244'.
+Removing empty process `h02_timer.$proc$timer.v:4$243'.
+Found and cleaned up 1 empty switch in `\h02_timer.$proc$timer.v:15$239'.
+Removing empty process `h02_timer.$proc$timer.v:15$239'.
+Found and cleaned up 1 empty switch in `\h02_timer.$proc$timer.v:15$236'.
+Removing empty process `h02_timer.$proc$timer.v:15$236'.
+Found and cleaned up 7 empty switches in `\h02_timer.$proc$timer.v:86$167'.
+Removing empty process `h02_timer.$proc$timer.v:86$167'.
+Found and cleaned up 20 empty switches in `\h02_timer.$proc$timer.v:18$53'.
+Removing empty process `h02_timer.$proc$timer.v:18$53'.
+Cleaned up 29 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module h02_timer.
+<suppressed ~10 debug messages>
+
+2.3. Executing FUTURE pass.
+
+2.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module h02_timer.
+
+2.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \h02_timer..
+Removed 29 unused cells and 440 unused wires.
+<suppressed ~31 debug messages>
+
+2.6. Executing CHECK pass (checking for obvious problems).
+Checking module h02_timer...
+Found and reported 0 problems.
+
+2.7. Executing OPT pass (performing simple optimizations).
+
+2.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module h02_timer.
+
+2.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\h02_timer'.
+Computing hashes of 504 cells of `\h02_timer'.
+Finding duplicate cells in `\h02_timer'.
+Computing hashes of 484 cells of `\h02_timer'.
+Finding duplicate cells in `\h02_timer'.
+Computing hashes of 482 cells of `\h02_timer'.
+Finding duplicate cells in `\h02_timer'.
+<suppressed ~66 debug messages>
+Removed a total of 22 cells.
+
+2.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \h02_timer..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$574.
+    dead port 1/2 on $mux $procmux$568.
+    dead port 1/2 on $mux $procmux$562.
+    dead port 1/2 on $mux $procmux$556.
+    dead port 1/2 on $mux $procmux$550.
+    dead port 1/2 on $mux $procmux$544.
+    dead port 1/2 on $mux $procmux$538.
+    dead port 1/2 on $mux $procmux$532.
+    dead port 1/2 on $mux $procmux$526.
+    dead port 1/2 on $mux $procmux$505.
+    dead port 1/2 on $mux $procmux$502.
+    dead port 1/2 on $mux $procmux$496.
+    dead port 1/2 on $mux $procmux$493.
+    dead port 1/2 on $mux $procmux$487.
+    dead port 1/2 on $mux $procmux$484.
+    dead port 1/2 on $mux $procmux$478.
+    dead port 1/2 on $mux $procmux$475.
+    dead port 2/2 on $mux $procmux$472.
+    dead port 1/2 on $mux $procmux$466.
+    dead port 1/2 on $mux $procmux$463.
+    dead port 2/2 on $mux $procmux$460.
+    dead port 1/2 on $mux $procmux$454.
+    dead port 1/2 on $mux $procmux$451.
+    dead port 2/2 on $mux $procmux$448.
+    dead port 1/2 on $mux $procmux$442.
+    dead port 1/2 on $mux $procmux$439.
+    dead port 2/2 on $mux $procmux$436.
+    dead port 2/2 on $mux $procmux$434.
+    dead port 1/2 on $mux $procmux$427.
+    dead port 1/2 on $mux $procmux$424.
+    dead port 2/2 on $mux $procmux$421.
+    dead port 2/2 on $mux $procmux$419.
+    dead port 1/2 on $mux $procmux$412.
+    dead port 1/2 on $mux $procmux$409.
+    dead port 2/2 on $mux $procmux$406.
+    dead port 2/2 on $mux $procmux$404.
+Removed 36 multiplexer ports.
+<suppressed ~391 debug messages>
+
+2.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \h02_timer.
+    Consolidated identical input bits for $mux cell $procmux$595:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$0$memwr$\detail$timer.v:28$23_EN[31:0]$54
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0]
+      New connections: $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [31:1] = { $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] $0$memwr$\detail$timer.v:28$23_EN[31:0]$54 [0] }
+    Consolidated identical input bits for $mux cell $procmux$592:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$0$memwr$\detail$timer.v:28$24_EN[31:0]$55
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0]
+      New connections: $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [31:1] = { $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] $0$memwr$\detail$timer.v:28$24_EN[31:0]$55 [0] }
+    Consolidated identical input bits for $mux cell $procmux$589:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$0$memwr$\detail$timer.v:28$25_EN[31:0]$56
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0]
+      New connections: $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [31:1] = { $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] $0$memwr$\detail$timer.v:28$25_EN[31:0]$56 [0] }
+    Consolidated identical input bits for $mux cell $procmux$586:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$0$memwr$\detail$timer.v:28$26_EN[31:0]$57
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0]
+      New connections: $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [31:1] = { $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] $0$memwr$\detail$timer.v:28$26_EN[31:0]$57 [0] }
+    Consolidated identical input bits for $mux cell $procmux$583:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$0$memwr$\detail$timer.v:28$27_EN[31:0]$58
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0]
+      New connections: $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [31:1] = { $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] $0$memwr$\detail$timer.v:28$27_EN[31:0]$58 [0] }
+    Consolidated identical input bits for $mux cell $procmux$580:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$0$memwr$\detail$timer.v:28$28_EN[31:0]$59
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0]
+      New connections: $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [31:1] = { $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] $0$memwr$\detail$timer.v:28$28_EN[31:0]$59 [0] }
+    Consolidated identical input bits for $mux cell $procmux$553:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$553_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$553_Y [0]
+      New connections: $procmux$553_Y [31:1] = { $procmux$553_Y [0] $procmux$553_Y [0] $procmux$553_Y [0] $procmux$553_Y [0] $procmux$553_Y [0] $procmux$553_Y [0] $procmux$553_Y [0] $procmux$553_Y [0] $procmux$553_Y [0] $procmux$553_Y [0] $procmux$553_Y [0] $procmux$553_Y [0] $procmux$553_Y [0] $procmux$553_Y [0] $procmux$553_Y [0] $procmux$553_Y [0] $procmux$553_Y [0] $procmux$553_Y [0] $procmux$553_Y [0] $procmux$553_Y [0] $procmux$553_Y [0] $procmux$553_Y [0] $procmux$553_Y [0] $procmux$553_Y [0] $procmux$553_Y [0] $procmux$553_Y [0] $procmux$553_Y [0] $procmux$553_Y [0] $procmux$553_Y [0] $procmux$553_Y [0] $procmux$553_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$547:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$547_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$547_Y [0]
+      New connections: $procmux$547_Y [31:1] = { $procmux$547_Y [0] $procmux$547_Y [0] $procmux$547_Y [0] $procmux$547_Y [0] $procmux$547_Y [0] $procmux$547_Y [0] $procmux$547_Y [0] $procmux$547_Y [0] $procmux$547_Y [0] $procmux$547_Y [0] $procmux$547_Y [0] $procmux$547_Y [0] $procmux$547_Y [0] $procmux$547_Y [0] $procmux$547_Y [0] $procmux$547_Y [0] $procmux$547_Y [0] $procmux$547_Y [0] $procmux$547_Y [0] $procmux$547_Y [0] $procmux$547_Y [0] $procmux$547_Y [0] $procmux$547_Y [0] $procmux$547_Y [0] $procmux$547_Y [0] $procmux$547_Y [0] $procmux$547_Y [0] $procmux$547_Y [0] $procmux$547_Y [0] $procmux$547_Y [0] $procmux$547_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$541:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$541_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$541_Y [0]
+      New connections: $procmux$541_Y [31:1] = { $procmux$541_Y [0] $procmux$541_Y [0] $procmux$541_Y [0] $procmux$541_Y [0] $procmux$541_Y [0] $procmux$541_Y [0] $procmux$541_Y [0] $procmux$541_Y [0] $procmux$541_Y [0] $procmux$541_Y [0] $procmux$541_Y [0] $procmux$541_Y [0] $procmux$541_Y [0] $procmux$541_Y [0] $procmux$541_Y [0] $procmux$541_Y [0] $procmux$541_Y [0] $procmux$541_Y [0] $procmux$541_Y [0] $procmux$541_Y [0] $procmux$541_Y [0] $procmux$541_Y [0] $procmux$541_Y [0] $procmux$541_Y [0] $procmux$541_Y [0] $procmux$541_Y [0] $procmux$541_Y [0] $procmux$541_Y [0] $procmux$541_Y [0] $procmux$541_Y [0] $procmux$541_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$535:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$535_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$535_Y [0]
+      New connections: $procmux$535_Y [31:1] = { $procmux$535_Y [0] $procmux$535_Y [0] $procmux$535_Y [0] $procmux$535_Y [0] $procmux$535_Y [0] $procmux$535_Y [0] $procmux$535_Y [0] $procmux$535_Y [0] $procmux$535_Y [0] $procmux$535_Y [0] $procmux$535_Y [0] $procmux$535_Y [0] $procmux$535_Y [0] $procmux$535_Y [0] $procmux$535_Y [0] $procmux$535_Y [0] $procmux$535_Y [0] $procmux$535_Y [0] $procmux$535_Y [0] $procmux$535_Y [0] $procmux$535_Y [0] $procmux$535_Y [0] $procmux$535_Y [0] $procmux$535_Y [0] $procmux$535_Y [0] $procmux$535_Y [0] $procmux$535_Y [0] $procmux$535_Y [0] $procmux$535_Y [0] $procmux$535_Y [0] $procmux$535_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$529:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$529_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$529_Y [0]
+      New connections: $procmux$529_Y [31:1] = { $procmux$529_Y [0] $procmux$529_Y [0] $procmux$529_Y [0] $procmux$529_Y [0] $procmux$529_Y [0] $procmux$529_Y [0] $procmux$529_Y [0] $procmux$529_Y [0] $procmux$529_Y [0] $procmux$529_Y [0] $procmux$529_Y [0] $procmux$529_Y [0] $procmux$529_Y [0] $procmux$529_Y [0] $procmux$529_Y [0] $procmux$529_Y [0] $procmux$529_Y [0] $procmux$529_Y [0] $procmux$529_Y [0] $procmux$529_Y [0] $procmux$529_Y [0] $procmux$529_Y [0] $procmux$529_Y [0] $procmux$529_Y [0] $procmux$529_Y [0] $procmux$529_Y [0] $procmux$529_Y [0] $procmux$529_Y [0] $procmux$529_Y [0] $procmux$529_Y [0] $procmux$529_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$523:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$523_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$523_Y [0]
+      New connections: $procmux$523_Y [31:1] = { $procmux$523_Y [0] $procmux$523_Y [0] $procmux$523_Y [0] $procmux$523_Y [0] $procmux$523_Y [0] $procmux$523_Y [0] $procmux$523_Y [0] $procmux$523_Y [0] $procmux$523_Y [0] $procmux$523_Y [0] $procmux$523_Y [0] $procmux$523_Y [0] $procmux$523_Y [0] $procmux$523_Y [0] $procmux$523_Y [0] $procmux$523_Y [0] $procmux$523_Y [0] $procmux$523_Y [0] $procmux$523_Y [0] $procmux$523_Y [0] $procmux$523_Y [0] $procmux$523_Y [0] $procmux$523_Y [0] $procmux$523_Y [0] $procmux$523_Y [0] $procmux$523_Y [0] $procmux$523_Y [0] $procmux$523_Y [0] $procmux$523_Y [0] $procmux$523_Y [0] $procmux$523_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$402:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$402_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$402_Y [0]
+      New connections: $procmux$402_Y [31:1] = { $procmux$402_Y [0] $procmux$402_Y [0] $procmux$402_Y [0] $procmux$402_Y [0] $procmux$402_Y [0] $procmux$402_Y [0] $procmux$402_Y [0] $procmux$402_Y [0] $procmux$402_Y [0] $procmux$402_Y [0] $procmux$402_Y [0] $procmux$402_Y [0] $procmux$402_Y [0] $procmux$402_Y [0] $procmux$402_Y [0] $procmux$402_Y [0] $procmux$402_Y [0] $procmux$402_Y [0] $procmux$402_Y [0] $procmux$402_Y [0] $procmux$402_Y [0] $procmux$402_Y [0] $procmux$402_Y [0] $procmux$402_Y [0] $procmux$402_Y [0] $procmux$402_Y [0] $procmux$402_Y [0] $procmux$402_Y [0] $procmux$402_Y [0] $procmux$402_Y [0] $procmux$402_Y [0] }
+  Optimizing cells in module \h02_timer.
+    Consolidated identical input bits for $mux cell $procmux$628:
+      Old ports: A=$2$memwr$\detail$timer.v:45$29_EN[31:0]$97, B=0, Y=$0$memwr$\detail$timer.v:45$29_EN[31:0]$60
+      New ports: A=$procmux$553_Y [0], B=1'0, Y=$0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0]
+      New connections: $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [31:1] = { $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] $0$memwr$\detail$timer.v:45$29_EN[31:0]$60 [0] }
+    Consolidated identical input bits for $mux cell $procmux$625:
+      Old ports: A=$2$memwr$\detail$timer.v:45$30_EN[31:0]$98, B=0, Y=$0$memwr$\detail$timer.v:45$30_EN[31:0]$61
+      New ports: A=$procmux$547_Y [0], B=1'0, Y=$0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0]
+      New connections: $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [31:1] = { $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] $0$memwr$\detail$timer.v:45$30_EN[31:0]$61 [0] }
+    Consolidated identical input bits for $mux cell $procmux$622:
+      Old ports: A=$2$memwr$\detail$timer.v:45$31_EN[31:0]$99, B=0, Y=$0$memwr$\detail$timer.v:45$31_EN[31:0]$62
+      New ports: A=$procmux$541_Y [0], B=1'0, Y=$0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0]
+      New connections: $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [31:1] = { $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] $0$memwr$\detail$timer.v:45$31_EN[31:0]$62 [0] }
+    Consolidated identical input bits for $mux cell $procmux$619:
+      Old ports: A=$2$memwr$\detail$timer.v:45$32_EN[31:0]$100, B=0, Y=$0$memwr$\detail$timer.v:45$32_EN[31:0]$63
+      New ports: A=$procmux$535_Y [0], B=1'0, Y=$0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0]
+      New connections: $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [31:1] = { $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] $0$memwr$\detail$timer.v:45$32_EN[31:0]$63 [0] }
+    Consolidated identical input bits for $mux cell $procmux$616:
+      Old ports: A=$2$memwr$\detail$timer.v:45$33_EN[31:0]$101, B=0, Y=$0$memwr$\detail$timer.v:45$33_EN[31:0]$64
+      New ports: A=$procmux$529_Y [0], B=1'0, Y=$0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0]
+      New connections: $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [31:1] = { $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] $0$memwr$\detail$timer.v:45$33_EN[31:0]$64 [0] }
+    Consolidated identical input bits for $mux cell $procmux$613:
+      Old ports: A=$2$memwr$\detail$timer.v:45$34_EN[31:0]$102, B=0, Y=$0$memwr$\detail$timer.v:45$34_EN[31:0]$65
+      New ports: A=$procmux$523_Y [0], B=1'0, Y=$0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0]
+      New connections: $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [31:1] = { $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] $0$memwr$\detail$timer.v:45$34_EN[31:0]$65 [0] }
+    Consolidated identical input bits for $mux cell $procmux$446:
+      Old ports: A=0, B=$5$memwr$\detail$timer.v:66$35_EN[31:0]$155, Y=$procmux$446_Y
+      New ports: A=1'0, B=$procmux$402_Y [0], Y=$procmux$446_Y [0]
+      New connections: $procmux$446_Y [31:1] = { $procmux$446_Y [0] $procmux$446_Y [0] $procmux$446_Y [0] $procmux$446_Y [0] $procmux$446_Y [0] $procmux$446_Y [0] $procmux$446_Y [0] $procmux$446_Y [0] $procmux$446_Y [0] $procmux$446_Y [0] $procmux$446_Y [0] $procmux$446_Y [0] $procmux$446_Y [0] $procmux$446_Y [0] $procmux$446_Y [0] $procmux$446_Y [0] $procmux$446_Y [0] $procmux$446_Y [0] $procmux$446_Y [0] $procmux$446_Y [0] $procmux$446_Y [0] $procmux$446_Y [0] $procmux$446_Y [0] $procmux$446_Y [0] $procmux$446_Y [0] $procmux$446_Y [0] $procmux$446_Y [0] $procmux$446_Y [0] $procmux$446_Y [0] $procmux$446_Y [0] $procmux$446_Y [0] }
+  Optimizing cells in module \h02_timer.
+    Consolidated identical input bits for $mux cell $procmux$481:
+      Old ports: A=0, B=$4$memwr$\detail$timer.v:66$35_EN[31:0]$145, Y=$procmux$481_Y
+      New ports: A=1'0, B=$procmux$446_Y [0], Y=$procmux$481_Y [0]
+      New connections: $procmux$481_Y [31:1] = { $procmux$481_Y [0] $procmux$481_Y [0] $procmux$481_Y [0] $procmux$481_Y [0] $procmux$481_Y [0] $procmux$481_Y [0] $procmux$481_Y [0] $procmux$481_Y [0] $procmux$481_Y [0] $procmux$481_Y [0] $procmux$481_Y [0] $procmux$481_Y [0] $procmux$481_Y [0] $procmux$481_Y [0] $procmux$481_Y [0] $procmux$481_Y [0] $procmux$481_Y [0] $procmux$481_Y [0] $procmux$481_Y [0] $procmux$481_Y [0] $procmux$481_Y [0] $procmux$481_Y [0] $procmux$481_Y [0] $procmux$481_Y [0] $procmux$481_Y [0] $procmux$481_Y [0] $procmux$481_Y [0] $procmux$481_Y [0] $procmux$481_Y [0] $procmux$481_Y [0] $procmux$481_Y [0] }
+  Optimizing cells in module \h02_timer.
+    Consolidated identical input bits for $mux cell $procmux$559:
+      Old ports: A=$3$memwr$\detail$timer.v:66$35_EN[31:0]$118, B=0, Y=$procmux$559_Y
+      New ports: A=$procmux$481_Y [0], B=1'0, Y=$procmux$559_Y [0]
+      New connections: $procmux$559_Y [31:1] = { $procmux$559_Y [0] $procmux$559_Y [0] $procmux$559_Y [0] $procmux$559_Y [0] $procmux$559_Y [0] $procmux$559_Y [0] $procmux$559_Y [0] $procmux$559_Y [0] $procmux$559_Y [0] $procmux$559_Y [0] $procmux$559_Y [0] $procmux$559_Y [0] $procmux$559_Y [0] $procmux$559_Y [0] $procmux$559_Y [0] $procmux$559_Y [0] $procmux$559_Y [0] $procmux$559_Y [0] $procmux$559_Y [0] $procmux$559_Y [0] $procmux$559_Y [0] $procmux$559_Y [0] $procmux$559_Y [0] $procmux$559_Y [0] $procmux$559_Y [0] $procmux$559_Y [0] $procmux$559_Y [0] $procmux$559_Y [0] $procmux$559_Y [0] $procmux$559_Y [0] $procmux$559_Y [0] }
+  Optimizing cells in module \h02_timer.
+    Consolidated identical input bits for $mux cell $procmux$604:
+      Old ports: A=$2$memwr$\detail$timer.v:66$35_EN[31:0]$105, B=0, Y=$0$memwr$\detail$timer.v:66$35_EN[31:0]$68
+      New ports: A=$procmux$559_Y [0], B=1'0, Y=$0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0]
+      New connections: $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [31:1] = { $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] $0$memwr$\detail$timer.v:66$35_EN[31:0]$68 [0] }
+  Optimizing cells in module \h02_timer.
+Performed a total of 23 changes.
+
+2.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\h02_timer'.
+Computing hashes of 446 cells of `\h02_timer'.
+Finding duplicate cells in `\h02_timer'.
+Computing hashes of 432 cells of `\h02_timer'.
+Finding duplicate cells in `\h02_timer'.
+Computing hashes of 423 cells of `\h02_timer'.
+Finding duplicate cells in `\h02_timer'.
+Computing hashes of 419 cells of `\h02_timer'.
+Finding duplicate cells in `\h02_timer'.
+<suppressed ~81 debug messages>
+Removed a total of 27 cells.
+
+2.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \h02_timer..
+Removed 0 unused cells and 85 unused wires.
+<suppressed ~1 debug messages>
+
+2.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module h02_timer.
+
+2.7.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.7.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \h02_timer..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~314 debug messages>
+
+2.7.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \h02_timer.
+Performed a total of 0 changes.
+
+2.7.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\h02_timer'.
+Computing hashes of 419 cells of `\h02_timer'.
+Finding duplicate cells in `\h02_timer'.
+Removed a total of 0 cells.
+
+2.7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \h02_timer..
+
+2.7.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module h02_timer.
+
+2.7.14. Finished fast OPT passes. (There is nothing left to do.)
+
+2.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 29 address bits (of 32) from memory init port h02_timer.$auto$proc_memwr.cc:45:proc_memwr$1156 (detail).
+Removed top 29 address bits (of 32) from memory init port h02_timer.$auto$proc_memwr.cc:45:proc_memwr$1157 (detail).
+Removed top 29 address bits (of 32) from memory init port h02_timer.$auto$proc_memwr.cc:45:proc_memwr$1158 (detail).
+Removed top 29 address bits (of 32) from memory init port h02_timer.$auto$proc_memwr.cc:45:proc_memwr$1159 (detail).
+Removed top 29 address bits (of 32) from memory init port h02_timer.$auto$proc_memwr.cc:45:proc_memwr$1160 (detail).
+Removed top 29 address bits (of 32) from memory init port h02_timer.$auto$proc_memwr.cc:45:proc_memwr$1161 (detail).
+Removed top 29 address bits (of 32) from memory init port h02_timer.$auto$proc_memwr.cc:45:proc_memwr$1162 (detail).
+Removed top 29 address bits (of 32) from memory init port h02_timer.$auto$proc_memwr.cc:45:proc_memwr$1163 (detail).
+Removed top 29 address bits (of 32) from memory init port h02_timer.$auto$proc_memwr.cc:45:proc_memwr$1164 (detail).
+Removed top 29 address bits (of 32) from memory init port h02_timer.$auto$proc_memwr.cc:45:proc_memwr$1165 (detail).
+Removed top 29 address bits (of 32) from memory init port h02_timer.$auto$proc_memwr.cc:45:proc_memwr$1166 (detail).
+Removed top 29 address bits (of 32) from memory read port h02_timer.$memrd$\detail$timer.v:77$166 (detail).
+Removed top 29 address bits (of 32) from memory read port h02_timer.$memrd$\detail$timer.v:77$165 (detail).
+Removed top 29 address bits (of 32) from memory read port h02_timer.$memrd$\detail$timer.v:77$164 (detail).
+Removed top 29 address bits (of 32) from memory read port h02_timer.$memrd$\detail$timer.v:77$163 (detail).
+Removed top 29 address bits (of 32) from memory read port h02_timer.$memrd$\detail$timer.v:77$162 (detail).
+Removed top 29 address bits (of 32) from memory read port h02_timer.$memrd$\detail$timer.v:77$161 (detail).
+Removed top 29 address bits (of 32) from memory init port h02_timer.$auto$proc_memwr.cc:45:proc_memwr$1167 (detail).
+Removed top 27 bits (of 32) from port B of cell h02_timer.$lt$timer.v:15$38 ($lt).
+Removed top 29 bits (of 32) from port B of cell h02_timer.$lt$timer.v:66$152 ($lt).
+Removed top 29 bits (of 32) from port B of cell h02_timer.$gt$timer.v:71$158 ($gt).
+Removed top 63 bits (of 64) from port B of cell h02_timer.$add$timer.v:93$197 ($add).
+Removed top 31 bits (of 32) from port B of cell h02_timer.$add$timer.v:94$200 ($add).
+Removed top 27 bits (of 32) from port B of cell h02_timer.$sub$timer.v:15$242 ($sub).
+Removed top 29 bits (of 32) from port Y of cell h02_timer.$sub$timer.v:15$242 ($sub).
+Removed top 2 bits (of 5) from port A of cell h02_timer.$sub$timer.v:15$242 ($sub).
+Removed top 3 bits (of 5) from port B of cell h02_timer.$sub$timer.v:15$242 ($sub).
+Removed top 1 bits (of 3) from port B of cell h02_timer.$procmux$250_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell h02_timer.$procmux$251_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell h02_timer.$procmux$252_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell h02_timer.$procmux$258_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell h02_timer.$procmux$259_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell h02_timer.$procmux$260_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell h02_timer.$procmux$261_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell h02_timer.$procmux$262_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell h02_timer.$procmux$263_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell h02_timer.$procmux$264_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell h02_timer.$procmux$265_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell h02_timer.$procmux$266_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell h02_timer.$procmux$267_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell h02_timer.$procmux$268_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell h02_timer.$procmux$269_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell h02_timer.$procmux$270_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell h02_timer.$procmux$271_CMP0 ($eq).
+Removed top 4 bits (of 5) from port B of cell h02_timer.$procmux$272_CMP0 ($eq).
+Removed top 3 bits (of 14) from port B of cell h02_timer.$procmux$637_CMP0 ($eq).
+Removed top 6 bits (of 14) from port B of cell h02_timer.$procmux$644_CMP0 ($eq).
+Removed top 8 bits (of 14) from port B of cell h02_timer.$procmux$652_CMP0 ($eq).
+Removed top 8 bits (of 14) from port B of cell h02_timer.$procmux$661_CMP0 ($eq).
+Removed top 8 bits (of 14) from port B of cell h02_timer.$procmux$671_CMP0 ($eq).
+Removed top 8 bits (of 14) from port B of cell h02_timer.$procmux$888_CMP0 ($eq).
+Removed top 1 bits (of 2) from FF cell h02_timer.$procdff$1079 ($dff).
+
+2.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \h02_timer..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+2.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.11. Executing OPT pass (performing simple optimizations).
+
+2.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module h02_timer.
+
+2.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\h02_timer'.
+Computing hashes of 401 cells of `\h02_timer'.
+Finding duplicate cells in `\h02_timer'.
+Removed a total of 0 cells.
+
+2.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \h02_timer..
+
+2.11.4. Finished fast OPT passes.
+
+2.12. Executing SORT pass.
+
+2.13. Printing statistics.
+
+=== h02_timer ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      400 wires
+     6490 wire bits
+       58 public wires
+     1133 public wire bits
+       10 ports
+       48 port bits
+      401 cells
+        8   $add
+        1   $and
+       13   $check
+       61   $dff
+       42   $eq
+        1   $gt
+       14   $logic_and
+       17   $logic_not
+       26   $logic_or
+        2   $lt
+        1   $mem_v2
+      203   $mux
+        1   $ne
+        1   $or
+        2   $pmux
+        1   $reduce_and
+        2   $reduce_or
+        5   $sub
+
+2.14. Executing CHECK pass (checking for obvious problems).
+Checking module h02_timer...
+Found and reported 0 problems.
+
+3. Executing FLATTEN pass (flatten design).
+
+4. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \detail in module \h02_timer:
+  created 6 $dff cells and 0 static cells of width 32.
+  read interface: 0 $dff and 42 $mux cells.
+  write interface: 78 write mux blocks.
+ERROR: Cannot lower edge triggered $check cell $assert$timer.v:100$213, run async2sync or clk2fflogic first.
+Command exited with non-zero status 1
+	Command being timed: "timeout -k 15 1200 bash tools/bounded"
+	User time (seconds): 0.11
+	System time (seconds): 0.02
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.13
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 22192
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 10386
+	Voluntary context switches: 34
+	Involuntary context switches: 2
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 128
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+2026-12-21T12:26:06-08:00

@@ -1,0 +1,108 @@
+2026-12-21T12:17:34-08:00
+Running as unit: run-p103707-i127348.scope; invocation ID: a4bf026f9d044c8aa0fa632f4058dd6d
+route.dcp: OK
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Mon Dec 21 12:17:35 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /home/daron/TCFP-H02/hardware/targets/basys3-h02/vivado/signoff.tcl
+# set_param general.maxThreads 2
+# open_checkpoint route.dcp
+Command: open_checkpoint route.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.03 . Memory (MB): peak = 1550.508 ; gain = 0.000 ; free physical = 29478 ; free virtual = 55683
+INFO: [Device 21-403] Loading part xc7a35tcpg236-1
+Netlist sorting complete. Time (s): cpu = 00:00:00.07 ; elapsed = 00:00:00.07 . Memory (MB): peak = 1714.746 ; gain = 0.000 ; free physical = 29507 ; free virtual = 55723
+INFO: [Netlist 29-17] Analyzing 1516 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2025.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 1816.559 ; gain = 5.250 ; free physical = 29389 ; free virtual = 55604
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 2414.066 ; gain = 0.000 ; free physical = 28602 ; free virtual = 54819
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2414.066 ; gain = 0.000 ; free physical = 28602 ; free virtual = 54819
+Read PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2414.066 ; gain = 0.000 ; free physical = 28602 ; free virtual = 54819
+Read placeStorage: Time (s): cpu = 00:00:00.36 ; elapsed = 00:00:00.36 . Memory (MB): peak = 2414.066 ; gain = 0.000 ; free physical = 28736 ; free virtual = 54940
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2414.066 ; gain = 0.000 ; free physical = 28736 ; free virtual = 54940
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:00.26 ; elapsed = 00:00:00.17 . Memory (MB): peak = 2423.738 ; gain = 9.672 ; free physical = 28911 ; free virtual = 55115
+Read Physdb Files: Time (s): cpu = 00:00:00.66 ; elapsed = 00:00:00.57 . Memory (MB): peak = 2423.738 ; gain = 9.672 ; free physical = 28911 ; free virtual = 55115
+Restored from archive | CPU: 0.700000 secs | Memory: 20.715767 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:00.69 ; elapsed = 00:00:00.59 . Memory (MB): peak = 2423.738 ; gain = 16.609 ; free physical = 28911 ; free virtual = 55115
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2435.738 ; gain = 0.000 ; free physical = 28911 ; free virtual = 55114
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 24 instances were transformed.
+  RAM64M => RAM64M (RAMD64E(x4)): 24 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2025.2 (64-bit) build 6299465
+open_checkpoint: Time (s): cpu = 00:00:13 ; elapsed = 00:00:11 . Memory (MB): peak = 2443.773 ; gain = 893.266 ; free physical = 28910 ; free virtual = 55114
+# set_min_delay 0.0 -to [get_ports {led uart_txd}]
+# report_timing_summary -delay_type min_max -report_unconstrained -file signed.rpt
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+# report_exceptions -file boundaries.rpt
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+# report_timing -delay_type min -to [get_ports {led uart_txd}] -max_paths 2 -file outputs.rpt
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-78] ReportTimingParams: -to_pins  -max_paths 2 -nworst 1 -delay_type min -sort_by slack.
+# report_timing -delay_type max -to [get_ports {led uart_txd}] -max_paths 2 -file outputs_max.rpt
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+INFO: [Timing 38-78] ReportTimingParams: -to_pins  -max_paths 2 -nworst 1 -delay_type max -sort_by slack.
+# check_timing -verbose -file signed_check.rpt
+# write_checkpoint signed.dcp
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2556.191 ; gain = 0.000 ; free physical = 28292 ; free virtual = 54496
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2556.191 ; gain = 0.000 ; free physical = 28292 ; free virtual = 54496
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.12 ; elapsed = 00:00:00.03 . Memory (MB): peak = 2562.363 ; gain = 6.172 ; free physical = 28284 ; free virtual = 54492
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00.55 ; elapsed = 00:00:00.25 . Memory (MB): peak = 2565.262 ; gain = 9.070 ; free physical = 28305 ; free virtual = 54532
+Wrote PlaceStorage: Time (s): cpu = 00:00:00.68 ; elapsed = 00:00:00.51 . Memory (MB): peak = 2565.262 ; gain = 0.000 ; free physical = 28313 ; free virtual = 54561
+Wrote Netlist Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.02 . Memory (MB): peak = 2565.262 ; gain = 0.000 ; free physical = 28313 ; free virtual = 54563
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2565.262 ; gain = 0.000 ; free physical = 28313 ; free virtual = 54564
+Write Physdb Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.79 . Memory (MB): peak = 2565.262 ; gain = 9.070 ; free physical = 28313 ; free virtual = 54564
+INFO: [Common 17-1381] The checkpoint '/home/daron/.cache/tcfp-h02/release/signed.dcp' has been generated.
+INFO: [Common 17-206] Exiting Vivado at Mon Dec 21 12:17:54 2026...
+	Command being timed: "timeout -k 15 1200 bash tools/sign"
+	User time (seconds): 27.16
+	System time (seconds): 1.19
+	Percent of CPU this job got: 136%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:20.70
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1988360
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 17
+	Minor (reclaiming a frame) page faults: 534831
+	Voluntary context switches: 8661
+	Involuntary context switches: 412
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 122992
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-21T12:17:54-08:00

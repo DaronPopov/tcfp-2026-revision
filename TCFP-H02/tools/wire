@@ -1,0 +1,14 @@
+set -eu
+d=$(mktemp -d "$W/wire.XXXX");echo "$d"
+sed -e 's/j<6/j<7/' -e '/if(\$fscanf(f,"%d %d"/c\    if(j==6)begin len=1;sz=96;end else if($fscanf(f,"%d %d",len,sz)!=2)$fatal;' -e 's/if(\$fscanf(f,"%d",b)/if(j==6)b=77;else if($fscanf(f,"%d",b)/' verification/digital/test.sv >"$d/serial.sv"
+cd "$d";ln -s "$H/algorithms" .
+/usr/bin/iverilog -g2012 -DH01_SIM -DSERIAL -s test -o sim -f "$B/sources" serial.sv
+python3 "$H/verification/digital/check.py" 2 1
+/usr/bin/vvp sim >events
+cp events "$H/results/serial.events";cp trace "$H/results/serial.trace"
+python3 - <<'PY'
+import json
+raw=''.join(l.split()[1] for l in open('events') if l.startswith('T '))
+assert raw==''.join(json.load(open('algorithms/2.json'))[0]['rx'])+open('trace').read().split()[-1]
+print('Serial matched H01 bytes and monitor 96 bytes')
+PY

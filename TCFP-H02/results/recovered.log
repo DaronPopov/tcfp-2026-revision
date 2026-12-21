@@ -1,0 +1,39 @@
+2026-12-21T12:21:50-08:00
+Running as unit: run-p104790-i92705.scope; invocation ID: a38f1ccfded442b7bee8e34fac1d5161
+/home/daron/TCFP-H02/hardware/targets/basys3-h02/bitstreams/H02-2X2.bit: OK
+software/live.py: OK
+software/records.py: OK
+algorithms/2.json: OK
+results/base.trace: OK
+manifests/approved-vectors: OK
+/home/daron/oss-cad-suite/bin/openFPGALoader: OK
+/home/daron/oss-cad-suite/libexec/openFPGALoader: OK
+verification/physical/1797884510315620071-test32.jsonl
+Calibration matched, epoch 1
+passed 1
+passed 12
+passed 32
+	Command being timed: "timeout -k 15 1200 bash tools/physical test32"
+	User time (seconds): 0.11
+	System time (seconds): 0.08
+	Percent of CPU this job got: 5%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.91
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 36324
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 9481
+	Voluntary context switches: 504
+	Involuntary context switches: 9
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 200
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-21T12:21:54-08:00

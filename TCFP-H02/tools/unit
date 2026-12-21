@@ -1,0 +1,6 @@
+set -eu
+/usr/bin/iverilog -g2012 -s unit -o "$W/unit" "$B/rtl/h02_timer.v" verification/digital/unit.sv
+/usr/bin/vvp "$W/unit"
+lean=$HOME/.cache/ner06/lean-4.19.0-linux/bin/lean
+"$lean" --version
+"$lean" formal/Timing.lean

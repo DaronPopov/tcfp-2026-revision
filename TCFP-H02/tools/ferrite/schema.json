@@ -1,0 +1,2955 @@
+{
+ "find_lib": {
+  "properties": {
+   "name": {
+    "description": "Library name (e.g. 'torch', 'cublas', 'opencv')",
+    "type": "string"
+   },
+   "version_hint": {
+    "description": "Optional minimum version",
+    "type": "string"
+   }
+  },
+  "required": [
+   "name"
+  ],
+  "type": "object"
+ },
+ "discover": {
+  "properties": {
+   "category": {
+    "enum": [
+     "cuda",
+     "rocm",
+     "ml",
+     "build-tools",
+     "all"
+    ],
+    "type": "string"
+   }
+  },
+  "required": [
+   "category"
+  ],
+  "type": "object"
+ },
+ "gpu_info": {
+  "properties": {},
+  "type": "object"
+ },
+ "cpu_info": {
+  "properties": {},
+  "type": "object"
+ },
+ "health": {
+  "properties": {},
+  "type": "object"
+ },
+ "occupancy_calc": {
+  "properties": {
+   "compute_major": {
+    "description": "Override compute capability major (e.g. 8)",
+    "type": "integer"
+   },
+   "compute_minor": {
+    "description": "Override compute capability minor (e.g. 6)",
+    "type": "integer"
+   },
+   "registers_per_thread": {
+    "description": "Registers per thread (0 to skip register limiter)",
+    "type": "integer"
+   },
+   "shared_mem_bytes": {
+    "description": "Dynamic shared memory per block in bytes (0 if none)",
+    "type": "integer"
+   },
+   "threads_per_block": {
+    "description": "Threads per CUDA block (1\u20131024)",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "threads_per_block"
+  ],
+  "type": "object"
+ },
+ "cuda_env_doctor": {
+  "properties": {
+   "path": {
+    "description": "Optional project path for context (default: cwd)",
+    "type": "string"
+   }
+  },
+  "type": "object"
+ },
+ "cuda_artifacts": {
+  "properties": {
+   "max_results": {
+    "description": "Per-category result cap (default 20)",
+    "type": "integer"
+   },
+   "path": {
+    "description": "Project root to scan (default: cwd)",
+    "type": "string"
+   }
+  },
+  "type": "object"
+ },
+ "cuda_triage": {
+  "properties": {
+   "cmd": {
+    "description": "Optional command to execute and classify",
+    "type": "string"
+   },
+   "cwd": {
+    "description": "Working directory for cmd (default: cwd)",
+    "type": "string"
+   },
+   "exit_code": {
+    "description": "Exit code to classify when cmd is not supplied",
+    "type": "integer"
+   },
+   "phase": {
+    "description": "Phase label such as build, profile, or runtime",
+    "type": "string"
+   },
+   "stderr": {
+    "description": "Raw stderr to classify when cmd is not supplied",
+    "type": "string"
+   },
+   "stdout": {
+    "description": "Raw stdout to classify when cmd is not supplied",
+    "type": "string"
+   },
+   "timeout_secs": {
+    "description": "Timeout for cmd execution (default 120)",
+    "type": "integer"
+   }
+  },
+  "type": "object"
+ },
+ "cuda_regression_run": {
+  "properties": {
+   "benchmark_cmd": {
+    "description": "Optional benchmark command for the benchmark step",
+    "type": "string"
+   },
+   "dry_run": {
+    "description": "Show resolved commands without running them",
+    "type": "boolean"
+   },
+   "path": {
+    "description": "CUDA project root (default: cwd)",
+    "type": "string"
+   },
+   "steps": {
+    "description": "Steps to run (default: [env, test])",
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "test_target": {
+    "description": "Optional exact CTest target name to run",
+    "type": "string"
+   },
+   "timeout_secs": {
+    "description": "Per-step timeout in seconds (default 120)",
+    "type": "integer"
+   }
+  },
+  "type": "object"
+ },
+ "cuda_regression_report": {
+  "properties": {
+   "benchmark_cmd": {
+    "description": "Optional benchmark command for the benchmark step",
+    "type": "string"
+   },
+   "include_logs": {
+    "description": "Include full stdout/stderr instead of previews (default false)",
+    "type": "boolean"
+   },
+   "path": {
+    "description": "CUDA project root (default: cwd)",
+    "type": "string"
+   },
+   "steps": {
+    "description": "Steps to run (default: [env, test])",
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "test_target": {
+    "description": "Optional exact CTest target name to run",
+    "type": "string"
+   },
+   "timeout_secs": {
+    "description": "Per-step timeout in seconds (default 120)",
+    "type": "integer"
+   }
+  },
+  "type": "object"
+ },
+ "read_context": {
+  "properties": {
+   "file": {
+    "description": "Absolute or relative file path",
+    "type": "string"
+   },
+   "line": {
+    "description": "Target line number (1-indexed)",
+    "type": "integer"
+   },
+   "radius": {
+    "description": "Lines above and below to include (default 10)",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "file",
+   "line"
+  ],
+  "type": "object"
+ },
+ "grep_code": {
+  "properties": {
+   "case_insensitive": {
+    "description": "Case-insensitive match (default false)",
+    "type": "boolean"
+   },
+   "context_lines": {
+    "description": "Context lines above/below each match (default 2)",
+    "type": "integer"
+   },
+   "glob": {
+    "description": "File glob filter (default: **/*.{rs,cu,c,cpp,h,cuh,py,toml})",
+    "type": "string"
+   },
+   "max_chars": {
+    "description": "Max response chars (default 1024 \u2248 256 tokens; 0 = unlimited)",
+    "type": "integer"
+   },
+   "max_results": {
+    "description": "Result cap (default 50)",
+    "type": "integer"
+   },
+   "path": {
+    "description": "Root directory to search (default: cwd)",
+    "type": "string"
+   },
+   "pattern": {
+    "description": "Regex pattern (e.g. 'cudaMalloc', '__global__\\s+void\\s+\\w+')",
+    "type": "string"
+   }
+  },
+  "required": [
+   "pattern"
+  ],
+  "type": "object"
+ },
+ "read_file": {
+  "properties": {
+   "end_line": {
+    "description": "Last line to return (inclusive, default: end of file)",
+    "type": "integer"
+   },
+   "filter": {
+    "description": "Keep only lines containing this string (case-insensitive)",
+    "type": "string"
+   },
+   "max_chars": {
+    "description": "Max response chars (default 1024 \u2248 256 tokens; 0 = unlimited)",
+    "type": "integer"
+   },
+   "path": {
+    "description": "Absolute or relative file path",
+    "type": "string"
+   },
+   "start_line": {
+    "description": "First line to return (1-indexed, default 1)",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "path"
+  ],
+  "type": "object"
+ },
+ "list_dir": {
+  "properties": {
+   "depth": {
+    "description": "Recursion depth 1\u20135 (default 1)",
+    "type": "integer"
+   },
+   "path": {
+    "description": "Directory to list (default: cwd)",
+    "type": "string"
+   },
+   "show_hidden": {
+    "description": "Include dotfiles (default false)",
+    "type": "boolean"
+   }
+  },
+  "type": "object"
+ },
+ "glob": {
+  "properties": {
+   "cwd": {
+    "description": "Base directory for relative patterns",
+    "type": "string"
+   },
+   "max_results": {
+    "description": "Result cap (default 200)",
+    "type": "integer"
+   },
+   "pattern": {
+    "description": "Glob pattern (e.g. 'src/**/*.cu')",
+    "type": "string"
+   }
+  },
+  "required": [
+   "pattern"
+  ],
+  "type": "object"
+ },
+ "which": {
+  "properties": {
+   "name": {
+    "description": "Binary name (e.g. 'nvcc', 'cargo')",
+    "type": "string"
+   }
+  },
+  "required": [
+   "name"
+  ],
+  "type": "object"
+ },
+ "shell_state": {
+  "properties": {},
+  "type": "object"
+ },
+ "set_cwd": {
+  "properties": {
+   "path": {
+    "description": "Absolute or ~ path",
+    "type": "string"
+   }
+  },
+  "required": [
+   "path"
+  ],
+  "type": "object"
+ },
+ "control_reconcile": {
+  "properties": {
+   "apply": {
+    "description": "When op=tick: apply safe actions (default false).",
+    "type": "boolean"
+   },
+   "desired": {
+    "description": "DesiredState v0 object. Required for set_desired; optional for tick.",
+    "type": "object"
+   },
+   "enable_apply_runtime": {
+    "description": "When op=tick and apply=true: permit direct execution bridge for supported actions.",
+    "type": "boolean"
+   },
+   "op": {
+    "enum": [
+     "set_desired",
+     "get_desired",
+     "tick",
+     "status",
+     "clear"
+    ],
+    "type": "string"
+   }
+  },
+  "required": [
+   "op"
+  ],
+  "type": "object"
+ },
+ "config_ux": {
+  "properties": {
+   "key": {
+    "description": "Config key for get/set (e.g. terminal.mode)",
+    "type": "string"
+   },
+   "op": {
+    "description": "Operation (default list)",
+    "enum": [
+     "list",
+     "get",
+     "set"
+    ],
+    "type": "string"
+   },
+   "value": {
+    "description": "Value for set",
+    "type": "string"
+   }
+  },
+  "type": "object"
+ },
+ "ux_wizard": {
+  "properties": {
+   "op": {
+    "description": "Wizard operation",
+    "enum": [
+     "start",
+     "answer",
+     "status",
+     "apply",
+     "reset"
+    ],
+    "type": "string"
+   },
+   "question_id": {
+    "description": "Question id when op=answer",
+    "type": "string"
+   },
+   "value": {
+    "description": "Answer value when op=answer (string or integer)"
+   },
+   "workflow": {
+    "description": "Workflow id (default role_limits)",
+    "type": "string"
+   }
+  },
+  "required": [
+   "op"
+  ],
+  "type": "object"
+ },
+ "exec": {
+  "properties": {
+   "cmd": {
+    "description": "Shell command to run",
+    "type": "string"
+   },
+   "cwd": {
+    "description": "Override working directory",
+    "type": "string"
+   },
+   "env": {
+    "additionalProperties": {
+     "type": "string"
+    },
+    "description": "Extra environment variables",
+    "type": "object"
+   },
+   "filter": {
+    "description": "Keep only output lines containing this string (case-insensitive)",
+    "type": "string"
+   },
+   "max_chars": {
+    "description": "Max response chars (default 1024 \u2248 256 tokens; 0 = unlimited)",
+    "type": "integer"
+   },
+   "stdin": {
+    "description": "Optional stdin",
+    "type": "string"
+   },
+   "timeout_secs": {
+    "description": "Timeout in seconds (default 60)",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "cmd"
+  ],
+  "type": "object"
+ },
+ "build_check": {
+  "properties": {
+   "file": {
+    "description": "File or directory to compile (. for Rust workspace)",
+    "type": "string"
+   },
+   "flags": {
+    "description": "Extra compiler flags",
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "type": {
+    "enum": [
+     "auto",
+     "cuda",
+     "rust",
+     "c",
+     "cpp"
+    ],
+    "type": "string"
+   }
+  },
+  "required": [
+   "file"
+  ],
+  "type": "object"
+ },
+ "inspect_binary": {
+  "properties": {
+   "path": {
+    "description": "Path to the compiled binary or .so",
+    "type": "string"
+   }
+  },
+  "required": [
+   "path"
+  ],
+  "type": "object"
+ },
+ "cargo_tree": {
+  "properties": {
+   "full": {
+    "description": "Include resolved dependency graph (slower)",
+    "type": "boolean"
+   },
+   "path": {
+    "description": "Path to workspace (default: cwd)",
+    "type": "string"
+   }
+  },
+  "type": "object"
+ },
+ "test_run": {
+  "properties": {
+   "filter": {
+    "description": "Test name filter (substring match)",
+    "type": "string"
+   },
+   "package": {
+    "description": "Cargo package name (default: all)",
+    "type": "string"
+   },
+   "timeout_secs": {
+    "description": "Timeout (default 120s)",
+    "type": "integer"
+   }
+  },
+  "type": "object"
+ },
+ "gpu_live": {
+  "properties": {},
+  "type": "object"
+ },
+ "ptx_inspect": {
+  "properties": {
+   "kernel": {
+    "description": "Filter by kernel name substring (default: all)",
+    "type": "string"
+   },
+   "path": {
+    "description": "Path to .cu source or compiled binary",
+    "type": "string"
+   }
+  },
+  "required": [
+   "path"
+  ],
+  "type": "object"
+ },
+ "ncu_profile": {
+  "properties": {
+   "cmd": {
+    "description": "Command to profile (e.g. './bench')",
+    "type": "string"
+   },
+   "kernel": {
+    "description": "Kernel name filter (default: all)",
+    "type": "string"
+   },
+   "metrics": {
+    "description": "Custom metric list (default: occupancy + bandwidth + cache)",
+    "type": "string"
+   },
+   "timeout_secs": {
+    "description": "Timeout in seconds (default 120)",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "cmd"
+  ],
+  "type": "object"
+ },
+ "compute_sanitizer": {
+  "properties": {
+   "cmd": {
+    "description": "Command to sanitize (e.g. './bench')",
+    "type": "string"
+   },
+   "timeout_secs": {
+    "description": "Timeout (default 120s)",
+    "type": "integer"
+   },
+   "tool": {
+    "description": "Sanitizer tool (default: memcheck)",
+    "enum": [
+     "memcheck",
+     "racecheck",
+     "initcheck",
+     "synccheck"
+    ],
+    "type": "string"
+   }
+  },
+  "required": [
+   "cmd"
+  ],
+  "type": "object"
+ },
+ "bench_history": {
+  "properties": {
+   "N": {
+    "description": "Problem size annotation (optional)",
+    "type": "integer"
+   },
+   "config": {
+    "description": "Config description (optional)",
+    "type": "string"
+   },
+   "kernel": {
+    "description": "Kernel name annotation (optional)",
+    "type": "string"
+   },
+   "limit": {
+    "description": "Max records to return (list/query, default 20)",
+    "type": "integer"
+   },
+   "notes": {
+    "description": "Free-form notes (optional)",
+    "type": "string"
+   },
+   "op": {
+    "description": "Operation",
+    "enum": [
+     "record",
+     "list",
+     "query",
+     "compare"
+    ],
+    "type": "string"
+   },
+   "tag": {
+    "description": "Short label (e.g. 'saxpy', 'matmul_tile16')",
+    "type": "string"
+   },
+   "unit": {
+    "description": "Unit string: 'GB/s', 'GFLOP/s', 'ms' (record only)",
+    "type": "string"
+   },
+   "value": {
+    "description": "Numeric result (record only)",
+    "type": "number"
+   }
+  },
+  "required": [
+   "op"
+  ],
+  "type": "object"
+ },
+ "changed_since": {
+  "properties": {
+   "max_results": {
+    "description": "Result cap (default 100)",
+    "type": "integer"
+   },
+   "path": {
+    "description": "Root directory to search (default: cwd)",
+    "type": "string"
+   },
+   "since_relative": {
+    "description": "Relative time: '10m', '2h', '1d', '30s'",
+    "type": "string"
+   },
+   "since_secs": {
+    "description": "Unix timestamp threshold",
+    "type": "integer"
+   }
+  },
+  "type": "object"
+ },
+ "orient": {
+  "properties": {
+   "bg_jobs": {
+    "description": "Include running + recent background jobs (default false)",
+    "type": "boolean"
+   },
+   "chips": {
+    "description": "Scan a chip workspace (a directory containing chips/) \u2014 sim/bit/WNS status. Walks up from cwd looking for one (default false)",
+    "type": "boolean"
+   },
+   "depth": {
+    "description": "Directory tree depth (default 2)",
+    "type": "integer"
+   },
+   "diff": {
+    "description": "Show compact git diff --stat for dirty repos (default false)",
+    "type": "boolean"
+   },
+   "hw": {
+    "description": "Include live GPU utilization + VRAM (default false)",
+    "type": "boolean"
+   },
+   "path": {
+    "description": "Root path (default: cwd)",
+    "type": "string"
+   },
+   "ports": {
+    "description": "Include listening ports filtered to named processes (default false)",
+    "type": "boolean"
+   },
+   "root": {
+    "description": "Root for project discovery scan (default: $HOME)",
+    "type": "string"
+   },
+   "since": {
+    "description": "Recent-changes window (default '2h'). E.g. '30m', '1d'",
+    "type": "string"
+   },
+   "synth": {
+    "description": "Parse Vivado timing/utilization reports near cwd \u2014 WNS, LUT%, DSP% (default false)",
+    "type": "boolean"
+   }
+  },
+  "type": "object"
+ },
+ "note": {
+  "properties": {
+   "content": {
+    "description": "Note text (required for append)",
+    "type": "string"
+   },
+   "op": {
+    "description": "read: return all notes; append: add a note; clear: wipe all",
+    "enum": [
+     "read",
+     "append",
+     "clear"
+    ],
+    "type": "string"
+   }
+  },
+  "required": [
+   "op"
+  ],
+  "type": "object"
+ },
+ "verilog_lint": {
+  "properties": {
+   "files": {
+    "description": "Source files to lint",
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "include_dirs": {
+    "description": "Include search paths",
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "libraries": {
+    "description": "Optional library presets: xilinx_unisims, xilinx_unisims_7series, xilinx_xpm_memory",
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "standard": {
+    "description": "Verilog standard: 2005, 2012 (default), sv",
+    "type": "string"
+   },
+   "top": {
+    "description": "Top-level module name (optional)",
+    "type": "string"
+   }
+  },
+  "required": [
+   "files"
+  ],
+  "type": "object"
+ },
+ "verilog_sim": {
+  "properties": {
+   "files": {
+    "description": "Source files (testbench + DUT)",
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "include_dirs": {
+    "description": "Include paths",
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "libraries": {
+    "description": "Optional library presets: xilinx_unisims, xilinx_unisims_7series, xilinx_xpm_memory",
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "standard": {
+    "description": "Verilog standard (default: 2012)",
+    "type": "string"
+   },
+   "timeout_secs": {
+    "description": "Simulation timeout (default 30s)",
+    "type": "integer"
+   },
+   "top": {
+    "description": "Top module / testbench name (default: tb)",
+    "type": "string"
+   },
+   "vcd_out": {
+    "description": "Optional VCD output path",
+    "type": "string"
+   }
+  },
+  "required": [
+   "files"
+  ],
+  "type": "object"
+ },
+ "xsim_elab": {
+  "properties": {
+   "defines": {
+    "description": "Verilog macro defines in NAME or NAME=VALUE form",
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "files": {
+    "description": "Source files to compile with xvlog",
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "include_dirs": {
+    "description": "Include search paths passed via xvlog -i",
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "libraries": {
+    "description": "Optional Xilinx library presets: xilinx_unisims, xilinx_unisims_7series, xilinx_xpm_cdc, xilinx_xpm_fifo, xilinx_xpm_memory",
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "snapshot": {
+    "description": "Optional xelab snapshot name (default: ferrite_xsim)",
+    "type": "string"
+   },
+   "standard": {
+    "description": "Verilog standard hint: 2005, 2012 (default), sv",
+    "type": "string"
+   },
+   "top": {
+    "description": "Top module to elaborate with xelab",
+    "type": "string"
+   }
+  },
+  "required": [
+   "files",
+   "top"
+  ],
+  "type": "object"
+ },
+ "cocotb_run": {
+  "properties": {
+   "dir": {
+    "description": "Directory containing cocotb tests / Makefile",
+    "type": "string"
+   },
+   "module": {
+    "description": "Python test module or pytest path filter",
+    "type": "string"
+   },
+   "simulator": {
+    "description": "Simulator backend: icarus (default), verilator, ghdl",
+    "type": "string"
+   },
+   "timeout_secs": {
+    "description": "Timeout in seconds (default 120)",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "dir"
+  ],
+  "type": "object"
+ },
+ "rtl_regression_run": {
+  "properties": {
+   "board": {
+    "description": "Board target (default basys3)",
+    "type": "string"
+   },
+   "chip": {
+    "description": "Chip name (subdirectory of <lab_path>/chips/)",
+    "type": "string"
+   },
+   "dry_run": {
+    "description": "Show resolved commands without running them",
+    "type": "boolean"
+   },
+   "lab_path": {
+    "description": "Chip workspace root containing chips/. Default: walk up from server cwd looking for a directory containing chips/",
+    "type": "string"
+   },
+   "manifest_path": {
+    "description": "Optional explicit path to ferrite_fpga.toml",
+    "type": "string"
+   },
+   "sim_target": {
+    "description": "Optional named cocotb entry from ferrite_fpga.toml",
+    "type": "string"
+   },
+   "steps": {
+    "description": "Regression steps (default: [lint, sim])",
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "synth_target": {
+    "description": "Optional named synth entry from ferrite_fpga.toml",
+    "type": "string"
+   },
+   "timeout_secs": {
+    "description": "Per-step timeout in seconds (default 300)",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "chip"
+  ],
+  "type": "object"
+ },
+ "rtl_regression_report": {
+  "properties": {
+   "board": {
+    "description": "Board target (default basys3)",
+    "type": "string"
+   },
+   "chip": {
+    "description": "Chip name (subdirectory of <lab_path>/chips/)",
+    "type": "string"
+   },
+   "include_logs": {
+    "description": "Include full stdout/stderr in each step (default false)",
+    "type": "boolean"
+   },
+   "lab_path": {
+    "description": "Chip workspace root containing chips/. Default: walk up from server cwd looking for a directory containing chips/",
+    "type": "string"
+   },
+   "manifest_path": {
+    "description": "Optional explicit path to ferrite_fpga.toml",
+    "type": "string"
+   },
+   "sim_target": {
+    "description": "Optional named cocotb entry from ferrite_fpga.toml",
+    "type": "string"
+   },
+   "steps": {
+    "description": "Regression steps (default: [lint, sim])",
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "synth_target": {
+    "description": "Optional named synth entry from ferrite_fpga.toml",
+    "type": "string"
+   },
+   "timeout_secs": {
+    "description": "Per-step timeout in seconds (default 300)",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "chip"
+  ],
+  "type": "object"
+ },
+ "fpga_triage": {
+  "properties": {
+   "board": {
+    "description": "Board target (default basys3)",
+    "type": "string"
+   },
+   "chip": {
+    "description": "Chip name (subdirectory of <lab_path>/chips/)",
+    "type": "string"
+   },
+   "lab_path": {
+    "description": "Chip workspace root containing chips/. Default: walk up from server cwd looking for a directory containing chips/",
+    "type": "string"
+   },
+   "manifest_path": {
+    "description": "Optional explicit path to ferrite_fpga.toml",
+    "type": "string"
+   },
+   "sim_target": {
+    "description": "Optional named cocotb entry from ferrite_fpga.toml",
+    "type": "string"
+   },
+   "steps": {
+    "description": "Regression steps to evaluate (default: [lint, sim])",
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "synth_target": {
+    "description": "Optional named synth entry from ferrite_fpga.toml",
+    "type": "string"
+   },
+   "timeout_secs": {
+    "description": "Per-step timeout in seconds (default 300)",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "chip"
+  ],
+  "type": "object"
+ },
+ "fpga_artifacts": {
+  "properties": {
+   "chip": {
+    "description": "Chip name (subdirectory of <lab_path>/chips/)",
+    "type": "string"
+   },
+   "lab_path": {
+    "description": "Chip workspace root containing chips/. Default: walk up from server cwd looking for a directory containing chips/",
+    "type": "string"
+   },
+   "manifest_path": {
+    "description": "Optional explicit path to ferrite_fpga.toml",
+    "type": "string"
+   },
+   "sim_target": {
+    "description": "Optional named cocotb entry from ferrite_fpga.toml",
+    "type": "string"
+   },
+   "synth_target": {
+    "description": "Optional named synth entry from ferrite_fpga.toml",
+    "type": "string"
+   }
+  },
+  "required": [
+   "chip"
+  ],
+  "type": "object"
+ },
+ "vivado_tcl": {
+  "properties": {
+   "cmd": {
+    "description": "Inline Tcl command(s) to execute",
+    "type": "string"
+   },
+   "script": {
+    "description": "Path to a .tcl script file",
+    "type": "string"
+   },
+   "timeout_secs": {
+    "description": "Timeout in seconds (default 600)",
+    "type": "integer"
+   }
+  },
+  "type": "object"
+ },
+ "fpga_boards": {
+  "properties": {},
+  "type": "object"
+ },
+ "fpga_program": {
+  "properties": {
+   "bitfile": {
+    "description": "Path to the .bit bitstream file",
+    "type": "string"
+   },
+   "target": {
+    "description": "JTAG target name (default: first found)",
+    "type": "string"
+   },
+   "timeout_secs": {
+    "description": "Timeout in seconds (default 120)",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "bitfile"
+  ],
+  "type": "object"
+ },
+ "git_log": {
+  "properties": {
+   "author": {
+    "description": "Filter by author name/email",
+    "type": "string"
+   },
+   "branch": {
+    "description": "Branch or ref to log (default HEAD)",
+    "type": "string"
+   },
+   "file": {
+    "description": "Limit to commits touching this file",
+    "type": "string"
+   },
+   "limit": {
+    "description": "Max commits to return (default 20)",
+    "type": "integer"
+   },
+   "path": {
+    "description": "Repo path (default: cwd)",
+    "type": "string"
+   },
+   "since": {
+    "description": "Since date (e.g. '2 weeks ago', '2024-01-01')",
+    "type": "string"
+   }
+  },
+  "type": "object"
+ },
+ "git_diff": {
+  "properties": {
+   "commit": {
+    "description": "Diff against a specific commit or ref",
+    "type": "string"
+   },
+   "file": {
+    "description": "Limit diff to a specific file",
+    "type": "string"
+   },
+   "path": {
+    "description": "Repo path (default: cwd)",
+    "type": "string"
+   },
+   "staged": {
+    "description": "Diff staged (index) vs HEAD (default false = working tree)",
+    "type": "boolean"
+   }
+  },
+  "type": "object"
+ },
+ "git_status": {
+  "properties": {
+   "path": {
+    "description": "Repo path (default: cwd)",
+    "type": "string"
+   }
+  },
+  "type": "object"
+ },
+ "symbol_index": {
+  "properties": {
+   "kinds": {
+    "description": "Filter to these kinds: fn, struct, enum, trait, impl, type, const, static, mod",
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "limit": {
+    "description": "Max symbols to return (default 2000)",
+    "type": "integer"
+   },
+   "path": {
+    "description": "Root path to index (default: cwd)",
+    "type": "string"
+   }
+  },
+  "type": "object"
+ },
+ "find_symbol": {
+  "properties": {
+   "exact": {
+    "description": "Exact name match (default false = substring)",
+    "type": "boolean"
+   },
+   "kinds": {
+    "description": "Limit to these kinds: fn, struct, enum, trait, impl, type, const, mod",
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "name": {
+    "description": "Symbol name to find",
+    "type": "string"
+   },
+   "path": {
+    "description": "Root path to search (default: cwd)",
+    "type": "string"
+   }
+  },
+  "required": [
+   "name"
+  ],
+  "type": "object"
+ },
+ "process_tree": {
+  "properties": {
+   "filter": {
+    "description": "Filter by process name substring (case-insensitive)",
+    "type": "string"
+   },
+   "limit": {
+    "description": "Max processes to return (default 200)",
+    "type": "integer"
+   }
+  },
+  "type": "object"
+ },
+ "port_list": {
+  "properties": {
+   "proto": {
+    "description": "Filter by protocol (default: both)",
+    "enum": [
+     "tcp",
+     "udp",
+     ""
+    ],
+    "type": "string"
+   }
+  },
+  "type": "object"
+ },
+ "journal_query": {
+  "properties": {
+   "boot": {
+    "description": "Limit to current boot (default false)",
+    "type": "boolean"
+   },
+   "grep": {
+    "description": "Message grep pattern",
+    "type": "string"
+   },
+   "limit": {
+    "description": "Max entries (default 50)",
+    "type": "integer"
+   },
+   "since": {
+    "description": "Time range (default '1h ago')",
+    "type": "string"
+   },
+   "unit": {
+    "description": "Systemd unit name (e.g. 'nginx.service')",
+    "type": "string"
+   }
+  },
+  "type": "object"
+ },
+ "move_file": {
+  "properties": {
+   "dst": {
+    "description": "Destination path",
+    "type": "string"
+   },
+   "find_refs": {
+    "description": "Scan for Rust mod/use references (default true)",
+    "type": "boolean"
+   },
+   "src": {
+    "description": "Source path",
+    "type": "string"
+   }
+  },
+  "required": [
+   "src",
+   "dst"
+  ],
+  "type": "object"
+ },
+ "mkdir": {
+  "properties": {
+   "parents": {
+    "description": "Create parent dirs (default true)",
+    "type": "boolean"
+   },
+   "path": {
+    "description": "Directory path to create",
+    "type": "string"
+   }
+  },
+  "required": [
+   "path"
+  ],
+  "type": "object"
+ },
+ "delete_file": {
+  "properties": {
+   "path": {
+    "description": "File path to delete",
+    "type": "string"
+   }
+  },
+  "required": [
+   "path"
+  ],
+  "type": "object"
+ },
+ "write_file": {
+  "properties": {
+   "content": {
+    "description": "File contents",
+    "type": "string"
+   },
+   "create_dirs": {
+    "description": "Create parent directories as needed (default false).",
+    "type": "boolean"
+   },
+   "dry_run": {
+    "description": "Compute the receipt without touching disk.",
+    "type": "boolean"
+   },
+   "if_exists": {
+    "description": "Require the file to already exist (any content).",
+    "type": "boolean"
+   },
+   "if_hash": {
+    "description": "Required prior content_hash (CAS). Mutually exclusive with unconditional/if_exists.",
+    "type": "string"
+   },
+   "if_not_exists": {
+    "description": "Require the file to NOT exist (the default).",
+    "type": "boolean"
+   },
+   "mode": {
+    "description": "Unix mode for newly-created files (e.g. 0o644).",
+    "type": "integer"
+   },
+   "path": {
+    "description": "Target path (absolute or session-cwd-relative)",
+    "type": "string"
+   },
+   "unconditional": {
+    "description": "Skip all preconditions. Use only when you manage your own locking.",
+    "type": "boolean"
+   }
+  },
+  "required": [
+   "path",
+   "content"
+  ],
+  "type": "object"
+ },
+ "edit_file": {
+  "properties": {
+   "dry_run": {
+    "description": "Preview without writing",
+    "type": "boolean"
+   },
+   "find": {
+    "description": "Exact substring to replace (must occur exactly once)",
+    "type": "string"
+   },
+   "if_hash": {
+    "description": "Required prior content_hash (CAS)",
+    "type": "string"
+   },
+   "path": {
+    "description": "File to edit",
+    "type": "string"
+   },
+   "replace": {
+    "description": "Replacement substring",
+    "type": "string"
+   }
+  },
+  "required": [
+   "path",
+   "find",
+   "replace"
+  ],
+  "type": "object"
+ },
+ "sed_file": {
+  "properties": {
+   "dry_run": {
+    "description": "Preview without writing",
+    "type": "boolean"
+   },
+   "if_hash": {
+    "description": "Required prior content_hash (CAS)",
+    "type": "string"
+   },
+   "path": {
+    "description": "File to edit",
+    "type": "string"
+   },
+   "pattern": {
+    "description": "Rust regex pattern",
+    "type": "string"
+   },
+   "replacement": {
+    "description": "Replacement template",
+    "type": "string"
+   }
+  },
+  "required": [
+   "path",
+   "pattern",
+   "replacement"
+  ],
+  "type": "object"
+ },
+ "apply_patch": {
+  "properties": {
+   "diff": {
+    "description": "Unified diff body (--- / +++ headers optional)",
+    "type": "string"
+   },
+   "dry_run": {
+    "description": "Preview without writing",
+    "type": "boolean"
+   },
+   "if_hash": {
+    "description": "Required prior content_hash (CAS)",
+    "type": "string"
+   },
+   "path": {
+    "description": "File to patch",
+    "type": "string"
+   }
+  },
+  "required": [
+   "path",
+   "diff"
+  ],
+  "type": "object"
+ },
+ "stat_file": {
+  "properties": {
+   "path": {
+    "description": "Path to stat",
+    "type": "string"
+   }
+  },
+  "required": [
+   "path"
+  ],
+  "type": "object"
+ },
+ "read_bytes": {
+  "properties": {
+   "end": {
+    "description": "Exclusive end byte",
+    "type": "integer"
+   },
+   "path": {
+    "description": "File to read",
+    "type": "string"
+   },
+   "start": {
+    "description": "Inclusive start byte (default 0)",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "path",
+   "end"
+  ],
+  "type": "object"
+ },
+ "diff_files": {
+  "properties": {
+   "a": {
+    "description": "Left side path",
+    "type": "string"
+   },
+   "b": {
+    "description": "Right side path",
+    "type": "string"
+   },
+   "context_lines": {
+    "description": "Lines of context per hunk (default 3)",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "a",
+   "b"
+  ],
+  "type": "object"
+ },
+ "hash_file": {
+  "properties": {
+   "path": {
+    "description": "File to hash",
+    "type": "string"
+   }
+  },
+  "required": [
+   "path"
+  ],
+  "type": "object"
+ },
+ "edit_transaction": {
+  "properties": {
+   "create_dirs": {
+    "description": "Create parent dirs as needed.",
+    "type": "boolean"
+   },
+   "dry_run": {
+    "description": "Validate + stage without committing.",
+    "type": "boolean"
+   },
+   "ops": {
+    "description": "Operations to apply. Each op needs {op, path, ...}.",
+    "items": {
+     "properties": {
+      "content": {
+       "description": "Required for op=write",
+       "type": "string"
+      },
+      "diff": {
+       "description": "Required for op=patch",
+       "type": "string"
+      },
+      "find": {
+       "description": "Required for op=edit",
+       "type": "string"
+      },
+      "if_exists": {
+       "type": "boolean"
+      },
+      "if_hash": {
+       "description": "Per-op CAS hash",
+       "type": "string"
+      },
+      "if_not_exists": {
+       "type": "boolean"
+      },
+      "op": {
+       "enum": [
+        "write",
+        "edit",
+        "sed",
+        "patch"
+       ],
+       "type": "string"
+      },
+      "path": {
+       "type": "string"
+      },
+      "pattern": {
+       "description": "Required for op=sed",
+       "type": "string"
+      },
+      "replace": {
+       "description": "Required for op=edit",
+       "type": "string"
+      },
+      "replacement": {
+       "description": "Required for op=sed",
+       "type": "string"
+      },
+      "unconditional": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "op",
+      "path"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "ops"
+  ],
+  "type": "object"
+ },
+ "replace_in_files": {
+  "properties": {
+   "allow_multi": {
+    "description": "Replace every occurrence per file (default false)",
+    "type": "boolean"
+   },
+   "dry_run": {
+    "description": "Preview without writing",
+    "type": "boolean"
+   },
+   "find": {
+    "description": "Literal substring to find",
+    "type": "string"
+   },
+   "glob": {
+    "description": "Include pattern (default: **/*)",
+    "type": "string"
+   },
+   "path": {
+    "description": "Root directory (default: cwd)",
+    "type": "string"
+   },
+   "replace": {
+    "description": "Replacement substring",
+    "type": "string"
+   }
+  },
+  "required": [
+   "find",
+   "replace"
+  ],
+  "type": "object"
+ },
+ "http_request": {
+  "properties": {
+   "body": {
+    "description": "Request body (default Content-Type: application/json)",
+    "type": "string"
+   },
+   "follow_redirects": {
+    "description": "Follow HTTP redirects (default true)",
+    "type": "boolean"
+   },
+   "headers": {
+    "description": "Additional request headers as key:value pairs",
+    "type": "object"
+   },
+   "insecure": {
+    "description": "Skip TLS certificate verification (default false)",
+    "type": "boolean"
+   },
+   "method": {
+    "description": "HTTP method (default GET)",
+    "type": "string"
+   },
+   "timeout_secs": {
+    "description": "Request timeout (default 30s)",
+    "type": "integer"
+   },
+   "url": {
+    "description": "Request URL",
+    "type": "string"
+   }
+  },
+  "required": [
+   "url"
+  ],
+  "type": "object"
+ },
+ "flamegraph": {
+  "properties": {
+   "cmd": {
+    "description": "Command to profile (shell string)",
+    "type": "string"
+   },
+   "freq": {
+    "description": "Sampling frequency Hz (default 99)",
+    "type": "integer"
+   },
+   "output": {
+    "description": "SVG output path (default /tmp/ferrite_flamegraph.svg)",
+    "type": "string"
+   },
+   "timeout_secs": {
+    "description": "Max profiling time (default 60s)",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "cmd"
+  ],
+  "type": "object"
+ },
+ "perf_stat": {
+  "properties": {
+   "cmd": {
+    "description": "Command to measure (shell string)",
+    "type": "string"
+   },
+   "events": {
+    "description": "Comma-separated perf events (default: cycles,instructions,cache-misses,cache-references,branch-misses,task-clock)",
+    "type": "string"
+   },
+   "timeout_secs": {
+    "description": "Timeout (default 60s)",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "cmd"
+  ],
+  "type": "object"
+ },
+ "gdb_run": {
+  "properties": {
+   "args": {
+    "description": "Arguments to pass to the binary",
+    "type": "string"
+   },
+   "binary": {
+    "description": "Path to the binary to debug",
+    "type": "string"
+   },
+   "breakpoints": {
+    "description": "Breakpoint locations (e.g. 'main', 'file.c:42', 'ClassName::method')",
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "commands": {
+    "description": "Additional GDB commands to run (e.g. 'print var', 'x/10x $rsp')",
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "core": {
+    "description": "Core dump file for post-mortem analysis",
+    "type": "string"
+   },
+   "timeout_secs": {
+    "description": "Timeout (default 30s)",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "binary"
+  ],
+  "type": "object"
+ },
+ "tensor_inspect": {
+  "properties": {
+   "keys": {
+    "description": "Filter to specific top-level keys (default: all)",
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "max_tensors": {
+    "description": "Max tensors to inspect (default 50)",
+    "type": "integer"
+   },
+   "path": {
+    "description": "Path to .pt/.pth file",
+    "type": "string"
+   }
+  },
+  "required": [
+   "path"
+  ],
+  "type": "object"
+ },
+ "checkpoint_list": {
+  "properties": {
+   "inspect": {
+    "description": "Load each file to extract keys/metadata (default true)",
+    "type": "boolean"
+   },
+   "max_files": {
+    "description": "Max files to return (default 20)",
+    "type": "integer"
+   },
+   "path": {
+    "description": "Directory to search (default: cwd)",
+    "type": "string"
+   }
+  },
+  "type": "object"
+ },
+ "waveform_query": {
+  "properties": {
+   "max_events": {
+    "description": "Max events to return (default 500)",
+    "type": "integer"
+   },
+   "signals": {
+    "description": "Signal name substrings to include (default: all)",
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "time_end": {
+    "description": "End time (in VCD timescale units)",
+    "type": "integer"
+   },
+   "time_start": {
+    "description": "Start time (in VCD timescale units)",
+    "type": "integer"
+   },
+   "vcd_file": {
+    "description": "Path to the .vcd file",
+    "type": "string"
+   }
+  },
+  "required": [
+   "vcd_file"
+  ],
+  "type": "object"
+ },
+ "synth_report": {
+  "properties": {
+   "project_dir": {
+    "description": "Vivado project directory \u2014 auto-locates .rpt files under runs/",
+    "type": "string"
+   },
+   "timing_rpt": {
+    "description": "Explicit path to timing_summary.rpt (overrides project_dir search)",
+    "type": "string"
+   },
+   "utilization_rpt": {
+    "description": "Explicit path to utilization.rpt (overrides project_dir search)",
+    "type": "string"
+   }
+  },
+  "type": "object"
+ },
+ "fpga_serial": {
+  "properties": {
+   "baud": {
+    "description": "Baud rate (default: 921600)",
+    "type": "integer"
+   },
+   "port": {
+    "description": "Serial port (default: auto-detect /dev/ttyUSB*)",
+    "type": "string"
+   },
+   "read_bytes": {
+    "description": "Number of response bytes to read (0 = just send)",
+    "type": "integer"
+   },
+   "send": {
+    "description": "Hex bytes to send, e.g. '52 01 FF'",
+    "type": "string"
+   },
+   "timeout_ms": {
+    "description": "Read timeout ms (default: 500)",
+    "type": "integer"
+   }
+  },
+  "type": "object"
+ },
+ "fpga_tcfp_status": {
+  "properties": {
+   "baud": {
+    "description": "Baud rate (default: 921600)",
+    "type": "integer"
+   },
+   "port": {
+    "description": "Serial port (default: auto-detect)",
+    "type": "string"
+   }
+  },
+  "type": "object"
+ },
+ "launch": {
+  "properties": {
+   "cmd": {
+    "description": "Shell command to launch detached",
+    "type": "string"
+   },
+   "cwd": {
+    "description": "Working directory (default: ferrite cwd)",
+    "type": "string"
+   }
+  },
+  "required": [
+   "cmd"
+  ],
+  "type": "object"
+ },
+ "close_observer": {
+  "properties": {
+   "pid_file": {
+    "description": "Path from exec result's observer_pid_file (omit to auto-find newest)",
+    "type": "string"
+   }
+  },
+  "type": "object"
+ },
+ "task_run": {
+  "properties": {
+   "cwd": {
+    "description": "Working directory override (default: ferrite cwd)",
+    "type": "string"
+   },
+   "interpreter": {
+    "description": "Interpreter: python3 (default), python, bash, sh",
+    "type": "string"
+   },
+   "script": {
+    "description": "Script source code to execute",
+    "type": "string"
+   },
+   "timeout_secs": {
+    "description": "Timeout in seconds (default 120)",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "script"
+  ],
+  "type": "object"
+ },
+ "fpga_tcfp_tile_read": {
+  "properties": {
+   "baud": {
+    "description": "Baud rate (default: 921600)",
+    "type": "integer"
+   },
+   "port": {
+    "description": "Serial port (default: auto-detect)",
+    "type": "string"
+   },
+   "tiles": {
+    "description": "Tiles to read: [{row, col}]. Default: all 4 tiles of 2x2.",
+    "items": {
+     "properties": {
+      "col": {
+       "type": "integer"
+      },
+      "row": {
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    "type": "array"
+   }
+  },
+  "type": "object"
+ },
+ "bg_spawn": {
+  "properties": {
+   "cmd": {
+    "description": "Shell command to run (passed to /bin/sh -c)",
+    "type": "string"
+   },
+   "cwd": {
+    "description": "Working directory",
+    "type": "string"
+   },
+   "env": {
+    "additionalProperties": {
+     "type": "string"
+    },
+    "description": "Extra environment variables",
+    "type": "object"
+   },
+   "label": {
+    "description": "Human-readable label for bg_list (default: the command)",
+    "type": "string"
+   },
+   "pty": {
+    "description": "Spawn in a pseudo-terminal (PTY). Required for interactive programs (Vivado, Python REPL, GDB). Enables bg_send for stdin. (default: false)",
+    "type": "boolean"
+   }
+  },
+  "required": [
+   "cmd"
+  ],
+  "type": "object"
+ },
+ "bg_attach": {
+  "properties": {
+   "label": {
+    "description": "Human-readable label",
+    "type": "string"
+   },
+   "pid": {
+    "description": "PID of the running process",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "pid"
+  ],
+  "type": "object"
+ },
+ "bg_send": {
+  "properties": {
+   "job_id": {
+    "description": "Job ID of a PTY-spawned job",
+    "type": "string"
+   },
+   "newline": {
+    "description": "Append a newline if text doesn't end with one (default: true)",
+    "type": "boolean"
+   },
+   "text": {
+    "description": "Text to send (e.g. a command string)",
+    "type": "string"
+   }
+  },
+  "required": [
+   "job_id",
+   "text"
+  ],
+  "type": "object"
+ },
+ "bg_status": {
+  "properties": {
+   "from_start": {
+    "description": "Return all output from byte 0 (default: false)",
+    "type": "boolean"
+   },
+   "job_id": {
+    "description": "Job ID from bg_spawn or bg_attach",
+    "type": "string"
+   }
+  },
+  "required": [
+   "job_id"
+  ],
+  "type": "object"
+ },
+ "bg_wait": {
+  "properties": {
+   "job_id": {
+    "description": "Job ID to wait on",
+    "type": "string"
+   },
+   "timeout_secs": {
+    "description": "Max seconds to wait (default: 3600)",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "job_id"
+  ],
+  "type": "object"
+ },
+ "bg_tail": {
+  "properties": {
+   "job_id": {
+    "description": "Job ID to read from",
+    "type": "string"
+   },
+   "lines": {
+    "description": "Number of lines from the end (default: 50)",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "job_id"
+  ],
+  "type": "object"
+ },
+ "bg_list": {
+  "properties": {},
+  "type": "object"
+ },
+ "wait_for_pattern": {
+  "properties": {
+   "from_cursor": {
+    "description": "Search only output newer than the bg_status cursor (default: false \u2014 searches from start)",
+    "type": "boolean"
+   },
+   "include_stderr": {
+    "description": "Also search stderr (default: true)",
+    "type": "boolean"
+   },
+   "job_id": {
+    "description": "Job ID to watch",
+    "type": "string"
+   },
+   "pattern": {
+    "description": "Regex pattern to match against output lines",
+    "type": "string"
+   },
+   "timeout_secs": {
+    "description": "Max seconds to wait (default: 60)",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "job_id",
+   "pattern"
+  ],
+  "type": "object"
+ },
+ "wait_for_idle": {
+  "properties": {
+   "idle_secs": {
+    "description": "Seconds of silence before returning (default: 2)",
+    "type": "integer"
+   },
+   "job_id": {
+    "description": "Job ID to watch",
+    "type": "string"
+   },
+   "timeout_secs": {
+    "description": "Max total seconds to wait (default: 300)",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "job_id"
+  ],
+  "type": "object"
+ },
+ "output_summary": {
+  "properties": {
+   "error_pattern": {
+    "description": "Regex for error lines (default: error|fatal|panic|failed|traceback|exception)",
+    "type": "string"
+   },
+   "head_lines": {
+    "description": "Lines to include from the start (default: 20)",
+    "type": "integer"
+   },
+   "job_id": {
+    "description": "Job ID to summarise",
+    "type": "string"
+   },
+   "tail_lines": {
+    "description": "Lines to include from the end (default: 30)",
+    "type": "integer"
+   },
+   "warn_pattern": {
+    "description": "Regex for warning lines (default: warning|warn|deprecated)",
+    "type": "string"
+   }
+  },
+  "required": [
+   "job_id"
+  ],
+  "type": "object"
+ },
+ "bg_kill": {
+  "properties": {
+   "job_id": {
+    "description": "Job ID to kill",
+    "type": "string"
+   },
+   "signal": {
+    "description": "\"TERM\" (default) or \"KILL\"",
+    "enum": [
+     "TERM",
+     "KILL"
+    ],
+    "type": "string"
+   }
+  },
+  "required": [
+   "job_id"
+  ],
+  "type": "object"
+ },
+ "pipeline_run": {
+  "properties": {
+   "cwd": {
+    "description": "Default working directory for all steps",
+    "type": "string"
+   },
+   "label": {
+    "description": "Human-readable pipeline label",
+    "type": "string"
+   },
+   "steps": {
+    "description": "Ordered list of pipeline steps",
+    "items": {
+     "properties": {
+      "cmd": {
+       "description": "Shell command for this step",
+       "type": "string"
+      },
+      "cwd": {
+       "description": "Working directory override for this step",
+       "type": "string"
+      },
+      "depends_on": {
+       "description": "Step IDs that must succeed before this step runs",
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "id": {
+       "description": "Unique step identifier (e.g. 'build', 'test')",
+       "type": "string"
+      },
+      "label": {
+       "description": "Human-readable label",
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "cmd"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "stop_on_failure": {
+    "description": "Cancel remaining steps if any step fails (default: true)",
+    "type": "boolean"
+   }
+  },
+  "required": [
+   "steps"
+  ],
+  "type": "object"
+ },
+ "pipeline_status": {
+  "properties": {
+   "pipeline_id": {
+    "description": "Pipeline ID from pipeline_run",
+    "type": "string"
+   }
+  },
+  "required": [
+   "pipeline_id"
+  ],
+  "type": "object"
+ },
+ "pipeline_cancel": {
+  "properties": {
+   "pipeline_id": {
+    "description": "Pipeline ID to cancel",
+    "type": "string"
+   }
+  },
+  "required": [
+   "pipeline_id"
+  ],
+  "type": "object"
+ },
+ "live_window": {
+  "properties": {
+   "job_id": {
+    "description": "Job ID to stream (omit for ferrite shell)",
+    "type": "string"
+   },
+   "title": {
+    "description": "Window title override",
+    "type": "string"
+   }
+  },
+  "type": "object"
+ },
+ "project_context": {
+  "properties": {
+   "path": {
+    "description": "Starting path (default: cwd)",
+    "type": "string"
+   }
+  },
+  "type": "object"
+ },
+ "chip_status": {
+  "properties": {
+   "lab_path": {
+    "description": "Chip workspace root containing chips/. Default: walk up from server cwd looking for a directory containing chips/",
+    "type": "string"
+   }
+  },
+  "type": "object"
+ },
+ "chip_build_pipeline": {
+  "properties": {
+   "board": {
+    "description": "Target board (default: basys3)",
+    "type": "string"
+   },
+   "chip": {
+    "description": "Chip name (required; subdirectory of <lab_path>/chips/)",
+    "type": "string"
+   },
+   "dry_run": {
+    "description": "Show commands without running (default: false)",
+    "type": "boolean"
+   },
+   "lab_path": {
+    "description": "Chip workspace root containing chips/. Default: walk up from server cwd looking for a directory containing chips/",
+    "type": "string"
+   },
+   "manifest_path": {
+    "description": "Optional explicit path to ferrite_fpga.toml",
+    "type": "string"
+   },
+   "sim_target": {
+    "description": "Optional named cocotb entry from ferrite_fpga.toml",
+    "type": "string"
+   },
+   "steps": {
+    "description": "Steps to run (default: [lint, sim, synth, program])",
+    "items": {
+     "enum": [
+      "lint",
+      "sim",
+      "synth",
+      "program",
+      "validate"
+     ],
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "synth_target": {
+    "description": "Optional named synth entry from ferrite_fpga.toml",
+    "type": "string"
+   }
+  },
+  "required": [
+   "chip"
+  ],
+  "type": "object"
+ },
+ "board_status": {
+  "properties": {},
+  "type": "object"
+ },
+ "fpga_monitor": {
+  "properties": {
+   "baud": {
+    "description": "Baud rate (default: 921600)",
+    "type": "integer"
+   },
+   "label": {
+    "description": "Label for the background job",
+    "type": "string"
+   },
+   "port": {
+    "description": "Serial port (default: auto-detect /dev/ttyUSBx)",
+    "type": "string"
+   }
+  },
+  "type": "object"
+ },
+ "remote_exec": {
+  "properties": {
+   "cmd": {
+    "description": "Command to run remotely (required)",
+    "type": "string"
+   },
+   "cwd": {
+    "description": "Remote working directory",
+    "type": "string"
+   },
+   "env": {
+    "description": "Extra environment variables (key-value)",
+    "type": "object"
+   },
+   "host": {
+    "description": "Remote hostname or IP (required)",
+    "type": "string"
+   },
+   "timeout_secs": {
+    "description": "Timeout in seconds (default: 60)",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "host",
+   "cmd"
+  ],
+  "type": "object"
+ },
+ "remote_build": {
+  "properties": {
+   "build_cmd": {
+    "description": "Override build command (auto-detected if omitted)",
+    "type": "string"
+   },
+   "host": {
+    "description": "Remote hostname or IP (required)",
+    "type": "string"
+   },
+   "label": {
+    "description": "Background job label",
+    "type": "string"
+   },
+   "project": {
+    "description": "Project directory name under ~/ (required)",
+    "type": "string"
+   }
+  },
+  "required": [
+   "host",
+   "project"
+  ],
+  "type": "object"
+ },
+ "sync_project": {
+  "properties": {
+   "direction": {
+    "description": "push (local\u2192remote) or pull (remote\u2192local, default: push)",
+    "enum": [
+     "push",
+     "pull"
+    ],
+    "type": "string"
+   },
+   "dry_run": {
+    "description": "Show what would be transferred without doing it (default: false)",
+    "type": "boolean"
+   },
+   "extra_excludes": {
+    "description": "Additional rsync --exclude patterns",
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "host": {
+    "description": "Remote hostname or IP (required)",
+    "type": "string"
+   },
+   "project": {
+    "description": "Project directory name under ~/ (required)",
+    "type": "string"
+   }
+  },
+  "required": [
+   "project",
+   "host"
+  ],
+  "type": "object"
+ },
+ "project_new": {
+  "properties": {
+   "description": {
+    "description": "Short description for README / GitHub",
+    "type": "string"
+   },
+   "github": {
+    "description": "Create GitHub repo and push (needs GITHUB_TOKEN, default: false)",
+    "type": "boolean"
+   },
+   "name": {
+    "description": "Project / repo name (required, [A-Za-z0-9._-])",
+    "type": "string"
+   },
+   "owner": {
+    "description": "GitHub owner (optional; falls back to $GITHUB_USER or git config github.user)",
+    "type": "string"
+   },
+   "path": {
+    "description": "Parent directory (default: ~)",
+    "type": "string"
+   },
+   "private": {
+    "description": "Make GitHub repo private (default: false)",
+    "type": "boolean"
+   },
+   "project_type": {
+    "description": "Scaffold template (default: bare)",
+    "enum": [
+     "bare",
+     "rust",
+     "rust-lib",
+     "rust-workspace",
+     "python",
+     "rtl"
+    ],
+    "type": "string"
+   }
+  },
+  "required": [
+   "name"
+  ],
+  "type": "object"
+ },
+ "gh_clone": {
+  "properties": {
+   "branch": {
+    "description": "Branch to clone",
+    "type": "string"
+   },
+   "dest": {
+    "description": "Local destination path (default: ~/<repo>)",
+    "type": "string"
+   },
+   "owner": {
+    "description": "GitHub owner (optional; overrides env/git config)",
+    "type": "string"
+   },
+   "repo": {
+    "description": "Repo name or 'owner/name' (required)",
+    "type": "string"
+   },
+   "shallow": {
+    "description": "Shallow clone --depth 1 (default: false)",
+    "type": "boolean"
+   }
+  },
+  "required": [
+   "repo"
+  ],
+  "type": "object"
+ },
+ "gh_sync": {
+  "properties": {
+   "branch": {
+    "description": "Branch name (default: current branch)",
+    "type": "string"
+   },
+   "op": {
+    "description": "Operation (default: pull)",
+    "enum": [
+     "pull",
+     "push",
+     "fetch"
+    ],
+    "type": "string"
+   },
+   "path": {
+    "description": "Local repo path (default: cwd)",
+    "type": "string"
+   },
+   "remote": {
+    "description": "Remote name (default: origin)",
+    "type": "string"
+   }
+  },
+  "type": "object"
+ },
+ "gh_status": {
+  "properties": {
+   "path": {
+    "description": "Single path to scan (default: server cwd)",
+    "type": "string"
+   },
+   "paths": {
+    "description": "Multiple paths to scan (overrides `path`)",
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   }
+  },
+  "type": "object"
+ },
+ "git_checkpoint": {
+  "properties": {
+   "add": {
+    "description": "Files to stage: \"all\", \"tracked\" (default), \"none\", a path string, or array of paths",
+    "oneOf": [
+     {
+      "type": "string"
+     },
+     {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     }
+    ]
+   },
+   "allow_empty": {
+    "description": "Allow empty commits (default: false)",
+    "type": "boolean"
+   },
+   "author": {
+    "description": "Author override \"Name <email>\"",
+    "type": "string"
+   },
+   "branch": {
+    "description": "Branch to push (default: current)",
+    "type": "string"
+   },
+   "commit": {
+    "description": "Create a commit from staged changes (default: true)",
+    "type": "boolean"
+   },
+   "message": {
+    "description": "Commit message (default: generated checkpoint summary)",
+    "type": "string"
+   },
+   "path": {
+    "description": "Repo root path (default: cwd)",
+    "type": "string"
+   },
+   "provenance": {
+    "description": "Optional checkpoint provenance fields appended as commit trailers",
+    "properties": {
+     "agent": {
+      "description": "Agent name/id",
+      "type": "string"
+     },
+     "reason": {
+      "description": "Reason for this checkpoint",
+      "type": "string"
+     },
+     "session_id": {
+      "description": "Session identifier",
+      "type": "string"
+     },
+     "tags": {
+      "description": "Short labels for later filtering",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     }
+    },
+    "type": "object"
+   },
+   "push": {
+    "description": "Push after commit/status checkpoint (default: false)",
+    "type": "boolean"
+   },
+   "remote": {
+    "description": "Remote name (default: origin)",
+    "type": "string"
+   },
+   "stage": {
+    "description": "Run git add before commit (default: true)",
+    "type": "boolean"
+   }
+  },
+  "type": "object"
+ },
+ "git_commit": {
+  "properties": {
+   "add": {
+    "description": "Files to stage: \"all\", \"tracked\" (default), a path string, or array of paths",
+    "oneOf": [
+     {
+      "type": "string"
+     },
+     {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     }
+    ]
+   },
+   "author": {
+    "description": "Author override \"Name <email>\"",
+    "type": "string"
+   },
+   "branch": {
+    "description": "Branch to push (default: current)",
+    "type": "string"
+   },
+   "message": {
+    "description": "Commit message (required)",
+    "type": "string"
+   },
+   "path": {
+    "description": "Repo root path (default: cwd)",
+    "type": "string"
+   },
+   "push": {
+    "description": "Push after commit (default: false)",
+    "type": "boolean"
+   },
+   "remote": {
+    "description": "Remote name (default: origin)",
+    "type": "string"
+   }
+  },
+  "required": [
+   "message"
+  ],
+  "type": "object"
+ },
+ "notify": {
+  "properties": {
+   "desktop": {
+    "description": "Send desktop notification (default: true)",
+    "type": "boolean"
+   },
+   "icon": {
+    "description": "Desktop icon name (default: dialog-information)",
+    "type": "string"
+   },
+   "message": {
+    "description": "Notification body (required)",
+    "type": "string"
+   },
+   "phone": {
+    "description": "Send phone notification (default: true if topic is set)",
+    "type": "boolean"
+   },
+   "priority": {
+    "description": "ntfy.sh priority (default: default)",
+    "enum": [
+     "min",
+     "low",
+     "default",
+     "high",
+     "urgent"
+    ],
+    "type": "string"
+   },
+   "tags": {
+    "description": "ntfy.sh emoji tags e.g. [\"white_check_mark\"]",
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "title": {
+    "description": "Title (default: ferrite)",
+    "type": "string"
+   },
+   "topic": {
+    "description": "ntfy.sh topic override (default: $NTFY_TOPIC)",
+    "type": "string"
+   },
+   "urgency": {
+    "description": "Desktop urgency (default: normal)",
+    "enum": [
+     "low",
+     "normal",
+     "critical"
+    ],
+    "type": "string"
+   }
+  },
+  "required": [
+   "message"
+  ],
+  "type": "object"
+ },
+ "tmux_ctl": {
+  "properties": {
+   "cmd": {
+    "description": "Command string \u2014 for op:new (start cmd) or op:send (keys to send)",
+    "type": "string"
+   },
+   "cwd": {
+    "description": "Working directory for new session (default: ~)",
+    "type": "string"
+   },
+   "enter": {
+    "description": "Append Enter after cmd in op:send (default: true)",
+    "type": "boolean"
+   },
+   "lines": {
+    "description": "Lines of scrollback to capture in op:capture (default: 50)",
+    "type": "integer"
+   },
+   "op": {
+    "description": "Operation (required)",
+    "enum": [
+     "new",
+     "list",
+     "send",
+     "capture",
+     "kill",
+     "has"
+    ],
+    "type": "string"
+   },
+   "session": {
+    "description": "Session name (default: main)",
+    "type": "string"
+   },
+   "window": {
+    "description": "Window name or index (optional)",
+    "type": "string"
+   }
+  },
+  "required": [
+   "op"
+  ],
+  "type": "object"
+ },
+ "tailscale_status": {
+  "properties": {},
+  "type": "object"
+ },
+ "session_status": {
+  "properties": {},
+  "type": "object"
+ },
+ "session_restart": {
+  "properties": {},
+  "type": "object"
+ },
+ "session_handoff": {
+  "properties": {
+   "delay_secs": {
+    "description": "Seconds before killing the current session (default: 3, 0 = don't kill)",
+    "type": "integer"
+   },
+   "session_name": {
+    "description": "Name for the new tmux session (default: 'claude-remote')",
+    "type": "string"
+   },
+   "ssh_host": {
+    "description": "Optional SSH hostname \u2014 if set, connect_cmd will include the ssh prefix",
+    "type": "string"
+   }
+  },
+  "required": [],
+  "type": "object"
+ },
+ "mobile_session": {
+  "properties": {
+   "api_base": {
+    "description": "Auth sidecar base URL (default: http://127.0.0.1:8787)",
+    "type": "string"
+   },
+   "config_path": {
+    "description": "Path to codex_remote_auth.toml (default: ~/.config/ferrite/codex_remote_auth.toml)",
+    "type": "string"
+   },
+   "email": {
+    "description": "Email address to receive the sign-in link (defaults to allowed_email in config)",
+    "type": "string"
+   },
+   "start_cmd": {
+    "description": "Override sidecar startup command",
+    "type": "string"
+   },
+   "start_if_down": {
+    "description": "Start sidecar automatically when health check fails (default: true)",
+    "type": "boolean"
+   }
+  },
+  "type": "object"
+ },
+ "tool_define": {
+  "properties": {
+   "command": {
+    "description": "Shell command. Use {param_name} placeholders; args also in $FERRITE_ARGS (JSON) and on stdin.",
+    "type": "string"
+   },
+   "description": {
+    "description": "What this tool does \u2014 shown to the model",
+    "type": "string"
+   },
+   "name": {
+    "description": "Tool name (no spaces, used as the call identifier)",
+    "type": "string"
+   },
+   "params": {
+    "default": {},
+    "description": "JSON Schema object for the tool's parameters (use {} for no params)",
+    "type": "object"
+   },
+   "timeout_secs": {
+    "description": "Execution timeout in seconds (default: 60)",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "name",
+   "description",
+   "command"
+  ],
+  "type": "object"
+ },
+ "tool_undefine": {
+  "properties": {
+   "name": {
+    "description": "Name of the tool to remove",
+    "type": "string"
+   }
+  },
+  "required": [
+   "name"
+  ],
+  "type": "object"
+ },
+ "tool_list_dynamic": {
+  "properties": {},
+  "type": "object"
+ },
+ "pre_validate": {
+  "properties": {
+   "cmd": {
+    "description": "The shell command to analyze (same syntax as exec's 'cmd')",
+    "type": "string"
+   }
+  },
+  "required": [
+   "cmd"
+  ],
+  "type": "object"
+ },
+ "permissions_setup": {
+  "properties": {
+   "install": {
+    "description": "Attempt to self-install /etc/sudoers.d/ferrite. Tries cached sudo credential, then pkexec graphical prompt. Returns install_result: 'installed', 'already_active', or 'failed: <reason>' (default false)",
+    "type": "boolean"
+   },
+   "show_entry": {
+    "description": "Include the full sudoers entry text in the response (default false)",
+    "type": "boolean"
+   }
+  },
+  "type": "object"
+ },
+ "tty_exec": {
+  "properties": {
+   "cmd": {
+    "description": "Shell command to run in a PTY",
+    "type": "string"
+   },
+   "cwd": {
+    "description": "Working directory (default: ferrite cwd)",
+    "type": "string"
+   },
+   "default_yes": {
+    "description": "Pre-load built-in table of affirmative responses for common prompts (default true)",
+    "type": "boolean"
+   },
+   "idle_done_secs": {
+    "description": "Treat N seconds of silence as completion even without EOF (default 3)",
+    "type": "number"
+   },
+   "responses": {
+    "description": "Map of {prompt_substring \u2192 answer_to_send}. Keys matched case-insensitively. Example: {\"overwrite?\": \"y\\n\", \"licence agreement\": \"yes\\n\"}",
+    "type": "object"
+   },
+   "timeout_secs": {
+    "description": "Kill command after this many seconds (default 120)",
+    "type": "number"
+   }
+  },
+  "required": [
+   "cmd"
+  ],
+  "type": "object"
+ },
+ "env_doctor": {
+  "properties": {
+   "check_bins": {
+    "description": "Additional binaries to check beyond the default list",
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "check_disk": {
+    "description": "Check free disk space on / and $HOME (default true)",
+    "type": "boolean"
+   },
+   "check_network": {
+    "description": "Probe package registries for reachability (default true; adds ~5s)",
+    "type": "boolean"
+   },
+   "check_versions": {
+    "description": "Query --version for each found binary (default true)",
+    "type": "boolean"
+   }
+  },
+  "type": "object"
+ }
+}

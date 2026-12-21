@@ -1,0 +1,10 @@
+set -eu
+d=$(mktemp -d "$W/base.XXXX");echo "$d"
+sed '/always @(negedge clk) if(!dut.rst && !dut.u_cmd.prog_busy/,/^ end$/d' verification/digital/test.sv > "$d/base.sv"
+cd "$d";ln -s "$H/algorithms" .
+/usr/bin/iverilog -g2012 -DH01_SIM -s test -o sim -f "$HOME/TCFP-H01/hardware/targets/basys3/sources" base.sv
+python3 "$H/verification/digital/check.py" 2 1044
+/usr/bin/vvp sim >events
+python3 "$H/verification/digital/check.py" 2 1044
+cp events "$H/results/base.events"; cp trace "$H/results/base.trace"
+cd "$H"; python3 software/records.py

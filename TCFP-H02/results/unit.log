@@ -1,0 +1,32 @@
+2026-12-21T12:17:15-08:00
+Running as unit: run-p103484-i72783.scope; invocation ID: 62cfffd585b540aab66556d1fc774ba9
+PASS increment wrap skew snapshot duplicate missing overrun stale abort reset
+verification/digital/unit.sv:27: $finish called at 20824 (1s)
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'H02.bounded' depends on axioms: [propext, Quot.sound]
+'H02.composition' depends on axioms: [propext, Quot.sound]
+'H02.projection' does not depend on any axioms
+	Command being timed: "timeout -k 15 1200 bash tools/unit"
+	User time (seconds): 0.32
+	System time (seconds): 0.03
+	Percent of CPU this job got: 108%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.33
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 297300
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 9929
+	Voluntary context switches: 326
+	Involuntary context switches: 14
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 72
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-21T12:17:15-08:00

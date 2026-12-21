@@ -1,0 +1,9 @@
+id,scope,evidence,limit
+P01,Lean bounded difference,formal/Timing.lean and results/unit.log,interval below modulus
+P02,simulation and physical reset,results/unit.log and docs/STARTUP.md,power-on epoch failed
+P03,sampled one Y descriptor,software/records.py and results/base.trace,one outstanding program
+P04,stable read and field compare,results/serial.events and software/analyze.py,serialized service
+P05,directed overrun and loss rejection,verification/digital/unit.sv and results/unit.log,no physical full wrap
+P06,sampled noninterference,results/base.events and results/all.events,product lemma alone gives no RTL proof
+P07,Lean composition and sampled span,formal/Timing.lean and software/records.py,ordered intervals
+P08,pre-edge comparison,verification/digital/test.sv and results/comparison.log,fixture schedules only

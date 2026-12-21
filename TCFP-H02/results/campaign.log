@@ -1,0 +1,59 @@
+2026-12-21T12:22:28-08:00
+Running as unit: run-p104869-i100924.scope; invocation ID: 8223aa8a7e0146118ae6aeff34b25871
+/home/daron/TCFP-H02/hardware/targets/basys3-h02/bitstreams/H02-2X2.bit: OK
+software/live.py: OK
+software/records.py: OK
+algorithms/2.json: OK
+results/base.trace: OK
+manifests/approved-vectors: OK
+/home/daron/oss-cad-suite/bin/openFPGALoader: OK
+/home/daron/oss-cad-suite/libexec/openFPGALoader: OK
+verification/physical/1797884440899978244-test32.jsonl: OK
+verification/physical/1797884510315620071-test32.jsonl: OK
+software/sessionB.py: OK
+tools/sessionB: OK
+verification/physical/1797884548487810216-test1600.jsonl
+Calibration matched, epoch 2
+passed 1
+passed 12
+passed 32
+passed 100
+passed 200
+passed 300
+passed 400
+passed 500
+passed 600
+passed 700
+passed 800
+passed 900
+passed 1000
+passed 1100
+passed 1200
+passed 1300
+passed 1400
+passed 1500
+passed 1600
+	Command being timed: "timeout -k 15 1200 bash tools/sessionB"
+	User time (seconds): 0.97
+	System time (seconds): 0.48
+	Percent of CPU this job got: 0%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:59.52
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 36116
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 9486
+	Voluntary context switches: 22456
+	Involuntary context switches: 106
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 9600
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-21T12:25:27-08:00

@@ -1,0 +1,28 @@
+2026-12-21T12:16:03-08:00
+Running as unit: run-p102556-i92601.scope; invocation ID: 898c066c8a3b48138bc06c5ec3f755a1
+/home/daron/.cache/tcfp-h02/wire.KXF3
+Serial matched H01 bytes and monitor 96 bytes
+	Command being timed: "timeout -k 15 1200 bash tools/wire"
+	User time (seconds): 35.04
+	System time (seconds): 0.04
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:35.08
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 18576
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 13338
+	Voluntary context switches: 46
+	Involuntary context switches: 533
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1376
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-21T12:16:38-08:00

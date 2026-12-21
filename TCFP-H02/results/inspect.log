@@ -1,0 +1,113 @@
+2026-12-21T12:20:54-08:00
+Running as unit: run-p104571-i116618.scope; invocation ID: 7fa2dff678b24fab9e13e0e6ef5539c4
+route.dcp: OK
+signed.dcp: OK
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Mon Dec 21 12:20:55 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /home/daron/TCFP-H02/verification/digital/inspect.tcl
+# set_param general.maxThreads 2
+# open_checkpoint signed.dcp
+Command: open_checkpoint signed.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.02 . Memory (MB): peak = 1550.508 ; gain = 0.000 ; free physical = 29959 ; free virtual = 56165
+INFO: [Device 21-403] Loading part xc7a35tcpg236-1
+Netlist sorting complete. Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.06 . Memory (MB): peak = 1716.715 ; gain = 0.000 ; free physical = 29908 ; free virtual = 56114
+INFO: [Netlist 29-17] Analyzing 1516 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2025.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.03 . Memory (MB): peak = 1816.590 ; gain = 5.250 ; free physical = 29807 ; free virtual = 56013
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2415.098 ; gain = 0.000 ; free physical = 29554 ; free virtual = 55760
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2415.098 ; gain = 0.000 ; free physical = 29547 ; free virtual = 55752
+Read PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2415.098 ; gain = 0.000 ; free physical = 29547 ; free virtual = 55752
+Read placeStorage: Time (s): cpu = 00:00:00.31 ; elapsed = 00:00:00.31 . Memory (MB): peak = 2415.098 ; gain = 0.000 ; free physical = 29546 ; free virtual = 55751
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2415.098 ; gain = 0.000 ; free physical = 29546 ; free virtual = 55751
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:00.22 ; elapsed = 00:00:00.14 . Memory (MB): peak = 2423.770 ; gain = 8.672 ; free physical = 29538 ; free virtual = 55744
+Read Physdb Files: Time (s): cpu = 00:00:00.55 ; elapsed = 00:00:00.47 . Memory (MB): peak = 2423.770 ; gain = 8.672 ; free physical = 29539 ; free virtual = 55744
+Restored from archive | CPU: 0.580000 secs | Memory: 20.715767 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:00.58 ; elapsed = 00:00:00.49 . Memory (MB): peak = 2423.770 ; gain = 14.609 ; free physical = 29539 ; free virtual = 55744
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2435.770 ; gain = 0.000 ; free physical = 29534 ; free virtual = 55739
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 24 instances were transformed.
+  RAM64M => RAM64M (RAMD64E(x4)): 24 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2025.2 (64-bit) build 6299465
+open_checkpoint: Time (s): cpu = 00:00:11 ; elapsed = 00:00:09 . Memory (MB): peak = 2443.805 ; gain = 893.297 ; free physical = 29533 ; free virtual = 55739
+# foreach c [get_cells -hierarchical -filter {NAME =~ *timer* && (NAME =~ *epoch* || NAME =~ *resetting*) && IS_SEQUENTIAL}] {
+#  puts "OBS $c [get_property REF_NAME $c] [get_property INIT $c] [get_nets -of_objects [get_pins $c/CE]]"
+# }
+OBS u_cmd/timer/epoch_reg[0] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[10] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[11] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[12] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[13] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[14] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[15] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[16] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[17] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[18] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[19] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[1] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[20] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[21] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[22] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[23] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[24] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[25] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[26] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[27] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[28] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[29] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[2] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[30] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[31] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[3] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[4] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[5] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[6] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[7] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[8] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/epoch_reg[9] FDRE 1'b0 u_cmd/timer/epoch[0]_i_1_n_0
+OBS u_cmd/timer/resetting_reg FDRE 1'b0 u_cmd/timer/<const1>
+INFO: [Common 17-206] Exiting Vivado at Mon Dec 21 12:21:06 2026...
+	Command being timed: "timeout -k 15 1200 bash tools/inspect"
+	User time (seconds): 14.49
+	System time (seconds): 0.66
+	Percent of CPU this job got: 123%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.26
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1891176
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 388596
+	Voluntary context switches: 668
+	Involuntary context switches: 154
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 9384
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-21T12:21:06-08:00

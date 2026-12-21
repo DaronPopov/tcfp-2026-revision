@@ -1,0 +1,7 @@
+# Operator and recovery card
+
+Keep the current image until an explicit owner decision. This run consumed the one H02 configuration approval. Never replay the configure command from history automatically. No flash operation. Use this Linux host, one owner and the exact Digilent by-id pair in software/live.py. Close competing clients. Check power, temperature, wiring, board identity and owner availability. Inspect results/discover.log and tools/probe for read-only identification. Reject any mismatch. JTAG ID alone cannot attest the image. Record the Xilinx STAT and check DONE, INIT, CRC, ID, temperature, oscillator heartbeat and actual M version separately.
+
+Before any new image load validate the exact signed DCP and bitstream digest, approved board and clock, obtain fresh authorization specifying volatile replacement, and preserve session logs. For fallback verify /home/daron/TCFP-H01/manifests/candidate.sha256 from the original H01 root. Follow its docs/BRINGUP.md in a fresh logging workspace with separate owner approval. The previous volatile state cannot be recovered by a button reset. No automatic reconfiguration or power cycling.
+
+After any startup rejection stop all UART traffic and preserve the JSONL. See STARTUP.md. Only with an operator-authorized reset establish fresh evidence. Reject zero epoch, unknown packets, missing heartbeat, timeouts, unmatched bytes, partial masks, wrong sequence and stale or torn records. Stop on any thermal or electrical concern and involve the owner. Never use the generic auto-selected UART.

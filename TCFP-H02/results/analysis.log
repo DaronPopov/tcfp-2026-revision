@@ -1,0 +1,18 @@
+Rejected before launch 1797884440899978244-test32.jsonl ID or epoch
+epoch 1 verified 32 wall seconds 3.615977753
+epoch 2 verified 1600 wall seconds 179.225732109
+first 1000 elapsed 112.011950245 verified/s 8.927618863993828 ordinary payload bytes/s including M waiting 2461.9515988858498
+delta Counter({0: 1632}) details 5146 total commands 63646
+host_ms [1000, 95.588831, 95.96760850000001, 96.109687, 96.148799, 96.285477]
+telemetry_ms [1000, 15.668147, 16.0083995, 16.156524, 16.212939, 31.994837]
+compute_percent [1000, 0.00041543129084773605, 0.0004382586599895015, 0.0029610570122751245, 0.002964381505336518, 0.0029710584074409277]
+aggregate fraction 1.3082053615542496e-05
+opcode 0 Counter({20: 500})
+opcode 1 Counter({20: 275})
+opcode 2 Counter({21: 614})
+opcode 3 Counter({20: 502})
+opcode 4 Counter({132: 92, 72: 55})
+opcode 5 Counter({20: 57})
+opcode 6 Counter({20: 58})
+opcode 7 Counter({20: 55})
+CPU per-fixture median ns [1000, 70.0, 144.0, 598.0, 610.0, 743.5]

@@ -1,0 +1,4 @@
+set -eu
+cd "$W/release"
+sha256sum -c "$H/manifests/route.sha256"
+vivado -mode batch -log inspect.log -journal inspect.jou -source "$H/verification/digital/inspect.tcl"

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 305" font-family="sans-serif" fill="#183146"><rect width="100%" height="100%" fill="white"/><text x="24" y="35" font-size="21" font-weight="bold">Autonomous prefix stream · million commands/s</text><text x="24" y="63" font-size="14">Teal measured windows at nominal 50 MHz and amber model. Includes internal handoffs only.</text>
+<text x="24" y="98" font-size="14">1 passes, 3 commands</text>
+<rect x="210" y="83" width="406.4272211720227" height="8" fill="#006c72"/>
+<rect x="210" y="94" width="406.4272211720227" height="8" fill="#924700"/>
+<text x="662" y="98" font-size="14">2.174 / 2.174</text>
+<text x="24" y="136" font-size="14">4 passes, 12 commands</text>
+<rect x="210" y="121" width="389.49275362318843" height="8" fill="#006c72"/>
+<rect x="210" y="132" width="389.49275362318843" height="8" fill="#924700"/>
+<text x="662" y="136" font-size="14">2.083 / 2.083</text>
+<text x="24" y="174" font-size="14">16 passes, 48 commands</text>
+<rect x="210" y="159" width="385.47736441057816" height="8" fill="#006c72"/>
+<rect x="210" y="170" width="385.47736441057816" height="8" fill="#924700"/>
+<text x="662" y="174" font-size="14">2.062 / 2.062</text>
+<text x="24" y="212" font-size="14">64 passes, 192 commands</text>
+<rect x="210" y="197" width="384.48642002906" height="8" fill="#006c72"/>
+<rect x="210" y="208" width="384.48642002906" height="8" fill="#924700"/>
+<text x="662" y="212" font-size="14">2.057 / 2.057</text>
+<text x="24" y="250" font-size="14">256 passes, 768 commands</text>
+<rect x="210" y="235" width="384.23947948954236" height="8" fill="#006c72"/>
+<rect x="210" y="246" width="384.23947948954236" height="8" fill="#924700"/>
+<text x="662" y="250" font-size="14">2.055 / 2.055</text>
+</svg>

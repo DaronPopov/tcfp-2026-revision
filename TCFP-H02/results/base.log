@@ -1,0 +1,42 @@
+2026-12-21T12:15:48-08:00
+Running as unit: run-p102433-i96290.scope; invocation ID: c7ec2afc2da24bb38e08543d7fd7af25
+/home/daron/.cache/tcfp-h02/base.AtoW
+0 prefix 142
+1 prefix 142
+2 short 69
+3 short 69
+4 broadcast 44
+5 half 21
+6 half 21
+7 half 21
+8 direction 20
+9 direction 20
+10 direction 20
+11 direction 20
+PASS cases 1044 steps 4306 5 negative controls
+events /home/daron/TCFP-H02/results/all.events differ: byte 1422550, line 156994
+Command exited with non-zero status 1
+	Command being timed: "timeout -k 15 1200 bash tools/baseline"
+	User time (seconds): 24.30
+	System time (seconds): 0.20
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:24.52
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 30464
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 17275
+	Voluntary context switches: 53
+	Involuntary context switches: 393
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 9392
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+2026-12-21T12:16:12-08:00

@@ -1,0 +1,10 @@
+set -eu
+/usr/bin/iverilog -g2012 -s recovery -o "$W/recovery" "$B/rtl/h02_timer.v" verification/digital/recovery.sv
+/usr/bin/vvp "$W/recovery" >results/injection.txt
+python3 - <<'PY'
+import json,glob
+a=open('results/injection.txt').read().splitlines()
+b=list(map(json.loads,open(glob.glob('verification/physical/*-test32.jsonl')[0])))
+assert a[0]==b[-2]['rx'] and a[1]=='Reset recovered to epoch 1'
+print('Injected startup fault matches every byte. Subsequent reset produces epoch 1 in simulation.')
+PY

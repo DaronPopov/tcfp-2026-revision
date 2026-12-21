@@ -1,0 +1,16 @@
+gate,status,scope,evidence
+G01,PASS,protected roots and selected H01 candidate before and after,results/before.log results/after.log
+G02,PASS,installed local Ferrite and explicit device pair with binary source revision unverified,tools/ferrite/history.jsonl results/discover.log
+G03,FAIL,cold startup epoch zero rejected and reset-qualified scope retained,docs/STARTUP.md manifests/rejected.sha256
+G04,PASS,sampled noninterference and bounded arithmetic and control only,verification/qualification/obligations.csv results/bounded2.log
+G05,PASS,1044 cases and mutation controls and serial read,results/comparison.log results/serial.log results/unit.log
+G06,PASS,routed device and H01 pin assumptions with PCB revision unknown,manifests/implementation.sha256 results/resource-comparison.csv
+G07,PASS,exact approved volatile load with JTAG and H02 signature verified and startup exception tracked in G03,results/load.log verification/physical
+G08,PASS,epochs 1 and 2 only after approved button reset,results/analysis.log verification/physical
+G09,PASS,1632 verified programs after reset and one rejected prelaunch session,results/analysis.log
+G10,PASS,measured I through D with nominal conversion only,results/cycle-delta.csv results/program-cycles.csv
+G11,PASS,all four receipts checked with detail for first six only,results/command-cycles.csv results/stages.csv
+G12,PASS,autonomous single descriptor repetitions and separate host rates,results/throughput.csv
+G13,PASS,paired host timings with aggregate residual only,results/transport.csv results/program-cycles.csv
+G14,PASS,scoped statistics and local reproduction,docs/REPRODUCE.md manifests/delivery.sha256
+G15,PASS,post-run status preserved and owner approval required for recovery,results/after.log docs/BRINGUP_RECOVERY.md

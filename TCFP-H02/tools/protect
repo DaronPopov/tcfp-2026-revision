@@ -1,0 +1,10 @@
+set -euo pipefail
+cd ~/TCFP-H01
+sha256sum --quiet -c manifests/H01.sha256
+sha256sum manifests/H01.sha256 hardware/targets/basys3/bitstreams/*.bit
+python3 tools/verify.py
+python3 verification/physical/analyze.py |cmp - results/physical-summary.log
+cd ~/TCFP/TCFP-H01
+sha256sum --quiet -c manifests/H01.sha256
+cmp manifests/H01.sha256 ~/TCFP-H01/manifests/H01.sha256
+bash ~/TCFP-H01/tools/protect

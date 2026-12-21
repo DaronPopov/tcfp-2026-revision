@@ -1,0 +1,4 @@
+set -eu
+export PATH="$HOME/oss-cad-suite/bin:/usr/bin"
+sha256sum -c manifests/candidate.sha256 manifests/rejected.sha256 manifests/sessionB.sha256
+exec /usr/bin/python3 -B software/sessionB.py test1600 c8f6ba7bfd98a48f399cd6c2736f629df089a62734c003c6f3e43f7295cf45f6

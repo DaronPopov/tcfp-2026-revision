@@ -1,0 +1,13 @@
+# H02 v1 · frozen before monitor integration
+
+One legal Y descriptor per transaction, repeat allowed, global maximum one step per instruction. No overlap, command abort or reset during an accepted sample. Observe rising edge inputs immediately before sequential updates, in the 50 MHz PLL domain. H01 falling samples observe the same event half a cycle earlier. Differences count elapsed intervals modulo 2^64. Require each command below 256 clocks and program below 2^24, well below wrap. Multiply by 20 ns for nominal time only.
+
+    B runner high → I issue → S tile start → P first … last → D retirement → F runner low
+                    |<------------ command ------------->|  gap to next I
+    |<------------------------- runner window ------------------------->|
+
+B and F are the first high and following first low prog_busy samples in u_cmd. F also queues the Y response under P_Y_WAIT for one valid descriptor. I samples array_start when idle, S u_array.step_start at tile acceptance, P u_array.pulses at the edge core_done writes tile_state, D array_done pulse consumed by PR_WAIT after CHECK. The result is committed by last P. D is distinct from sticky status. No launch based on a UART ACK. Sum D−I and next I−D for the issue span. S to first P, skew and D minus last P subdivide a command. No TX pin timestamp. Input loading and subsequent Q read measured on host only.
+
+M (4d) is new in idle, after checking the H01 opcode list. Serialized 24 big-endian words, no state access to the datapath. Words 0..3 are H02 version 0x48303201, epoch, program sequence, flags (bit 0 valid, 1 fault, 2 detail truncated, 3 calibration ready). 4..7 first I and last D, high first. 8 count, 9 sum of D−I, 10 B→I, 11 D→F. 12..17 first six command details as four bytes S−I, first P−I, last P−I, D−I. Require exactly four distinct receipts per command including commands beyond six. 18..23 reset calibration deltas after an independent delay generator starts, at 1,2,10,100,1000,10000. Monitor validity requires complete matching events. Longer programs intentionally retain aggregate data only beyond entry six. Zero detail padding. Any missing/duplicate participants, bad ordering, overflow, unexpected epoch/sequence or incomplete read rejects the sample.
+
+Epoch increments on synchronous reset entry, restarts at reconfiguration. Sequence starts at one per epoch. Reject zero or wrap. Snapshot published at F and retained through M reads, invalidated by reset. Serial owner checks sequence, repeated reads and bounded timeout. One outstanding program only. Host timestamps use monotonic ns, from before writes to validated final read including software and waiting. M overhead separate. No absolute oscillator calibration.

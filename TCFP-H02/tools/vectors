@@ -1,0 +1,4 @@
+set -eu
+e=$HOME/TCFP/software/emulator
+g++ -std=c++20 -O1 -I"$e/include" "$HOME/TCFP-H01/software/oracle.cpp" "$e/src/model.cpp" -o "$W/oracle"
+python3 software/extend.py "$W/oracle"
