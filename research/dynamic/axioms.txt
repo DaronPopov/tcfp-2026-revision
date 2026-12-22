@@ -1,0 +1,5 @@
+'Dynamic.boolean' depends on axioms: [propext]
+'Dynamic.gate' depends on axioms: [propext]
+'Dynamic.settle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamic.repair' depends on axioms: [propext, Quot.sound]
+'Dynamic.history' depends on axioms: [propext, Quot.sound]

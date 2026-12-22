@@ -1,0 +1,38 @@
+2 stale after local delete 1 true, reference zero
+2 short, excess, weights, cut, stale coupling, range and alias controls OK
+2 1fffc00e6a3e4766a20d76cf4b90573dfa064b3cfc63bb4e4ef1759876a5c4b0 unsat
+sat
+((b0 false)
+ (b1 true))
+equality 2 False 0 None [0, 1]
+equality 2 False 1 1 None
+equality 2 False 1 None [0, 2]
+equality 2 False 0 1 [0, 1]
+equality 2 False 0 1 [0, 1]
+equality 2 True 0 None [0, 1]
+equality 2 True 1 1 None
+equality 2 True 1 None None
+equality 2 True 0 1 [0, 1]
+equality 2 True 0 1 [0, 1]
+7 stale after local delete 6 true, reference zero
+7 short, excess, weights, cut, stale coupling, range and alias controls OK
+7 271f0f1717a0e076bddae88ccacbddbb810a15179e428f6d8e783971e42350c7 unsat
+sat
+((b0 false)
+ (b1 true)
+ (b2 false)
+ (b3 false)
+ (b4 false)
+ (b5 false)
+ (b6 false))
+equality 7 False 0 None [0, 1, 2, 3, 4, 5, 6]
+equality 7 False 1 6 None
+equality 7 False 1 None [0, 2, 3, 4, 5, 6, 7]
+equality 7 False 0 6 [0, 1, 2, 3, 4, 5, 6]
+equality 7 False 0 6 [0, 1, 2, 3, 4, 5, 6]
+equality 7 True 0 None [0, 1, 2, 3, 4, 5, 6]
+equality 7 True 1 6 None
+equality 7 True 1 None None
+equality 7 True 0 6 [0, 1, 2, 3, 4, 5, 6]
+equality 7 True 0 6 [0, 1, 2, 3, 4, 5, 6]
+All truncated replies rejected. Stale Q passes parser and fails oracle. Dropped update fails response ledger.

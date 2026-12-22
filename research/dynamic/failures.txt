@@ -1,0 +1,10 @@
+Initial kernel build rejected unsplit logical disjunction in repair base case. No theorem accepted from failed build.
+Dynamic.lean:41:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 0
+where
+ a := ↑(rank i)
+ b := ↑m
+First SMT driver invocation stopped before solver call, missing Python subprocess import. Corrected and reran.

@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 700" fill="#15334b" font-family="sans-serif"><rect width="1060" height="700" fill="#f4f8fa"/>
+<text x="24" y="38" font-size="23">Dynamic dependency maintenance   /   Held-out stream, 16 versions</text>
+<text x="24" y="65" font-size="14">R = ranked reachability     C = cyclic columns     F = signed flow     k = observation interval</text>
+<rect x="22" y="90" width="498.00" height="286" fill="white"/>
+<text x="36" y="118" font-size="18">End-to-end sensitivity · ms</text>
+<text x="36" y="142" font-size="14">Zero wait / +1 ms per transaction, modeled</text>
+<text x="36" y="175" font-size="14">2 R</text>
+<rect x="87" y="164" width="189.54" height="9" fill="#006f69"/>
+<text x="280.53868" y="173" font-size="11">160.6</text>
+<rect x="87" y="177" width="245.00" height="9" fill="#ae4b25"/>
+<text x="335.99868" y="186" font-size="11">207.6</text>
+<text x="36" y="209" font-size="14">2 C</text>
+<rect x="87" y="198" width="204.57" height="9" fill="#006f69"/>
+<text x="295.57389779999994" y="207" font-size="11">173.4</text>
+<rect x="87" y="211" width="255.31" height="9" fill="#ae4b25"/>
+<text x="346.31389779999995" y="220" font-size="11">216.4</text>
+<text x="36" y="243" font-size="14">2 F</text>
+<rect x="87" y="232" width="198.21" height="9" fill="#006f69"/>
+<text x="289.2085648" y="241" font-size="11">168.0</text>
+<rect x="87" y="245" width="253.67" height="9" fill="#ae4b25"/>
+<text x="344.6685648" y="254" font-size="11">215.0</text>
+<text x="36" y="277" font-size="14">7 R</text>
+<rect x="87" y="266" width="238.02" height="9" fill="#006f69"/>
+<text x="329.0238298" y="275" font-size="11">201.7</text>
+<rect x="87" y="279" width="293.48" height="9" fill="#ae4b25"/>
+<text x="384.4838298" y="288" font-size="11">248.7</text>
+<text x="36" y="311" font-size="14">7 C</text>
+<rect x="87" y="300" width="286.87" height="9" fill="#006f69"/>
+<text x="377.8654458" y="309" font-size="11">243.1</text>
+<rect x="87" y="313" width="337.61" height="9" fill="#ae4b25"/>
+<text x="428.6054458" y="322" font-size="11">286.1</text>
+<text x="36" y="345" font-size="14">7 F</text>
+<rect x="87" y="334" width="250.35" height="9" fill="#006f69"/>
+<text x="341.34821" y="343" font-size="11">212.2</text>
+<rect x="87" y="347" width="305.81" height="9" fill="#ae4b25"/>
+<text x="396.80821" y="356" font-size="11">259.2</text>
+<rect x="542" y="90" width="498.00" height="286" fill="white"/>
+<text x="556" y="118" font-size="18">Compute budget · log₁₀ ns per stream</text>
+<text x="556" y="142" font-size="14">Measured CPU / busy × nominal period</text>
+<text x="556" y="175" font-size="14">2 R</text>
+<rect x="607" y="164" width="133.09" height="9" fill="#006f69"/>
+<text x="744.086459194765" y="173" font-size="11">66.5</text>
+<rect x="607" y="177" width="316.85" height="9" fill="#ae4b25"/>
+<text x="927.8524203833286" y="186" font-size="11">21900.0</text>
+<text x="556" y="209" font-size="14">2 C</text>
+<rect x="607" y="198" width="131.49" height="9" fill="#006f69"/>
+<text x="742.4891655928625" y="207" font-size="11">63.3</text>
+<rect x="607" y="211" width="295.82" height="9" fill="#ae4b25"/>
+<text x="906.8185642742546" y="220" font-size="11">11280.0</text>
+<text x="556" y="243" font-size="14">2 F</text>
+<rect x="607" y="232" width="167.82" height="9" fill="#006f69"/>
+<text x="778.8162745779086" y="241" font-size="11">199.0</text>
+<rect x="607" y="245" width="315.46" height="9" fill="#ae4b25"/>
+<text x="926.4615633167533" y="254" font-size="11">20960.0</text>
+<text x="556" y="277" font-size="14">7 R</text>
+<rect x="607" y="266" width="169.93" height="9" fill="#006f69"/>
+<text x="780.9333146703132" y="275" font-size="11">212.7</text>
+<rect x="607" y="279" width="340.06" height="9" fill="#ae4b25"/>
+<text x="951.0643025066627" y="288" font-size="11">45542.3</text>
+<text x="556" y="311" font-size="14">7 C</text>
+<rect x="607" y="300" width="162.81" height="9" fill="#006f69"/>
+<text x="773.8089268643578" y="309" font-size="11">169.9</text>
+<rect x="607" y="313" width="319.38" height="9" fill="#ae4b25"/>
+<text x="930.3810195278436" y="322" font-size="11">23718.2</text>
+<text x="556" y="345" font-size="14">7 F</text>
+<rect x="607" y="334" width="229.15" height="9" fill="#006f69"/>
+<text x="840.1493716974622" y="343" font-size="11">1377.3</text>
+<rect x="607" y="347" width="337.99" height="9" fill="#ae4b25"/>
+<text x="948.9914403828218" y="356" font-size="11">42659.9</text>
+<rect x="22" y="390" width="498.00" height="286" fill="white"/>
+<text x="36" y="418" font-size="18">Mask maintenance · % saved</text>
+<text x="36" y="442" font-size="14">Paired CPU ablation, k=1 / k=4. Line at 50%.</text>
+<rect x="267" y="452" width="1.00" height="205" fill="#aaa"/>
+<text x="36" y="475" font-size="14">2 R</text>
+<rect x="87" y="464" width="144.75" height="9" fill="#006f69"/>
+<text x="235.75240000000002" y="473" font-size="11">40.2</text>
+<rect x="87" y="477" width="154.51" height="9" fill="#405f92"/>
+<text x="245.512" y="486" font-size="11">42.9</text>
+<text x="36" y="509" font-size="14">2 C</text>
+<rect x="87" y="498" width="91.08" height="9" fill="#006f69"/>
+<text x="182.07999999999998" y="507" font-size="11">25.3</text>
+<rect x="87" y="511" width="64.75" height="9" fill="#405f92"/>
+<text x="155.7532" y="520" font-size="11">18.0</text>
+<text x="36" y="543" font-size="14">2 F</text>
+<text x="87" y="543" font-size="14">No mask ablation for signed flow</text>
+<text x="36" y="577" font-size="14">7 R</text>
+<rect x="87" y="566" width="199.22" height="9" fill="#006f69"/>
+<text x="290.21680000000003" y="575" font-size="11">55.3</text>
+<rect x="87" y="579" width="202.13" height="9" fill="#405f92"/>
+<text x="293.12559999999996" y="588" font-size="11">56.1</text>
+<text x="36" y="611" font-size="14">7 C</text>
+<rect x="87" y="600" width="246.28" height="9" fill="#006f69"/>
+<text x="337.28319999999997" y="609" font-size="11">68.4</text>
+<rect x="87" y="613" width="248.03" height="9" fill="#405f92"/>
+<text x="339.03280000000007" y="622" font-size="11">68.9</text>
+<text x="36" y="645" font-size="14">7 F</text>
+<text x="87" y="645" font-size="14">No mask ablation for signed flow</text>
+<rect x="542" y="390" width="498.00" height="286" fill="white"/>
+<text x="556" y="418" font-size="18">Observation cost · encoded bytes</text>
+<text x="556" y="442" font-size="14">Actual simulated traffic, k=1 / k=4</text>
+<text x="556" y="475" font-size="14">2 R</text>
+<rect x="607" y="464" width="33.28" height="9" fill="#006f69"/>
+<text x="644.282" y="473" font-size="11">1849</text>
+<rect x="607" y="477" width="17.95" height="9" fill="#405f92"/>
+<text x="628.946" y="486" font-size="11">997</text>
+<text x="556" y="509" font-size="14">2 C</text>
+<rect x="607" y="498" width="35.93" height="9" fill="#006f69"/>
+<text x="646.928" y="507" font-size="11">1996</text>
+<rect x="607" y="511" width="20.59" height="9" fill="#405f92"/>
+<text x="631.592" y="520" font-size="11">1144</text>
+<text x="556" y="543" font-size="14">2 F</text>
+<rect x="607" y="532" width="34.81" height="9" fill="#006f69"/>
+<text x="645.812" y="541" font-size="11">1934</text>
+<rect x="607" y="545" width="19.48" height="9" fill="#405f92"/>
+<text x="630.476" y="554" font-size="11">1082</text>
+<text x="556" y="577" font-size="14">7 R</text>
+<rect x="607" y="566" width="282.67" height="9" fill="#006f69"/>
+<text x="893.672" y="575" font-size="11">15704</text>
+<rect x="607" y="579" width="102.10" height="9" fill="#405f92"/>
+<text x="713.096" y="588" font-size="11">5672</text>
+<text x="556" y="611" font-size="14">7 C</text>
+<rect x="607" y="600" width="340.70" height="9" fill="#006f69"/>
+<text x="951.704" y="609" font-size="11">18928</text>
+<rect x="607" y="613" width="160.13" height="9" fill="#405f92"/>
+<text x="771.1279999999999" y="622" font-size="11">8896</text>
+<text x="556" y="645" font-size="14">7 F</text>
+<rect x="607" y="634" width="297.36" height="9" fill="#006f69"/>
+<text x="908.3599999999999" y="643" font-size="11">16520</text>
+<rect x="607" y="647" width="116.78" height="9" fill="#405f92"/>
+<text x="727.784" y="656" font-size="11">6488</text>
+</svg>
