@@ -1,0 +1,8 @@
+FDRE FATAL: hardware/p01/test.sv:36:
+CARRY4 FATAL: hardware/p01/test.sv:39: race           1           0 pending=X exp=1 move=0 exp=1 phases=00000000000000000000000000000000
+LUT1 FATAL: hardware/p01/test.sv:39: race           1           0 pending=X exp=1 move=0 exp=1 phases=00000000000000000000000000000000
+LUT2 FATAL: hardware/p01/test.sv:39: race           1           0 pending=X exp=1 move=0 exp=1 phases=00000000000000000000000000000000
+LUT3 FATAL: hardware/p01/test.sv:39: race           1           0 pending=1 exp=1 move=x exp=1 phases=00000000000000000000000000000000
+LUT4 pass
+LUT5 FATAL: hardware/p01/test.sv:39: race           1           0 pending=x exp=1 move=X exp=1 phases=00000000000000000000000000000000
+LUT6 FATAL: hardware/p01/test.sv:44:

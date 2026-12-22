@@ -1,0 +1,13 @@
+pipeline 1 FATAL: test.sv:55: commit           1           0
+reply 1 FATAL: test.sv:70:
+duplicate 1 FATAL: test.sv:28: early           0
+flight 1 FATAL: test.sv:28: early           1
+collision 0 escaped
+epoch 1 FATAL: test.sv:23: reject
+early 1 FATAL: test.sv:28: early           1
+stale 1 FATAL: test.sv:49: launch          35           0
+port 1 FATAL: test.sv:49: launch           1           1
+alias 1 FATAL: test.sv:55: commit           1           1
+wrap 1 FATAL: test.sv:55: commit           2           0
+lost 1 FATAL: test.sv:49: launch           1           1
+write 1 FATAL: test.sv:55: commit           2           0
