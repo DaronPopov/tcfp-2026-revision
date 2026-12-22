@@ -1,0 +1,12 @@
+ Yosys 0.62+55 (git sha1 ac96f318e, clang++ 18.1.8 -fPIC -O3)
+Solving problem with 329521 variables and 886201 clauses..
+SAT proof finished - no model found: SUCCESS!
+Yosys 0.62+55 (git sha1 ac96f318e, clang++ 18.1.8 -fPIC -O3)
+ Yosys 0.62+55 (git sha1 ac96f318e, clang++ 18.1.8 -fPIC -O3)
+Solving problem with 296904 variables and 796212 clauses..
+SAT proof finished - no model found: SUCCESS!
+Yosys 0.62+55 (git sha1 ac96f318e, clang++ 18.1.8 -fPIC -O3)
+ Yosys 0.62+55 (git sha1 ac96f318e, clang++ 18.1.8 -fPIC -O3)
+Solving problem with 298191 variables and 799611 clauses..
+SAT proof finished - no model found: SUCCESS!
+Yosys 0.62+55 (git sha1 ac96f318e, clang++ 18.1.8 -fPIC -O3)

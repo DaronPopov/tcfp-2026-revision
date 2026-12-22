@@ -1,0 +1,15 @@
+sample 1 FATAL: hardware/p03/live_test.sv:57: lost
+fake 1 FATAL: hardware/p03/live_test.sv:38: double
+filter 1 FATAL: hardware/p03/live_test.sv:35: producer          35
+threshold 1 FATAL: hardware/p03/live_test.sv:35: producer          40
+snapshot 1 FATAL: hardware/p03/live_test.sv:63: answer          34 0 7           6
+column 1 FATAL: hardware/p03/live_test.sv:63: answer          34 7 7           6
+release 1 FATAL: hardware/p03/race.sv:13: reset
+dirty 1 FATAL: hardware/p03/live_test.sv:47: work          67
+drop 1 FATAL: hardware/p03/live_test.sv:57: lost
+alias 1 FATAL: hardware/p03/live_test.sv:47: work          34
+done 1 FATAL: hardware/p03/live_test.sv:49: commit          34
+epoch 1 FATAL: hardware/p03/live_test.sv:71: reject
+delete 1 FATAL: hardware/p03/live_test.sv:47: work         266
+bound 1 FATAL: hardware/p03/live_test.sv:63: answer          34 1 7           4
+precision 1 FATAL: hardware/p03/replay.sv:56: commit          66           0

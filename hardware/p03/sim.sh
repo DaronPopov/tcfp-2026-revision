@@ -17,6 +17,7 @@ case $v in
 esac
 top=live
 if [[ $bench = replay ]];then top=shell;fi
+if [[ $v == old ]];then v=v0;fi
 o="$d/$v$n"
 iverilog -g2012 "${defs[@]}" -s tb -Ptb.N="$n" -o "$o.sim" "$src"/{tile,core}.sv "$a/$top.sv" "$a/$bench.sv"
 timeout 420 vvp "$o.sim" +data="$d/$input$n" +limit="${4:-100000}" >"$o.log" || { tail "$o.log";exit 1; }

@@ -1,0 +1,9 @@
+PASS
+PASS
+PASS
+PASS
+PASS
+PASS
+PASS
+SAT proof finished - no model found: SUCCESS!
+VERIFIED
