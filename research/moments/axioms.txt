@@ -1,0 +1,7 @@
+'Moments.sufficient' depends on axioms: [propext, Quot.sound]
+'Moments.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moments.merge' depends on axioms: [propext, Quot.sound]
+'Moments.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moments.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moments.orderCollision' depends on axioms: [propext]
+'Moments.signCollision' depends on axioms: [propext]

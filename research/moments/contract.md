@@ -1,0 +1,7 @@
+# Predeclared experiment · A06 v1
+
+For each of 1–257 independent sensor channels, 1–29 synchronous samples, signed counts |k| ≤ 16384 in units of 1/256, return the exact sum of squared residuals from any later signed int16 target c (count²). Compare a raw loop to construction of S=sum k and E=sum k² followed by E−2cS+Tc². Mean S/T and population variance (TE−S²)/T² follow, sample variance needs T>1. No estimated roots. The query family includes targets 0 and 1. No fallback. Ordered per-channel outputs. Reject malformed shapes, overflow risk, stale identity or incomplete replies.
+
+F1/F5 primary joint moments. Compare separate loads with two launches on one load and one resident launch. F3 merge disjoint time blocks by exact addition, trimming zero padding via true T. F2 pair dots and F6 replacing an unknown old value require collision controls. F4 threshold on energy is exact here, pair screening remains a certificate. No approximate path.
+
+Development uses signed ramps. Freeze before timing. RTL fixture 8×8 including extremes, zeros and cancellation. Held-out synthetic A05 sparse 257×29 and dense uniform 65×29 seed 606, no training. Compare exact bytes, full state and replies on fixture, direct mathematical moments on every block. Query counts 1,8,64,256. Single threaded native hot throughput. Reject any unexplained mismatch. Test wrong stage length, destroyed square or handoff, stale configuration, partial response, malformed summary and unsupported target. Fresh B/P per stream, exclusive sequential completion, no concurrent edits.
