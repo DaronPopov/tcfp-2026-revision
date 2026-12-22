@@ -1,0 +1,82 @@
+\pdfvariable suppressoptionalinfo 767
+\input{style}
+\def\code{P01 / TR-015}
+\fancyfoot[L]{\small\sffamily\color{sea}PRIVATE TECHNICAL DRAFT\qquad P01\quad / \quad 22 DEC 2026}
+\begin{document}
+\begingroup\raggedright\hyphenpenalty=10000
+\opening{Event-Driven Spatial Dataflow and Hardware-Resident Dependency Maintenance on TCFP}{A synchronous prototype maintains the three A08 networks without issuing rounds from the host. Selective writes substantially reduce work on the larger array. Neither routed core meets timing. The best apparent compute crossover disappears when responses drain.}
+\endgroup
+\parthead{One event, one stable answer}
+Let $n\in\{2,7\}$. An event replaces a set of distinct row-major biases and sender enables in one clock transaction. An exclusive peer presents a full-width bitmap, gate vector and signed words. The engine validates the domain and expected epoch before applying the batch. An observer needs all phases every version or every fourth version. Both schedules settle every event. A stalled response retains the complete vector. No internal activity crosses an acknowledgment boundary.
+
+\lead{Ranked networks.} Rank $(i,j)$ by $(i+j)\bmod n$. The last rank cannot send. Enabled north and west parents contribute signed 32-bit raw words, with a disabled port contributing zero. With $C$ clipping to signed 32-bit range the recurrence is
+\[
+ F_v(x)=C(C(x_N+x_W)+b_v).
+\]
+Both additions sign extend first. Q16.16 unit taps are exact. With $M=2^{31}-1$, the pair $M,1$ followed by bias $-1$ yields $M-1$, while clipping only once yields $M$. Restricting all operands to $0,M$ gives Boolean OR by saturation. On side two opposite directions coincide. Only one port on each axis participates.
+
+\lead{Cyclic networks.} A column depends on its northern neighbor and local source. The required answer is the least reachable set. Removing the last source from a true column can leave every site locally consistent and globally wrong. On any deletion the hardware clears every derived register and seeds all remaining sources. This global cost is charged even on unaffected columns. Ring edge edits are rejected.
+
+\lead{Scope.} This is a separate digital core with a synchronous peer assumption. There is no packet transport, sensor, general constraint solver or legacy decoder. A08 remains the unchanged reference.
+\newpage
+\parthead{Why completion is sound}
+Let $p$ be the set of pending sites. After any transaction launch and before each work edge the invariant is
+\[
+ i\notin p\quad\Longrightarrow\quad x_i=F_i(x).
+\]
+An ordinary launch marks changed biases and receivers of changed gates. A clear seeds every active source from the updated inputs. All other equations remain satisfied. A pending site evaluates from registered words, and writes only on change. Thus selective evaluation produces exactly $F(x)$. For a newly inconsistent equation some enabled input must have changed. Its producer marks the receiver for the next edge, including when that receiver just consumed its previous obligation. Two notifications can share a pending bit because the next read sees both committed values.
+
+\lead{Quiescence.} There are no delayed packets, outstanding arithmetic or partial fanouts. On an empty work edge no sender can generate a new notification and ingress is closed. The response then remains stable until acknowledged. A timeout invalidates the configuration. Synchronous reset abandons the session. An eight-bit epoch can wrap only under the drained protocol. It cannot authenticate a replay from a prior wrap.
+
+\lead{Progress.} The first rank stabilizes after one opportunity. Induction stabilizes successive ranks within $n$ opportunities. Each ring insertion starts below the new least solution. After deletion it starts clear. Source witnesses extend one hop per step. After $n$ steps every reachable site has a witness, with one possible unchanged evaluation on return. Acceptance and the empty check give an inclusive bound of $n+3$. Progress to the next event assumes a cooperating consumer.
+
+\lead{Evidence.} The accompanying Lean module proves selective evaluation, preservation under reliable notification and empty-state soundness. A08 supplies the ranked iteration theorem. An 18-step Yosys SAT check covers two arbitrary successive source vectors after reset and ring initialization on side two. It checks readiness, epoch and complete column closure. Solver execution is trusted. Sampled simulation links these abstractions to the implementation.
+
+\lead{Failure controls.} Nine mutations trigger the harness, including lost arrival on simultaneous consumption, missing invalidation, premature success and altered clipping. A second implementation suppressing notifications of gate changes on zero-valued senders saved no held-out clocks. No timing claim is made for it.
+\newpage
+\parthead{Measured CPU and digital execution}
+Each row represents 16 held-out versions, including initialization. CPU numbers are measured hot batch medians in ns. The two clock counts are legacy busy and prototype acceptance through response. Service adds one drain edge per version. The last column converts service to ns at the requested period only.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Side and rule & CPU & Legacy & Local & Writes & Service ns\\
+\midrule
+2 ranked &68.20&1095&53&24&1380\\
+2 cyclic &65.21&564&54&42&1400\\
+2 signed &189.00&1048&52&35&1360\\
+7 ranked &220.30&3871&85&243&1188\\
+7 cyclic &178.45&2016&92&427&1271\\
+7 signed &1264.19&3626&99&504&1353\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Work.} Seven-side ranked propagation replaces 7,742 legacy receipts with 243 phase writes and 621 metadata tile-edges. Small cyclic propagation replaces 96 receipts with 42 phase writes and 64 metadata tile-edges. Accounting for bookkeeping can reverse a narrow write-count result. These proxies do not measure power.
+
+\lead{Comparator.} Native C++ on one i7-11700 core uses the original A08 jobs, compact bitsets or the signed dirty worklist. The paired bookkeeping ablation saved 68.13 percent on the larger ring. Its prepared masks are excluded from competition. A conventional fully parallel stencil taking $n$ rounds and two control clocks per event would use 144 clocks on side seven. A specialized column reducer might do better. Neither alternative has a routed comparison here.
+
+\lead{Budget.} With CPU time $R$, period $p$ and additional serial costs $H$, the affordable clock count is $(R-H)/p$. For seven-side signed flow it is 107.45 even with $H=0$. The 99 busy clocks look favorable until acknowledgment takes the total to 115. Sampling every fourth version lowers the CPU budget to 99.82. A parallel bus can return all phases simultaneously only with a sufficiently wide peer. A 1 Gbit/s serial scenario would need over 51 microseconds for the full-width input and phase payloads alone.
+\newpage
+\parthead{Implementation and decision}
+Vivado 2025.2 routed the out-of-context cores with no net routing errors. Inputs and outputs have one ns maximum and zero minimum peer delay. No path exceptions were added. All slack values below are in ns.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Profile & Period & LUT & FF & Setup & Hold\\
+\midrule
+P01-A2 &20.000&651&287&3.778&$-0.502$\\
+P01-A7 &11.765&7799&3257&$-5.013$&$-0.502$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Timing.} Neither design uses DSPs or block RAM. Both fail hold at the input boundary. The larger design also fails setup to a metadata port. A separate register-to-register analysis finds $-2.542$ ns from the rule register to pending state. Dropping instrumentation alone cannot establish closure. Physical placement of the upstream clock and peer ports remains undefined. No achieved operating frequency follows.
+
+\lead{Verification.} Each routed functional netlist passed 999 transactions in XSim, including 96 legacy versions and three stress histories per profile. Across both sizes 240 required historical observations match. The Icarus unisims path produced an unknown bit on side two. Changing the primitive library to xeclib reproduced the XSim result. This unresolved library interaction remains in the failure register. No delay-annotated qualification or physical test was performed.
+
+\lead{Decision.} Preserve P01 as an experimental implementation. Before considering integration, require a concrete producer, constrain both sides of the interface, shorten the rule-to-pending path and demonstrate a service margin against the strongest matched software and a conventional hardware alternative. No further design or physical campaign starts here.
+
+\lead{Reproduction.} See \texttt{hardware/p01} for the bus, testbench and implementation scripts, \texttt{formal/p01} for the safety lemmas and bounded circuit check, and \texttt{research/p01} for recorded events, CPU samples, proof scope, route reports and qualification. This is private experimental evidence.
+\end{document}

@@ -1,4 +1,6 @@
-# Current evidence · A08
+# Current evidence · P01
+
+**P01 · Experimental only.** Local event semantics passed sampled RTL and routed functional replay. Timing closure failed on both parts. [Evidence](research/p01/gates.md)
 
 **A08 · Dynamic propagation.** Both profiles passed sampled digital replay across 384 versions. P01 stays deferred. [Decision](research/dynamic/README.md) · [Scope](research/dynamic/gates.md)
 

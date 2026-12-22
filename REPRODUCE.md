@@ -1,5 +1,7 @@
 # Reproduce offline
 
+[P01 prototype and TR-015](hardware/p01/README.md). Verify the current checkout with `sha256sum --quiet -c manifests/p01.sha256`. Run older seals in their own archived revisions.
+
 ## Dynamic dependency networks
 
 [Run A08 and rebuild TR-014](algorithms/spatial/dynamic/README.md). Verify with `sha256sum --quiet -c manifests/dynamic.sha256`.

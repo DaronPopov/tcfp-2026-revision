@@ -1,5 +1,7 @@
 # Research and failure index
 
+[P01 · Event-driven spatial dataflow](p01/README.md) · [Gates](p01/gates.md)
+
 [A08 · Dynamic dependencies and P01 decision](dynamic/README.md) · [Qualification](dynamic/gates.md)
 
 [A07 · Pre-residency and architectural bounds](bounds/README.md) · [P01 decision](bounds/decision.md) · [Ledger](bounds/gates.md)

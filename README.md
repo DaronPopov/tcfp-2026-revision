@@ -1,5 +1,7 @@
 # TCFP · spatial computation with fixed-point tiles
 
+[P01 experimental RTL](research/p01/README.md) reduces propagation cycles. Both out-of-context timing targets failed.
+
 [A08 · Dynamic dependencies](research/dynamic/README.md) finds a CPU maintenance bottleneck on 7×7 rings. Frozen propagation costs more even with free transport.
 
 [Does keeping state on the array pay off?](research/bounds/README.md) See the [P01 decision](research/bounds/decision.md).

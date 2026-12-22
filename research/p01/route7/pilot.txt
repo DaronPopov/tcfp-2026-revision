@@ -1,0 +1,4 @@
+2931e13252d99939063e3aa0ba5160ef94b343981a5091fe733d2ad4fe72dc10  -
+PASS
+$finish called at time : 166503 ns : File "hardware/p01/test.sv" Line 62
+INFO: xsimkernel Simulation Memory Usage: 365964 KB (Peak: 420368 KB), Simulation CPU Usage: 13100 ms

@@ -1,5 +1,7 @@
 # Next research choices
 
+**After P01.** Keep integration deferred. Any new work requires a separately authorized producer, receiver and timing experiment. [Decision](research/p01/README.md)
+
 **A08 decision.** Preserve the experimental architecture. No further pass scheduled. [Conditions for reopening P01](research/dynamic/README.md#decision)
 
 **Decision after A07.** Defer P01. Reopen only with a costed upstream producer, bounded arrival process and a credible advantage over conventional incremental state. [Resource and timing thresholds](research/bounds/decision.md)
