@@ -1,0 +1,235 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 920" width="1160" height="920"><rect width="1160" height="920" fill="#fcfbf7"/>
+<text x="28" y="39" font-size="26" fill="#142e48" font-family="sans-serif">7 × 7   /   Resident pipelines</text>
+<text x="28" y="66" font-size="15" fill="#142e48" font-family="sans-serif">Cold bytes     navy = preload     gold = addressed loads     teal = returned state     rust = framing and execution</text>
+<text x="28" y="111" font-size="22" fill="#142e48" font-family="sans-serif">Double integration</text>
+<text x="28" y="150" font-size="14" fill="#142e48" font-family="sans-serif">checkpoint</text>
+<path d="M122 145 L128.9021113243762 145" stroke="#142e48" stroke-width="16"/>
+<path d="M128.9021113243762 145 L228.0307101727447 145" stroke="#ddae48" stroke-width="16"/>
+<path d="M228.0307101727447 145 L414.62571976967365 145" stroke="#00786d" stroke-width="16"/>
+<path d="M414.62571976967365 145 L431.99999999999994 145" stroke="#b04e24" stroke-width="16"/>
+<text x="440" y="150" font-size="14" fill="#142e48" font-family="sans-serif">2605 B / 7 tx</text>
+<text x="28" y="189" font-size="14" fill="#142e48" font-family="sans-serif">staged</text>
+<path d="M122 184 L128.9021113243762 184" stroke="#142e48" stroke-width="16"/>
+<path d="M128.9021113243762 184 L228.0307101727447 184" stroke="#ddae48" stroke-width="16"/>
+<path d="M228.0307101727447 184 L321.3282149712092 184" stroke="#00786d" stroke-width="16"/>
+<path d="M321.3282149712092 184 L332.5143953934741 184" stroke="#b04e24" stroke-width="16"/>
+<text x="440" y="189" font-size="14" fill="#142e48" font-family="sans-serif">1769 B / 6 tx</text>
+<text x="28" y="228" font-size="14" fill="#142e48" font-family="sans-serif">batch</text>
+<path d="M122 223 L128.9021113243762 223" stroke="#142e48" stroke-width="16"/>
+<path d="M128.9021113243762 223 L228.0307101727447 223" stroke="#ddae48" stroke-width="16"/>
+<path d="M228.0307101727447 223 L321.3282149712092 223" stroke="#00786d" stroke-width="16"/>
+<path d="M321.3282149712092 223 L331.8003838771593 223" stroke="#b04e24" stroke-width="16"/>
+<text x="440" y="228" font-size="14" fill="#142e48" font-family="sans-serif">1763 B / 5 tx</text>
+<text x="28" y="267" font-size="14" fill="#142e48" font-family="sans-serif">flat</text>
+<path d="M122 262 L138.42226487523993 262" stroke="#142e48" stroke-width="16"/>
+<path d="M138.42226487523993 262 L237.55086372360847 262" stroke="#ddae48" stroke-width="16"/>
+<path d="M237.55086372360847 262 L330.848368522073 262" stroke="#00786d" stroke-width="16"/>
+<path d="M330.848368522073 262 L332.6333973128599 262" stroke="#b04e24" stroke-width="16"/>
+<text x="440" y="267" font-size="14" fill="#142e48" font-family="sans-serif">1770 B / 3 tx</text>
+<text x="28" y="325" font-size="15" fill="#142e48" font-family="sans-serif">Stored words   /   commands   /   outer cycles   /   warm bytes</text>
+<text x="28" y="354" font-size="14" fill="#142e48" font-family="sans-serif">checkpoint</text>
+<text x="156" y="354" font-size="15" fill="#00786d" font-family="sans-serif">4</text>
+<text x="262" y="354" font-size="15" fill="#00786d" font-family="sans-serif">24</text>
+<text x="368" y="354" font-size="15" fill="#00786d" font-family="sans-serif">589</text>
+<text x="474" y="354" font-size="15" fill="#00786d" font-family="sans-serif">2547</text>
+<text x="28" y="379" font-size="14" fill="#142e48" font-family="sans-serif">staged</text>
+<text x="156" y="379" font-size="15" fill="#00786d" font-family="sans-serif">4</text>
+<text x="262" y="379" font-size="15" fill="#00786d" font-family="sans-serif">24</text>
+<text x="368" y="379" font-size="15" fill="#00786d" font-family="sans-serif">589</text>
+<text x="474" y="379" font-size="15" fill="#00786d" font-family="sans-serif">1711</text>
+<text x="28" y="404" font-size="14" fill="#142e48" font-family="sans-serif">batch</text>
+<text x="156" y="404" font-size="15" fill="#00786d" font-family="sans-serif">4</text>
+<text x="262" y="404" font-size="15" fill="#00786d" font-family="sans-serif">24</text>
+<text x="368" y="404" font-size="15" fill="#00786d" font-family="sans-serif">590</text>
+<text x="474" y="404" font-size="15" fill="#00786d" font-family="sans-serif">1705</text>
+<text x="28" y="429" font-size="14" fill="#142e48" font-family="sans-serif">flat</text>
+<text x="156" y="429" font-size="15" fill="#00786d" font-family="sans-serif">24</text>
+<text x="262" y="429" font-size="15" fill="#00786d" font-family="sans-serif">24</text>
+<text x="368" y="429" font-size="15" fill="#00786d" font-family="sans-serif">588</text>
+<text x="474" y="429" font-size="15" fill="#00786d" font-family="sans-serif">1632</text>
+<text x="28" y="478" font-size="15" fill="#142e48" font-family="sans-serif">Cold cost    CPU ns  /  host μs [batch range]  /  projected ms</text>
+<text x="28" y="508" font-size="14" fill="#142e48" font-family="sans-serif">checkpoint</text>
+<text x="138" y="508" font-size="14" fill="#142e48" font-family="sans-serif">53.6</text>
+<text x="220" y="508" font-size="14" fill="#142e48" font-family="sans-serif">45.0   [43.0, 47.4]</text>
+<text x="453" y="508" font-size="15" fill="#b04e24" font-family="sans-serif">33.458</text>
+<text x="28" y="533" font-size="14" fill="#142e48" font-family="sans-serif">staged</text>
+<text x="138" y="533" font-size="14" fill="#142e48" font-family="sans-serif">54.5</text>
+<text x="220" y="533" font-size="14" fill="#142e48" font-family="sans-serif">38.8   [37.2, 47.7]</text>
+<text x="453" y="533" font-size="15" fill="#b04e24" font-family="sans-serif">22.731</text>
+<text x="28" y="558" font-size="14" fill="#142e48" font-family="sans-serif">batch</text>
+<text x="138" y="558" font-size="14" fill="#142e48" font-family="sans-serif">54.5</text>
+<text x="220" y="558" font-size="14" fill="#142e48" font-family="sans-serif">38.3   [36.6, 45.7]</text>
+<text x="453" y="558" font-size="15" fill="#b04e24" font-family="sans-serif">22.654</text>
+<text x="28" y="583" font-size="14" fill="#142e48" font-family="sans-serif">flat</text>
+<text x="138" y="583" font-size="14" fill="#142e48" font-family="sans-serif">54.5</text>
+<text x="220" y="583" font-size="14" fill="#142e48" font-family="sans-serif">36.9   [36.6, 39.1]</text>
+<text x="453" y="583" font-size="15" fill="#b04e24" font-family="sans-serif">22.742</text>
+<text x="28" y="635" font-size="16" fill="#142e48" font-family="sans-serif">Average bytes per job    /    cold start then warm reuse</text>
+<text x="28" y="660" font-size="14" fill="#142e48" font-family="sans-serif">staged</text>
+<text x="128" y="660" font-size="14" fill="#00786d" font-family="sans-serif">batch</text>
+<text x="213" y="660" font-size="14" fill="#b04e24" font-family="sans-serif">flat</text>
+<text x="28" y="692" font-size="14" fill="#142e48" font-family="sans-serif">1770</text>
+<text x="28" y="822" font-size="14" fill="#142e48" font-family="sans-serif">1636</text>
+<path d="M91 688.9724170172979 L95 688.9724170172979" stroke="#142e48" stroke-width="5"/>
+<path d="M93 688.9724170172979 L164 717.1725105189341" stroke="#142e48" stroke-width="2.5"/>
+<path d="M162 717.1725105189341 L166 717.1725105189341" stroke="#142e48" stroke-width="5"/>
+<path d="M164 717.1725105189341 L235 726.5725416861462" stroke="#142e48" stroke-width="2.5"/>
+<path d="M233 726.5725416861462 L237 726.5725416861462" stroke="#142e48" stroke-width="5"/>
+<path d="M235 726.5725416861462 L306 731.2725572697523" stroke="#142e48" stroke-width="2.5"/>
+<path d="M304 731.2725572697523 L308 731.2725572697523" stroke="#142e48" stroke-width="5"/>
+<path d="M306 731.2725572697523 L377 738.3225806451613" stroke="#142e48" stroke-width="2.5"/>
+<path d="M375 738.3225806451613 L379 738.3225806451613" stroke="#142e48" stroke-width="5"/>
+<path d="M377 738.3225806451613 L448 741.8475923328658" stroke="#142e48" stroke-width="2.5"/>
+<path d="M446 741.8475923328658 L450 741.8475923328658" stroke="#142e48" stroke-width="5"/>
+<path d="M448 741.8475923328658 L519 743.6100981767181" stroke="#142e48" stroke-width="2.5"/>
+<path d="M517 743.6100981767181 L521 743.6100981767181" stroke="#142e48" stroke-width="5"/>
+<path d="M91 694.8069191210847 L95 694.8069191210847" stroke="#00786d" stroke-width="5"/>
+<path d="M93 694.8069191210847 L164 723.0070126227209" stroke="#00786d" stroke-width="2.5"/>
+<path d="M162 723.0070126227209 L166 723.0070126227209" stroke="#00786d" stroke-width="5"/>
+<path d="M164 723.0070126227209 L235 732.407043789933" stroke="#00786d" stroke-width="2.5"/>
+<path d="M233 732.407043789933 L237 732.407043789933" stroke="#00786d" stroke-width="5"/>
+<path d="M235 732.407043789933 L306 737.1070593735391" stroke="#00786d" stroke-width="2.5"/>
+<path d="M304 737.1070593735391 L308 737.1070593735391" stroke="#00786d" stroke-width="5"/>
+<path d="M306 737.1070593735391 L377 744.1570827489481" stroke="#00786d" stroke-width="2.5"/>
+<path d="M375 744.1570827489481 L379 744.1570827489481" stroke="#00786d" stroke-width="5"/>
+<path d="M377 744.1570827489481 L448 747.6820944366526" stroke="#00786d" stroke-width="2.5"/>
+<path d="M446 747.6820944366526 L450 747.6820944366526" stroke="#00786d" stroke-width="5"/>
+<path d="M448 747.6820944366526 L519 749.4446002805049" stroke="#00786d" stroke-width="2.5"/>
+<path d="M517 749.4446002805049 L521 749.4446002805049" stroke="#00786d" stroke-width="5"/>
+<path d="M91 688.0 L95 688.0" stroke="#b04e24" stroke-width="5"/>
+<path d="M93 688.0 L164 755.0967741935484" stroke="#b04e24" stroke-width="2.5"/>
+<path d="M162 755.0967741935484 L166 755.0967741935484" stroke="#b04e24" stroke-width="5"/>
+<path d="M164 755.0967741935484 L235 777.4623655913979" stroke="#b04e24" stroke-width="2.5"/>
+<path d="M233 777.4623655913979 L237 777.4623655913979" stroke="#b04e24" stroke-width="5"/>
+<path d="M235 777.4623655913979 L306 788.6451612903226" stroke="#b04e24" stroke-width="2.5"/>
+<path d="M304 788.6451612903226 L308 788.6451612903226" stroke="#b04e24" stroke-width="5"/>
+<path d="M306 788.6451612903226 L377 805.4193548387096" stroke="#b04e24" stroke-width="2.5"/>
+<path d="M375 805.4193548387096 L379 805.4193548387096" stroke="#b04e24" stroke-width="5"/>
+<path d="M377 805.4193548387096 L448 813.8064516129032" stroke="#b04e24" stroke-width="2.5"/>
+<path d="M446 813.8064516129032 L450 813.8064516129032" stroke="#b04e24" stroke-width="5"/>
+<path d="M448 813.8064516129032 L519 818.0" stroke="#b04e24" stroke-width="2.5"/>
+<path d="M517 818.0 L521 818.0" stroke="#b04e24" stroke-width="5"/>
+<text x="88" y="845" font-size="14" fill="#142e48" font-family="sans-serif">1</text>
+<text x="159" y="845" font-size="14" fill="#142e48" font-family="sans-serif">2</text>
+<text x="230" y="845" font-size="14" fill="#142e48" font-family="sans-serif">3</text>
+<text x="301" y="845" font-size="14" fill="#142e48" font-family="sans-serif">4</text>
+<text x="372" y="845" font-size="14" fill="#142e48" font-family="sans-serif">8</text>
+<text x="443" y="845" font-size="14" fill="#142e48" font-family="sans-serif">16</text>
+<text x="514" y="845" font-size="14" fill="#142e48" font-family="sans-serif">32</text>
+<text x="598" y="111" font-size="22" fill="#142e48" font-family="sans-serif">Two-hop detail</text>
+<text x="598" y="150" font-size="14" fill="#142e48" font-family="sans-serif">checkpoint</text>
+<path d="M692 145 L697.9891808346214 145" stroke="#142e48" stroke-width="16"/>
+<path d="M697.9891808346214 145 L797.7689335394127 145" stroke="#ddae48" stroke-width="16"/>
+<path d="M797.7689335394127 145 L985.5896445131376 145" stroke="#00786d" stroke-width="16"/>
+<path d="M985.5896445131376 145 L1002.0 145" stroke="#b04e24" stroke-width="16"/>
+<text x="1010" y="150" font-size="14" fill="#142e48" font-family="sans-serif">2588 B / 7 tx</text>
+<text x="598" y="189" font-size="14" fill="#142e48" font-family="sans-serif">staged</text>
+<path d="M692 184 L697.9891808346214 184" stroke="#142e48" stroke-width="16"/>
+<path d="M697.9891808346214 184 L797.7689335394127 184" stroke="#ddae48" stroke-width="16"/>
+<path d="M797.7689335394127 184 L891.6792890262752 184" stroke="#00786d" stroke-width="16"/>
+<path d="M891.6792890262752 184 L901.8608964451315 184" stroke="#b04e24" stroke-width="16"/>
+<text x="1010" y="189" font-size="14" fill="#142e48" font-family="sans-serif">1752 B / 6 tx</text>
+<text x="598" y="228" font-size="14" fill="#142e48" font-family="sans-serif">batch</text>
+<path d="M692 223 L697.9891808346214 223" stroke="#142e48" stroke-width="16"/>
+<path d="M697.9891808346214 223 L797.7689335394127 223" stroke="#ddae48" stroke-width="16"/>
+<path d="M797.7689335394127 223 L891.6792890262752 223" stroke="#00786d" stroke-width="16"/>
+<path d="M891.6792890262752 223 L901.1421947449769 223" stroke="#b04e24" stroke-width="16"/>
+<text x="1010" y="228" font-size="14" fill="#142e48" font-family="sans-serif">1746 B / 5 tx</text>
+<text x="598" y="267" font-size="14" fill="#142e48" font-family="sans-serif">flat</text>
+<path d="M692 262 L697.9891808346214 262" stroke="#142e48" stroke-width="16"/>
+<path d="M697.9891808346214 262 L797.7689335394127 262" stroke="#ddae48" stroke-width="16"/>
+<path d="M797.7689335394127 262 L891.6792890262752 262" stroke="#00786d" stroke-width="16"/>
+<path d="M891.6792890262752 262 L893.4760432766616 262" stroke="#b04e24" stroke-width="16"/>
+<text x="1010" y="267" font-size="14" fill="#142e48" font-family="sans-serif">1682 B / 3 tx</text>
+<text x="598" y="325" font-size="15" fill="#142e48" font-family="sans-serif">Stored words   /   commands   /   outer cycles   /   warm bytes</text>
+<text x="598" y="354" font-size="14" fill="#142e48" font-family="sans-serif">checkpoint</text>
+<text x="726" y="354" font-size="15" fill="#00786d" font-family="sans-serif">2</text>
+<text x="832" y="354" font-size="15" fill="#00786d" font-family="sans-serif">2</text>
+<text x="938" y="354" font-size="15" fill="#00786d" font-family="sans-serif">48</text>
+<text x="1044" y="354" font-size="15" fill="#00786d" font-family="sans-serif">2538</text>
+<text x="598" y="379" font-size="14" fill="#142e48" font-family="sans-serif">staged</text>
+<text x="726" y="379" font-size="15" fill="#00786d" font-family="sans-serif">2</text>
+<text x="832" y="379" font-size="15" fill="#00786d" font-family="sans-serif">2</text>
+<text x="938" y="379" font-size="15" fill="#00786d" font-family="sans-serif">48</text>
+<text x="1044" y="379" font-size="15" fill="#00786d" font-family="sans-serif">1702</text>
+<text x="598" y="404" font-size="14" fill="#142e48" font-family="sans-serif">batch</text>
+<text x="726" y="404" font-size="15" fill="#00786d" font-family="sans-serif">2</text>
+<text x="832" y="404" font-size="15" fill="#00786d" font-family="sans-serif">2</text>
+<text x="938" y="404" font-size="15" fill="#00786d" font-family="sans-serif">49</text>
+<text x="1044" y="404" font-size="15" fill="#00786d" font-family="sans-serif">1696</text>
+<text x="598" y="429" font-size="14" fill="#142e48" font-family="sans-serif">flat</text>
+<text x="726" y="429" font-size="15" fill="#00786d" font-family="sans-serif">2</text>
+<text x="832" y="429" font-size="15" fill="#00786d" font-family="sans-serif">2</text>
+<text x="938" y="429" font-size="15" fill="#00786d" font-family="sans-serif">48</text>
+<text x="1044" y="429" font-size="15" fill="#00786d" font-family="sans-serif">1632</text>
+<text x="598" y="478" font-size="15" fill="#142e48" font-family="sans-serif">Cold cost    CPU ns  /  host μs [batch range]  /  projected ms</text>
+<text x="598" y="508" font-size="14" fill="#142e48" font-family="sans-serif">checkpoint</text>
+<text x="708" y="508" font-size="14" fill="#142e48" font-family="sans-serif">172.4</text>
+<text x="790" y="508" font-size="14" fill="#142e48" font-family="sans-serif">42.4   [41.1, 44.2]</text>
+<text x="1023" y="508" font-size="15" fill="#b04e24" font-family="sans-serif">33.231</text>
+<text x="598" y="533" font-size="14" fill="#142e48" font-family="sans-serif">staged</text>
+<text x="708" y="533" font-size="14" fill="#142e48" font-family="sans-serif">173.7</text>
+<text x="790" y="533" font-size="14" fill="#142e48" font-family="sans-serif">38.1   [36.0, 45.5]</text>
+<text x="1023" y="533" font-size="15" fill="#b04e24" font-family="sans-serif">22.506</text>
+<text x="598" y="558" font-size="14" fill="#142e48" font-family="sans-serif">batch</text>
+<text x="708" y="558" font-size="14" fill="#142e48" font-family="sans-serif">173.7</text>
+<text x="790" y="558" font-size="14" fill="#142e48" font-family="sans-serif">33.9   [33.6, 34.5]</text>
+<text x="1023" y="558" font-size="15" fill="#b04e24" font-family="sans-serif">22.425</text>
+<text x="598" y="583" font-size="14" fill="#142e48" font-family="sans-serif">flat</text>
+<text x="708" y="583" font-size="14" fill="#142e48" font-family="sans-serif">173.7</text>
+<text x="790" y="583" font-size="14" fill="#142e48" font-family="sans-serif">33.6   [32.7, 35.0]</text>
+<text x="1023" y="583" font-size="15" fill="#b04e24" font-family="sans-serif">21.604</text>
+<text x="598" y="635" font-size="16" fill="#142e48" font-family="sans-serif">Average bytes per job    /    cold start then warm reuse</text>
+<text x="598" y="660" font-size="14" fill="#142e48" font-family="sans-serif">staged</text>
+<text x="698" y="660" font-size="14" fill="#00786d" font-family="sans-serif">batch</text>
+<text x="783" y="660" font-size="14" fill="#b04e24" font-family="sans-serif">flat</text>
+<text x="598" y="692" font-size="14" fill="#142e48" font-family="sans-serif">1752</text>
+<text x="598" y="822" font-size="14" fill="#142e48" font-family="sans-serif">1634</text>
+<path d="M661 688.0 L665 688.0" stroke="#142e48" stroke-width="5"/>
+<path d="M663 688.0 L734 715.4406332453826" stroke="#142e48" stroke-width="2.5"/>
+<path d="M732 715.4406332453826 L736 715.4406332453826" stroke="#142e48" stroke-width="5"/>
+<path d="M734 715.4406332453826 L805 724.5875109938434" stroke="#142e48" stroke-width="2.5"/>
+<path d="M803 724.5875109938434 L807 724.5875109938434" stroke="#142e48" stroke-width="5"/>
+<path d="M805 724.5875109938434 L876 729.1609498680739" stroke="#142e48" stroke-width="2.5"/>
+<path d="M874 729.1609498680739 L878 729.1609498680739" stroke="#142e48" stroke-width="5"/>
+<path d="M876 729.1609498680739 L947 736.0211081794196" stroke="#142e48" stroke-width="2.5"/>
+<path d="M945 736.0211081794196 L949 736.0211081794196" stroke="#142e48" stroke-width="5"/>
+<path d="M947 736.0211081794196 L1018 739.4511873350923" stroke="#142e48" stroke-width="2.5"/>
+<path d="M1016 739.4511873350923 L1020 739.4511873350923" stroke="#142e48" stroke-width="5"/>
+<path d="M1018 739.4511873350923 L1089 741.1662269129288" stroke="#142e48" stroke-width="2.5"/>
+<path d="M1087 741.1662269129288 L1091 741.1662269129288" stroke="#142e48" stroke-width="5"/>
+<path d="M661 694.5857519788918 L665 694.5857519788918" stroke="#00786d" stroke-width="5"/>
+<path d="M663 694.5857519788918 L734 722.0263852242745" stroke="#00786d" stroke-width="2.5"/>
+<path d="M732 722.0263852242745 L736 722.0263852242745" stroke="#00786d" stroke-width="5"/>
+<path d="M734 722.0263852242745 L805 731.1732629727352" stroke="#00786d" stroke-width="2.5"/>
+<path d="M803 731.1732629727352 L807 731.1732629727352" stroke="#00786d" stroke-width="5"/>
+<path d="M805 731.1732629727352 L876 735.7467018469657" stroke="#00786d" stroke-width="2.5"/>
+<path d="M874 735.7467018469657 L878 735.7467018469657" stroke="#00786d" stroke-width="5"/>
+<path d="M876 735.7467018469657 L947 742.6068601583113" stroke="#00786d" stroke-width="2.5"/>
+<path d="M945 742.6068601583113 L949 742.6068601583113" stroke="#00786d" stroke-width="5"/>
+<path d="M947 742.6068601583113 L1018 746.0369393139841" stroke="#00786d" stroke-width="2.5"/>
+<path d="M1016 746.0369393139841 L1020 746.0369393139841" stroke="#00786d" stroke-width="5"/>
+<path d="M1018 746.0369393139841 L1089 747.7519788918206" stroke="#00786d" stroke-width="2.5"/>
+<path d="M1087 747.7519788918206 L1091 747.7519788918206" stroke="#00786d" stroke-width="5"/>
+<path d="M661 764.8337730870712 L665 764.8337730870712" stroke="#b04e24" stroke-width="5"/>
+<path d="M663 764.8337730870712 L734 792.2744063324539" stroke="#b04e24" stroke-width="2.5"/>
+<path d="M732 792.2744063324539 L736 792.2744063324539" stroke="#b04e24" stroke-width="5"/>
+<path d="M734 792.2744063324539 L805 801.4212840809146" stroke="#b04e24" stroke-width="2.5"/>
+<path d="M803 801.4212840809146 L807 801.4212840809146" stroke="#b04e24" stroke-width="5"/>
+<path d="M805 801.4212840809146 L876 805.9947229551451" stroke="#b04e24" stroke-width="2.5"/>
+<path d="M874 805.9947229551451 L878 805.9947229551451" stroke="#b04e24" stroke-width="5"/>
+<path d="M876 805.9947229551451 L947 812.8548812664908" stroke="#b04e24" stroke-width="2.5"/>
+<path d="M945 812.8548812664908 L949 812.8548812664908" stroke="#b04e24" stroke-width="5"/>
+<path d="M947 812.8548812664908 L1018 816.2849604221636" stroke="#b04e24" stroke-width="2.5"/>
+<path d="M1016 816.2849604221636 L1020 816.2849604221636" stroke="#b04e24" stroke-width="5"/>
+<path d="M1018 816.2849604221636 L1089 818.0" stroke="#b04e24" stroke-width="2.5"/>
+<path d="M1087 818.0 L1091 818.0" stroke="#b04e24" stroke-width="5"/>
+<text x="658" y="845" font-size="14" fill="#142e48" font-family="sans-serif">1</text>
+<text x="729" y="845" font-size="14" fill="#142e48" font-family="sans-serif">2</text>
+<text x="800" y="845" font-size="14" fill="#142e48" font-family="sans-serif">3</text>
+<text x="871" y="845" font-size="14" fill="#142e48" font-family="sans-serif">4</text>
+<text x="942" y="845" font-size="14" fill="#142e48" font-family="sans-serif">8</text>
+<text x="1013" y="845" font-size="14" fill="#142e48" font-family="sans-serif">16</text>
+<text x="1084" y="845" font-size="14" fill="#142e48" font-family="sans-serif">32</text>
+<text x="28" y="890" font-size="14" fill="#142e48" font-family="sans-serif">Checkpoint returns an extra seam. Projection includes nominal serialization, measured Python and simulated busy windows. No extra waits.</text>
+</svg>

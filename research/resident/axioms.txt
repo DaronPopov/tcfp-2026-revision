@@ -1,0 +1,5 @@
+'Pipeline.initialized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pipeline.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pipeline.quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pipeline.consume' depends on axioms: [propext]
+'Pipeline.orderMatters' depends on axioms: [propext]

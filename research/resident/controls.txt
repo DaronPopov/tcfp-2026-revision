@@ -1,0 +1,18 @@
+2 impulse search 12 accepted [(4, 1, 1, 'deposit'), (5, 1, 1, 'copy'), (6, 1, 2, 'deposit'), (6, 2, 1, 'deposit'), (7, 1, 2, 'copy'), (7, 2, 1, 'copy'), (8, 2, 2, 'deposit'), (9, 2, 2, 'copy')]
+2 integrate model cases 89 distinct 86
+2 detail model cases 89 distinct 86
+2 short site 2 expected/actual 131072 0
+2 lost site 2 expected/actual 131072 65536
+2 west site 1 expected/actual 0 131072
+2 wrap site 0 expected/actual 65536 196608
+2 bias site 0 expected/actual 65536 0
+7 impulse search 147 accepted [(24, 6, 6, 'deposit'), (25, 6, 6, 'copy'), (26, 6, 7, 'deposit'), (26, 7, 6, 'deposit'), (27, 6, 7, 'copy'), (27, 7, 6, 'copy'), (28, 7, 7, 'deposit'), (29, 7, 7, 'copy')]
+7 integrate model cases 8 distinct 8
+7 detail model cases 8 distinct 8
+7 short site 42 expected/actual 458752 393216
+7 lost site 7 expected/actual 131072 65536
+7 west site 0 expected/actual 65536 458752
+7 wrap site 0 expected/actual 65536 3145728
+7 bias site 0 expected/actual 65536 0
+bad frame checks 376 lease failure and cold restart groups 16
+quarter prefix overflow 7e72ddee2d9568a9b80bf02fa8fc2dbdd43968a93b249ffea0c43648862139b2 unsat
