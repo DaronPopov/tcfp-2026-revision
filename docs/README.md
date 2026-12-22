@@ -4,6 +4,7 @@ Daron Popov · editable research drafts · no peer review claimed
 
 |Read about|Report|Source|
 |---|---|---|
+|Resident spatial computation and intermediate-state consumption|[TR-010](pdf/TR-010.pdf)|[A04](publications/TR-010.tex)|
 |Incremental validation and full observation|[TR-009](pdf/TR-009.pdf)|[A03](publications/TR-009.tex)|
 |Retained state and incremental repair|[TR-008](pdf/TR-008.pdf)|[A02](publications/TR-008.tex)|
 |Spatial algorithms and finite forgetting|[TR-007](pdf/TR-007.pdf)|[A01](publications/TR-007.tex)|

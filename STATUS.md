@@ -1,4 +1,8 @@
-# Current evidence · A03
+# Current evidence · A04
+
+**A04 · Resident pipelines.** Double integration and two-hop detail ran on both frozen digital profiles. A single warm exchange sufficed for each final grid. The standalone CPU routines remained faster. [Comparison](research/resident/README.md) · [Gates](research/resident/gates.md)
+
+## A03 results
 
 **A03 · Full observation.** The 7×7 seeded stream takes 52 instead of 78 exchanges with the same 5,004 simulated clocks. CPU suffix repair remains cheaper for this standalone problem. [Costs and scope](research/movement/README.md)
 

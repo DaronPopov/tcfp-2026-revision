@@ -1,5 +1,9 @@
 # Next research choices
 
+**A05 priority.** Test a resident consumer with an inherently small answer. Compare addressed readback with a complete Z reply and matched CPU output. [Evidence and thresholds](research/resident/README.md)
+
+## A04 research question
+
 **A04 priority.** Test a resident consumer against CPU execution before proposing new hardware. [Data movement and H06 prerequisites](research/movement/README.md)
 
 ## A03 research question

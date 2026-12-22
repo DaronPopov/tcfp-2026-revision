@@ -1,0 +1,99 @@
+\pdfvariable suppressoptionalinfo 767
+\input{style}
+\def\code{A04 / TR-010}
+\fancyfoot[L]{\small\sffamily\color{sea}PRIVATE TECHNICAL DRAFT\qquad A04\quad / \quad 22 DEC 2026}
+\begin{document}
+\opening{Resident Spatial Computation and Intermediate-State Consumption}{A spatial program can consume a complete velocity history or a spatial background without exporting either intermediate grid. We give two exact schedules for the frozen TCFP controllers and compare equal final observations. On seven rows the unrolled integrator costs one extra byte on first use but saves 79 bytes per warm input. Native CPU routines remain faster even under a free-transport scenario.}
+
+\parthead{1 · A handoff through bias}
+Treat each column as a unit-time record of signed Q16.16 increments. Initialize velocity and position to zero before row zero. With $S$ clamping to signed 32-bit range, the conventional causal computation is
+\[
+ v_i=S(v_{i-1}+x_i),\qquad y_i=S(y_{i-1}+v_i).
+\]
+This order updates velocity before position. Where every partial sum fits, $y_i=\sum_{j=0}^i(i-j+1)x_j$. Saturation invalidates general reassociation. Output the entire position history.
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small},box/.style={draw=sea,rounded corners=3pt,align=center,minimum height=13mm,minimum width=32mm}]
+\node[box] (a) at (0,0) {Load\\$p=x,\ b=x$};
+\node[box] (b) at (4,0) {Velocity\\$n-1$ pairs};
+\node[box] (c) at (8,0) {Handoff\\$b=v,\ p_0=x_0$};
+\node[box] (d) at (12,0) {Position\\$p=y,\ b=v$};
+\draw[->,thick] (a)--(b);
+\draw[->,thick] (b)--(c);
+\draw[->,thick] (c)--(d);
+\end{tikzpicture}
+
+\small Figure 1. The last velocity add writes bias. No copy command intervenes.
+\end{center}
+
+The north weight is unity. Phase is masked by a local field equal to unity except at the last row, where zero severs wraparound. Word 044A applies the mask. Word 04E8 adds the new incoming coupling to bias. On the last velocity pair, 07E8 instead writes that sum to bias. The first phase remains $x_0=v_0$. A second pass of $n-1$ ordinary pairs computes position. In particular, the bias no longer holds the acceleration used by the original prefix repair.
+
+\lead{Proof.}If row zero starts correctly, after $k$ pairs rows through $k$ agree with the serial prefix. Every active predecessor has smaller rank. This gives the induction and forgets auxiliary phases away from the source. Applying it twice proves the two outputs under the stated masked-pair semantics. See \decl{Pipeline.initialized} and \decl{Pipeline.compose}. The proofs assume correct lowering of the handoff.
+\newpage
+\parthead{2 · Two-hop detail}
+Let $N(i)$ be the multiset of the four periodic ports. Define
+\[
+ B(x)_i=\sum_{j\in N(i)}\lfloor x_j/4\rfloor,\qquad
+ d_i=S(x_i-B(B(x))_i).
+\]
+This residual measures departure from a two-hop background. The horizon includes diagonal and distance-two routes. Repeated paths are intentional. On two rows opposing ports coincide. The four terms still count separately.
+
+Each quarter product lies between $-2^{29}$ and $2^{29}-1$, so all partial sums fit. This result uses the arithmetic floor of each individual tap. For a constant raw input of $-1$, both backgrounds are $-4$ and the residual is $3$. An ideal DC-preserving filter would differ.
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Boundary & Phase & Coupling & Bias\\\midrule
+Load & $x$ & 0 & $x$\\
+042B & $B(x)$ & $B(x)$ & $x$\\
+04B9 & $d$ & $B(B(x))$ & $x$\\\bottomrule
+\end{tabular}
+\end{center}
+The second instruction subtracts its newly sampled coupling from the saved input. This removes the need for an explicit second copy. \decl{Pipeline.quarter} checks signed rounding. \decl{Pipeline.consume} projects the residual assuming the first sweep and saved input. A separate widened bit-vector query found no overflowing quarter sum.
+
+\parthead{3 · Equal observations}
+All routes load complete tuples. Both final-only competitors return every final tuple and expose the phase vector to the application. The staged route waits between two Y launches. A single Y can instead contain several descriptors. A flat Z loads all addressed tuples, executes one program and returns those same addresses.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Route after configuration and upload & Exchanges & Observation\\\midrule
+L Y Q Y Q & 5 & Seam and final\\
+L Y Y Q & 4 & Final\\
+L Y with batch Q & 3 & Final\\
+Z & 1 & Final\\\bottomrule
+\end{tabular}
+\end{center}
+A checkpoint can expose a bad intermediate that a later overwrite hides. The audit compares all simulated retirements and responses. The application parser checks framing and retained fields. It cannot independently reconstruct every unobserved transient.
+\newpage
+\parthead{4 · Where residency pays}
+We replayed 48 applications across two profiles, two problems, four routes and three inputs per combination. These are paired trials. The existing byte bench bypasses physical UART timing. We audited 384 retirements and 15,576 tile receipts using controller traces, the frozen C++ emulator, a word model and independent application oracles.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Application & Staged cold & Batch cold & Flat cold & Flat warm & Flat clocks\\\midrule
+$7\times7$ integration &1769&1763&1770&1632&588\\
+$7\times7$ detail &1752&1746&1682&1632&48\\
+$2\times2$ integration &230&224&205&147&95\\
+$2\times2$ detail &222&216&197&147&47\\\bottomrule
+\end{tabular}
+\end{center}
+Table 1. Bytes combine both directions. Clocks cover program busy. The flat integrator on seven rows requires 24 stored words versus four for the compact route. Uploading 20 more words costs 80 bytes. The warm transfer saves 79. Thus two compatible inputs recover the extra upload relative to staged execution. A failed or changed session pays the cold charge again.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Application & CPU ns & Python $\mu$s & Fabric $\mu$s & Projection ms\\\midrule
+$7\times7$ integration &54.5&36.95&6.918&22.742\\
+$7\times7$ detail &173.7&33.62&0.565&21.604\\
+$2\times2$ integration &2.3&18.28&1.900&17.815\\
+$2\times2$ detail &3.2&16.23&0.940&17.118\\\bottomrule
+\end{tabular}
+\end{center}
+Table 2. Faster median native final-only routine, cold flat host path, nominal busy time and hybrid projection. The CPU operates on resident arrays. Host work includes mapping, packing and reply parsing. Each timing distribution uses eleven batch means on one i7-11700 thread.
+
+For serialized traffic the model adds host time, ten bit periods per byte and simulated busy time. H05-C uses 115200 baud and nominal 20 ns. P1 uses the hypothetical 11.765 ns constraint and 109 clocks per bit. Zero extra guard is assumed here. Driver and physical startup costs remain unmeasured.
+
+\lead{Conclusion.}For these small inputs even device busy time alone exceeds the native CPU medians. Keep the CPU for standalone jobs. Investigate consumers with an inherently smaller final result before considering interface changes. The A04 evidence directory \decl{research/resident} contains the distributions, assumptions and replay bounds. No physical speedup or reliability qualification follows.
+\end{document}

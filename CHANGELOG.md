@@ -1,3 +1,7 @@
+# A04 · 2026-12-22 · local review
+
+Adds two resident pipelines, matched controller and native CPU comparisons, scoped proofs and TR-010.
+
 # A03 · 2026-12-22 · local review
 
 Adds full-observation prefix validation, Z and Q replay, software cost distributions and TR-009.

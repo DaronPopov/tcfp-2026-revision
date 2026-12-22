@@ -1,5 +1,7 @@
 # Spatial algorithm guide
 
+[Resident pipelines · A04](spatial/resident/README.md) run two clipped scans or a two-hop detail filter without exporting their intermediate field.
+
 [Resident prefix validation and fused transfers · A03](spatial/reuse/movement/README.md) checks every returned tuple once and reuses the existing Z command.
 
 [Incremental repair · A02](spatial/reuse/README.md) compares full replay, propagation from retained phases and host seeding from retained coupling. [Paired results](../research/reuse/paired.csv)

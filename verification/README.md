@@ -1,5 +1,7 @@
 # Verification routes
 
+[A04 resident application checks and assurance limits](../research/resident/gates.md)
+
 [A03 digital transfer and validation audit](../research/movement/gates.md)
 
 [A02 proof obligations and qualification](../research/reuse/gates.md) · [Replay instructions](../algorithms/spatial/reuse/README.md)

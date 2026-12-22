@@ -1,8 +1,12 @@
 # Reproduce offline
 
+## Resident applications
+
+Run `python3 -B algorithms/spatial/resident/pipeline.py` for two examples. [Rebuild A04](algorithms/spatial/resident/README.md) and check `sha256sum --quiet -c manifests/resident.sha256`. Earlier navigation seals apply at their original Git revisions.
+
 ## Full-observation replay
 
-Run `bash algorithms/spatial/reuse/movement/verify.sh` with the [A03 dependencies](algorithms/spatial/reuse/movement/README.md). Use `sha256sum --quiet -c manifests/movement.sha256` for the current review. The A02 seal applies in its original Git export.
+Run `bash algorithms/spatial/reuse/movement/verify.sh` with the [A03 dependencies](algorithms/spatial/reuse/movement/README.md).
 
 ## Retained-state example
 
@@ -46,11 +50,11 @@ The paper driver builds TR-007 twice and compares the bytes. Its generated outpu
 ## Frozen reference and archives
 
 ~~~bash
-bash research/movement/history.sh
+bash research/resident/history.sh
 python3 -B research/retention/links.py
 ~~~
 
-Use a Git clone containing A02 and its ancestry. The first script exports A02, A01-ORG, R02 and R01 to temporary directories, verifies their original manifests against the original reader guides, regenerates the R02 catalogs in the export, replays the measurement audit and simulates the existing two-reset bench. The A01 reader guides have their own seal. Never update an older expected hash to validate them.
+Use a Git clone containing A03 and its ancestry. The first script exports A03, A02, A01-ORG, R02 and R01 to temporary directories, verifies their original manifests against the original reader guides, regenerates the R02 catalogs in the export, replays the measurement audit and simulates the existing two-reset bench. The A01 reader guides have their own seal. Never update an older expected hash to validate them.
 
 On the original workstation only, also run the following read-only audits. They need the [historical roots](research/archive/roots.json), archived implementation caches and tools. The H01 preload check must report exactly its [four recorded differences](R02-LEDGER.md).
 
