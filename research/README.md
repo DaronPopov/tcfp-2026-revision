@@ -1,5 +1,7 @@
 # Research and failure index
 
+[A08 · Dynamic dependencies and P01 decision](dynamic/README.md) · [Qualification](dynamic/gates.md)
+
 [A07 · Pre-residency and architectural bounds](bounds/README.md) · [P01 decision](bounds/decision.md) · [Ledger](bounds/gates.md)
 
 [A06 · Sufficient spatial representations and resident data reuse](moments/README.md) · [Evidence ledger](moments/gates.md)

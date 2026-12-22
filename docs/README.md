@@ -4,6 +4,7 @@ Daron Popov · editable research drafts · no peer review claimed
 
 |Read about|Report|Source|
 |---|---|---|
+|Dynamic dependency networks and incremental constraint propagation|[TR-014](pdf/TR-014.pdf)|[A08](publications/TR-014.tex)|
 |Pre-resident spatial computation and architectural performance bounds|[TR-013](pdf/TR-013.pdf)|[A07](publications/TR-013.tex)|
 |Sufficient spatial representations and resident data reuse|[TR-012](pdf/TR-012.pdf)|[A06](publications/TR-012.tex)|
 |Spatial representations and parallel workload decomposition|[TR-011](pdf/TR-011.pdf)|[A05](publications/TR-011.tex)|

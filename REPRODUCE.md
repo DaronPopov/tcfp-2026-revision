@@ -1,8 +1,12 @@
 # Reproduce offline
 
+## Dynamic dependency networks
+
+[Run A08 and rebuild TR-014](algorithms/spatial/dynamic/README.md). Verify with `sha256sum --quiet -c manifests/dynamic.sha256`.
+
 ## Pre-resident computation and bounds
 
-[Replay A07, inspect budgets and rebuild TR-013](algorithms/spatial/bounds/README.md). The integrated seal is `manifests/bounds.sha256`.
+[Replay A07, inspect budgets and rebuild TR-013](algorithms/spatial/bounds/README.md). In the archived A07 export the seal is `manifests/bounds.sha256`.
 
 ## Resident signed moments
 
@@ -62,11 +66,11 @@ The paper driver builds TR-007 twice and compares the bytes. Its generated outpu
 ## Frozen reference and archives
 
 ~~~bash
-bash research/bounds/history.sh
+bash research/dynamic/history.sh
 python3 -B research/retention/links.py
 ~~~
 
-Use a Git clone containing A06 and its ancestry. The first script exports A06, A05, A04, A03, A02, A01-ORG, R02 and R01 to temporary directories, verifies their original manifests against the original reader guides, regenerates the R02 catalogs in the export, replays the measurement audit and simulates the existing two-reset bench. The A01 reader guides have their own seal. Never update an older expected hash to validate them.
+Use a Git clone containing A07 and its ancestry. The first script exports A07, A06, A05, A04, A03, A02, A01-ORG, R02 and R01 to temporary directories, verifies their original manifests against the original reader guides, regenerates the R02 catalogs in the export, replays the measurement audit and simulates the existing two-reset bench. The A01 reader guides have their own seal. Never update an older expected hash to validate them.
 
 On the original workstation only, also run the following read-only audits. They need the [historical roots](research/archive/roots.json), archived implementation caches and tools. The H01 preload check must report exactly its [four recorded differences](R02-LEDGER.md).
 

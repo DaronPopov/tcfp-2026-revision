@@ -1,0 +1,92 @@
+\pdfvariable suppressoptionalinfo 767
+\input{style}
+\def\code{A08 / TR-014}
+\fancyfoot[L]{\small\sffamily\color{sea}PRIVATE TECHNICAL DRAFT\qquad A08\quad / \quad 22 DEC 2026}
+\begin{document}
+\begingroup\raggedright\hyphenpenalty=10000
+\opening{Dynamic Dependency Networks and Incremental Constraint Propagation on TCFP}{Can maintaining a changing dependency graph be more expensive than the arithmetic it organizes? For one seven-column Boolean network the answer is yes. A paired CPU experiment removes about two thirds of the elapsed time by supplying already maintained source masks. Even so, compact CPU propagation with the original edits is much faster than the digital device schedule. We defer P01.}
+\endgroup
+
+\parthead{Events and consistency}
+A version consists of a finite list of distinct site replacements, a committed propagation and an optional observation. The host orders versions. A replacement specifies a local source or signed value and a sender enable. A group becomes visible to the application only after completion. The next event cannot arrive during propagation in this contract. Observations after every version and every fourth version are separate workloads.
+
+\lead{Ranked reachability.} On a square torus of side $n$, rank $(i,j)$ by $(i+j)\bmod n$. Enabled sites send south and east. The last rank never sends. The host may disable both outgoing edges of a site together. Internal values are Boolean and the answer is the set reachable from active sources, including the sources themselves. There are branching paths, merges and cuts, but no dynamic routing instructions.
+
+\lead{Cyclic reachability.} Each column forms a separate directed ring. A single source reaches the full column. Removing the last source must clear that column. This is a least-reachability requirement. A stable all-true column without sources is a wrong answer.
+
+\lead{Signed dataflow.} The ranked graph also carries signed 32-bit local budgets. For enabled predecessors with values $a,b$ and local input $x$, return
+\[
+    p=\operatorname{clip}\big(\operatorname{clip}(a+b)+x\big).
+\]
+Disabled contributions are zero. Duplicate paths contribute separately. This models a directed dependency recurrence, without a claim of constraint optimality. The order matters near overflow.
+
+All inputs are synthetic. Two seeds per size exercise repeated, clustered and dense changes, alternate justifications, sign changes and a return to zero. A short consistency control also checks pinned difference equalities. Detecting contradictions remains a host task.
+
+\newpage
+\parthead{What can be repaired?}
+The machine holds phase, field, sampled coupling and bias. Boolean false and true are encoded as zero and $M=2^{31}-1$. Multiplication by field zero or Q16.16 unity gates a source exactly. Saturating addition of encoded values realizes OR. The Lean checks \texttt{Dynamic.gate} and \texttt{Dynamic.boolean} enumerate every admitted input. This encoding was used in A01. A05 supplied a different energy certificate.
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small}]
+\foreach \x/\y/\name in {0/0/source,3/1/south,3/-1/east,6/0/merge,9/0/sink}{
+\node[draw=sea,rounded corners,minimum width=18mm,minimum height=8mm] (\name) at (\x,\y) {\name};}
+\foreach \a/\b in {source/south,source/east,south/merge,east/merge,merge/sink}
+\draw[->,thick,ink] (\a) -- (\b);
+\end{tikzpicture}
+
+\small A local diamond, unrolled by rank. A sender cut removes both outgoing paths.
+\end{center}
+Ranked programs repeat \texttt{44A 4E8}. One word gates phase and the next adds the new sampled sum to bias. An edit writes the entire affected input tuple with phase zero. Let $m$ be the minimum changed rank. All lower ranks remain correct. Each complete pair extends correctness through one more rank, so $n-m$ pairs suffice. Outside the union of the old and new forward cones no changed input can matter. The controller still commits every tile. The host computes $m$, without constructing the whole cone in the timed path.
+
+\lead{The cyclic exception.} With north alone, one \texttt{4E8} propagates one step and includes the local source. From zero, after $t$ steps each site sees the last $t$ source positions. A full turn suffices. Starting with a correct column, insertion cannot introduce false positives. Deletion can leave a stale true value circulating. Replacing just the prior source site leaves six true sites on the seven-cycle after a turn. Our conservative deletion policy reloads all sites and runs a full turn.
+
+\lead{Scope.} \texttt{Dynamic.settle} and \texttt{repair} establish abstract rank bounds. \texttt{Dynamic.history} proves locality with time-dependent events. Z3 checks the cleared ring at both sizes and returns earlier witnesses. Byte-level replay checks state, pulses and replies. No general RTL translation or arbitrary graph theorem is assumed.
+
+\newpage
+\parthead{Does state dominate?}
+The strongest tested Boolean solver fits a complete grid in one 64-bit word. It updates source and enable masks from the raw edit list. A paired control receives the already prepared masks and the same change flag. The propagation routine, observation cadence and output order stay the same. For paired times $T$ and $A$, report the median of $1-A/T$. This measures removable representation maintenance, including traversal of edits. It is conditional on this input format. It is not an additive instruction profile.
+
+\begin{center}
+\begin{tikzpicture}[x=.105cm,y=.72cm]
+\draw[dashed] (50,-.3) -- (50,3.9);
+\foreach \y/\l/\v in {3/7 ranked/55.3,2/7 cyclic/68.4,1/2 ranked/40.2,0/2 cyclic/25.3}{
+\node[anchor=east] at (0,\y+.25) {\small\l};
+\fill[sea] (0,\y) rectangle (\v,\y+.5);
+\node[anchor=west] at (\v,\y+.25) {\small\v\%};}
+\node[anchor=north] at (50,-.4) {\small 50\% criterion};
+\end{tikzpicture}
+
+\small Held-out stream, observation every version. Measured CPU ablation.
+\end{center}
+The cyclic case on side seven clears the criterion with the largest margin. The ranked case is close to the boundary in the lower tail. Neither small grid clears it with the compact implementation. For signed flow, a dirty worklist wins but cache eviction alone does not show dominance. No claim about all sources of overhead follows from this last test.
+
+\begin{center}\small
+\begin{tabular}{llrrrr}
+\toprule
+Side & Network & CPU ns & Busy ticks & Compute $\mu$s & Projected ms\\
+\midrule
+7 & Ranked &212.74&3,871&45.54&201.72\\
+7 & Cyclic &169.93&2,016&23.72&243.11\\
+7 & Signed &1,377.31&3,626&42.66&212.16\\
+2 & Ranked &66.54&1,095&21.90&160.63\\
+2 & Cyclic &63.27&564&11.28&173.37\\
+2 & Signed &199.00&1,048&20.96&167.97\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row covers 16 versions including initialization. CPU times are measured hot batch medians on one i7-11700 thread. Busy ticks are simulated. Compute converts those ticks at 11.765 or 20 ns respectively. Projected time adds measured host replay and modeled serial framing. No new physical measurements were taken.
+
+\newpage
+\parthead{Decision and falsification}
+For the held-out seven-column case, ranked repair uses 158 commands against 196 for full-depth recomputation after every effective change. Signed repair uses 148 against 196. Ring propagation uses 84 in both cases. The ranked program commits 7,742 tile results although only 194 phase outputs change between committed versions. Receipts are not application operations.
+
+\lead{Output granularity.} Every ranked observation on side seven requires 49 four-word tuples. The Boolean application needs only seven packed bytes per observed version. The four-version cadence reduces projected time from 201.72 to 72.98 ms per ranked stream while retaining all 3,871 busy clocks. It has a different observation contract. No per-site scheduling benefit is assumed.
+
+\lead{The stronger test.} Let $R$ be the best matched CPU time and $H$ all remaining serial costs. Positive device time requires $R>H$ and at most $(R-H)/P$ clocks at period $P$. With $H=0$, the seven-column cyclic case allows only 14.44 clocks for all 16 versions. It actually uses 2,016. Even an optimistic synchronous one-hop north rule must carry a fresh sole insertion six steps to reach the most distant site in that directed column. Invalidation has its own causal cost. A prior summary or nonlocal input changes the model.
+
+\lead{What would justify P01?} A necessary spatial producer must supply an event distribution with a defensible advantage over compact software and a conventional streaming alternative. The present data originate on the host. A local dirty bit can suppress redundant writes but does not automatically shorten a barrier. A queue needs bounded arrivals, version ordering and deletion semantics. A compact reply leaves the compute gap intact. The routed 49-tile design already uses 637 of 740 DSPs. No costed design meets the required margin.
+
+\lead{Recommendation.} Preserve the processor as an experimental spatial architecture. Defer P01 and further optimization passes unless a specific workload changes these bounds. No hardware redesign, live test or reliability qualification is implied.
+
+\lead{Reproduction.} See the A08 ledger in \texttt{research/dynamic}, the native and digital harness in \texttt{algorithms/spatial/dynamic} and the proof extension in \texttt{formal/dynamic}. The archived batches and independent replay are separate timing samples. TR-013 gives the earlier construction benchmark.
+\end{document}

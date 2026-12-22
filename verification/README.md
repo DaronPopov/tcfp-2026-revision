@@ -1,5 +1,7 @@
 # Verification routes
 
+[A08 · Repeated events, deletion witnesses and profile replay](../research/dynamic/gates.md)
+
 [A07 full-state replay, locality proof and performance budgets](../research/bounds/gates.md)
 
 [A06 joint moment replay, collision controls and summary-only boundary](../research/moments/gates.md)

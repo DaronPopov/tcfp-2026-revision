@@ -1,5 +1,7 @@
 # Spatial algorithm guide
 
+[A08 · Ranked propagation and cyclic reachability](spatial/dynamic/README.md)
+
 [Resident workloads v1 · A07](spatial/bounds/README.md) covers offset correction, trajectory statistics and a delay bank with sparse external events.
 
 [M061 v1 · signed sums and energies](spatial/moments/README.md) supports later calibration queries from a serialized summary. [Proof and terminal observations](../research/moments/gates.md)

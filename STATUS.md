@@ -1,4 +1,6 @@
-# Current evidence · A07
+# Current evidence · A08
+
+**A08 · Dynamic propagation.** Both profiles passed sampled digital replay across 384 versions. P01 stays deferred. [Decision](research/dynamic/README.md) · [Scope](research/dynamic/gates.md)
 
 **A07 · Pre-resident computation.** Both profiles passed digital trajectory, offset and delay tests. Even free transport leaves the measured CPU ahead. P01 is deferred. [Results](research/bounds/README.md) · [Gates](research/bounds/gates.md)
 

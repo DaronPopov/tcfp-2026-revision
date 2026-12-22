@@ -1,5 +1,7 @@
 # TCFP · spatial computation with fixed-point tiles
 
+[A08 · Dynamic dependencies](research/dynamic/README.md) finds a CPU maintenance bottleneck on 7×7 rings. Frozen propagation costs more even with free transport.
+
 [Does keeping state on the array pay off?](research/bounds/README.md) See the [P01 decision](research/bounds/decision.md).
 
 [Score later calibration targets from two moments](algorithms/spatial/moments/README.md) · [Results and cost comparison](research/moments/README.md)

@@ -1,3 +1,7 @@
+# A08 · 2026-12-22 · local review
+
+Dynamic network trials, paired CPU ablations and TR-014. P01 remains deferred.
+
 # A07 · 2026-12-22 · local review
 
 Adds pre-resident trajectories, delay streams, locality proofs, service bounds and TR-013. P01 deferred.
