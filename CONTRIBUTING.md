@@ -1,4 +1,4 @@
-For R02 use [offline reproduction](REPRODUCE.md). The historical R01 procedures below assume the original source layout. Check the R01 seal against commit 77052a3.
+For the current checkout use [offline reproduction](REPRODUCE.md). The historical R01 procedures below assume the original source layout. Check the R01 seal against commit 77052a3.
 
 # Reproduce locally
 
@@ -21,7 +21,7 @@ cd "$stage"
 python3 tools/reproduce/target.py
 ~~~
 
-The last command reconstructs the original Vivado input layout temporarily. Source the selected files through the ordered closure. The imported report Tcl expects the original relative paths, so never source it directly from hardware/vivado. The exact historical flow and limitations are in [NER-06 REPLAY](../tcfp-revision-2026/NER-06/REPLAY.md) and [NER-04 run metadata](../tcfp-revision-2026/NER-04/build/final/run.json). No Vivado run is necessary for R01.
+The last command reconstructs the original Vivado input layout temporarily. Source the selected files through the ordered closure. The imported report Tcl expects the original relative paths, so never source it directly from hardware/vivado. The exact historical flow and limitations are in external `../tcfp-revision-2026/NER-06/REPLAY.md` and external `../tcfp-revision-2026/NER-04/build/final/run.json`. No Vivado run is necessary for R01.
 
 ## Rebuild theory and documents in the stage
 

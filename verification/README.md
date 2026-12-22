@@ -1,0 +1,11 @@
+# Verification routes
+
+|Claim|Check|Boundary|
+|---|---|---|
+|Rank removes nuisance state|[Lean extension](../formal/spatial/Spatial.lean) and [axiom audit](../research/spatial/axioms.txt)|Discrete recurrence, ordered saturation|
+|A shorter horizon fails|[Support and SMT](../algorithms/spatial/depend.py), [outcomes](../research/spatial/dependency.json)|Two copies of the reduced rank graph|
+|Words execute as modeled|[Offline driver](../algorithms/spatial/verify.sh), [per-command evidence](../research/spatial/rtl.jsonl)|Sampled frozen controllers and arrays, byte interface|
+|Earlier 21-command proof|[R01 claims](../manifests/claims.csv) and [issue trace](qualification/COMMAND_TRACE.csv)|Fixed schedule, earlier translation assumptions|
+|Measured physical timing|[Original gates](../TCFP-H05-resume/qualification/GATES.md), [replay](../tools/r02/replay.py)|H05 corpus only|
+
+[Run instructions](../REPRODUCE.md) · [Algorithm gates](../research/spatial/gates.md) · [Integration gates](../research/retention/gates.md)

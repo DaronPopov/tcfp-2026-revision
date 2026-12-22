@@ -1,3 +1,9 @@
+# Current evidence · A01
+
+**Qualified at the mathematical and sampled digital boundaries.** The direct prefix takes 339 simulated clocks on A200T-P1 and 91 on H05-C versus 507 and 137 for the historical triple. Four rounds suffice for the two-cut 7×7 scan. Diagonal propagation counts paths, with a Boolean specialization for reachability. [Performance and failures](research/spatial/README.md) · [Qualification](verification/README.md)
+
+Physical evidence still ends at H05. The 30 long repetitions per image evolved one grid per batch inside one replay. Configuration-byte origin and isolated single-reset measurement remain open. The following records retain their original scope.
+
 # R02 qualification through H05
 
 **Partial physical qualification.** The [continuation](TCFP-H05-resume/qualification/GATES.md) records 13 PASS and two BLOCKED. G04 leaves the origin of configuration traffic unresolved. G13 lacks an isolated single reset. G09 covers corrected reconnect behavior only. G14 supports the measured scheduling improvement on this corpus.

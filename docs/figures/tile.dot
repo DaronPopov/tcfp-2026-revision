@@ -1,0 +1,15 @@
+digraph tile {
+ graph [bgcolor="#F6FAFA",pad=.23,nodesep=.28,ranksep=.42,rankdir=LR]
+ node [shape=box,style="filled,rounded",fontname="DejaVu Sans",fontsize=11,margin=".17,.12",color="#95BABA",fillcolor="white",fontcolor="#15334B"]
+ edge [fontname="DejaVu Sans",fontsize=10,color="#40696D",fontcolor="#15334B",arrowsize=.68]
+ src [label="Sampled phase\nN    S    E    W"]
+ tap [label="Shared weights\nN → S → E → W\nordered MAC",fillcolor="#D8EFEA"]
+ ctrl [label="Global command\nselectors · opcode"]
+ local [label="Tile lanes\np    F    C    b\nlocal ALU",fillcolor="#D8EFEA"]
+ barrier [label="All receipts\narray done",fillcolor="#15334B",fontcolor="white"]
+ {rank=same; ctrl; tap}
+ src -> tap -> local [label=" "]
+ ctrl -> local
+ local -> barrier [label="receipt"]
+ barrier -> src [label="next command samples committed phases",constraint=false,style=dashed]
+}

@@ -1,0 +1,13 @@
+digraph paths {
+ graph [bgcolor="#F6FAFA",pad=.23,nodesep=.34,ranksep=.73,rankdir=LR]
+ node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=11,margin=".2,.12",color="#95BABA",fillcolor="white",fontcolor="#15334B"]
+ edge [fontname="DejaVu Sans",fontsize=10,color="#056E70",fontcolor="#15334B",arrowsize=.7]
+ root [label="Round 1\n(0,0) = 1",fillcolor="#15334B",fontcolor="white"]
+ east [label="Round 2\n(0,1) = 1"]
+ south [label="Round 2\n(1,0) = 1"]
+ corner [label="Round 3\n(1,1) = 2",fillcolor="#D8EFEA"]
+ root -> east [label="west tap"]
+ root -> south [label="north tap"]
+ east -> corner [label="north tap"]
+ south -> corner [label="west tap"]
+}

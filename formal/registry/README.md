@@ -1,3 +1,7 @@
+# Spatial proof guide
+
+[Spatial.lean](../spatial/Spatial.lean) imports the frozen Machine module. Start with Spatial.grids for the two concrete sizes and Spatial.exactAt for the general rank induction. The [trust record](../../research/spatial/axioms.txt) and [scope notes](../../research/spatial/gates.md) distinguish the recurrence from the controller test. The earlier registries follow.
+
 # Atlas B · hardware extension
 
 [Source statements](hardware.json) list 22 distinct hardware theorem names, file digests, lines and [rechecked axiom output](../../results/r02/trust.txt). H01 contributes 12 including two-round forgetting and clipped pairs. H02 contributes three including modular elapsed time under a period bound. H03 adds five for schedule arithmetic and legal addresses. H05 adds two for deterministic capped counters. Reused declarations count once. The [formal notes](../../TCFP-H05/formal/README.md) separate sampled unlock and quiet-host assumptions from bounded direct SAT and unproved translation. See [TR-006](../../docs/pdf/R02.pdf) for the physical interpretation.

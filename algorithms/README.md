@@ -1,3 +1,9 @@
+# Spatial algorithm guide
+
+[Run the two-word example](spatial/README.md) · [Registry v1](spatial/registry.csv) · [Candidate cards](spatial/cards.md) · [Digital comparison](../research/spatial/README.md)
+
+Choose **split** for independent clipped segments, **cone** for directed path multiplicity, or **reach** for a Boolean answer. Use **signed** for a staggered recurrence with floor rounding. The historical table below uses the original three-word scans.
+
 # Algorithm catalog
 
 For the 49-tile digital machine start with [programs](registry/programs.csv), [cases](registry/cases.csv) and [TR-003](../docs/pdf/TCFP-TR-003.pdf). A boundary mask removes one wrap dependency. Ordered saturation matters at every addition. Seven rounds forget the initial column. The four-tile recurrence needs two rounds. Neither result asserts convergence for arbitrary cyclic weights.

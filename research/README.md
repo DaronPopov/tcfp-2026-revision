@@ -1,0 +1,14 @@
+# Research and failure index
+
+Start with the [spatial results](spatial/README.md) for the current claims. The records below preserve what was known at each milestone.
+
+|Question|Where the evidence lives|
+|---|---|
+|How did the digital reference evolve?|[NER-01 through NER-06 inventory](../manifests/historical-index.json), [archive and recovery](archive/README.md), [R01 engineering report](../R01.md)|
+|What changed on hardware?|[R02 report](../R02.md), [eleven profile manifests](../hardware/profiles/README.md), [preload gap](../R02-LEDGER.md)|
+|What went wrong?|[H02 epoch zero](../TCFP-H02/docs/STARTUP.md), [H03 UART silence](../TCFP-H03/REPORT.md), [H04 unready state](../TCFP-H04/REPORT.md), [R2 leading bytes](../TCFP-H04/R2/STATUS.md)|
+|What remains unresolved?|[H05 reconnect correction](../TCFP-H05/qualification/R.md), [checkpoint](../TCFP-H05/REPORT.md), [observation gap and rejection](../TCFP-H05-resume/STARTUP.md), [continuation](../TCFP-H05-resume/REPORT.md)|
+|Which algorithm hypotheses failed?|[Negative witnesses](spatial/holdout.json), [rejected schedules](spatial/search.json)|
+|Why are the historical paths retained?|[Retention review and recovery](retention/README.md), [organization ledger](retention/gates.md)|
+
+The six pass directories retain original local path conventions. For a chronological walk, use [H01](../TCFP-H01/README.md), [H02](../TCFP-H02/README.md), [H03](../TCFP-H03/README.md), [H04](../TCFP-H04/README.md), [H05](../TCFP-H05/README.md) and [continuation](../TCFP-H05-resume/README.md). No prior operator authorization can be reused.

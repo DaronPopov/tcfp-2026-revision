@@ -1,3 +1,7 @@
+# A01 · 2026-12-22 · local review
+
+ALG adds two-word spatial mappings, ranked proofs, digital traces and TR-007. ORG adds reader navigation, reference inventory and offline checks. No historical payload moves or removals. R02 seals apply at their original commit.
+
 # R02 · 2026-12-22
 
 Added H03, H04 including D1 and R2, H05 and its continuation to the H02 history. Added portable profile identities, the hardware theorem extension, offline checks and [TR-006](docs/pdf/R02.pdf). The [ledger](R02-LEDGER.md) records the accepted H01 preload evidence gap. No RTL or historical report was revised.

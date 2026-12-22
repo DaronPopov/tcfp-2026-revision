@@ -1,0 +1,18 @@
+# Private technical reports
+
+Daron Popov · editable research drafts · no peer review claimed
+
+|Read about|Report|Source|
+|---|---|---|
+|Spatial algorithms and finite forgetting|[TR-007](pdf/TR-007.pdf)|[A01](publications/TR-007.tex)|
+|Basys 3 measurement, Atlas B and startup failures|[TR-006](pdf/R02.pdf)|[R02](publications/R02.tex)|
+|Machine and ISA|[TR-001](pdf/TCFP-TR-001.pdf)|[R01](publications/TCFP-TR-001.tex)|
+|Fixed-point mathematics|[TR-002](pdf/TCFP-TR-002.pdf)|[R01](publications/TCFP-TR-002.tex)|
+|Theorem statements and dependencies|[Atlas A](pdf/TCFP-Atlas.pdf)|[R01](publications/TCFP-Atlas.tex)|
+|Finite-step computation|[TR-003](pdf/TCFP-TR-003.pdf)|[R01](publications/TCFP-TR-003.tex)|
+|Digital implementation|[TR-004](pdf/TCFP-TR-004.pdf)|[R01](publications/TCFP-TR-004.tex)|
+|Programmer reference|[TR-005](pdf/TCFP-TR-005.pdf)|[R01](publications/TCFP-TR-005.tex)|
+
+[Build instructions](../REPRODUCE.md) · [Results and literature comparison](../research/spatial/README.md) · [Figure sources](figures)
+
+The reader diagrams are original Graphviz layouts. Regenerate a figure from the root with `dot -Tsvg docs/figures/tile.dot -o docs/figures/tile.svg` or substitute paths for tile. Rendering depends on Graphviz and DejaVu Sans.

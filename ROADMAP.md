@@ -1,3 +1,10 @@
+# Next research choices
+
+1. **A02 · algorithm frontier.** Compare native segmented recurrences with serial topological evaluation on matched raw inputs. Seek useful work that reuses the 784-byte grid across several outputs. Test whether a two-pass rectangle transform can retain intermediate data without host reload. Keep the multiplicity counterexample.
+2. **Formal boundary.** Prove the direct-add lowering including coupling refresh, lane preservation and the projected phase observation before claiming full schedule equivalence. Connect rank proofs to decoded byte streams.
+3. **P01 · bottleneck study.** First measure traffic and independent-input latency. The 7×7 direct scan spends 287 clocks in command durations and 52 between issues. Separate unused first-command coupling, redundant site-rounds and transfer costs before proposing hardware work.
+4. **H06 · reliability.** Under separate authorization investigate byte origin and one continuously observed reset. Do not pool diagnostic and campaign results.
+
 # R02 research priorities
 
 1. Under separate future authorization, isolate one warm reset with continuous observation and an independent completion signal. Retain timeout and rejection outcomes.
