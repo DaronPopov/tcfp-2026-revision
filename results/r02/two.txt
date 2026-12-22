@@ -1,0 +1,4 @@
+epoch=00000001 usable=d22e2737 armed=1 snapshot=00000001
+epoch=00000002 usable=d22e2737 armed=1 snapshot=00000002
+epoch=00000003 usable=d22e2737 armed=1 snapshot=00000003
+TCFP-H05-resume/C/simulation/two.sv:17: $finish called at 16420240 (1s)

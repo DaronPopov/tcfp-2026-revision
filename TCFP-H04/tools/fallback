@@ -1,0 +1,12 @@
+set -eu
+sha256sum --quiet -c manifest/recovery.sha256
+d=$PWD/recovery/return
+if test "$1" = load;then
+ mkdir "$d"
+ mkdir "$d"/{physical,manifest,tools,recovery}
+ cp recovery/{load,h02}.py "$d/recovery/"
+ cp tools/recover "$d/tools/"
+ cp manifest/recovery.sha256 "$d/manifest/"
+fi
+cd "$d"
+bash tools/recover "$@"

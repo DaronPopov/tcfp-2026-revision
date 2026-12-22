@@ -1,0 +1,9 @@
+set -euo pipefail
+cd ~/TCFP-H03
+sha256sum manifest/delivery.sha256
+sha256sum --quiet -c manifest/{delivery,builds,candidate,external,R1}.sha256 baseline/protected.sha256
+sed '/signoff.tcl$/!s@profiles/H03-R/@profiles/R0/@' manifest/inputs.sha256 |sha256sum --quiet -c -
+sed 's@profiles/H03-R/@profiles/R0/@' manifest/review.sha256 |sha256sum --quiet -c -
+wc -l ~/TCFP-H01/manifests/H01.sha256 ~/TCFP-H02/manifests/delivery.sha256 manifest/delivery.sha256
+sha256sum physical/{diagnostic,raw/powered1}.jsonl ~/TCFP-H02/verification/physical/*jsonl
+bash tools/protect

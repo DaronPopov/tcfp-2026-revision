@@ -1,0 +1,6 @@
+set -eu
+for tag in early3 local status2 invariant inject rregress full idle boot fit;do test "$(cat results/$tag.exit)" = 0;done
+sha256sum --quiet -c manifest/R1.sha256
+cmp results/full.trace ~/TCFP-H04/R2/results/full.trace
+python3 tools/checkroute.py
+if grep -E '^CRITICAL WARNING|^ERROR:' results/fit.log;then exit 1;fi

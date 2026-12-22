@@ -1,0 +1,14 @@
+# Algorithm catalog
+
+For the 49-tile digital machine start with [programs](registry/programs.csv), [cases](registry/cases.csv) and [TR-003](../docs/pdf/TCFP-TR-003.pdf). A boundary mask removes one wrap dependency. Ordered saturation matters at every addition. Seven rounds forget the initial column. The four-tile recurrence needs two rounds. Neither result asserts convergence for arbitrary cyclic weights.
+
+The physical [fixture list](../TCFP-H02/algorithms/2.json) is indexed from zero. Join fixture IDs to [measurements](../TCFP-H05-resume/analysis/matched.csv) and use session and sample to find [command words](../TCFP-H05-resume/C/analysis/commands.csv). The first six details are observable.
+
+|Family|Unit of work|Interpretation|
+|---|---|---|
+|alu|One command|Opcode 0 adds, 2 multiplies and 4 divides. Divide latency varies.|
+|broadcast|Two commands|One continuing gap|
+|prefix and row|Six commands|Two three-command rounds, five gaps|
+|prefix0x256|Fixture 1043, words 044a, 042b, 04c8 repeated 256 times|768 retirements, 767 gaps, 30 repetitions within one replay|
+
+See [all groups](../TCFP-H05-resume/analysis/distributions.csv) for repeat factors, sample counts and tails. A command can involve several tile receipts.

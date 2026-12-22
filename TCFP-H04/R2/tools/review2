@@ -1,0 +1,6 @@
+set -eu
+for t in early3 local invariant2 inject status2 rreg full fit;do test "$(cat results/$t.exit)" = 0;done
+sha256sum --quiet -c manifest/R1.sha256
+cmp results/full.trace <(sed 's/^M 48303301/M 48303402/' ~/TCFP-H03/results/full.trace)
+python3 tools/checkroute.py
+if grep -E '^CRITICAL WARNING|^ERROR:' results/fit.log;then exit 1;fi

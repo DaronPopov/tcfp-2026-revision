@@ -1,0 +1,4 @@
+set -eu
+d=$(mktemp -d "$W/boot.XXXX")
+/usr/bin/iverilog -g2012 -DH01_SIM -s boot -f "$B/sources" -o "$d/s" simulation/boot.sv
+/usr/bin/vvp "$d/s"

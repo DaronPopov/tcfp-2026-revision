@@ -1,0 +1,6 @@
+set -euo pipefail
+test "$(cat results/postfailure.exit)" = 0
+python3 diagnostic/audit.py
+python3 diagnostic/pair.py
+python3 diagnostic/summary.py
+python3 diagnostic/plot.py

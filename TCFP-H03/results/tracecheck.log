@@ -1,0 +1,5 @@
+Rejected missing commit
+Rejected early barrier
+Rejected duplicate retirement
+Rejected off by one
+PASS 1632 schedules plus 512-word program, all traces and retirement masks

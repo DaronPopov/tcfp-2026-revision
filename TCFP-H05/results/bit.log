@@ -1,0 +1,118 @@
+2026-12-21T13:47:18-08:00
+Running as unit: run-p130350-i151566.scope; invocation ID: d80fa6e195e84bc1bcb9307987e8d48c
+route.dcp: OK
+signed.dcp: OK
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Mon Dec 21 13:47:19 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /home/daron/TCFP-H05/profiles/H05-R/vivado/bit.tcl
+# set_param general.maxThreads 2
+# open_checkpoint signed.dcp
+Command: open_checkpoint signed.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.02 . Memory (MB): peak = 1550.508 ; gain = 0.000 ; free physical = 28123 ; free virtual = 55290
+INFO: [Device 21-403] Loading part xc7a35tcpg236-1
+Netlist sorting complete. Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.06 . Memory (MB): peak = 1715.754 ; gain = 0.000 ; free physical = 28287 ; free virtual = 55453
+INFO: [Netlist 29-17] Analyzing 1513 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2025.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 1816.598 ; gain = 5.250 ; free physical = 28185 ; free virtual = 55352
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2417.074 ; gain = 0.000 ; free physical = 27690 ; free virtual = 54857
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2417.074 ; gain = 0.000 ; free physical = 27690 ; free virtual = 54857
+Read PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2417.074 ; gain = 0.000 ; free physical = 27690 ; free virtual = 54857
+Read placeStorage: Time (s): cpu = 00:00:00.31 ; elapsed = 00:00:00.31 . Memory (MB): peak = 2417.074 ; gain = 0.000 ; free physical = 27676 ; free virtual = 54843
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2417.074 ; gain = 0.000 ; free physical = 27676 ; free virtual = 54843
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:00.21 ; elapsed = 00:00:00.13 . Memory (MB): peak = 2424.074 ; gain = 7.000 ; free physical = 27668 ; free virtual = 54835
+Read Physdb Files: Time (s): cpu = 00:00:00.55 ; elapsed = 00:00:00.47 . Memory (MB): peak = 2424.074 ; gain = 7.000 ; free physical = 27668 ; free virtual = 54835
+Restored from archive | CPU: 0.570000 secs | Memory: 20.486565 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:00.57 ; elapsed = 00:00:00.5 . Memory (MB): peak = 2424.074 ; gain = 13.938 ; free physical = 27668 ; free virtual = 54835
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2436.074 ; gain = 0.000 ; free physical = 27668 ; free virtual = 54835
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 24 instances were transformed.
+  RAM64M => RAM64M (RAMD64E(x4)): 24 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2025.2 (64-bit) build 6299465
+open_checkpoint: Time (s): cpu = 00:00:11 ; elapsed = 00:00:09 . Memory (MB): peak = 2444.109 ; gain = 893.602 ; free physical = 27668 ; free virtual = 54835
+# if {[get_property PART [current_design]] ne "xc7a35tcpg236-1"} {error "wrong part"}
+# foreach corner {min max} {
+#  set p [get_timing_paths -delay_type $corner -max_paths 1]
+#  if {[llength $p]!=1 || [get_property SLACK $p]<0} {error "negative slack"}
+# }
+# report_drc -ruledeck bitstream_checks -file bitcheck.rpt
+Command: report_drc -ruledeck bitstream_checks -file bitcheck.rpt
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/opt/2025.2/data/ip'.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file /home/daron/.cache/tcfp-h05/R1/bitcheck.rpt.
+report_drc completed successfully
+# foreach v [get_drc_violations -quiet] {
+#  if {[get_property SEVERITY $v] in {Error {Critical Warning}}} {error "blocking DRC $v"}
+# }
+# write_bitstream H05-R.bit
+Command: write_bitstream H05-R.bit
+Attempting to get a license for feature 'Implementation' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7a35t'
+Running DRC as a precondition to command write_bitstream
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado 12-3199] DRC finished with 0 Errors
+INFO: [Vivado 12-3200] Please refer to the DRC report (report_drc) for more information.
+Integrating Hard IP ELF/MEM with the PDI.
+INFO: [Designutils 20-2272] Running write_bitstream with 2 threads.
+Loading data files...
+Loading site data...
+Loading route data...
+Processing options...
+Creating bitmap...
+Creating bitstream...
+Writing bitstream ./H05-R.bit...
+INFO: [Vivado 12-1842] Bitgen Completed Successfully.
+INFO: [Common 17-83] Releasing license: Implementation
+8 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+write_bitstream completed successfully
+write_bitstream: Time (s): cpu = 00:00:13 ; elapsed = 00:00:28 . Memory (MB): peak = 2938.855 ; gain = 350.031 ; free physical = 27575 ; free virtual = 54744
+INFO: [Common 17-206] Exiting Vivado at Mon Dec 21 13:48:03 2026...
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+650360933cb531b712d3e3352d8c7984c109d17d8db92269ed52ef947229644c  /home/daron/TCFP-H05/profiles/H05-R/bitstreams/H05-R.bit
+	Command being timed: "timeout -k 15 1200 bash tools/bitR"
+	User time (seconds): 35.39
+	System time (seconds): 0.96
+	Percent of CPU this job got: 80%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:44.89
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2411468
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 5
+	Minor (reclaiming a frame) page faults: 599403
+	Voluntary context switches: 4564
+	Involuntary context switches: 329
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 18136
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-21T13:48:03-08:00

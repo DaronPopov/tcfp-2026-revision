@@ -1,0 +1,4 @@
+set -eu
+export PATH="$HOME/oss-cad-suite/bin:/usr/bin"
+sha256sum --quiet -c manifest/{candidate,D1,D1-image,D1-tools}.sha256
+/usr/bin/python3 -B physical/d1.py

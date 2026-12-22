@@ -1,0 +1,11 @@
+set -eu
+for t in rreg matrix statusR local earlyR full fit bit;do test "$(cat results/$t.exit)" = 0;done
+sha256sum --quiet -c manifest/R1.sha256
+cmp results/full.trace <(sed 's/^M 48303301/M 48303401/' ~/TCFP-H03/results/full.trace)
+test "$(grep -c '^INITCHECK' results/fit.log)" = 32
+test "$(grep '^INITCHECK' results/fit.log|grep -c "1'b0")" = 31
+grep -F "INITCHECK u_cmd/timer/epoch_reg[0] 1'b1" results/fit.log
+python3 tools/checkroute.py
+(cd ~/TCFP-H02 && sha256sum --quiet -c manifests/candidate.sha256)
+python3 tools/seal.py
+sha256sum --quiet -c manifest/candidate.sha256

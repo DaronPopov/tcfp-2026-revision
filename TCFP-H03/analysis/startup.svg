@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 202" font-family="sans-serif" fill="#162f46"><rect width="100%" height="100%" fill="white"/><text x="20" y="36" font-size="24" font-weight="bold">Physical UART · no time-to-ready observation</text><text x="20" y="65" font-size="15">Elapsed wait in ms before timeout. No response on either request. Neither interval measures FPGA initialization.</text>
+<text x="20" y="104" font-size="16">powered</text>
+<rect x="260" y="86" width="410.2182857142857" height="10" fill="#0b7285"/>
+<text x="715" y="104" font-size="16">652.62</text>
+<text x="20" y="150" font-size="16">diagnostic only</text>
+<rect x="260" y="132" width="410.6306285714286" height="10" fill="#0b7285"/>
+<text x="715" y="150" font-size="16">653.276</text>
+</svg>

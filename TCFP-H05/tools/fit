@@ -1,0 +1,5 @@
+set -eu
+exec 9>"$W/lock"; flock -n 9
+mkdir "$W/$1"; cd "$W/$1"
+vivado -mode batch -source "$B/vivado/build.tcl" -tclargs "$2"
+grep 'ROUTE_COMPLETE' vivado.log

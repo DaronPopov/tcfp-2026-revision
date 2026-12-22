@@ -1,0 +1,3 @@
+set -eu
+sha256sum --quiet -c manifest/{candidate,postfailure}.sha256
+/usr/bin/python3 -B diagnostic/replay.py

@@ -1,3 +1,7 @@
+# R02 · 2026-12-22
+
+Added H03, H04 including D1 and R2, H05 and its continuation to the H02 history. Added portable profile identities, the hardware theorem extension, offline checks and [TR-006](docs/pdf/R02.pdf). The [ledger](R02-LEDGER.md) records the accepted H01 preload evidence gap. No RTL or historical report was revised.
+
 # Private revision record
 
 R01 · 2026-12-21. The project repositories had no version tags for these components. Initial independent catalog labels leave historical P0/P1/P2 profile and NER names intact. See [component identities](manifests/releases.json).

@@ -1,0 +1,304 @@
+{
+  "H01.address": {
+    "statement": "theorem address (x y : Cell) (a : addr x = addr y) : x = y",
+    "sources": [
+      [
+        "TCFP-H01/formal/H01.lean",
+        9,
+        "af1d544c40f20e43cfe94b89e867727745ddee40d77dc7da44e53800209861f8"
+      ]
+    ],
+    "trust": "'H01.address' does not depend on any axioms"
+  },
+  "H01.neighbors": {
+    "statement": "theorem neighbors (x : Bool) :\n ((x.toNat+2-1)%2 = (!x).toNat) ∧ ((x.toNat+1)%2 = (!x).toNat)",
+    "sources": [
+      [
+        "TCFP-H01/formal/H01.lean",
+        14,
+        "af1d544c40f20e43cfe94b89e867727745ddee40d77dc7da44e53800209861f8"
+      ]
+    ],
+    "trust": "'H01.neighbors' does not depend on any axioms"
+  },
+  "H01.vertical": {
+    "statement": "theorem vertical (b x : Plane) (i j : Bool) :\n col b (col b x) (i,j) =\n if i then add (b (false,j)) (b (true,j)) else b (false,j)",
+    "sources": [
+      [
+        "TCFP-H01/formal/H01.lean",
+        23,
+        "af1d544c40f20e43cfe94b89e867727745ddee40d77dc7da44e53800209861f8"
+      ]
+    ],
+    "trust": "'H01.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "H01.horizontal": {
+    "statement": "theorem horizontal (b x : Plane) (i j : Bool) :\n row b (row b x) (i,j) =\n if j then add (b (i,false)) (b (i,true)) else b (i,false)",
+    "sources": [
+      [
+        "TCFP-H01/formal/H01.lean",
+        27,
+        "af1d544c40f20e43cfe94b89e867727745ddee40d77dc7da44e53800209861f8"
+      ]
+    ],
+    "trust": "'H01.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "H01.forget": {
+    "statement": "theorem forget (b x y : Plane) : col b (col b x) = col b (col b y)",
+    "sources": [
+      [
+        "TCFP-H01/formal/H01.lean",
+        31,
+        "af1d544c40f20e43cfe94b89e867727745ddee40d77dc7da44e53800209861f8"
+      ]
+    ],
+    "trust": "'H01.forget' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "H01.short": {
+    "statement": "theorem short : col (fun _ => 0) (fun _ => 1) (true,false) ≠\n col (fun _ => 0) (fun _ => 2) (true,false)",
+    "sources": [
+      [
+        "TCFP-H01/formal/H01.lean",
+        34,
+        "af1d544c40f20e43cfe94b89e867727745ddee40d77dc7da44e53800209861f8"
+      ]
+    ],
+    "trust": "'H01.short' depends on axioms: [propext]"
+  },
+  "H01.exactPair": {
+    "statement": "theorem exactPair (a b : W) (l : -2147483648 ≤ a.toInt+b.toInt)\n (u : a.toInt+b.toInt ≤ 2147483647) : (add a b).toInt = a.toInt+b.toInt",
+    "sources": [
+      [
+        "TCFP-H01/formal/H01.lean",
+        36,
+        "af1d544c40f20e43cfe94b89e867727745ddee40d77dc7da44e53800209861f8"
+      ]
+    ],
+    "trust": "'H01.exactPair' depends on axioms: [propext, Quot.sound]"
+  },
+  "H01.overflow": {
+    "statement": "theorem overflow : (add 2147483647 1).toInt = 2147483647",
+    "sources": [
+      [
+        "TCFP-H01/formal/H01.lean",
+        39,
+        "af1d544c40f20e43cfe94b89e867727745ddee40d77dc7da44e53800209861f8"
+      ]
+    ],
+    "trust": "'H01.overflow' depends on axioms: [propext]"
+  },
+  "H01.broadcast": {
+    "statement": "theorem broadcast (b : Bool → W) (i j : Bool) :\n send b (send b (fun _ => 0)) (i,j) = b j",
+    "sources": [
+      [
+        "TCFP-H01/formal/H01.lean",
+        42,
+        "af1d544c40f20e43cfe94b89e867727745ddee40d77dc7da44e53800209861f8"
+      ]
+    ],
+    "trust": "'H01.broadcast' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "H01.halves": {
+    "statement": "theorem halves (x : W) : mul x 32768 = x ↔ x.toInt = -1 ∨ x.toInt = 0",
+    "sources": [
+      [
+        "TCFP-H01/formal/H01.lean",
+        45,
+        "af1d544c40f20e43cfe94b89e867727745ddee40d77dc7da44e53800209861f8"
+      ]
+    ],
+    "trust": "'H01.halves' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "H01.single": {
+    "statement": "theorem single (b x : W) : add (mul x 0) b = b",
+    "sources": [
+      [
+        "TCFP-H01/formal/H01.lean",
+        46,
+        "af1d544c40f20e43cfe94b89e867727745ddee40d77dc7da44e53800209861f8"
+      ]
+    ],
+    "trust": "'H01.single' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "H01.budget": {
+    "statement": "theorem budget : ticks [21,20,20,21,20,20] = 142 ∧ ticks [21,20,20] = 69",
+    "sources": [
+      [
+        "TCFP-H01/formal/H01.lean",
+        51,
+        "af1d544c40f20e43cfe94b89e867727745ddee40d77dc7da44e53800209861f8"
+      ]
+    ],
+    "trust": "'H01.budget' does not depend on any axioms"
+  },
+  "H02.bounded": {
+    "statement": "theorem bounded (a d : Nat) (ha : a < period) (hd : d < period) :\n    elapsed a ((a+d)%period) = d",
+    "sources": [
+      [
+        "TCFP-H02/formal/Timing.lean",
+        4,
+        "1e165e155381fa93611ea51f9cc114778622b49ffc0bf2238406a740d155078a"
+      ]
+    ],
+    "trust": "'H02.bounded' depends on axioms: [propext, Quot.sound]"
+  },
+  "H02.composition": {
+    "statement": "theorem composition (a b c : Nat) (h : a ≤ b) (g : b ≤ c) :\n    b-a + (c-b) = c-a",
+    "sources": [
+      [
+        "TCFP-H02/formal/Timing.lean",
+        8,
+        "1e165e155381fa93611ea51f9cc114778622b49ffc0bf2238406a740d155078a"
+      ]
+    ],
+    "trust": "'H02.composition' depends on axioms: [propext, Quot.sound]"
+  },
+  "H02.projection": {
+    "statement": "theorem projection {X Y : Type} (f : X → X) (g : X → Y → Y) (x : X) (y : Y) :\n    Prod.fst (f x,g x y) = f x",
+    "sources": [
+      [
+        "TCFP-H02/formal/Timing.lean",
+        10,
+        "1e165e155381fa93611ea51f9cc114778622b49ffc0bf2238406a740d155078a"
+      ]
+    ],
+    "trust": "'H02.projection' does not depend on any axioms"
+  },
+  "H03.saved": {
+    "statement": "theorem saved (ds : List Nat) :\n    span 4 ds = span 3 ds + (ds.length - 1)",
+    "sources": [
+      [
+        "TCFP-H03/formal/Schedule.lean",
+        5,
+        "ddcfe960d3be462b7655fff9ffaa66b96bd95fb0a657df3e14446a340ec73c97"
+      ],
+      [
+        "TCFP-H05/C/formal/Schedule.lean",
+        5,
+        "ddcfe960d3be462b7655fff9ffaa66b96bd95fb0a657df3e14446a340ec73c97"
+      ],
+      [
+        "TCFP-H05/formal/Schedule.lean",
+        5,
+        "ddcfe960d3be462b7655fff9ffaa66b96bd95fb0a657df3e14446a340ec73c97"
+      ]
+    ],
+    "trust": "'H03.saved' depends on axioms: [propext, Quot.sound]"
+  },
+  "H03.envelope": {
+    "statement": "theorem envelope (ds : List Nat) :\n    3 + span 4 ds + 1 = 3 + span 3 ds + 1 + (ds.length - 1)",
+    "sources": [
+      [
+        "TCFP-H03/formal/Schedule.lean",
+        10,
+        "ddcfe960d3be462b7655fff9ffaa66b96bd95fb0a657df3e14446a340ec73c97"
+      ],
+      [
+        "TCFP-H05/C/formal/Schedule.lean",
+        10,
+        "ddcfe960d3be462b7655fff9ffaa66b96bd95fb0a657df3e14446a340ec73c97"
+      ],
+      [
+        "TCFP-H05/formal/Schedule.lean",
+        10,
+        "ddcfe960d3be462b7655fff9ffaa66b96bd95fb0a657df3e14446a340ec73c97"
+      ]
+    ],
+    "trust": "'H03.envelope' depends on axioms: [propext, Quot.sound]"
+  },
+  "H03.single": {
+    "statement": "theorem single (d : Nat) : span 4 [d] = span 3 [d]",
+    "sources": [
+      [
+        "TCFP-H03/formal/Schedule.lean",
+        15,
+        "ddcfe960d3be462b7655fff9ffaa66b96bd95fb0a657df3e14446a340ec73c97"
+      ],
+      [
+        "TCFP-H05/C/formal/Schedule.lean",
+        15,
+        "ddcfe960d3be462b7655fff9ffaa66b96bd95fb0a657df3e14446a340ec73c97"
+      ],
+      [
+        "TCFP-H05/formal/Schedule.lean",
+        15,
+        "ddcfe960d3be462b7655fff9ffaa66b96bd95fb0a657df3e14446a340ec73c97"
+      ]
+    ],
+    "trust": "'H03.single' depends on axioms: [propext]"
+  },
+  "H03.prefixSpan": {
+    "statement": "theorem prefixSpan : span 3 [21,20,20,21,20,20] = 137",
+    "sources": [
+      [
+        "TCFP-H03/formal/Schedule.lean",
+        18,
+        "ddcfe960d3be462b7655fff9ffaa66b96bd95fb0a657df3e14446a340ec73c97"
+      ],
+      [
+        "TCFP-H05/C/formal/Schedule.lean",
+        18,
+        "ddcfe960d3be462b7655fff9ffaa66b96bd95fb0a657df3e14446a340ec73c97"
+      ],
+      [
+        "TCFP-H05/formal/Schedule.lean",
+        18,
+        "ddcfe960d3be462b7655fff9ffaa66b96bd95fb0a657df3e14446a340ec73c97"
+      ]
+    ],
+    "trust": "'H03.prefixSpan' does not depend on any axioms"
+  },
+  "H03.addressInProgram": {
+    "statement": "theorem addressInProgram (i start stop left j : Nat)\n (inside : start ≤ i) (limit : i < stop) (step : advance i start stop left = some j) :\n start ≤ j ∧ j < stop",
+    "sources": [
+      [
+        "TCFP-H03/formal/Schedule.lean",
+        23,
+        "ddcfe960d3be462b7655fff9ffaa66b96bd95fb0a657df3e14446a340ec73c97"
+      ],
+      [
+        "TCFP-H05/C/formal/Schedule.lean",
+        23,
+        "ddcfe960d3be462b7655fff9ffaa66b96bd95fb0a657df3e14446a340ec73c97"
+      ],
+      [
+        "TCFP-H05/formal/Schedule.lean",
+        23,
+        "ddcfe960d3be462b7655fff9ffaa66b96bd95fb0a657df3e14446a340ec73c97"
+      ]
+    ],
+    "trust": "'H03.addressInProgram' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "H05.counter": {
+    "statement": "theorem counter (limit n x : Nat) (h : x ≤ limit) :\n    advance limit n x = min limit (x+n)",
+    "sources": [
+      [
+        "TCFP-H05/C/formal/Initialization.lean",
+        8,
+        "88a442312ebd8c8179308fc6206e7a3dda9f701c3af7dd7040cb5eb4ab0bc88b"
+      ],
+      [
+        "TCFP-H05/formal/Initialization.lean",
+        8,
+        "88a442312ebd8c8179308fc6206e7a3dda9f701c3af7dd7040cb5eb4ab0bc88b"
+      ]
+    ],
+    "trust": "'H05.counter' depends on axioms: [propext, Quot.sound]"
+  },
+  "H05.bound": {
+    "statement": "theorem bound (n : Nat) (h : 272186 ≤ n) :\n    advance 262144 (n-2) 0 = 262144 ∧\n    advance 10039 (n-2-262144-1) 0 = 10039",
+    "sources": [
+      [
+        "TCFP-H05/C/formal/Initialization.lean",
+        17,
+        "88a442312ebd8c8179308fc6206e7a3dda9f701c3af7dd7040cb5eb4ab0bc88b"
+      ],
+      [
+        "TCFP-H05/formal/Initialization.lean",
+        17,
+        "88a442312ebd8c8179308fc6206e7a3dda9f701c3af7dd7040cb5eb4ab0bc88b"
+      ]
+    ],
+    "trust": "'H05.bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  }
+}

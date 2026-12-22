@@ -1,0 +1,7 @@
+set -eu
+test "$(cat results/bitD.exit)" = 0
+sha256sum diagnostics/D1/bitstreams/H04-D1.bit >manifest/D1-image.sha256
+sha256sum "$W"/D1/*.{rpt,dcp,bit,log} >manifest/D1-builds.sha256
+sha256sum physical/{runner,d1,records}.py tools/{session,readD} manifest/D1-image.sha256 >manifest/D1-tools.sha256
+sha256sum --quiet -c manifest/{D1,D1-builds,D1-tools,D1-image,candidate}.sha256
+cat manifest/D1-image.sha256

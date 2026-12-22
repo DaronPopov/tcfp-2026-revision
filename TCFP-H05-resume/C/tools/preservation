@@ -1,0 +1,12 @@
+set -eu
+sha256sum --quiet -c manifest/{candidate,resume,tworeset}.sha256
+test "$(readlink profiles)" = "$HOME/TCFP-H05/C/profiles"
+cd ..
+sha256sum -c manifest/checkpoint.sha256
+for name in paired.csv commands.csv comparison.csv;do cmp analysis/$name ../TCFP-H05/analysis/$name;done
+cd ../TCFP-H05
+sha256sum --quiet -c manifest/delivery.sha256
+sha256sum --quiet -c manifest/{builds,R1,candidate,correction}.sha256
+(cd C && sha256sum --quiet -c manifest/{builds,R1,candidate}.sha256)
+echo 'H05 340 files + H05-R and H05-C manifests checked'
+bash tools/freeze

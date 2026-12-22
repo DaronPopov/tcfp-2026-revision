@@ -1,0 +1,32 @@
+2026-12-21T12:56:16-08:00
+Running as unit: run-p114247-i73406.scope; invocation ID: 7bbe713636614c70bef91e1a025c5ce4
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'H03.saved' depends on axioms: [propext, Quot.sound]
+'H03.envelope' depends on axioms: [propext, Quot.sound]
+'H03.single' depends on axioms: [propext]
+'H03.prefixSpan' does not depend on any axioms
+'H03.addressInProgram' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Command being timed: "timeout -k 15 1200 bash tools/proof"
+	User time (seconds): 0.31
+	System time (seconds): 0.03
+	Percent of CPU this job got: 126%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.27
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 295508
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 7797
+	Voluntary context switches: 651
+	Involuntary context switches: 24
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-21T12:56:16-08:00

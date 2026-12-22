@@ -1,0 +1,9 @@
+id,prediction,test,evidence,assessment
+A,one missed initial write leaves zero,force first update absent,all 96 bytes match and deliberate reset recovers,leading sufficient mechanism only
+B,poor early clocks affect initial update,allocate after settled release,FDRE enable on first H02 reset before lock,plausible trigger unobserved
+C,CDC tears snapshot,inspect routed paths and repeated reads,single clock and stable diagnostic data,weak no original repeat
+D,epoch depends on Y,trace timer assignments,H02 increments on reset independent of Y,excluded in RTL
+E,stale snapshot despite correct epoch,check idle refresh,epoch copied every idle tick and calibration complete,weak
+F,stale serial or framing,check raw capture and initial register probes,matching M version and coherent payload with exclusive by-id port,no positive evidence
+G,too early first request or repeated reset,compare timestamps and flags,65 s after programming and complete calibration,early access alone unlikely
+H,configuration start skew between enable and epoch bank,compare DCP init and CE,H02 inspect.log shows distinct CE at reset entry,no physical startup edge trace

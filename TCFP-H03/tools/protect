@@ -1,0 +1,9 @@
+set -euo pipefail
+cd ~/TCFP-H02
+sha256sum manifests/delivery.sha256
+sha256sum --quiet -c manifests/{delivery,implementation,inputs,candidate,rejected}.sha256
+python3 software/records.py|cmp - results/comparison.log
+cd ~/TCFP/TCFP-H02
+cmp manifests/delivery.sha256 ~/TCFP-H02/manifests/delivery.sha256
+sha256sum --quiet -c manifests/delivery.sha256
+bash ~/TCFP-H02/tools/protect

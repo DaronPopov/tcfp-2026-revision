@@ -1,0 +1,20 @@
+set -eu
+d=$(mktemp -d "$W/idle.XXXX")
+cp "$(grep /uart_tx.v "$B/sources")" "$d/orig.v"
+cd "$d"
+for m in orig spurious;do
+ if test "$m" = spurious;then sed 's/if (tx_start)/if (!tx_start)/' orig.v >spurious.v;fi
+ sed '/^endmodule/d' "$m.v" >check.v
+ cat >>check.v <<'V'
+ reg past=0;
+ always @(posedge clk) begin
+  past<=1;
+  if(!past)assume(rst);
+  assume(!tx_start);
+  if(past)assert(state==0 && tx_serial && !tx_busy);
+ end
+endmodule
+V
+ if timeout 30 yosys -p 'read_verilog -formal -sv check.v; chparam -set CLKS_PER_BIT 434 uart_tx; prep -top uart_tx; async2sync; chformal -lower; opt_clean; sat -seq 6 -set-assumes -prove-asserts -verify' >"$m.log";then test "$m" = orig;else test "$m" = spurious;fi
+ grep 'SAT proof finished' "$m.log"
+done

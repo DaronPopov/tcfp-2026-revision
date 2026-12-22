@@ -1,0 +1,14 @@
+set -eu
+d=$(mktemp -d "$W/independent.XXXX")
+echo "$d"
+cp -r simulation formal tools profiles "$d"
+orig=$PWD
+cd "$d"
+mkdir results
+export H=$PWD B=$PWD/profiles/H05-C
+sed -i "s|$orig/profiles/|$PWD/profiles/|g" "$B/sources"
+paste "$orig/profiles/H05-C/sources" "$B/sources"|while read -r a b;do cmp "$a" "$b";done
+bash tools/boot
+bash tools/full
+cmp results/full.trace "$orig/results/full.trace"
+echo 'Independent staged trace matched'

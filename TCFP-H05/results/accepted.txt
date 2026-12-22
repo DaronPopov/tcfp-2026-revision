@@ -1,0 +1,17 @@
+Counter({('powered', 'PASS'): 2, ('reconnect', 'PASS'): 2, ('warm', 'PASS'): 1, ('cold', 'PASS'): 1, ('reconnect', 'FAILED'): 1, ('replay', 'PASS'): 1})
+programs 1649 retirements 63703 replay 1632
+matched ordinary records 1632 distinct 1017
+failed attempts ['reopen1']
+Attempts, successes by stratum and host-observed readiness ms (n,min,median,p95,max)
+cold (1, 224.700509, 224.700509, None, 224.700509)
+powered (2, 224.841211, 280.567751, None, 336.294291)
+reconnect (2, 383.550234, 431.206408, None, 478.862582)
+replay (1, 368.162354, 368.162354, None, 368.162354)
+warm (1, 179.23825, 179.23825, None, 179.23825)
+programs 1649 commands 63703
+distinct fixture IDs 1020
+first 1000 corpus IDs 1000
+delta histogram Counter({0: 1632})
+ordinary_ns (1632, 95561231, 95970671.5, 96110334, 96337325)
+M_ns (1632, 15699611, 16010019.5, 16148238, 32045608)
+longest (768, 18684, 2055234.4251766216)

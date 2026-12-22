@@ -1,0 +1,41 @@
+2026-12-21T13:29:51-08:00
+Running as unit: run-p125011-i128500.scope; invocation ID: f9b8b3508d084435b38a03ab3308d653
+Traceback (most recent call last):
+  File "/home/daron/TCFP-H04/R2/physical/runner.py", line 141, in <module>
+    session(kind,tag,int(wait))
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/daron/TCFP-H04/R2/physical/runner.py", line 101, in session
+    exchange(fd,0,29,b'R'+bytes([29]),bytes.fromhex('04010000'))
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daron/TCFP-H04/R2/physical/runner.py", line 57, in exchange
+    require(len(buf)==size and (b is None or buf==b),'length or value mismatch')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daron/TCFP-H04/R2/physical/runner.py", line 10, in require
+    if not ok:raise RuntimeError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: length or value mismatch
+Command exited with non-zero status 1
+	Command being timed: "timeout -k 15 1200 bash tools/session cold cold1 0"
+	User time (seconds): 0.18
+	System time (seconds): 0.19
+	Percent of CPU this job got: 2%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:18.32
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 41860
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 20599
+	Voluntary context switches: 4666
+	Involuntary context switches: 41
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+2026-12-21T13:30:10-08:00

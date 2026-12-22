@@ -1,0 +1,6 @@
+set -eu
+d=$(mktemp -d "$W/formal.XXXX");echo "$d"
+{ sed '/^endmodule/d' "$B/rtl/h02_timer.v"; cat formal/local.vh; echo endmodule; } >"$d/timer.v"
+cd "$d"
+yosys -V
+timeout 90 yosys -p 'read_verilog -formal -sv timer.v; prep -top h02_timer; flatten; memory_map; async2sync; chformal -lower; opt_clean; sat -seq 3 -set-assumes -prove-asserts -verify'

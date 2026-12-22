@@ -1,0 +1,40 @@
+2026-12-21T14:00:03-08:00
+Running as unit: run-p134501-i128891.scope; invocation ID: 4bc9c86ac0094649965991f7cc9fa411
+Traceback (most recent call last):
+  File "/home/daron/TCFP-H05/C/physical/runner.py", line 154, in <module>
+    session(kind,tag,int(wait))
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/daron/TCFP-H05/C/physical/runner.py", line 103, in session
+    stamp=establish(fd,tag,kind,delay,log,configure)
+  File "/home/daron/TCFP-H05/C/physical/window.py", line 30, in establish
+    collect(180000,flag.exists)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/daron/TCFP-H05/C/physical/window.py", line 22, in collect
+    if until and not until():raise TimeoutError('passive deadline')
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: passive deadline
+Command exited with non-zero status 1
+	Command being timed: "timeout -k 15 1200 bash tools/session warm warm1 0"
+	User time (seconds): 0.58
+	System time (seconds): 0.25
+	Percent of CPU this job got: 0%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:00.43
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 41540
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 10564
+	Voluntary context switches: 7170
+	Involuntary context switches: 68
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1560
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+2026-12-21T14:03:04-08:00

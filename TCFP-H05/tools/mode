@@ -1,0 +1,18 @@
+set -eu
+d=$(mktemp -d "$W/mode.XXXX");echo "$d"
+python3 - <<'PY' >"$d/test.sv"
+s=open('simulation/test.sv').read()
+a=s.index('  while($fscanf')
+b=s.index('  button=1;',a)
+print(s[:a]+'''  for(integer k=0;k<3;k=k+1)begin
+   len=k==1?7:2;
+   for(integer z=0;z<len;z=z+1)begin
+    data=k==1?(56'h42011d04010003>>((6-z)*8)):(z==0?82:29);
+    valid=1;tick;valid=0;repeat(4)tick;
+   end
+   repeat(40)tick;
+  end
+'''+s[b:])
+PY
+/usr/bin/iverilog -g2012 -DH01_SIM -s test -f "$B/sources" -o "$d/m" "$d/test.sv"
+cd "$d";touch stim;/usr/bin/vvp m

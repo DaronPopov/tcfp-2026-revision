@@ -1,0 +1,5 @@
+set -eu
+export PATH="$HOME/oss-cad-suite/bin:/usr/bin"
+(cd ~/TCFP-H02 && sha256sum --quiet -c manifests/candidate.sha256)
+sha256sum --quiet -c manifest/recovery.sha256
+exec /usr/bin/python3 -B "recovery/$1.py" "${@:2}"

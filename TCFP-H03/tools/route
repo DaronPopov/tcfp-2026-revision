@@ -1,0 +1,5 @@
+set -eu
+test "$(cat results/regress.exit)" = 0
+test "$(cat results/unit2.exit)" = 0
+sha256sum --quiet -c manifest/inputs.sha256
+bash tools/fit release 2

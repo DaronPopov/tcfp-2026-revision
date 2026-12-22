@@ -1,0 +1,10 @@
+open to TX ms 2.406557
+queue to first read ms 13.274582
+read to complete us 2.846
+cold diagnostic first response after failed signature s 31.759114224
+['000004010000'] False
+['0000', '04010000'] False
+['00000401', '0000'] False
+['04', '010000'] True
+['04010000'] True
+[] False

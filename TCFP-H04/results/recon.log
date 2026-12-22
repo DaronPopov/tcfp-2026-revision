@@ -1,0 +1,30 @@
+2026-12-21T13:27:47-08:00
+Running as unit: run-p124754-i117719.scope; invocation ID: 89751dc5d80f4757936b1e934248164c
+1797884357951321400-configure.jsonl 2026-12-21T20:19:17.951442+00:00 2026-12-21T20:19:35.777899+00:00 None None
+1797884440899978244-test32.jsonl 2026-12-21T20:20:40.900084+00:00 2026-12-21T20:20:41.008339+00:00 None ID or epoch
+1797884510315620071-test32.jsonl 2026-12-21T20:21:50.315720+00:00 2026-12-21T20:21:54.069360+00:00 32 None
+1797884548487810216-test1600.jsonl 2026-12-21T20:22:28.487944+00:00 2026-12-21T20:25:27.852375+00:00 1600 None
+	Command being timed: "timeout -k 15 1200 bash tools/reconstruct"
+	User time (seconds): 0.14
+	System time (seconds): 0.01
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.16
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 33344
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 11062
+	Voluntary context switches: 29
+	Involuntary context switches: 9
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 144
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-21T13:27:47-08:00

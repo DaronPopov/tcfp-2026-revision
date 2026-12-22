@@ -1,0 +1,6 @@
+set -euo pipefail
+export PATH="$HOME/oss-cad-suite/bin:/usr/bin"
+sha256sum --quiet -c manifest/candidate.sha256
+sha256sum --quiet -c manifest/tworeset.sha256
+test "$#" = 3
+exec /usr/bin/python3 -B physical/tworeset.py "$@" "$(cut -d' ' -f1 manifest/image.sha256)"

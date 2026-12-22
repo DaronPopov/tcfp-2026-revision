@@ -1,0 +1,14 @@
+Counter({('postfailure', 'PASS'): 1})
+programs 1632 retirements 63646 postfailure 1632
+Six ordinary request/reply pairs match H02 in order for all 1632 executions. Simulation, physical and model spans agree.
+Distinct complete ordinary packet sequences 1017
+Attempts, successes by stratum and host-observed readiness ms (n,min,median,p95,max)
+postfailure (1, 191.236764, 191.236764, None, 191.236764)
+programs 1632 commands 63646
+distinct fixture IDs 1020
+first 1000 corpus IDs 1000
+delta histogram Counter({0: 1632})
+ordinary_ns (1632, 95205298, 95962799.0, 96121780, 96519558)
+M_ns (1632, 15670151, 16009803.0, 16179308, 32163529)
+longest (768, 18684, 2055234.4251766216)
+[('Add', 16, 'alu', '20'), ('Multiply', 18, 'alu', '21'), ('Broadcast', 4, 'broadcast', '44'), ('Prefix', 0, 'prefix', '142'), ('Row scan', 28, 'row', '142'), ('Autonomous prefix', 1043, 'prefix0x256', '18684')]

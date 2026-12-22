@@ -1,0 +1,18 @@
+set -eu
+p=$(mktemp -d "$W/independent.XXXXXX")
+echo "$p"
+mkdir "$p"/{results,manifest}
+cp -r tools formal simulation analysis profiles physical "$p/"
+cp manifest/{R1,image}.sha256 "$p/manifest/"
+orig=$PWD
+cd "$p"
+export H=$p W=$p/work B=$p/profiles/H04-R
+mkdir "$W"
+bash tools/matrix
+bash tools/sessiontest
+bash tools/full
+cmp results/full.trace "$orig/results/full.trace"
+python3 analysis/recovery.py
+cmp analysis/recovered.csv "$orig/analysis/recovered.csv"
+python3 simulation/checkD.py
+echo 'Independent full trace and recovered rows match'

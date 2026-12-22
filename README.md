@@ -1,8 +1,21 @@
 # TCFP · private processor research
 
-**Reader guide | R01 | 21 December 2026 | Daron Popov**
+**R02 · 22 December 2026 · Daron Popov**
 
-The active design has 49 clocked tiles. Each updates four signed fixed-point lanes after sampling a periodic neighborhood. In the best characterized program a mask breaks the wraparound dependency. Seven rounds then compute seven inclusive column scans, even when sums clip. The bounded result starts at the digital command interface. The board is unqualified.
+TCFP is a programmable grid of clocked tiles. Each tile samples its neighbors and updates four signed fixed-point lanes. Masking one wraparound dependency turns a torus into a set of independent scans. The size of the grid determines how many rounds erase the influence of the initial column.
+
+|Implementation|Demonstrated|Open|
+|---|---|---|
+|[A200T-P1](hardware/profiles/A200T-P1.json) · 49 tiles|Digital route, seven-round column scan and bounded command checks|Physical qualification, I/O and netlist timing coverage|
+|[Basys 3](hardware/profiles/README.md) · four tiles|Physical computation, cycle measurement and shorter inter-command gaps|Startup-byte origin, isolated warm reset and PCB revision|
+
+The largest repeated program retired 768 commands in **17,917 clocks** on H05-C versus 18,684 on H05-R. At nominal 50 MHz that yields 2.143 million retirements/s within the measured window. Standalone addition still takes 20 clocks. [Read the paired audit](R02.md) for the measurement boundary and failure history.
+
+[Qualification dashboard](STATUS.md) · [R02 ledger](R02-LEDGER.md) · [Offline reproduction](REPRODUCE.md) · [Research index](hardware/profiles/README.md) · [Roadmap](ROADMAP.md)
+
+## Private technical publications
+
+Start with [TR-006 · From digital scans to measured retirement](docs/pdf/R02.pdf) ([LaTeX](docs/publications/R02.tex)). This R02 supplement covers physical bring-up, Atlas B, performance and startup reliability. The six R01 drafts below retain their original digital scope. No peer review is claimed.
 
 |Read in this order|Private report|Editable source|
 |---|---|---|

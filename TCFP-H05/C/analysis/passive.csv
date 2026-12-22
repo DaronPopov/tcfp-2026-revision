@@ -1,0 +1,3 @@
+tag,bytes,chunks,first_offset_ms,last_offset_ms,legacy_quiet,calibration_host_ms
+powered1,31613,172,81.533175,10658.315374,False,219.953203
+warm1,0,0,,,,

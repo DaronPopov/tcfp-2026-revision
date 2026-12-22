@@ -1,0 +1,2 @@
+Verified commands 63646 shorter programs 848 unchanged 784 sum of savings 62014
+Savings in clocks and counts [(0, 784), (1, 111), (2, 34), (3, 90), (5, 223), (11, 30), (15, 90), (47, 30), (63, 90), (191, 30), (255, 90), (767, 30)]

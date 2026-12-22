@@ -1,0 +1,43 @@
+2026-12-21T13:56:32-08:00
+Running as unit: run-p132501-i89302.scope; invocation ID: 1bf006d2fc6144a2a5883d703cc2dc9d
+/home/daron/.cache/tcfp-h05-c/full.AXTO
+0 prefix 137
+1 prefix 137
+2 short 67
+3 short 67
+4 broadcast 43
+5 half 21
+6 half 21
+7 half 21
+8 direction 20
+9 direction 20
+10 direction 20
+11 direction 20
+PASS cases 1633 steps 64158 5 negative controls
+cba7d374d0235ffe2bfc9d78b03d22e6064ba7697166f29ad2fdd17a683a5ca8  events
+e51ec171fde1076f6d6d130e558314c877b58dea62a0f1b0d30f7bdff8acd9a4  trace
+8d9ee5e8e7215473c5bf59bc71e242ad4128d715fb5101139c3c816570bf0275  algorithms/2.json
+	Command being timed: "timeout -k 15 1200 bash tools/full"
+	User time (seconds): 72.83
+	System time (seconds): 0.20
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:13.04
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 126272
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 121117
+	Voluntary context switches: 83
+	Involuntary context switches: 525
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 77752
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-21T13:57:45-08:00

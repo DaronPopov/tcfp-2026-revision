@@ -1,0 +1,11 @@
+set -eu
+d=$(mktemp -d "$W/pipeline.XXXX")
+sed '/^endmodule/e cat simulation/trace.vh' simulation/test.sv >"$d/test.sv"
+sed -i 's/id,edgecount,dut/id,dut.u_cmd.timer.tick,dut/' "$d/test.sv"
+cd "$d";ln -s "$HOME/TCFP-H02/algorithms" .
+/usr/bin/iverilog -g2012 -DH01_SIM -s test -o sim -f "$HOME/TCFP-H02/hardware/targets/basys3-h02/sources" test.sv
+python3 "$H/simulation/check.py" 2 1044
+/usr/bin/vvp sim >events
+python3 "$H/simulation/check.py" 2 1044
+cmp trace "$HOME/TCFP-H02/results/all.trace"
+cp pipeline.csv "$H/experiments/"

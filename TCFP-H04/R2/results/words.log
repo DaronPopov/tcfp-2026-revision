@@ -1,0 +1,36 @@
+2026-12-21T13:25:52-08:00
+Running as unit: run-p124256-i143623.scope; invocation ID: 8bef9f6147d34a3eae0de9e277b9e740
+reply 48340500 count           4
+reply 48340501 count           4
+reply 48340500 count           4
+reply 48340501 count           4
+reply d22e2737 count           4
+reply 00000003 count           4
+reply 48340500 count           4
+reply 04010000 count           4
+PASS first access, pending TX reset, truncated read reset, coalescence, fault visibility
+/home/daron/.cache/tcfp-h04-r2/vstatus.XVqg/check.sv:32: $finish called at 4151200 (1s)
+	Command being timed: "timeout -k 15 1200 bash tools/wirestatus"
+	User time (seconds): 2.92
+	System time (seconds): 0.01
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.93
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 15928
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 5661
+	Voluntary context switches: 40
+	Involuntary context switches: 65
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1328
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-21T13:25:55-08:00

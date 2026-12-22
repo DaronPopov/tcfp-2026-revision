@@ -1,0 +1,11 @@
+set -eu
+for tag in early3 local status2 invariant inject sim full idle boot fit negative rwire;do test "$(cat results/$tag.exit)" = 0;done
+sha256sum --quiet -c manifest/R1.sha256
+cmp profiles/H05-C/board-constraints.xdc ../profiles/H05-R/board-constraints.xdc
+diff <(grep '^[+-] ' changes.diff) <(grep '^[+-] ' ~/TCFP-H03/profiles/H03-C/changes.diff)
+paste ../profiles/H05-R/sources profiles/H05-C/sources|while read -r a b;do
+ if [[ $b == */tcfp_cmd_interface.v ]];then cmp "$a" "$b.orig";else cmp "$a" "$b";fi
+done
+python3 analysis/compare.py
+python3 tools/checkroute.py
+if grep -E '^CRITICAL WARNING|^ERROR:' results/fit.log;then exit 1;fi

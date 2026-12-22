@@ -1,0 +1,4 @@
+set -eu
+export PATH="$HOME/oss-cad-suite/bin:/usr/bin"
+(cd ~/TCFP-H04/R2;sha256sum --quiet -c manifest/candidate.sha256)
+exec /usr/bin/python3 -B physical/resume.py "$@"

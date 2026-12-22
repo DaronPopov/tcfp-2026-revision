@@ -1,0 +1,14 @@
+startup/cold.jsonl 0 []
+['identity', 'open', 'passive', 'await-owner', 'error', 'closed']
+startup/returned.jsonl 41279 [(255, 41190), (0, 89)]
+first/last 2026-12-21T21:43:16.581691+00:00 2026-12-21T21:43:27.147622+00:00
+load offsets ms 80.899 10646.846
+['identity', 'open', 'passive', 'W3', 'W4', 'passive-end', 'no-request', 'closed']
+startup/powered.jsonl 41281 [(255, 41192), (0, 89)]
+first/last 2026-12-21T21:43:41.569993+00:00 2026-12-21T21:43:52.135841+00:00
+load offsets ms 81.212 10647.06
+['identity', 'open', 'passive', 'W3', 'W4', 'passive-end', 'no-request', 'closed']
+startup/reopen.jsonl 0 []
+['identity', 'open', 'passive', 'passive-end', 'calibrated', 'closed']
+startup/warm.jsonl 0 []
+['identity', 'open', 'passive', 'await-owner', 'confirmed', 'passive-end', 'calibrated', 'closed']

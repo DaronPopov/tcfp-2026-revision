@@ -1,3 +1,7 @@
+# R02 implementation boundaries
+
+The [profile catalog](../hardware/profiles/README.md) separates the 7×7 digital machine below from the 2×2 Basys 3 wrappers. With two sites on an axis, opposing neighbors coincide. The physical grid therefore exercises fewer distinct routing relationships. Both use signed Q16.16. A receipt belongs to one participating tile. The synchronized command retires after completion. The H05-C [continuation rule](../TCFP-H05/C/CONTRACT.md) advances the next read address at retirement and preserves the initial launch and final drain.
+
 # Active digital contract · ARCH and ISA 0.1 drafts
 
 Read [TR-001](../docs/pdf/TCFP-TR-001.pdf) with the [source and coverage matrix](coverage.csv), [register branches](registers.csv), [packet examples](../docs/pdf/TCFP-TR-005.pdf) and [claims](../manifests/claims.csv). Matrix paths start under hardware/rtl and software/emulator/src. Unknown coverage is open. The imported contracts retain historic relative paths, resolved from NER-04.

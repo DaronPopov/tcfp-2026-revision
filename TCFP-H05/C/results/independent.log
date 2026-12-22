@@ -1,0 +1,48 @@
+2026-12-21T13:58:05-08:00
+Running as unit: run-p133813-i151716.scope; invocation ID: bf1ac58a8db1427a865cad024f144dc1
+/home/daron/.cache/tcfp-h05-c/independent.asv0
+settle=40000 rst=0
+elapsed=     272186 delay=10039 status=d22e2737
+simulation/boot.sv:19: $finish called at 5443960 (1s)
+/home/daron/.cache/tcfp-h05-c/full.l1EQ
+0 prefix 137
+1 prefix 137
+2 short 67
+3 short 67
+4 broadcast 43
+5 half 21
+6 half 21
+7 half 21
+8 direction 20
+9 direction 20
+10 direction 20
+11 direction 20
+PASS cases 1633 steps 64158 5 negative controls
+4c6301e9b859211cd325952caa75b0553424433d384c2ca99f000ed7df0ab5fa  events
+e51ec171fde1076f6d6d130e558314c877b58dea62a0f1b0d30f7bdff8acd9a4  trace
+8d9ee5e8e7215473c5bf59bc71e242ad4128d715fb5101139c3c816570bf0275  algorithms/2.json
+Independent staged trace matched
+	Command being timed: "timeout -k 15 1200 bash tools/independent"
+	User time (seconds): 75.66
+	System time (seconds): 0.22
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:15.90
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 126040
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 133809
+	Voluntary context switches: 208
+	Involuntary context switches: 665
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 79776
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-21T13:59:21-08:00

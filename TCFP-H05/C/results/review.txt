@@ -1,0 +1,10 @@
+PASS 1044 programs 4306 retirements
+Full normalized trace matched
+      1.701        0.000                      0                29355        0.024        0.000                      0                29355        3.000        0.000                       0                 10430  
+signed 6 0.024 Source:                 settle_reg[18]/C Destination:            beat_reg[24]/R
+outputs 2 3.731 Source:                 beat_reg[24]/C Destination:            led
+outputs_max 2 1.701 Source:                 u_tx/tx_serial_reg/C Destination:            uart_txd
+hold25 25 0.024 Source:                 u_array/gen_row[0].gen_col[0].u_tile/tile_state_reg[120]/C Destination:            u_array/gen_row[0].gen_col[0].u_tile/u_core/curr_state_reg[120]/D
+monitor_min 5 0.043 Source:                 u_cmd/timer/f_reg[6]/C Destination:            u_cmd/timer/detail_reg[1][22]/D
+monitor_max 5 8.221 Source:                 u_cmd/timer/delay_count_reg[0]/C Destination:            u_cmd/resp_data_reg[25]/CE
+PASS report checks

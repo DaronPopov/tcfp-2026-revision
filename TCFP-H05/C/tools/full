@@ -1,0 +1,13 @@
+set -eu
+d=$(mktemp -d "$W/full.XXXX");echo "$d"
+cd "$d";mkdir algorithms
+e=$HOME/TCFP/software/emulator
+g++ -std=c++20 -O1 -I"$e/include" "$HOME/TCFP-H01/software/oracle.cpp" "$e/src/model.cpp" -o oracle
+python3 "$H/simulation/full.py"
+/usr/bin/iverilog -g2012 -DH01_SIM -s test -o sim -f "$B/sources" "$H/simulation/test.sv"
+python3 "$H/simulation/check.py" 2 1633
+/usr/bin/vvp sim >events
+python3 "$H/simulation/check.py" 2 1633
+sha256sum events trace algorithms/2.json
+cp events "$H/results/full.events"
+cp trace "$H/results/full.trace"

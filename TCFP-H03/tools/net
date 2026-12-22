@@ -1,0 +1,4 @@
+set -eu
+d=$(mktemp -d "$W/net.XXXX")
+echo "$d"; cd "$d";ln -s "$W/R1/signed.dcp" .
+vivado -mode batch -source "$H/tools/net.tcl"

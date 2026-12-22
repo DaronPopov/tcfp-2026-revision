@@ -1,0 +1,83 @@
+\pdfvariable suppressoptionalinfo 767
+\input{style}
+\def\code{R02 / TR-006}
+\fancyfoot[L]{\small\sffamily\color{sea}PRIVATE TECHNICAL DRAFT\qquad R02\quad / \quad 22 DEC 2026}
+\begin{document}
+\opening{From digital scans to measured retirement}{A four-tile Basys 3 implementation executes the calibrated command corpus with a shorter gap between commands. We trace the improvement to the scheduler, describe how the physical counter was read and separate the measured result from two open startup questions. This supplement accompanies TR-001 through TR-005 and Atlas A.}
+\parthead{1 · Two implementation targets}
+The frozen A200T-P1 processor arranges 49 tiles on a $7\times7$ torus. The digital route met the modeled 11.765 ns internal constraint with 38 ps of setup and 31 ps of hold margin. I/O coverage, post-synthesis serial completion and both delay-annotated elaborations remain incomplete. There is no physical A200T result here.
+
+The Basys 3 maps four tiles to an Artix-7 35T. Both dimensions now have length two. Opposite directions can name the same neighbor, so even perfect board agreement cannot exercise every distinction present on the larger grid. A 100 MHz reference supplies the nominal 50 MHz domain. H01 covered 1,000 distinct cases across overlapping sessions. H02 added a cycle monitor. PCB revision remains unknown.
+\parthead{2 · Programming the measured scan}
+For the exact packet stream see fixture 1043 of \texttt{TCFP-H02/algorithms/2.json}. Load its initial grid and parameters before interpreting the instructions. The three hexadecimal command words are
+\[
+\mathtt{0000044a}\qquad\mathtt{0000042b}\qquad\mathtt{000004c8}.
+\]
+The autonomous repeat count is 256. This yields 768 retirements. A six-command scan uses two triples. A tile receipt records participation within one command. Mixed durations allow partial writes before the array barrier. Read completed state after retirement and use the next synchronized snapshot for coupling.
+
+\lead{Offline reading protocol}Match the six ordinary request and reply pairs to the fixture. Decode the extended monitor reply as 24 big-endian words. Verify identity, epoch, sequence and calibration. Combine words 4 and 5 (zero based) into the first issue time and words 6 and 7 into final retirement. Compare word 8 with the command count. Direct detail stops after six entries. Later internal events require separate simulation evidence.
+\newpage
+\parthead{3 · Atlas B / proof obligations}
+A signed word $w$ represents $w/2^{16}$. In the full MAC, shift the wide product arithmetically and clip to signed 32-bit range. Clip again after each addition. Reassociation can change a saturated result. For example, starting at the maximum, adding one and subtracting one loses one raw unit. The half multiplier fixes both raw $-1$ and zero.
+
+Masking the incoming wrap edge makes the directional recurrence acyclic. Write $b_i$ for a cell bias. With the first site forced to $b_0$, the next site receives the preceding snapshot and forms
+\[
+ x_i(t+1)=\operatorname{clip}_{32}(b_i+x_{i-1}(t)).
+\]
+After $i+1$ rounds its dependency on the initial column has disappeared. Seven rounds suffice on the original grid. Ordinary integer prefixes require in-range intermediate sums. The clipped recurrence still has a well-defined ordered result outside that condition.
+
+\begin{tabular}{@{}lrl@{}}
+\toprule Source family & Names & Checked object\\\midrule
+H01 &12& Addresses, two rounds, clipping, broadcast, timing budget\\
+H02 &3& Modular elapsed time, composition and projection\\
+H03 &5& Span, envelope, singleton, example and address bounds\\
+H05 &2& Saturating counters and a sufficient elapsed count\\\bottomrule
+\end{tabular}
+
+\lead{Trust}The supplement counts repeated schedule files once. Exact binders and transitive axiom lists are in \texttt{formal/registry/hardware.json}. These checks use subsets of propext, Classical.choice and Quot.sound. Atlas A retains 54 current theorems and the earlier 29-name audit, including its native dependency on MAC.extend.
+
+\lead{Translation limits}The fixed 21-command A200T check covers 15,859 edges at the command interface with symbolic phase and bias. Graph lowering and encoding remain trusted. The general barrier argument abstracts responders. H05 local SAT checks cover three steps, reset ten and conditional idle safety six. Direct SAT has no independent certificate check here. The natural-number counter lemma reaches limits 262144 and 10039 after the stated offsets for $n\ge272186$. Applying that model requires sampled unlock, stable subsequent clocks and a quiet host. The connection to RTL was inspected manually.
+\newpage
+\parthead{4 · A paired measurement}
+On continuation H05-C registers the next program address at retirement. Fetch still precedes decode. For fixed durations $d_i$, stable memory, one issuer, legal schedules and uninterrupted execution, the model gives
+\[
+ T_g=\sum_{i=1}^{N}d_i+g(N-1),\qquad T_4-T_3=N-1\quad(N\ge1).
+\]
+This predicts zero improvement for a singleton. The address lemma constrains the next index. Duration agreement and retirement order require independent checks. The retained digital traces compare relative commit and retirement events. Physical comparisons use returned state, counters and the available detail.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule Program & Pairs & Commands & R clocks & C clocks\\\midrule
+Addition &62&1&20&20\\
+Multiplication &175&1&21&21\\
+Division &149&1&72--132&72--132\\
+Broadcast &111&2&44&43\\
+Column prefix &114&6&142&137\\
+Row scan &109&6&142&137\\
+Repeated triple &30&768&18,684&17,917\\\bottomrule
+\end{tabular}
+\end{center}
+Selected families from \texttt{TCFP-H05-resume/analysis/distributions.csv}. Every divide matched its partner. Across 1,632 pairs and 63,646 retirements per profile, 848 windows shortened and 784 were equal. The total fell from 1,565,565 to 1,503,551 clocks. We observed zero output or prediction mismatches. Each profile ran the full replay once. Repetition within that session measures consistency on this program.
+
+\lead{Conversion}At nominal 50 MHz the long window falls from 373.68 to 358.34 microseconds. The latter gives $768(50\,000\,000)/17917$ or 2.143 million command retirements per second. The rate rises $100(18684/17917-1)=4.281\%$ while elapsed clocks fall 4.105\%. The modeled outer envelope adds four clocks. Neither window includes serial transfers. Median ordinary host exchanges were 95.971 and 95.973 ms. The oscillator was uncalibrated.
+
+\lead{Route}H05-C used 11,605 LUTs, 10,303 flip-flops, 52 DSPs and half a BRAM. Setup and hold margins were 1.701 and 0.024 ns. These are modeled route results. No full corner sweep was performed.
+\newpage
+\parthead{5 · What a successful replay leaves open}
+\lead{H02 and H03}A coherent H02 response carried epoch zero. A missed update reproduced the frame digitally. A later reset recovered H02. H03-R instead returned no bytes to two reads despite normal configuration status and heartbeat. No program ran. The H03-C timing change had simulation evidence only.
+
+\lead{H04}H04-R responded with \texttt{48340400} and stayed unready after reopen and reset. D1 exposed internal diagnostic state. Injection shows sufficiency under modeled conditions but does not identify the initiating physical event. R2 repeatedly writes epoch one during early lock settling under reset. Its powered and warm observations succeeded. A cold read returned
+\[
+\mathtt{00\ 00\ 04\ 01\ 00\ 00}.
+\]
+The leading bytes caused a rejection. The later diagnostic replay established computation separately. A read timestamp alone cannot establish when those bytes arrived.
+
+\lead{H05-R}Passive capture demonstrated traffic during configuration. The host separates this interval from application messages and checks the expected mode. A reconnect expectation initially failed and was corrected. The accepted baseline covers this bounded transport procedure. It cannot distinguish the FPGA line from bridge behavior.
+
+\lead{H05-C}Two powered loads, one cold cycle with reload and two reconnects passed. A passive observation expired. The next check rejected an unexpected epoch. Two presses were reported during the gap. A separate diagnostic observed epoch three and a 137-clock prefix. Simulated releases also reached epochs one, two and three. Neither observation isolates one physical reset.
+
+\parthead{6 · Qualification decision}
+The continuation records 13 of 15 scoped passes. G04 needs independent evidence of byte origin. G13 needs an isolated, continuously observed reset under future authorization. G14 supports the measured corpus. Physical image attribution uses the retained load chain, file hashes and responses. It does not establish complete configuration readback.
+
+\lead{Evidence map}Use the indexed images under \texttt{hardware/profiles}, the original gates under \texttt{TCFP-H05-resume/qualification} and the offline reconstruction in \texttt{tools/r02/replay.py}. The earlier checkpoint remains a dated record of the observation gap.
+\end{document}

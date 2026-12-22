@@ -1,0 +1,19 @@
+set -eu
+a=$HOME/TCFP-H02/hardware/targets/basys3-h02
+t=$HOME/TCFP-H03/profiles/H03-R
+d=$(mktemp -d "$W/probe.XXXX");echo "$d";cd "$d"
+run(){
+ echo "$@"
+ /usr/bin/iverilog -g2012 -DH01_SIM -s probe -o sim -f "$1" "$H/simulation/probe.sv"
+ /usr/bin/vvp sim +bytes=$2 +rx=$3 "${4:-+normal}"
+}
+run "$a/sources" 4 2 +zero
+run "$t/sources" 4 2
+run "$t/sources" 0 0 +zero
+for j in rx parser both;do
+ cp "$t/rtl/h01.v" "$j.v"
+ if test "$j" != parser;then sed -i 's/(!admitted)/(rst)/' "$j.v";fi
+ if test "$j" != rx;then sed -i 's/ && admitted//g' "$j.v";fi
+ sed "s|.*/h01.v$|$d/$j.v|" "$t/sources" >"$j"
+ case $j in rx)run rx 0 2 +zero;;parser)run parser 0 0 +zero;;both)run both 4 2 +zero;;esac
+done

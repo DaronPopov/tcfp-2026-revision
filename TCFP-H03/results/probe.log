@@ -1,0 +1,63 @@
+2026-12-21T12:44:45-08:00
+Running as unit: run-p110270-i101251.scope; invocation ID: 45174d8ccb964d9d9b2a8dc8fd874761
+1d6b:0003 (bus 2, device 1)
+0b05:1866 (bus 1, device 7) path: 9.2
+05e3:0610 (bus 1, device 5) path: 9
+258a:010c (bus 1, device 4) path: 8
+3554:fa09 (bus 1, device 3) path: 6
+0b05:19af (bus 1, device 2) path: 2
+8087:0026 (bus 1, device 8) path: 14
+0403:6010 (bus 1, device 11) path: 10.4
+3794:a320 (bus 1, device 10) path: 10.3
+0c45:6366 (bus 1, device 9) path: 10.2
+05e3:0610 (bus 1, device 6) path: 10
+1d6b:0002 (bus 1, device 1)
+DEVNAME=/dev/ttyUSB0
+ID_SERIAL=Digilent_Digilent_USB_Device_210183BEA297
+ID_SERIAL_SHORT=210183BEA297
+ID_USB_SERIAL=Digilent_Digilent_USB_Device_210183BEA297
+ID_USB_SERIAL_SHORT=210183BEA297
+ID_USB_INTERFACES=:ffffff:
+ID_USB_INTERFACE_NUM=00
+ID_PATH=pci-0000:00:14.0-usb-0:10.4:1.0
+DEVNAME=/dev/ttyUSB1
+ID_SERIAL=Digilent_Digilent_USB_Device_210183BEA297
+ID_SERIAL_SHORT=210183BEA297
+ID_USB_SERIAL=Digilent_Digilent_USB_Device_210183BEA297
+ID_USB_SERIAL_SHORT=210183BEA297
+ID_USB_INTERFACES=:ffffff:
+ID_USB_INTERFACE_NUM=01
+ID_PATH=pci-0000:00:14.0-usb-0:10.4:1.1
+openFPGALoader v1.0.0
+empty
+Jtag frequency : requested 1.00MHz    -> real 1.00MHz   
+index 0:
+	idcode 0x362d093
+	manufacturer xilinx
+	family artix a7 35t
+	model  xc7a35
+	irlength 6
+	Command being timed: "timeout -k 15 1200 bash tools/probe"
+	User time (seconds): 0.07
+	System time (seconds): 0.15
+	Percent of CPU this job got: 94%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.25
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 9012
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 11639
+	Voluntary context switches: 100
+	Involuntary context switches: 13
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-21T12:44:45-08:00

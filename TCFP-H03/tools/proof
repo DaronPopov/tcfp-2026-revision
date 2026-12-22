@@ -1,0 +1,4 @@
+set -eu
+lean=$HOME/.cache/ner06/lean-4.19.0-linux/bin/lean
+"$lean" --version
+"$lean" formal/Schedule.lean

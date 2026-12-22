@@ -1,0 +1,1 @@
+H02 first epoch zero, H03 two empty responses, H04 D1, recovered 64, R2 cold extra zeros, diagnostic replay bound by log and on-disk SHA fc85b4411960cf5fb216b9d22ce06f37e7a456aa09cc02fcc904181bbf2c8ceb

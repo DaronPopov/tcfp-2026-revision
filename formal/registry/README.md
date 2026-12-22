@@ -1,3 +1,7 @@
+# Atlas B · hardware extension
+
+[Source statements](hardware.json) list 22 distinct hardware theorem names, file digests, lines and [rechecked axiom output](../../results/r02/trust.txt). H01 contributes 12 including two-round forgetting and clipped pairs. H02 contributes three including modular elapsed time under a period bound. H03 adds five for schedule arithmetic and legal addresses. H05 adds two for deterministic capped counters. Reused declarations count once. The [formal notes](../../TCFP-H05/formal/README.md) separate sampled unlock and quiet-host assumptions from bounded direct SAT and unproved translation. See [TR-006](../../docs/pdf/R02.pdf) for the physical interpretation.
+
 # Formal records
 
 Start with [the atlas](../../docs/pdf/TCFP-Atlas.pdf), [index](index.csv) and [exact statements](statements.txt). The [current records](declarations06.json) and [earlier records](declarations05.json) include raw source, declaration SHA, source-file SHA, elaborated types and binder arrays, result, universes, module and ranges, documentation, trust, local auxiliary constants and external dependencies. The package revision hashes the ordered concatenation of each immediate filename and binary SHA-256 digest. It is independent of the project delivery revision.

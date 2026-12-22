@@ -1,0 +1,22 @@
+--- ../profiles/H05-R/rtl/tcfp_cmd_interface.v	2026-12-21 13:44:19.999905173 -0800
++++ profiles/H05-C/rtl/tcfp_cmd_interface.v	2026-12-21 13:55:22.297810334 -0800
+@@ -682,7 +682,8 @@
+                                 if (prog_repeat_left > 16'd1) begin
+                                     prog_repeat_left <= prog_repeat_left - 16'd1;
+                                     prog_idx         <= prog_start_idx;
+-                                    prog_state       <= PR_LAUNCH;
++                                    prog_mem_raddr   <= prog_start_idx;
++                                    prog_state       <= PR_FETCH;
+                                 end else begin
+                                     prog_busy        <= 1'b0;
+                                     prog_done_sticky <= 1'b1;
+@@ -690,7 +691,8 @@
+                                 end
+                             end else begin
+                                 prog_idx   <= prog_idx + 16'd1;
+-                                prog_state <= PR_LAUNCH;
++                                prog_mem_raddr <= prog_idx + 16'd1;
++                                prog_state <= PR_FETCH;
+                             end
+                         end
+                     end

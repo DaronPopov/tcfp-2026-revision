@@ -1,0 +1,29 @@
+2026-12-21T13:55:34-08:00
+Running as unit: run-p132018-i148070.scope; invocation ID: f3ef381331dc4bbba5a018c40117f451
+settle=40000 rst=0
+elapsed=     272186 delay=10039 status=d22e2737
+simulation/boot.sv:19: $finish called at 5443960 (1s)
+	Command being timed: "timeout -k 15 1200 bash tools/boot"
+	User time (seconds): 6.36
+	System time (seconds): 0.00
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.37
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 15832
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 5399
+	Voluntary context switches: 37
+	Involuntary context switches: 36
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1304
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-21T13:55:40-08:00

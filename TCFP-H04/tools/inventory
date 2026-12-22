@@ -1,0 +1,6 @@
+set -eu
+test ! -e manifest/delivery.sha256
+find . -type f ! -path './manifest/delivery.sha256' -print0 | LC_ALL=C sort -z |xargs -0 sha256sum >manifest/delivery.sha256
+sha256sum --quiet -c manifest/delivery.sha256
+wc -l manifest/delivery.sha256
+sha256sum manifest/delivery.sha256

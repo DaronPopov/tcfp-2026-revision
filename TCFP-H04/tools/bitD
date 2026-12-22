@@ -1,0 +1,10 @@
+set -eu
+export B=$H/diagnostics/D1
+cd "$W/D1"
+sha256sum -c "$H/manifest/D1-route.sha256"
+vivado -mode batch -log bit.log -journal bit.jou -source "$B/vivado/bit.tcl"
+test -s H04-D1.bit
+if grep -E '^CRITICAL WARNING|^ERROR:' bit.log;then exit 1;fi
+cp -n H04-D1.bit "$B/bitstreams/"
+cmp H04-D1.bit "$B/bitstreams/H04-D1.bit"
+sha256sum "$B/bitstreams/H04-D1.bit"

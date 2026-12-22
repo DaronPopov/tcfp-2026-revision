@@ -1,0 +1,8 @@
+      1.994        0.000                      0                29296        0.031        0.000                      0                29296        3.000        0.000                       0                 10421  
+signed 6 0.031 Source:                 settle_reg[18]/C Destination:            beat_reg[10]/R
+outputs 2 3.617 Source:                 beat_reg[24]/C Destination:            led
+outputs_max 2 1.994 Source:                 u_tx/tx_serial_reg/C Destination:            uart_txd
+hold25 25 0.031 Source:                 u_array/phase_snapshot[0].tile_phase_reg_reg[0][21]/C Destination:            u_array/gen_row[0].gen_col[1].u_coupling/ph_w_reg[21]/D
+monitor_min 5 0.049 Source:                 u_cmd/timer/f_reg[0]/C Destination:            u_cmd/timer/detail_reg[5][16]/D
+monitor_max 5 8.24 Source:                 u_cmd/timer/epoch_reg[26]/C Destination:            u_cmd/resp_data_reg[27]/CE
+PASS report checks

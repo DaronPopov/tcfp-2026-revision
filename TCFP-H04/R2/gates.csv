@@ -1,0 +1,17 @@
+id,status,artifact,sha256,reason
+G01,PASS,../results/after.log,e00d1054b13cdd0fee53934a28d0da06917861dc4412555f13ebe3dca8780e28,H01–03 and R01 external checks repeated against original references. Compare results/before.log.
+G02,PASS,../results/probe.log,d0018457f8d1338d2c310308a0583eefc24458764f3bc1333196b823439945c9,"A297 chain, explicit interface 01, owner confirmation and matched XDC. PCB revision unknown."
+G03,PASS,../analysis/recovered.csv,adec497ce5f7dddde98884925dfb89ac036bbe38ef873651f98b976ea7b60401,Exact H02 recovered after rejected first access and owner reset. Two calibrated sessions on one epoch.
+G04,PASS,../results/matrix.log,b9c65383b382664b41f17fa3f6afdd5415451afd696dfcc1800c0d7cc9dd12c6,Original frame audits in analysis/recovery.py. Gate reversal experiment with injected zero.
+G05,BLOCKED,../fault-analysis/REPORT.md,8b587f7df6f50e356b06a1b428a8ec9de8fa64729d5b2ade0eb3ca7f54b3b8f0,H03 suppression sufficient digitally. No contemporaneous internal state observed.
+G06,BLOCKED,../physical/H02-first.jsonl,f87f6e0c4ed5c3f3b6b69cadd30c91bcbc1f5c7f9f31544601bc52e4cd6d609a,Allocation vulnerability demonstrated. Physical trigger unobserved.
+G07,PASS,profiles/H04-R2/changes.diff,fd3ef0f0c35d99718d2a40e7acc9d66c15de8b0f5c20c22146990c61e5b344a6,Explicit conditioning of session state during lock settling. See README for necessary assumptions.
+G08,PASS,results/full.log,32be556cb7d0c6984a8f4698977ebb11c87eee2e2886925974e899fe9adb27c3,"Full digital replay plus scoped invariant2, local, early3, inject, status2 and words checks."
+G09,PASS,results/review.txt,99c5b4d4065c8ca108f7eebecc3e9966aa834d84aa87a1a25cccc160da50d76b,Image in manifest/image.sha256. Approval in approval.txt. STAT and D2 identity on powered start.
+G10,PASS,physical/raw/powered1.jsonl,b6dad98d8604d88ba48b8a0b78317156c9079af1d2499b9b6f2504c53ac66857,Twelve smoke executions with valid calibration followed by owner warm session.
+G11,FAIL,physical/raw/cold1.jsonl,ca09f2bc25c138b339a9fad1f117e634b05ff236a73e825e351e32315d8836be,Cold signature contained six bytes. Stopped campaign. One powered and one warm succeeded. No campaign reconnect.
+G12,PASS,diagnostic/results.txt,b021a595d638866bd2190a377d12274d41db9d123afda3f225503235671cf8e3,"Separate approved post-failure replay only. Correctness and cycle comparison, no startup credit."
+G13,BLOCKED,results/acceptance.log,2e4bd5ac9aa731a80e7c03bdefbf9f0cf14c23438231a2fa5140153789e70a65,Physical reliability prerequisite failed. No H04-C port.
+G14,NOT RUN,campaign.md,6727cb443257d4953a1196de6de8c44863c17dd64f3299c6b4ae45c52dbea935,No controller image.
+G15,NOT RUN,campaign.md,6727cb443257d4953a1196de6de8c44863c17dd64f3299c6b4ae45c52dbea935,No controller measurements.
+G16,PASS,../REPORT.md,b0bbcb9e4f0fe79f273c7ec221eaa143c1ee20aa9213120c9e2f4a56b442051a,Partial delivery only. Checksums in manifest/delivery.sha256. Hardware qualification remains open.

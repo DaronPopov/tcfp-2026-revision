@@ -1,0 +1,4 @@
+{"utc": "2026-12-21T20:53:37.646088+00:00", "attempt": "post-timeout diagnostic", "port": "/dev/serial/by-id/usb-Digilent_Digilent_USB_Device_210183BEA297-if01-port0", "image": "51ea36827d664739d910ea8a65f0ea90f8a203f71c4b56db35a0283b2b32a0b6", "ns": 22270643587098}
+{"utc": "2026-12-21T20:53:37.648502+00:00", "sample": 0, "packet": 29, "tx": "521d", "prepared": 22270643990578}
+{"utc": "2026-12-21T20:53:38.301815+00:00", "sample": 0, "packet": 29, "rx": "", "start": 22270646048934, "queued": 22270646059548, "first": null, "end": 22271299324465}
+{"utc": "2026-12-21T20:53:38.302501+00:00", "failure": "length or value mismatch"}

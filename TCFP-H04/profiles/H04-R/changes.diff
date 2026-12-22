@@ -1,0 +1,85 @@
+diff -ru /home/daron/TCFP-H02/hardware/targets/basys3-h02/rtl/h02_timer.v /home/daron/TCFP-H04/profiles/H04-R/rtl/h02_timer.v
+--- /home/daron/TCFP-H02/hardware/targets/basys3-h02/rtl/h02_timer.v	2026-12-21 12:14:46.723694282 -0800
++++ /home/daron/TCFP-H04/profiles/H04-R/rtl/h02_timer.v	2026-12-21 13:10:16.427877409 -0800
+@@ -1,8 +1,8 @@
+ module h02_timer(input wire clk,rst,run,issue,busy,fire,input wire [3:0] taps,
+- input wire done,input wire [4:0] index,output wire [31:0] word);
++ input wire done,input wire [4:0] index,output wire [31:0] word,output wire usable);
+  reg [63:0] tick,first,last;
+- reg [31:0] epoch=0,seq,total,n;
+- reg resetting=0,prev,active,fired,bad;
++ reg [31:0] epoch=1,seq,total,n;
++ reg armed=0, exhausted=0,prev,active,fired,bad;
+  reg [3:0] mask;
+  reg [23:0] base;
+  reg [7:0] start,s,f,l;
+@@ -13,18 +13,23 @@
+  reg [13:0] cal[0:5];
+  wire ready=delay_count==10039;
+  assign word=index<18 ? snap[index] : {18'b0,cal[index-18]};
+- wire invalid=bad||active||!n||issue||done||fire||(|taps)||busy||tick[23:0]==base||!ready;
++ assign usable=ready && !exhausted && epoch!=0 && !rst;
++ wire invalid=!usable||bad||active||!n||issue||done||fire||(|taps)||busy||tick[23:0]==base||!ready;
+  integer k;
+  always @(posedge clk) begin
+-  resetting<=rst;
++  if(rst) armed<=0;
++  else if(usable) armed<=1;
+   if(rst) begin
+-   if(!resetting) epoch<=epoch+1'b1;
++   if(armed) begin
++    if(&epoch) exhausted<=1;
++    else epoch<=epoch+1'b1;
++   end
+    tick<=0; delay_count<=0; origin<=0;
+    prev<=0; active<=0; fired<=0; mask<=0; bad<=0;
+    seq<=0; total<=0; n<=0; first<=0; last<=0;
+    base<=0; start<=0; s<=0; f<=0; l<=0;
+    for(k=0;k<18;k=k+1) snap[k]<=0;
+-   snap[0]<=32'h48303201;
++   snap[0]<=32'h48303401;
+    for(k=0;k<6;k=k+1) begin detail[k]<=0;cal[k]<=0;end
+   end else begin
+    tick<=tick+1'b1; prev<=run;
+@@ -39,7 +44,7 @@
+     10037: cal[5]<=tick[13:0]-origin;
+    endcase
+    if(!prev && run) begin
+-    seq<=seq+1'b1; base<=tick[23:0]; n<=0; total<=0;
++    if(!(&seq)) seq<=seq+1'b1; base<=tick[23:0]; n<=0; total<=0;
+     bad<=issue||done||fire||(|taps)||busy||(&seq)||epoch==0;
+     active<=0;
+     for(k=0;k<6;k=k+1) detail[k]<=0;
+@@ -77,7 +82,7 @@
+     for(k=0;k<6;k=k+1) snap[12+k]<=detail[k];
+    end else begin
+     snap[1]<=epoch;
+-    snap[3][3]<=ready;
++    snap[3][3]<=usable;
+    end
+   end
+  end
+diff -ru /home/daron/TCFP-H02/hardware/targets/basys3-h02/rtl/tcfp_cmd_interface.v /home/daron/TCFP-H04/profiles/H04-R/rtl/tcfp_cmd_interface.v
+--- /home/daron/TCFP-H02/hardware/targets/basys3-h02/rtl/tcfp_cmd_interface.v	2026-12-21 12:14:18.958151633 -0800
++++ /home/daron/TCFP-H04/profiles/H04-R/rtl/tcfp_cmd_interface.v	2026-12-21 13:10:16.428165586 -0800
+@@ -330,7 +330,8 @@
+     reg array_done_sticky;
+     reg [4:0] mi;
+     wire [31:0] mw;
+-    h02_timer timer(clk,rst,prog_busy,array_start,array_busy,fire,taps,array_done,mi,mw);
++    wire usable;
++    h02_timer timer(clk,rst,prog_busy,array_start,array_busy,fire,taps,array_done,mi,mw,usable);
+ 
+     // Full 32-bit write data: upper bytes from cmd_wdata, LSB from rx_data
+     wire [31:0] full_wdata = {cmd_wdata[31:8], rx_data};
+@@ -714,7 +715,9 @@
+                 end
+                 P_IDLE: begin
+                     if (rx_valid) begin
+-                        if (rx_data == 8'h4d && !prog_busy && !array_busy && !resp_pending) begin
++                        if (rx_data == 8'h56 || (!usable && rx_data != CMD_READ)) begin
++                            queue_word_response({24'h483404,7'b0,usable});
++                        end else if (rx_data == 8'h4d && !prog_busy && !array_busy && !resp_pending) begin
+                             mi <= 0;
+                             proto_state <= 6'd53;
+                         end else if (rx_data == CMD_WRITE) begin

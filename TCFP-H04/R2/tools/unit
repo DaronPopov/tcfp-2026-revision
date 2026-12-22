@@ -1,0 +1,12 @@
+set -eu
+d=$(mktemp -d "$W/unit.XXXX")
+for m in original premature missing;do
+ case $m in
+ original) cp "$B/rtl/h02_timer.v" "$d/$m.v";;
+ premature) sed 's/assign usable=.*;/assign usable=!rst;/' "$B/rtl/h02_timer.v" >"$d/$m.v";;
+ missing) sed "s/if(boot)/if(0)/" "$B/rtl/h02_timer.v" >"$d/$m.v";;
+ esac
+ /usr/bin/iverilog -g2012 -s unit -o "$d/$m" "$d/$m.v" simulation/unit.sv
+ if /usr/bin/vvp "$d/$m"; then test "$m" = original;else test "$m" != original;echo "rejected mutation $m";fi
+done
+bash tools/bounded

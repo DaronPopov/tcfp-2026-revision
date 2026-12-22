@@ -1,0 +1,10 @@
+tag,bytes,chunks,first_offset_ms,last_offset_ms,legacy_quiet,calibration_host_ms
+cold1,31612,172,80.849861,10657.87969,False,220.18103
+postreset,0,0,,,True,
+powered1,31613,172,81.533175,10658.315374,False,219.953203
+powered2,31612,172,82.382449,10659.180946,False,315.742654
+reopen1,0,0,,,True,382.934997
+reopen2,0,0,,,True,479.078189
+replay,0,0,,,True,379.206462
+tworeset,0,0,,,True,383.164561
+warm1,0,0,,,,

@@ -1,0 +1,5 @@
+set -eu
+bash tools/unit
+d=$(mktemp -d "$W/early.XXXX")
+/usr/bin/iverilog -g2012 -DH01_SIM -s probe -o "$d/probe" -f "$B/sources" simulation/probe.sv
+/usr/bin/vvp "$d/probe" +bytes=4 +rx=2 +zero

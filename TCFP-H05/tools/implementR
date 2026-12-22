@@ -1,0 +1,8 @@
+set -euo pipefail
+for tag in early3 local status2;do test "$(cat results/$tag.exit)" = 0;done
+sha256sum --quiet -c manifest/R1.sha256
+bash tools/fit R1 2
+cd "$W/R1"
+sha256sum route.dcp >"$H/manifest/R1-route.sha256"
+vivado -mode batch -log sign.log -journal sign.jou -source "$H/profiles/H05-R/vivado/signoff.tcl"
+sha256sum signed.dcp >>"$H/manifest/R1-route.sha256"

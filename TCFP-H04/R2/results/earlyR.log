@@ -1,0 +1,29 @@
+2026-12-21T13:22:51-08:00
+Running as unit: run-p122221-i124662.scope; invocation ID: 1f2afd40b0f64de3a21fa7b2336722c0
+simulation/unit.sv:5: error: Wildcard named port connection (.*) did not find a matching identifier for port 12 (status).
+1 error(s) during elaboration.
+Command exited with non-zero status 1
+	Command being timed: "timeout -k 15 1200 bash tools/early"
+	User time (seconds): 0.00
+	System time (seconds): 0.00
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.00
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7868
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 2344
+	Voluntary context switches: 19
+	Involuntary context switches: 1
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+2026-12-21T13:22:51-08:00

@@ -1,0 +1,2 @@
+PASS increment wrap skew snapshot duplicate missing overrun stale abort reset
+verification/digital/unit.sv:27: $finish called at 20824 (1s)

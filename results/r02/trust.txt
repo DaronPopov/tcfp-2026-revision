@@ -1,0 +1,41 @@
+TCFP-H01/formal/H01.lean
+'H01.address' does not depend on any axioms
+'H01.neighbors' does not depend on any axioms
+'H01.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H01.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H01.forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H01.short' depends on axioms: [propext]
+'H01.exactPair' depends on axioms: [propext, Quot.sound]
+'H01.overflow' depends on axioms: [propext]
+'H01.broadcast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H01.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H01.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H01.budget' does not depend on any axioms
+TCFP-H02/formal/Timing.lean
+'H02.bounded' depends on axioms: [propext, Quot.sound]
+'H02.composition' depends on axioms: [propext, Quot.sound]
+'H02.projection' does not depend on any axioms
+TCFP-H03/formal/Schedule.lean
+'H03.saved' depends on axioms: [propext, Quot.sound]
+'H03.envelope' depends on axioms: [propext, Quot.sound]
+'H03.single' depends on axioms: [propext]
+'H03.prefixSpan' does not depend on any axioms
+'H03.addressInProgram' depends on axioms: [propext, Classical.choice, Quot.sound]
+TCFP-H05/formal/Initialization.lean
+'H05.counter' depends on axioms: [propext, Quot.sound]
+'H05.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+TCFP-H05/formal/Schedule.lean
+'H03.saved' depends on axioms: [propext, Quot.sound]
+'H03.envelope' depends on axioms: [propext, Quot.sound]
+'H03.single' depends on axioms: [propext]
+'H03.prefixSpan' does not depend on any axioms
+'H03.addressInProgram' depends on axioms: [propext, Classical.choice, Quot.sound]
+TCFP-H05/C/formal/Initialization.lean
+'H05.counter' depends on axioms: [propext, Quot.sound]
+'H05.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+TCFP-H05/C/formal/Schedule.lean
+'H03.saved' depends on axioms: [propext, Quot.sound]
+'H03.envelope' depends on axioms: [propext, Quot.sound]
+'H03.single' depends on axioms: [propext]
+'H03.prefixSpan' does not depend on any axioms
+'H03.addressInProgram' depends on axioms: [propext, Classical.choice, Quot.sound]

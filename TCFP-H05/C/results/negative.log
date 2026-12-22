@@ -1,0 +1,78 @@
+2026-12-21T13:56:14-08:00
+Running as unit: run-p132350-i97585.scope; invocation ID: 28691ee7f86d4c1e8d013b4810e4485a
+/home/daron/.cache/tcfp-h05-c/negative.Foif
+--- /home/daron/TCFP-H05/C/profiles/H05-C/rtl/tcfp_cmd_interface.v	2026-12-21 13:55:22.297810334 -0800
++++ mut.v	2026-12-21 13:56:14.548330063 -0800
+@@ -683,7 +683,7 @@
+                                     prog_repeat_left <= prog_repeat_left - 16'd1;
+                                     prog_idx         <= prog_start_idx;
+                                     prog_mem_raddr   <= prog_start_idx;
+-                                    prog_state       <= PR_FETCH;
++                                    prog_state       <= PR_DECODE;
+                                 end else begin
+                                     prog_busy        <= 1'b0;
+                                     prog_done_sticky <= 1'b1;
+@@ -692,7 +692,7 @@
+                             end else begin
+                                 prog_idx   <= prog_idx + 16'd1;
+                                 prog_mem_raddr <= prog_idx + 16'd1;
+-                                prog_state <= PR_FETCH;
++                                prog_state <= PR_DECODE;
+                             end
+                         end
+                     end
+/home/daron/.cache/tcfp-h05-c/negative.Foif/stale/mut.v
+COMPLETE
+Traceback (most recent call last):
+  File "/home/daron/TCFP-H05/C/simulation/check.py", line 31, in <module>
+    span=check(l,c)
+  File "/home/daron/TCFP-H05/C/simulation/check.py", line 17, in check
+    if times:assert issue==times[-1]+3
+                    ^^^^^^^^^^^^^^^^^^
+AssertionError
+Rejected stale
+--- /home/daron/TCFP-H05/C/profiles/H05-C/rtl/tcfp_cmd_interface.v	2026-12-21 13:55:22.297810334 -0800
++++ mut.v	2026-12-21 13:56:21.687626815 -0800
+@@ -677,7 +677,7 @@
+                     end
+ 
+                     PR_WAIT: begin
+-                        if (array_done) begin
++                        if (1) begin
+                             if ((prog_idx + 16'd1) >= prog_end_idx) begin
+                                 if (prog_repeat_left > 16'd1) begin
+                                     prog_repeat_left <= prog_repeat_left - 16'd1;
+/home/daron/.cache/tcfp-h05-c/negative.Foif/barrier/mut.v
+COMPLETE
+Traceback (most recent call last):
+  File "/home/daron/TCFP-H05/C/simulation/check.py", line 31, in <module>
+    span=check(l,c)
+  File "/home/daron/TCFP-H05/C/simulation/check.py", line 25, in check
+    assert states==case['steps'],(case['id'],states,case['steps'])
+           ^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (0, [[6, 17, 65536, 17, 2147483647, 17, 65536, 17, -2147483648, 0, 0, 17, 1, 0, 0, 17, -1]], [[21, 17, 65536, 17, 2147483647, 17, 65536, 17, -2147483648, 0, 0, 17, 1, 0, 0, 17, -1], [20, 0, 65536, 0, 2147483647, 0, 65536, 0, -2147483648, 17, 0, 17, 1, 17, 0, 17, -1], [20, 2147483647, 65536, 17, 2147483647, -2147483648, 65536, 17, -2147483648, 18, 0, 0, 1, 16, 0, 0, -1], [21, 2147483647, 65536, 18, 2147483647, -2147483648, 65536, 16, -2147483648, 0, 0, 2147483647, 1, 0, 0, -2147483648, -1], [20, 0, 65536, 0, 2147483647, 0, 65536, 0, -2147483648, 2147483647, 0, 2147483647, 1, -2147483648, 0, -2147483648, -1], [20, 2147483647, 65536, 2147483647, 2147483647, -2147483648, 65536, -2147483648, -2147483648, 2147483647, 0, 0, 1, -2147483648, 0, 0, -1]])
+Rejected barrier
+	Command being timed: "timeout -k 15 1200 bash tools/negative"
+	User time (seconds): 14.15
+	System time (seconds): 0.05
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.20
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 33408
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 34316
+	Voluntary context switches: 109
+	Involuntary context switches: 28
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 3008
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-21T13:56:28-08:00

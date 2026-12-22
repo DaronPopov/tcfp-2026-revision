@@ -1,0 +1,8 @@
+      1.784        0.000                      0                29358        0.010        0.000                      0                29358        3.000        0.000                       0                 10431  
+signed 6 0.01 Source:                 u_array/gen_row[1].gen_col[1].u_tile/u_core/busy_reg/C Destination:            u_array/gen_row[1].gen_col[1].u_tile/u_core/curr_state_reg[116]/CE
+outputs 2 3.553 Source:                 beat_reg[24]/C Destination:            led
+outputs_max 2 1.784 Source:                 u_tx/tx_serial_reg/C Destination:            uart_txd
+hold25 25 0.01 Source:                 u_array/gen_row[1].gen_col[0].u_tile/u_core/s5_next_state_reg[72]/C Destination:            u_array/gen_row[1].gen_col[0].u_tile/u_core/curr_state_reg[72]/D
+monitor_min 5 0.042 Source:                 u_cmd/timer/detail_reg[0][2]/C Destination:            u_cmd/timer/snap_reg[12][2]/D
+monitor_max 5 9.284 Source:                 u_cmd/timer/epoch_reg[29]/C Destination:            u_cmd/resp_data_reg[28]/CE
+PASS report checks

@@ -1,0 +1,19 @@
+set -eu
+d=$(mktemp -d "$W/negative.XXXX")
+echo "$d"
+cd "$d"; ln -s "$HOME/TCFP-H02/algorithms" .
+for k in stale barrier;do
+ mkdir "$k"; cd "$k";ln -s ../algorithms .
+ if test "$k" = stale;then edit='680,700s/<= PR_FETCH/<= PR_DECODE/';else edit='678,681s/if (array_done)/if (1)/';fi
+ sed "$edit" "$B/rtl/tcfp_cmd_interface.v" >mut.v
+ diff -u "$B/rtl/tcfp_cmd_interface.v" mut.v || test $? = 1
+ sed "s|$B/rtl/tcfp_cmd_interface.v|$PWD/mut.v|" "$B/sources" >files
+ grep mut.v files
+ /usr/bin/iverilog -g2012 -DH01_SIM -s test -o sim -f files "$H/simulation/test.sv"
+ python3 "$H/simulation/check.py" 2 1
+ timeout 30 /usr/bin/vvp sim >events
+ grep COMPLETE events
+ if python3 "$H/simulation/check.py" 2 1;then exit 1;fi
+ echo "Rejected $k"
+ cd ..
+done

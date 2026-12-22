@@ -1,0 +1,38 @@
+2026-12-21T13:17:44-08:00
+Running as unit: run-p120025-i81340.scope; invocation ID: 0b0d76a24f934c92b9dd992ddb8e6dd5
+reply 48340400 count           4
+reply 48340401 count           4
+reply 48340400 count           4
+reply 48340401 count           4
+reply d12e2737 count           4
+reply 00000003 count           4
+reply d1282737 count           4
+reply 00000000 count           4
+reply 48340400 count           4
+reply 04010000 count           4
+PASS first access, pending TX reset, truncated read reset, coalescence, fault visibility
+/home/daron/.cache/tcfp-h04/dtest.QQcG/test.sv:33: $finish called at 5033600 (1s)
+	Command being timed: "timeout -k 15 1200 bash tools/diagnostic"
+	User time (seconds): 3.32
+	System time (seconds): 0.02
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.34
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 15740
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 11005
+	Voluntary context switches: 71
+	Involuntary context switches: 34
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1736
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-21T13:17:47-08:00

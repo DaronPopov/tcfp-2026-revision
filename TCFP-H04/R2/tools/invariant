@@ -1,0 +1,10 @@
+set -eu
+d=$(mktemp -d "$W/inv.XXXX");echo "$d"
+for m in D1 R2;do
+ t=$B/rtl/h02_timer.v
+ if test "$m" = D1;then t=$H/../diagnostics/D1/rtl/h02_timer.v;fi
+ { sed '/^endmodule/d' "$t"
+ echo 'always @(posedge clk) assert(!exhausted || (&epoch));'
+ echo 'endmodule'; } >"$d/$m.v"
+ (cd "$d";timeout 30 yosys -p "read_verilog -formal -sv $m.v; prep -top h02_timer; flatten; memory_map; async2sync; chformal -lower; opt_clean; sat -tempinduct -maxsteps 3 -prove-asserts -verify")
+done

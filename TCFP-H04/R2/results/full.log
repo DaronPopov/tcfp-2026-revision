@@ -1,0 +1,43 @@
+2026-12-21T13:24:25-08:00
+Running as unit: run-p122978-i97198.scope; invocation ID: 6a28706091754681919d0e32c1e3d1fe
+/home/daron/.cache/tcfp-h04-r2/full.b4Rn
+0 prefix 142
+1 prefix 142
+2 short 69
+3 short 69
+4 broadcast 44
+5 half 21
+6 half 21
+7 half 21
+8 direction 20
+9 direction 20
+10 direction 20
+11 direction 20
+PASS cases 1633 steps 64158 5 negative controls
+4fa46dab858264c3ac3bf4d14f802e3464973a6cd2d24972af70759a7b7625f5  events
+e6636dd1327a609d560800142aaf7164515e8f97e904a9803b55fb2827904eca  trace
+8d9ee5e8e7215473c5bf59bc71e242ad4128d715fb5101139c3c816570bf0275  algorithms/2.json
+	Command being timed: "timeout -k 15 1200 bash tools/full"
+	User time (seconds): 74.34
+	System time (seconds): 0.22
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:14.57
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 126348
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 120942
+	Voluntary context switches: 82
+	Involuntary context switches: 426
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 55000
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-21T13:25:40-08:00

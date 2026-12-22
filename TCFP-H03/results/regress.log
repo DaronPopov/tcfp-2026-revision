@@ -1,0 +1,45 @@
+2026-12-21T12:40:55-08:00
+Running as unit: run-p108068-i73024.scope; invocation ID: 910a1ac192f44ee99775cca1e2b2323b
+/home/daron/.cache/tcfp-h03/sim.eL3amh
+/home/daron/TCFP-H03/profiles/H03-R/rtl/tcfp_toroidal_array.v:126: warning: @* is sensitive to all 4 words in array 'tile_converged'.
+/home/daron/TCFP-H03/profiles/H03-R/rtl/tcfp_toroidal_array.v:127: warning: @* is sensitive to all 4 words in array 'couple_done_arr'.
+/home/daron/TCFP-H03/profiles/H03-R/rtl/tcfp_toroidal_array.v:137: warning: @* is sensitive to all 4 words in array 'tile_state_out'.
+0 prefix 142
+1 prefix 142
+2 short 69
+3 short 69
+4 broadcast 44
+5 half 21
+6 half 21
+7 half 21
+8 direction 20
+9 direction 20
+10 direction 20
+11 direction 20
+PASS cases 1044 steps 4306 5 negative controls
+/home/daron/.cache/tcfp-h03/wire.Eij5
+Serial matched H01 bytes and monitor 96 bytes
+	Command being timed: "timeout -k 15 1200 bash tools/regress"
+	User time (seconds): 64.97
+	System time (seconds): 0.11
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:05.11
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 30460
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 32191
+	Voluntary context switches: 869
+	Involuntary context switches: 2011
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 11600
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-21T12:42:00-08:00

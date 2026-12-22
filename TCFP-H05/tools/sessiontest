@@ -1,0 +1,4 @@
+set -eu
+d=$(mktemp -d "$W/test.XXXX")
+/usr/bin/iverilog -g2012 -DH01_SIM -s session -o "$d/s" -f "$B/sources" simulation/session.sv
+/usr/bin/vvp "$d/s"

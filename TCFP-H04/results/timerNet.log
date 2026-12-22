@@ -1,0 +1,81 @@
+2026-12-21T13:16:49-08:00
+Running as unit: run-p119731-i93604.scope; invocation ID: b4c6c373e0bd4181b502db3825db1cf3
+/home/daron/.cache/tcfp-h04/net.cxaT
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Mon Dec 21 13:16:50 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /home/daron/TCFP-H04/tools/net.tcl
+# set_param general.maxThreads 2
+# open_checkpoint signed.dcp
+Command: open_checkpoint signed.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.02 . Memory (MB): peak = 1550.508 ; gain = 0.000 ; free physical = 28704 ; free virtual = 55650
+INFO: [Device 21-403] Loading part xc7a35tcpg236-1
+Netlist sorting complete. Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.06 . Memory (MB): peak = 1715.754 ; gain = 0.000 ; free physical = 28777 ; free virtual = 55722
+INFO: [Netlist 29-17] Analyzing 1494 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2025.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 1816.629 ; gain = 5.250 ; free physical = 28496 ; free virtual = 55442
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2416.137 ; gain = 0.000 ; free physical = 28139 ; free virtual = 55085
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2416.137 ; gain = 0.000 ; free physical = 28139 ; free virtual = 55085
+Read PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2416.137 ; gain = 0.000 ; free physical = 28139 ; free virtual = 55085
+Read placeStorage: Time (s): cpu = 00:00:00.32 ; elapsed = 00:00:00.32 . Memory (MB): peak = 2416.137 ; gain = 0.000 ; free physical = 28131 ; free virtual = 55076
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2416.137 ; gain = 0.000 ; free physical = 28131 ; free virtual = 55076
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:00.22 ; elapsed = 00:00:00.14 . Memory (MB): peak = 2424.137 ; gain = 8.000 ; free physical = 28249 ; free virtual = 55194
+Read Physdb Files: Time (s): cpu = 00:00:00.56 ; elapsed = 00:00:00.48 . Memory (MB): peak = 2424.137 ; gain = 8.000 ; free physical = 28249 ; free virtual = 55194
+Restored from archive | CPU: 0.580000 secs | Memory: 20.620918 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:00.58 ; elapsed = 00:00:00.5 . Memory (MB): peak = 2424.137 ; gain = 13.938 ; free physical = 28249 ; free virtual = 55194
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2436.137 ; gain = 0.000 ; free physical = 28241 ; free virtual = 55187
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 24 instances were transformed.
+  RAM64M => RAM64M (RAMD64E(x4)): 24 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2025.2 (64-bit) build 6299465
+open_checkpoint: Time (s): cpu = 00:00:12 ; elapsed = 00:00:10 . Memory (MB): peak = 2444.172 ; gain = 893.664 ; free physical = 28241 ; free virtual = 55187
+# set t [get_cells u_cmd/timer]
+# if {[llength $t]!=1} {error "No timer hierarchy"}
+# puts "ports [get_pins -of_objects $t]"
+ports u_cmd/timer/D[0] u_cmd/timer/D[10] u_cmd/timer/D[11] u_cmd/timer/D[12] u_cmd/timer/D[13] u_cmd/timer/D[14] u_cmd/timer/D[15] u_cmd/timer/D[16] u_cmd/timer/D[17] u_cmd/timer/D[18] u_cmd/timer/D[19] u_cmd/timer/D[1] u_cmd/timer/D[20] u_cmd/timer/D[21] u_cmd/timer/D[22] u_cmd/timer/D[23] u_cmd/timer/D[24] u_cmd/timer/D[25] u_cmd/timer/D[26] u_cmd/timer/D[27] u_cmd/timer/D[28] u_cmd/timer/D[29] u_cmd/timer/D[2] u_cmd/timer/D[30] u_cmd/timer/D[31] u_cmd/timer/D[3] u_cmd/timer/D[4] u_cmd/timer/D[5] u_cmd/timer/D[6] u_cmd/timer/D[7] u_cmd/timer/D[8] u_cmd/timer/D[9] u_cmd/timer/E[0] u_cmd/timer/FSM_sequential_proto_state_reg[3][0] u_cmd/timer/Q[0] u_cmd/timer/Q[1] u_cmd/timer/Q[2] u_cmd/timer/Q[3] u_cmd/timer/active_reg_0 u_cmd/timer/array_busy u_cmd/timer/array_done u_cmd/timer/array_done_sticky u_cmd/timer/bad_i_3_0 u_cmd/timer/bad_reg_0 u_cmd/timer/clk u_cmd/timer/epoch_reg[2]_0 u_cmd/timer/fire u_cmd/timer/fired_reg_0 u_cmd/timer/fired_reg_1 u_cmd/timer/global_converged u_cmd/timer/is_write_i_6 u_cmd/timer/is_write_i_6_0 u_cmd/timer/mask_reg[3]_0 u_cmd/timer/mask_reg[3]_1[0] u_cmd/timer/mask_reg[3]_1[1] u_cmd/timer/mask_reg[3]_1[2] u_cmd/timer/mask_reg[3]_1[3] u_cmd/timer/mi_reg[0]_rep[0] u_cmd/timer/mi_reg[0]_rep[1] u_cmd/timer/mi_reg[0]_rep[2] u_cmd/timer/mi_reg[0]_rep[3] u_cmd/timer/mi_reg[0]_rep_0 u_cmd/timer/mi_reg[0]_rep_1 u_cmd/timer/mi_reg[0]_rep_2 u_cmd/timer/mi_reg[0]_rep_3 u_cmd/timer/p_0_in u_cmd/timer/prev_reg_0 u_cmd/timer/prev_reg_1 u_cmd/timer/resp_byte_idx0 u_cmd/timer/resp_byte_idx[0]_i_2_0 u_cmd/timer/resp_byte_idx[0]_i_2_1 u_cmd/timer/resp_byte_idx[0]_i_2_2 u_cmd/timer/resp_byte_idx[1]_i_2_0 u_cmd/timer/resp_byte_idx[1]_i_2_1 u_cmd/timer/resp_byte_idx[1]_i_2_2 u_cmd/timer/resp_byte_idx[1]_i_2_3 u_cmd/timer/resp_byte_idx[1]_i_3_0 u_cmd/timer/resp_byte_idx[1]_i_3_1 u_cmd/timer/resp_byte_idx[1]_i_3_2 u_cmd/timer/resp_byte_idx[1]_i_3_3 u_cmd/timer/resp_byte_idx[1]_i_3_4 u_cmd/timer/resp_byte_idx[1]_i_7_0 u_cmd/timer/resp_byte_idx[1]_i_7_1 u_cmd/timer/resp_byte_idx[1]_i_7_2 u_cmd/timer/resp_byte_idx[1]_i_8_0 u_cmd/timer/resp_byte_idx_reg[0] u_cmd/timer/resp_byte_idx_reg[0]_0 u_cmd/timer/resp_byte_idx_reg[0]_1 u_cmd/timer/resp_byte_idx_reg[0]_2 u_cmd/timer/resp_byte_idx_reg[0]_3 u_cmd/timer/resp_byte_idx_reg[0]_4 u_cmd/timer/resp_byte_idx_reg[0]_5 u_cmd/timer/resp_byte_idx_reg[0]_6 u_cmd/timer/resp_byte_idx_reg[0]_7 u_cmd/timer/resp_byte_idx_reg[1] u_cmd/timer/resp_byte_idx_reg[1]_0 u_cmd/timer/resp_byte_idx_reg[1]_1 u_cmd/timer/resp_byte_idx_reg[1]_2 u_cmd/timer/resp_byte_idx_reg[1]_3 u_cmd/timer/resp_data[31]_i_16_0 u_cmd/timer/resp_data[31]_i_16_1 u_cmd/timer/resp_data[31]_i_5_0 u_cmd/timer/resp_data[31]_i_5_1 u_cmd/timer/resp_data_reg[0] u_cmd/timer/resp_data_reg[0]_0 u_cmd/timer/resp_data_reg[0]_1 u_cmd/timer/resp_data_reg[0]_2 u_cmd/timer/resp_data_reg[0]_3 u_cmd/timer/resp_data_reg[10] u_cmd/timer/resp_data_reg[10]_0 u_cmd/timer/resp_data_reg[11] u_cmd/timer/resp_data_reg[11]_0 u_cmd/timer/resp_data_reg[12] u_cmd/timer/resp_data_reg[12]_0 u_cmd/timer/resp_data_reg[13] u_cmd/timer/resp_data_reg[13]_0 u_cmd/timer/resp_data_reg[14] u_cmd/timer/resp_data_reg[14]_0 u_cmd/timer/resp_data_reg[14]_1 u_cmd/timer/resp_data_reg[15] u_cmd/timer/resp_data_reg[15]_0 u_cmd/timer/resp_data_reg[15]_1 u_cmd/timer/resp_data_reg[15]_2 u_cmd/timer/resp_data_reg[16] u_cmd/timer/resp_data_reg[16]_0 u_cmd/timer/resp_data_reg[17] u_cmd/timer/resp_data_reg[17]_0 u_cmd/timer/resp_data_reg[17]_1 u_cmd/timer/resp_data_reg[17]_2 u_cmd/timer/resp_data_reg[17]_3 u_cmd/timer/resp_data_reg[17]_4 u_cmd/timer/resp_data_reg[17]_5 u_cmd/timer/resp_data_reg[18] u_cmd/timer/resp_data_reg[18]_0 u_cmd/timer/resp_data_reg[19] u_cmd/timer/resp_data_reg[19]_0 u_cmd/timer/resp_data_reg[1] u_cmd/timer/resp_data_reg[1]_0 u_cmd/timer/resp_data_reg[20] u_cmd/timer/resp_data_reg[20]_0 u_cmd/timer/resp_data_reg[21] u_cmd/timer/resp_data_reg[21]_0 u_cmd/timer/resp_data_reg[21]_1[0] u_cmd/timer/resp_data_reg[21]_1[1] u_cmd/timer/resp_data_reg[21]_1[2] u_cmd/timer/resp_data_reg[21]_1[3] u_cmd/timer/resp_data_reg[22] u_cmd/timer/resp_data_reg[22]_0 u_cmd/timer/resp_data_reg[23] u_cmd/timer/resp_data_reg[23]_0 u_cmd/timer/resp_data_reg[24] u_cmd/timer/resp_data_reg[24]_0 u_cmd/timer/resp_data_reg[25] u_cmd/timer/resp_data_reg[25]_0 u_cmd/timer/resp_data_reg[26] u_cmd/timer/resp_data_reg[26]_0 u_cmd/timer/resp_data_reg[27] u_cmd/timer/resp_data_reg[27]_0 u_cmd/timer/resp_data_reg[28] u_cmd/timer/resp_data_reg[28]_0 u_cmd/timer/resp_data_reg[29] u_cmd/timer/resp_data_reg[29]_0 u_cmd/timer/resp_data_reg[2] u_cmd/timer/resp_data_reg[2]_0 u_cmd/timer/resp_data_reg[30] u_cmd/timer/resp_data_reg[30]_0 u_cmd/timer/resp_data_reg[31] u_cmd/timer/resp_data_reg[31]_0 u_cmd/timer/resp_data_reg[31]_1 u_cmd/timer/resp_data_reg[31]_2 u_cmd/timer/resp_data_reg[31]_3 u_cmd/timer/resp_data_reg[31]_4 u_cmd/timer/resp_data_reg[31]_5[0] u_cmd/timer/resp_data_reg[31]_5[10] u_cmd/timer/resp_data_reg[31]_5[11] u_cmd/timer/resp_data_reg[31]_5[12] u_cmd/timer/resp_data_reg[31]_5[13] u_cmd/timer/resp_data_reg[31]_5[14] u_cmd/timer/resp_data_reg[31]_5[15] u_cmd/timer/resp_data_reg[31]_5[1] u_cmd/timer/resp_data_reg[31]_5[2] u_cmd/timer/resp_data_reg[31]_5[3] u_cmd/timer/resp_data_reg[31]_5[4] u_cmd/timer/resp_data_reg[31]_5[5] u_cmd/timer/resp_data_reg[31]_5[6] u_cmd/timer/resp_data_reg[31]_5[7] u_cmd/timer/resp_data_reg[31]_5[8] u_cmd/timer/resp_data_reg[31]_5[9] u_cmd/timer/resp_data_reg[31]_6 u_cmd/timer/resp_data_reg[31]_7 u_cmd/timer/resp_data_reg[31]_8 u_cmd/timer/resp_data_reg[31]_9 u_cmd/timer/resp_data_reg[3] u_cmd/timer/resp_data_reg[3]_0 u_cmd/timer/resp_data_reg[3]_1 u_cmd/timer/resp_data_reg[4] u_cmd/timer/resp_data_reg[4]_0 u_cmd/timer/resp_data_reg[5] u_cmd/timer/resp_data_reg[5]_0 u_cmd/timer/resp_data_reg[5]_1 u_cmd/timer/resp_data_reg[6] u_cmd/timer/resp_data_reg[6]_0 u_cmd/timer/resp_data_reg[7] u_cmd/timer/resp_data_reg[7]_0 u_cmd/timer/resp_data_reg[8] u_cmd/timer/resp_data_reg[8]_0 u_cmd/timer/resp_data_reg[9] u_cmd/timer/resp_data_reg[9]_0 u_cmd/timer/resp_pending_i_4_0 u_cmd/timer/resp_pending_i_4_1 u_cmd/timer/resp_pending_i_4_2 u_cmd/timer/resp_pending_reg u_cmd/timer/resp_pending_reg_0 u_cmd/timer/resp_pending_reg_1 u_cmd/timer/resp_pending_reg_10 u_cmd/timer/resp_pending_reg_2 u_cmd/timer/resp_pending_reg_3 u_cmd/timer/resp_pending_reg_4 u_cmd/timer/resp_pending_reg_5 u_cmd/timer/resp_pending_reg_6 u_cmd/timer/resp_pending_reg_7 u_cmd/timer/resp_pending_reg_8 u_cmd/timer/resp_pending_reg_9 u_cmd/timer/rst u_cmd/timer/rx_data_reg[4] u_cmd/timer/rx_error u_cmd/timer/rx_error_reg u_cmd/timer/rx_error_reg_0[0] u_cmd/timer/rx_error_reg_1 u_cmd/timer/rx_valid u_cmd/timer/snap_reg[3][1]_0 u_cmd/timer/taps[0] u_cmd/timer/taps[1] u_cmd/timer/taps[2] u_cmd/timer/taps[3] u_cmd/timer/word1
+# write_verilog -mode funcsim -cell u_cmd/timer timer.v
+INFO: [Common 17-206] Exiting Vivado at Mon Dec 21 13:17:01 2026...
+	Command being timed: "timeout -k 15 1200 bash tools/net"
+	User time (seconds): 14.63
+	System time (seconds): 0.73
+	Percent of CPU this job got: 123%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.41
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1889916
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 442661
+	Voluntary context switches: 694
+	Involuntary context switches: 206
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 10224
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-21T13:17:02-08:00

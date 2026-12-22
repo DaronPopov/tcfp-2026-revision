@@ -1,0 +1,5 @@
+set -euo pipefail
+export PATH="$HOME/oss-cad-suite/bin:/usr/bin"
+sha256sum --quiet -c manifest/candidate.sha256
+test "$#" = 3
+exec /usr/bin/python3 -B physical/runner.py "$@" "$(cut -d' ' -f1 manifest/image.sha256)"

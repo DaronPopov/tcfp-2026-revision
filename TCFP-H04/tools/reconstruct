@@ -1,0 +1,16 @@
+set -euo pipefail
+O=$HOME/TCFP-H02
+A=$O/hardware/targets/basys3-h02
+cd "$O"
+for m in recovery unit; do
+ /usr/bin/iverilog -g2012 -s "$m" -o "$W/$m" "$A/rtl/h02_timer.v" verification/digital/$m.sv
+ /usr/bin/vvp "$W/$m" >"$H/fault-analysis/$m.txt"
+done
+cmp results/injection.txt "$H/fault-analysis/recovery.txt"
+python3 - <<'PY'
+import json,pathlib
+for p in sorted(pathlib.Path('verification/physical').glob('*.jsonl')):
+ rows=[json.loads(x) for x in p.open()]
+ print(p.name,rows[0]['utc'],rows[-1]['utc'],rows[-1].get('passed'),rows[-1].get('failure'))
+ if 'failure' in rows[-1]:assert rows[-2]['rx']==open('results/injection.txt').readline().strip()
+PY

@@ -1,0 +1,3 @@
+Exact R2 campaign approved call_ecf62e2ea78a4e4b8db24cd674e56cee per campaign.md and manifest/image.sha256
+Warm reset and normal LD0 confirmed call_43e2746338454903a9c91c72497ee4bf. Power removed and restored by owner, stable power confirmed call_511f6a60d66b4996af5692c248229a93.
+Owner confirmed LD0 normal and authorized one passive diagnostic call_a71a15273df24766b3ee8168dd949603. Separate diagnostic replay and leave R2 configured call_97e93b5d0d2049b7ad28666bec5571b1.

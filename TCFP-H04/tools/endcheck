@@ -1,0 +1,4 @@
+set -eu
+sha256sum --quiet -c manifest/{builds,candidate,R1,D1,D1-builds,D1-tools,D1-image,recovery}.sha256
+(cd R2;sha256sum --quiet -c manifest/{builds,candidate,R1,postfailure}.sha256)
+bash tools/protect

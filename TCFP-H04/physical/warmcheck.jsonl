@@ -1,0 +1,6 @@
+{"utc": "2026-12-21T21:16:49.402887+00:00", "attempt": "owner reset diagnostic", "port": "/dev/serial/by-id/usb-Digilent_Digilent_USB_Device_210183BEA297-if01-port0", "image": "e1d6d8f2e6f1bda9caa72ee5e93f9ec55d984347c2d6ac4e08501c4c2822b90f", "ns": 23662400397627}
+{"utc": "2026-12-21T21:16:49.405490+00:00", "sample": 0, "packet": 29, "tx": "521d", "prepared": 23662400986904}
+{"utc": "2026-12-21T21:16:49.419060+00:00", "sample": 0, "packet": 29, "rx": "04010000", "start": 23662403042111, "queued": 23662403052351, "first": 23662416573980, "end": 23662416575151}
+{"utc": "2026-12-21T21:16:49.421148+00:00", "sample": 0, "packet": 86, "tx": "56", "prepared": 23662416603095}
+{"utc": "2026-12-21T21:16:49.435137+00:00", "sample": 0, "packet": 86, "rx": "48340400", "start": 23662418687946, "queued": 23662418696562, "first": 23662432646319, "end": 23662432647868}
+{"utc": "2026-12-21T21:16:49.435884+00:00", "failure": "length or value mismatch"}

@@ -1,0 +1,3 @@
+set -eu
+/usr/bin/iverilog -g2012 -DH01_SIM -s starttest -o "$W/start" -f "$B/sources" simulation/start.sv
+/usr/bin/vvp "$W/start"

@@ -1,0 +1,11 @@
+set -eu
+cd "$H"
+lsusb -d 0403:6010
+for dev in /dev/serial/by-id/usb-Digilent_Digilent_USB_Device_210183BEA297-if0{0,1}-port0; do
+ test -c "$dev"
+ udevadm info -q property -n "$dev" |grep -E 'SERIAL|INTERFACE|IFACE|ID_USB_INTERFACE_NUM|DEVNAME|ID_PATH='
+ if fuser "$dev";then exit 2;fi
+done
+if pgrep -x 'hw_server|xsdb|openFPGALoader';then exit 3;fi
+openFPGALoader -V
+timeout 12 openFPGALoader -c digilent --ftdi-serial 210183BEA297 --freq 1000000 --detect

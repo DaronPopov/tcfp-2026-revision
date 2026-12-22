@@ -1,0 +1,9 @@
+set -euo pipefail
+export B=$H/diagnostics/D1
+for tag in dtest;do test "$(cat results/$tag.exit)" = 0;done
+sha256sum --quiet -c manifest/D1.sha256
+bash tools/fit D1 2
+cd "$W/D1"
+sha256sum route.dcp >"$H/manifest/D1-route.sha256"
+vivado -mode batch -log sign.log -journal sign.jou -source "$H/diagnostics/D1/vivado/signoff.tcl"
+sha256sum signed.dcp >>"$H/manifest/D1-route.sha256"

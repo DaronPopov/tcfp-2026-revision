@@ -1,0 +1,4 @@
+/home/daron/TCFP-H04/R2/profiles/H04-R2/bitstreams/H04-R2.bit 2192127 163 0ef3a834a6e41916db696c96ef002e07fa3ce97ac322dc1d2e098347e3a33b5b
+profiles/H05-R/bitstreams/H05-R.bit 2192127 163 0ef3a834a6e41916db696c96ef002e07fa3ce97ac322dc1d2e098347e3a33b5b
+first differences [(104, 50, 52), (105, 54, 56), (107, 53, 48), (108, 55, 51)]
+from sync identical True

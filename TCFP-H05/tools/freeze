@@ -1,0 +1,5 @@
+set -eu
+cd ~/TCFP-H04
+echo 'f6c4a5d6ea9efd3226f33efc91dc33008c23ff1ed0484c9b2225f2747da36f98  manifest/delivery.sha256'|sha256sum -c -
+sha256sum --quiet -c manifest/delivery.sha256
+bash tools/endcheck

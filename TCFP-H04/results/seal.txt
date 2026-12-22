@@ -1,0 +1,10 @@
+INITCHECK u_cmd/timer/epoch_reg[0] 1'b1
+      1.503        0.000                      0                29308        0.016        0.000                      0                29308        3.000        0.000                       0                 10425  
+signed 6 0.016 Source:                 settle_reg[18]/C Destination:            beat_reg[4]/R
+outputs 2 3.709 Source:                 u_tx/tx_serial_reg/C Destination:            uart_txd
+outputs_max 2 1.503 Source:                 beat_reg[24]/C Destination:            led
+hold25 25 0.016 Source:                 u_array/gen_row[0].gen_col[1].u_tile/u_core/s5_next_state_reg[33]/C Destination:            u_array/gen_row[0].gen_col[1].u_tile/u_core/curr_state_reg[33]/D
+monitor_min 5 0.145 Source:                 u_cmd/timer/detail_reg[4][16]/C Destination:            u_cmd/timer/snap_reg[16][16]/D
+monitor_max 5 9.443 Source:                 u_cmd/timer/epoch_reg[26]/C Destination:            u_cmd/resp_data_reg[4]/CE
+PASS report checks
+e1d6d8f2e6f1bda9caa72ee5e93f9ec55d984347c2d6ac4e08501c4c2822b90f

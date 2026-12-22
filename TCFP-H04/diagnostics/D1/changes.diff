@@ -1,0 +1,44 @@
+diff -ru profiles/H04-R/rtl/h02_timer.v /home/daron/TCFP-H04/diagnostics/D1/rtl/h02_timer.v
+--- profiles/H04-R/rtl/h02_timer.v	2026-12-21 13:10:16.427877409 -0800
++++ /home/daron/TCFP-H04/diagnostics/D1/rtl/h02_timer.v	2026-12-21 13:17:44.661878560 -0800
+@@ -1,5 +1,5 @@
+ module h02_timer(input wire clk,rst,run,issue,busy,fire,input wire [3:0] taps,
+- input wire done,input wire [4:0] index,output wire [31:0] word,output wire usable);
++ input wire done,input wire [4:0] index,output wire [31:0] word,output wire usable,output wire [31:0] status,output wire [31:0] generation);
+  reg [63:0] tick,first,last;
+  reg [31:0] epoch=1,seq,total,n;
+  reg armed=0, exhausted=0,prev,active,fired,bad;
+@@ -14,6 +14,8 @@
+  wire ready=delay_count==10039;
+  assign word=index<18 ? snap[index] : {18'b0,cal[index-18]};
+  assign usable=ready && !exhausted && epoch!=0 && !rst;
++ assign generation=epoch;
++ assign status={8'hd1,2'b0,armed,exhausted,ready,usable,|epoch,rst,2'b0,delay_count};
+  wire invalid=!usable||bad||active||!n||issue||done||fire||(|taps)||busy||tick[23:0]==base||!ready;
+  integer k;
+  always @(posedge clk) begin
+diff -ru profiles/H04-R/rtl/tcfp_cmd_interface.v /home/daron/TCFP-H04/diagnostics/D1/rtl/tcfp_cmd_interface.v
+--- profiles/H04-R/rtl/tcfp_cmd_interface.v	2026-12-21 13:10:16.428165586 -0800
++++ /home/daron/TCFP-H04/diagnostics/D1/rtl/tcfp_cmd_interface.v	2026-12-21 13:17:44.662149256 -0800
+@@ -330,8 +330,8 @@
+     reg array_done_sticky;
+     reg [4:0] mi;
+     wire [31:0] mw;
+-    wire usable;
+-    h02_timer timer(clk,rst,prog_busy,array_start,array_busy,fire,taps,array_done,mi,mw,usable);
++    wire usable; wire [31:0] status_d,generation_d;
++    h02_timer timer(clk,rst,prog_busy,array_start,array_busy,fire,taps,array_done,mi,mw,usable,status_d,generation_d);
+ 
+     // Full 32-bit write data: upper bytes from cmd_wdata, LSB from rx_data
+     wire [31:0] full_wdata = {cmd_wdata[31:8], rx_data};
+@@ -715,7 +715,9 @@
+                 end
+                 P_IDLE: begin
+                     if (rx_valid) begin
+-                        if (rx_data == 8'h56 || (!usable && rx_data != CMD_READ)) begin
++                        if (rx_data == 8'h76) queue_word_response(status_d);
++                        else if (rx_data == 8'h65) queue_word_response(generation_d);
++                        else if (rx_data == 8'h56 || (!usable && rx_data != CMD_READ)) begin
+                             queue_word_response({24'h483404,7'b0,usable});
+                         end else if (rx_data == 8'h4d && !prog_busy && !array_busy && !resp_pending) begin
+                             mi <= 0;

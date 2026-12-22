@@ -1,0 +1,5 @@
+set -eu
+d=$(mktemp -d "$W/vstatus.XXXX")
+sed -e '/if(dut.u_cmd.timer.epoch!==3)/a\ send(118);check(32\x27hd22e2737);send(101);check(3);' simulation/session.sv >"$d/check.sv"
+/usr/bin/iverilog -g2012 -DH01_SIM -s session -o "$d/s" -f "$B/sources" "$d/check.sv"
+/usr/bin/vvp "$d/s"

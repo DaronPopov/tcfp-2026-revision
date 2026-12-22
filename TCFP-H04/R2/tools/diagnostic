@@ -1,0 +1,25 @@
+set -eu
+export B=$H/diagnostics/D1
+mkdir "$B"
+cp -r profiles/H04-R/{rtl,board-constraints.xdc,vivado} "$B"
+mkdir "$B/bitstreams"
+sed "s|$H/profiles/H04-R|$B|g" profiles/H04-R/sources >"$B/sources"
+sed -i s/H04-R.bit/H04-D1.bit/ "$B/vivado/bit.tcl"
+python3 - <<'PY'
+from pathlib import Path
+p=Path('diagnostics/D1/rtl')
+t=p/'h02_timer.v'
+t.write_text(t.read_text().replace('wire usable);','wire usable,output wire [31:0] status,output wire [31:0] generation);').replace(' wire invalid=',""" assign generation=epoch;
+ assign status={8'hd1,2'b0,armed,exhausted,ready,usable,|epoch,rst,2'b0,delay_count};
+ wire invalid="""))
+t=p/'tcfp_cmd_interface.v'
+t.write_text(t.read_text().replace('wire usable;', 'wire usable; wire [31:0] status_d,generation_d;').replace('mw,usable);','mw,usable,status_d,generation_d);').replace("if (rx_data == 8'h56", """if (rx_data == 8'h76) queue_word_response(status_d);
+                        else if (rx_data == 8'h65) queue_word_response(generation_d);
+                        else if (rx_data == 8'h56"""))
+PY
+diff -ru profiles/H04-R/rtl "$B/rtl" >"$B/changes.diff" || test $? = 1
+(cat "$B/sources";echo "$B/sources";echo "$B/board-constraints.xdc";ls "$B"/vivado/*) |xargs sha256sum >manifest/D1.sha256
+d=$(mktemp -d "$W/dtest.XXXX")
+sed "/if(dut.u_cmd.timer.epoch!==3)/a\ send('h76);check('hd12e2737);send('h65);check(3);" simulation/session.sv | sed "/force dut.u_cmd.timer.epoch=0/a\ send('h76);check('hd1282737);send('h65);check(0);" >"$d/test.sv"
+/usr/bin/iverilog -g2012 -DH01_SIM -s session -o "$d/s" -f "$B/sources" "$d/test.sv"
+/usr/bin/vvp "$d/s"

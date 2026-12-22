@@ -1,3 +1,5 @@
+For R02 use [offline reproduction](REPRODUCE.md). The historical R01 procedures below assume the original source layout. Check the R01 seal against commit 77052a3.
+
 # Reproduce locally
 
 Use Bash on the original Linux host with a working user systemd manager, cgroup v2, GNU time, flock, Python 3.14, Git, CMake, GNU C++20, Icarus and the retained Lean/Lake dependencies. Read [recovery](research/archive/README.md) first. Commands below run from the stated directories. Preserve assertions. Do not run a historical driver in its protected checkout.

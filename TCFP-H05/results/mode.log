@@ -1,0 +1,38 @@
+2026-12-21T13:50:53-08:00
+Running as unit: run-p131244-i118076.scope; invocation ID: ff820b09ad16413eb3a55c4defc6b87b
+/home/daron/.cache/tcfp-h05/mode.YFnU
+T 04
+T 01
+T 00
+T 00
+T 06
+T 04
+T 01
+T 00
+T 03
+COMPLETE
+/home/daron/.cache/tcfp-h05/mode.YFnU/test.sv:75: $finish called at 2724200 (1s)
+	Command being timed: "timeout -k 15 1200 bash tools/mode"
+	User time (seconds): 6.03
+	System time (seconds): 0.01
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.04
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 15900
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 6959
+	Voluntary context switches: 41
+	Involuntary context switches: 55
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1328
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-21T13:50:59-08:00

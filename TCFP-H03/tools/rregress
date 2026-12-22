@@ -1,0 +1,6 @@
+set -euo pipefail
+bash tools/sim 2 1044 Rall
+cmp results/Rall.trace <(sed 's/^M 48303201/M 48303301/' ~/TCFP-H02/results/all.trace)
+diff <(sed '/\$finish called/s/.*\$finish/$finish/' results/Rall.events) <(sed '/\$finish called/s/.*\$finish/$finish/' ~/TCFP-H02/results/all.events)
+bash tools/rwire
+cmp results/Rserial.trace <(sed 's/^M 48303201/M 48303301/' ~/TCFP-H02/results/serial.trace)

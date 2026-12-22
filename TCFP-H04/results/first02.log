@@ -1,0 +1,41 @@
+2026-12-21T13:07:15-08:00
+Running as unit: run-p116728-i88366.scope; invocation ID: 331fab09751a4b14b9984fd3affafbda
+Traceback (most recent call last):
+  File "/home/daron/TCFP-H04/recovery/h02.py", line 43, in <module>
+    else:l.run(fd,32)
+         ~~~~~^^^^^^^
+  File "/home/daron/TCFP-H02/software/live.py", line 66, in run
+    decode(reset,epoch,0)
+    ~~~~~~^^^^^^^^^^^^^^^
+  File "/home/daron/TCFP-H02/software/records.py", line 7, in decode
+    check(w[:3]==(0x48303201,epoch,seq) and epoch>0,'ID or epoch')
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daron/TCFP-H02/software/records.py", line 4, in check
+    if not ok: raise ValueError(msg)
+               ^^^^^^^^^^^^^^^^^^^^^
+ValueError: ID or epoch
+Command exited with non-zero status 1
+	Command being timed: "timeout -k 15 1200 bash tools/recover h02 first"
+	User time (seconds): 0.14
+	System time (seconds): 0.08
+	Percent of CPU this job got: 70%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.32
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 41784
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 10470
+	Voluntary context switches: 50
+	Involuntary context switches: 9
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+2026-12-21T13:07:16-08:00

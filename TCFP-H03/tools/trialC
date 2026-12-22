@@ -1,0 +1,9 @@
+set -eu
+d=$(mktemp -d "$W/C.XXXX");echo "$d"
+cd "$d"
+ln -s "$HOME/TCFP-H02/algorithms" .
+/usr/bin/iverilog -g2012 -DH01_SIM -s test -o sim -f "$H/profiles/H03-C/sources" "$H/simulation/test.sv"
+python3 "$H/simulation/checkC.py" 2 1044
+/usr/bin/vvp sim >events
+python3 "$H/simulation/checkC.py" 2 1044
+cp trace "$H/results/C.trace";cp events "$H/results/C.events"

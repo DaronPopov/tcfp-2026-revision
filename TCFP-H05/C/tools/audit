@@ -1,0 +1,5 @@
+set -eu
+python3 analysis/audit.py
+python3 analysis/passive.py
+python3 analysis/pair.py
+python3 analysis/summary.py

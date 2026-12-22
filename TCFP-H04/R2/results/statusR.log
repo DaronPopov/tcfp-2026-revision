@@ -1,0 +1,29 @@
+2026-12-21T13:23:02-08:00
+Running as unit: run-p122363-i128314.scope; invocation ID: c0f2c2825cbb40068b6c3133b39a64d1
+/home/daron/TCFP-H04/R2/profiles/H04-R2/rtl/tcfp_cmd_interface.v:719: error: Too many arguments (2, expecting 1) in call to task.
+1 error(s) during elaboration.
+Command exited with non-zero status 1
+	Command being timed: "timeout -k 15 1200 bash tools/sessiontest"
+	User time (seconds): 0.02
+	System time (seconds): 0.00
+	Percent of CPU this job got: 113%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.02
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 13368
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 3538
+	Voluntary context switches: 36
+	Involuntary context switches: 1
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+2026-12-21T13:23:02-08:00

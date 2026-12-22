@@ -1,0 +1,6 @@
+set -eu
+d=$(mktemp -d "$W/two.XXXX")
+sha256sum --quiet -c ~/TCFP-H05/C/manifest/R1.sha256
+/usr/bin/iverilog -V | head -1
+/usr/bin/iverilog -g2012 -DH01_SIM -s two -f "$B/sources" -o "$d/s" simulation/two.sv
+/usr/bin/vvp "$d/s"

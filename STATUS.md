@@ -1,3 +1,19 @@
+# R02 qualification through H05
+
+**Partial physical qualification.** The [continuation](TCFP-H05-resume/qualification/GATES.md) records 13 PASS and two BLOCKED. G04 leaves the origin of configuration traffic unresolved. G13 lacks an isolated single reset. G09 covers corrected reconnect behavior only. G14 supports the measured scheduling improvement on this corpus.
+
+|Target|Supported result|Limit|
+|---|---|---|
+|A200T-P1|49-tile digital implementation|Board, complete post-synthesis serial and SDF qualification open|
+|H01 and H02|Four-tile physical computation and on-chip cycle measurement|PCB revision unknown and epoch-zero rejection retained|
+|H03 and H04|Digital schedule change, physical recovery and diagnostics|UART silence, unready status and excess cold bytes remain historical failures|
+|H05-R|Bounded transport baseline|Initial reconnect failed before correction|
+|H05-C|Physical optimization, 1,632 matched programs|One full replay per image, no independent clock calibration or full timing-corner sweep|
+
+[Performance](R02.md) · [Historical evidence](hardware/profiles/README.md) · [Provenance exception](R02-LEDGER.md)
+
+The following dashboard applies to the original A200T digital revision.
+
 # Qualification dashboard
 
 **R01 · qualified research consolidation and formal publications within the frozen digital scope.** All six documents are private drafts. See the [gate record](R01.md) and [claims ledger](manifests/claims.csv). Evidence labels apply to individual propositions.

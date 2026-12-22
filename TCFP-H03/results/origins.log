@@ -1,0 +1,83 @@
+2026-12-21T12:55:07-08:00
+Running as unit: run-p113875-i108457.scope; invocation ID: b0cd5ae7cc6f4ccdb63827b2c1a8e354
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Mon Dec 21 12:55:08 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /home/daron/TCFP-H03/tools/connections.tcl
+# set_param general.maxThreads 2
+# open_checkpoint signed.dcp
+Command: open_checkpoint signed.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.03 . Memory (MB): peak = 1550.512 ; gain = 0.000 ; free physical = 28420 ; free virtual = 55099
+INFO: [Device 21-403] Loading part xc7a35tcpg236-1
+Netlist sorting complete. Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.07 . Memory (MB): peak = 1716.734 ; gain = 0.000 ; free physical = 28597 ; free virtual = 55240
+INFO: [Netlist 29-17] Analyzing 1516 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2025.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.03 . Memory (MB): peak = 1816.609 ; gain = 5.250 ; free physical = 28470 ; free virtual = 55113
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 2424.117 ; gain = 0.000 ; free physical = 28006 ; free virtual = 54666
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2424.117 ; gain = 0.000 ; free physical = 28006 ; free virtual = 54666
+Read PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2424.117 ; gain = 0.000 ; free physical = 28006 ; free virtual = 54666
+Read placeStorage: Time (s): cpu = 00:00:00.42 ; elapsed = 00:00:00.42 . Memory (MB): peak = 2424.117 ; gain = 0.000 ; free physical = 28003 ; free virtual = 54662
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2424.117 ; gain = 0.000 ; free physical = 28003 ; free virtual = 54662
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:00.29 ; elapsed = 00:00:00.19 . Memory (MB): peak = 2432.117 ; gain = 8.000 ; free physical = 27993 ; free virtual = 54653
+Read Physdb Files: Time (s): cpu = 00:00:00.73 ; elapsed = 00:00:00.63 . Memory (MB): peak = 2432.117 ; gain = 8.000 ; free physical = 27993 ; free virtual = 54653
+Restored from archive | CPU: 0.770000 secs | Memory: 20.662468 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:00.76 ; elapsed = 00:00:00.66 . Memory (MB): peak = 2432.117 ; gain = 13.938 ; free physical = 27993 ; free virtual = 54653
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2436.117 ; gain = 0.000 ; free physical = 27993 ; free virtual = 54653
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 24 instances were transformed.
+  RAM64M => RAM64M (RAMD64E(x4)): 24 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2025.2 (64-bit) build 6299465
+open_checkpoint: Time (s): cpu = 00:00:13 ; elapsed = 00:00:11 . Memory (MB): peak = 2444.152 ; gain = 893.641 ; free physical = 27992 ; free virtual = 54652
+# foreach pin {p_0_in rst clk admitted_reg_0} {
+#  set target [get_pins u_cmd/timer/$pin]
+#  puts "ORIGIN $pin [get_nets -segments -of_objects $target] [all_fanin -startpoints_only -flat -to $target]"
+# }
+ORIGIN p_0_in p_0_in u_array/p_0_in u_array/gen_row[0].gen_col[0].u_coupling/p_0_in u_array/gen_row[0].gen_col[0].u_tile/p_0_in u_array/gen_row[0].gen_col[0].u_tile/u_core/p_0_in u_array/gen_row[0].gen_col[0].u_tile/u_core/u_alu_mul_pipe/p_0_in u_array/gen_row[0].gen_col[0].u_tile/u_core/u_div_pipe/p_0_in u_array/gen_row[0].gen_col[0].u_tile/u_core/u_mul_den_mod/p_0_in u_array/gen_row[0].gen_col[1].u_coupling/p_0_in u_array/gen_row[0].gen_col[1].u_tile/p_0_in u_array/gen_row[0].gen_col[1].u_tile/u_core/p_0_in u_array/gen_row[0].gen_col[1].u_tile/u_core/u_alu_mul_pipe/p_0_in u_array/gen_row[0].gen_col[1].u_tile/u_core/u_div_pipe/p_0_in u_array/gen_row[0].gen_col[1].u_tile/u_core/u_mul_den_mod/p_0_in u_array/gen_row[1].gen_col[0].u_coupling/p_0_in u_array/gen_row[1].gen_col[0].u_tile/p_0_in u_array/gen_row[1].gen_col[0].u_tile/u_core/p_0_in u_array/gen_row[1].gen_col[0].u_tile/u_core/u_alu_mul_pipe/p_0_in u_array/gen_row[1].gen_col[0].u_tile/u_core/u_div_pipe/p_0_in u_array/gen_row[1].gen_col[0].u_tile/u_core/u_mul_den_mod/p_0_in u_array/gen_row[1].gen_col[1].u_coupling/p_0_in u_array/gen_row[1].gen_col[1].u_tile/p_0_in u_array/gen_row[1].gen_col[1].u_tile/u_core/p_0_in u_array/gen_row[1].gen_col[1].u_tile/u_core/u_alu_mul_pipe/p_0_in u_array/gen_row[1].gen_col[1].u_tile/u_core/u_div_pipe/p_0_in u_array/gen_row[1].gen_col[1].u_tile/u_core/u_mul_den_mod/p_0_in u_cmd/p_0_in u_cmd/timer/p_0_in settle_reg[18]/C
+ORIGIN rst u_array/gen_row[1].gen_col[1].u_tile/u_core/u_div_pipe/AR[0] u_array/gen_row[1].gen_col[1].u_tile/u_core/AR[0] u_array/gen_row[1].gen_col[1].u_tile/AR[0] u_array/rst rst u_cmd/rst u_cmd/timer/rst u_tx/rst u_array/gen_row[0].gen_col[0].u_coupling/AR[0] u_array/gen_row[0].gen_col[0].u_tile/AR[0] u_array/gen_row[0].gen_col[0].u_tile/u_core/AR[0] u_array/gen_row[0].gen_col[0].u_tile/u_core/u_div_pipe/AR[0] u_array/gen_row[0].gen_col[1].u_coupling/AR[0] u_array/gen_row[0].gen_col[1].u_tile/AR[0] u_array/gen_row[0].gen_col[1].u_tile/u_core/AR[0] u_array/gen_row[0].gen_col[1].u_tile/u_core/u_div_pipe/AR[0] u_array/gen_row[1].gen_col[0].u_coupling/AR[0] u_array/gen_row[1].gen_col[0].u_tile/AR[0] u_array/gen_row[1].gen_col[0].u_tile/u_core/AR[0] u_array/gen_row[1].gen_col[0].u_tile/u_core/u_div_pipe/AR[0] u_array/gen_row[1].gen_col[1].u_coupling/AR[0] settle_reg[18]/C
+ORIGIN clk clk u_array/clk u_array/gen_row[0].gen_col[0].u_coupling/clk u_array/gen_row[0].gen_col[0].u_coupling/u_mul/clk u_array/gen_row[0].gen_col[0].u_tile/clk u_array/gen_row[0].gen_col[0].u_tile/u_core/clk u_array/gen_row[0].gen_col[0].u_tile/u_core/u_alu_mul_pipe/clk u_array/gen_row[0].gen_col[0].u_tile/u_core/u_div_pipe/clk u_array/gen_row[0].gen_col[0].u_tile/u_core/u_mul_amp_sin/clk u_array/gen_row[0].gen_col[0].u_tile/u_core/u_mul_den_mod/clk u_array/gen_row[0].gen_col[1].u_coupling/clk u_array/gen_row[0].gen_col[1].u_coupling/u_mul/clk u_array/gen_row[0].gen_col[1].u_tile/clk u_array/gen_row[0].gen_col[1].u_tile/u_core/clk u_array/gen_row[0].gen_col[1].u_tile/u_core/u_alu_mul_pipe/clk u_array/gen_row[0].gen_col[1].u_tile/u_core/u_div_pipe/clk u_array/gen_row[0].gen_col[1].u_tile/u_core/u_mul_amp_sin/clk u_array/gen_row[0].gen_col[1].u_tile/u_core/u_mul_den_mod/clk u_array/gen_row[1].gen_col[0].u_coupling/clk u_array/gen_row[1].gen_col[0].u_coupling/u_mul/clk u_array/gen_row[1].gen_col[0].u_tile/clk u_array/gen_row[1].gen_col[0].u_tile/u_core/clk u_array/gen_row[1].gen_col[0].u_tile/u_core/u_alu_mul_pipe/clk u_array/gen_row[1].gen_col[0].u_tile/u_core/u_div_pipe/clk u_array/gen_row[1].gen_col[0].u_tile/u_core/u_mul_amp_sin/clk u_array/gen_row[1].gen_col[0].u_tile/u_core/u_mul_den_mod/clk u_array/gen_row[1].gen_col[1].u_coupling/clk u_array/gen_row[1].gen_col[1].u_coupling/u_mul/clk u_array/gen_row[1].gen_col[1].u_tile/clk u_array/gen_row[1].gen_col[1].u_tile/u_core/clk u_array/gen_row[1].gen_col[1].u_tile/u_core/u_alu_mul_pipe/clk u_array/gen_row[1].gen_col[1].u_tile/u_core/u_div_pipe/clk u_array/gen_row[1].gen_col[1].u_tile/u_core/u_mul_amp_sin/clk u_array/gen_row[1].gen_col[1].u_tile/u_core/u_mul_den_mod/clk u_cmd/clk u_cmd/tile_read_addr_mem_reg_r1_0_63_0_2/WCLK u_cmd/tile_read_addr_mem_reg_r1_0_63_3_5/WCLK u_cmd/tile_read_addr_mem_reg_r1_0_63_6_7/WCLK u_cmd/tile_read_addr_mem_reg_r1_128_191_0_2/WCLK u_cmd/tile_read_addr_mem_reg_r1_128_191_3_5/WCLK u_cmd/tile_read_addr_mem_reg_r1_128_191_6_7/WCLK u_cmd/tile_read_addr_mem_reg_r1_192_255_0_2/WCLK u_cmd/tile_read_addr_mem_reg_r1_192_255_3_5/WCLK u_cmd/tile_read_addr_mem_reg_r1_192_255_6_7/WCLK u_cmd/tile_read_addr_mem_reg_r1_64_127_0_2/WCLK u_cmd/tile_read_addr_mem_reg_r1_64_127_3_5/WCLK u_cmd/tile_read_addr_mem_reg_r1_64_127_6_7/WCLK u_cmd/tile_read_addr_mem_reg_r2_0_63_0_2/WCLK u_cmd/tile_read_addr_mem_reg_r2_0_63_3_5/WCLK u_cmd/tile_read_addr_mem_reg_r2_0_63_6_7/WCLK u_cmd/tile_read_addr_mem_reg_r2_128_191_0_2/WCLK u_cmd/tile_read_addr_mem_reg_r2_128_191_3_5/WCLK u_cmd/tile_read_addr_mem_reg_r2_128_191_6_7/WCLK u_cmd/tile_read_addr_mem_reg_r2_192_255_0_2/WCLK u_cmd/tile_read_addr_mem_reg_r2_192_255_3_5/WCLK u_cmd/tile_read_addr_mem_reg_r2_192_255_6_7/WCLK u_cmd/tile_read_addr_mem_reg_r2_64_127_0_2/WCLK u_cmd/tile_read_addr_mem_reg_r2_64_127_3_5/WCLK u_cmd/tile_read_addr_mem_reg_r2_64_127_6_7/WCLK u_cmd/timer/clk u_rx/clk u_tx/clk pll/CLKOUT0
+ORIGIN admitted_reg_0 u_cmd/timer/admitted_reg_0 u_cmd/admitted admitted u_rx/admitted u_cmd/timer/admitted_reg/C
+INFO: [Common 17-206] Exiting Vivado at Mon Dec 21 12:55:21 2026...
+	Command being timed: "timeout -k 15 1200 bash tools/connections"
+	User time (seconds): 16.76
+	System time (seconds): 0.85
+	Percent of CPU this job got: 123%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.25
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1887484
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 390511
+	Voluntary context switches: 994
+	Involuntary context switches: 608
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 9400
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-21T12:55:22-08:00

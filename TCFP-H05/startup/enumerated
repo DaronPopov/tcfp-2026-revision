@@ -1,0 +1,4 @@
+total 0
+lrwxrwxrwx 1 root root 13 Dec 21 13:43 usb-Digilent_Digilent_USB_Device_210183BEA297-if00-port0 -> ../../ttyUSB0
+lrwxrwxrwx 1 root root 13 Dec 21 13:43 usb-Digilent_Digilent_USB_Device_210183BEA297-if01-port0 -> ../../ttyUSB1
+2026-12-21T13:43:11,299043184-08:00

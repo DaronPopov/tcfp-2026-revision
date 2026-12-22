@@ -1,0 +1,7 @@
+set -eu
+d=$(mktemp -d "$W/fault.XXXX");echo "$d"
+for tag in D1 R2;do
+ if test "$tag" = D1;then list=$HOME/TCFP-H04/diagnostics/D1/sources;else list=$B/sources;fi
+ /usr/bin/iverilog -g2012 -DH01_SIM -D"$tag" -s reproduce -o "$d/$tag" -f "$list" simulation/reproduce.sv
+ /usr/bin/vvp "$d/$tag"
+done

@@ -1,0 +1,17 @@
+id,status,artifact,sha256,reason
+G01,PASS,results/after.log,e00d1054b13cdd0fee53934a28d0da06917861dc4412555f13ebe3dca8780e28,H01–03 and R01 external checks repeated against original references. Compare results/before.log.
+G02,PASS,results/probe.log,d0018457f8d1338d2c310308a0583eefc24458764f3bc1333196b823439945c9,"A297 chain, explicit interface 01, owner confirmation and matched XDC. PCB revision unknown."
+G03,PASS,analysis/recovered.csv,adec497ce5f7dddde98884925dfb89ac036bbe38ef873651f98b976ea7b60401,Exact H02 recovered after rejected first access and owner reset. Two calibrated sessions on one epoch.
+G04,PASS,results/matrix.log,b9c65383b382664b41f17fa3f6afdd5415451afd696dfcc1800c0d7cc9dd12c6,Original frame audits in analysis/recovery.py. Gate reversal experiment with injected zero.
+G05,BLOCKED,fault-analysis/REPORT.md,8b587f7df6f50e356b06a1b428a8ec9de8fa64729d5b2ade0eb3ca7f54b3b8f0,H03 suppression sufficient digitally. No contemporaneous internal state observed.
+G06,BLOCKED,physical/H02-first.jsonl,f87f6e0c4ed5c3f3b6b69cadd30c91bcbc1f5c7f9f31544601bc52e4cd6d609a,Allocation vulnerability demonstrated. Physical trigger unobserved.
+G07,PASS,profiles/H04-R/changes.diff,11c94b0cd25a8c59ed49c63662f3a579420e63779ef48c68b0bfacb25967b771,Reliability-only design and contract review. Physical behavior evaluated separately.
+G08,PASS,results/independent.log,190e4e385b39580a148260a151c73fb217e968397094966c827a6a8a4b7c2412,"Scoped digital replay. Ten-step and local SAT plus simulated progress, UART and negative controls. See earlyR, local, rreg and full logs."
+G09,PASS,results/seal.txt,6decde4a04814c1484bd2b3be23e9e28f8c86bd10880c0413228c2d6ee6e88f3,"Routed image, approved SRAM load, STAT and profile response in physical/raw/powered1.jsonl."
+G10,FAIL,physical/raw/powered1.jsonl,c9943ed6096acb940315b9afa5d5b6445d2295eda166be493aaa72e5e62438c8,Working transport but status 48340400. Calibration blocked.
+G11,FAIL,physical/warmcheck.jsonl,76a85ad123fde2189981a29d4c5ecd0ed5f0b68810f06b38485c9d52ad1bcd6c,Powered attempt failed. Reopen and owner reset diagnostic only. No cold-power test.
+G12,NOT RUN,physical/raw/powered1.jsonl,c9943ed6096acb940315b9afa5d5b6445d2295eda166be493aaa72e5e62438c8,No H04-R computation admitted.
+G13,BLOCKED,qualification/campaign.md,a6711defe91e8ab6b5a47d480964d5654f6ea53bd61800bcdeb4eb792a911f60,No reliable physical foundation for controller port.
+G14,NOT RUN,qualification/campaign.md,a6711defe91e8ab6b5a47d480964d5654f6ea53bd61800bcdeb4eb792a911f60,No H04-C implementation or configuration.
+G15,NOT RUN,qualification/campaign.md,a6711defe91e8ab6b5a47d480964d5654f6ea53bd61800bcdeb4eb792a911f60,No physical performance comparison for C.
+G16,PASS,REPORT.md,b0bbcb9e4f0fe79f273c7ec221eaa143c1ee20aa9213120c9e2f4a56b442051a,Partial delivery only. Checksums in manifest/delivery.sha256. Hardware qualification remains open.

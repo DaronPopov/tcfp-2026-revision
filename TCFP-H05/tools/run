@@ -1,0 +1,8 @@
+#!/bin/bash
+set -eu
+umask 077
+export PATH="$HOME/oss-cad-suite/bin:/opt/2025.2/Vivado/bin:$PATH"
+export H=$PWD B=$PWD/profiles/H05-R W=$HOME/.cache/tcfp-h05 PYTHONDONTWRITEBYTECODE=1 GIT_OPTIONAL_LOCKS=0
+mkdir -p "$W"
+test "$(df --output=avail -k "$W"|tail -1)" -gt 16777216
+exec systemd-run --user --scope -p MemoryMax=8G -p MemorySwapMax=0 -p CPUQuota=200% -p TasksMax=256 nice -n 12 /usr/bin/time -v timeout -k 15 1200 bash "$@"

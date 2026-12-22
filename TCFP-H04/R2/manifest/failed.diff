@@ -1,0 +1,97 @@
+diff -ru ../diagnostics/D1/rtl/h01.v /home/daron/TCFP-H04/R2/profiles/H04-R2/rtl/h01.v
+--- ../diagnostics/D1/rtl/h01.v	2026-12-21 13:17:44.645267764 -0800
++++ /home/daron/TCFP-H04/R2/profiles/H04-R2/rtl/h01.v	2026-12-21 13:22:51.649664400 -0800
+@@ -20,6 +20,12 @@
+    if(button[1] || !good[1]) settle<=0;
+    else if(!settle[18]) settle<=settle+1'b1;
+  end
++ // Keep the session initializer active for 128 clock edges after lock.
++ // A button reset must not reinitialize the generation.
++ reg [7:0] lock_age=0;
++ always @(posedge clk)
++   if(!good[1]) lock_age<=0;
++   else if(!lock_age[7]) lock_age<=lock_age+1'b1;
+  wire rst=!settle[18];
+  reg [24:0] beat=0;
+  always @(posedge clk) if(rst) beat<=0; else beat<=beat+1'b1;
+@@ -76,7 +82,7 @@
+     wire [127:0] read_state;
+ 
+     wire [3:0] taps; wire fire;
+-    tcfp_cmd_interface u_cmd (.taps(taps),.fire(fire),
++    tcfp_cmd_interface u_cmd (.boot(!lock_age[7]),.taps(taps),.fire(fire),
+         .clk             (clk),
+         .rst             (rst),
+         .rx_data         (rx_data),
+diff -ru ../diagnostics/D1/rtl/h02_timer.v /home/daron/TCFP-H04/R2/profiles/H04-R2/rtl/h02_timer.v
+--- ../diagnostics/D1/rtl/h02_timer.v	2026-12-21 13:17:44.661878560 -0800
++++ /home/daron/TCFP-H04/R2/profiles/H04-R2/rtl/h02_timer.v	2026-12-21 13:22:51.650023159 -0800
+@@ -1,5 +1,5 @@
+ module h02_timer(input wire clk,rst,run,issue,busy,fire,input wire [3:0] taps,
+- input wire done,input wire [4:0] index,output wire [31:0] word,output wire usable,output wire [31:0] status,output wire [31:0] generation);
++ input wire done,input wire [4:0] index,output wire [31:0] word,output wire usable,output wire [31:0] status,output wire [31:0] generation,input wire boot);
+  reg [63:0] tick,first,last;
+  reg [31:0] epoch=1,seq,total,n;
+  reg armed=0, exhausted=0,prev,active,fired,bad;
+@@ -15,14 +15,17 @@
+  assign word=index<18 ? snap[index] : {18'b0,cal[index-18]};
+  assign usable=ready && !exhausted && epoch!=0 && !rst;
+  assign generation=epoch;
+- assign status={8'hd1,2'b0,armed,exhausted,ready,usable,|epoch,rst,2'b0,delay_count};
++ assign status={8'hd2,2'b0,armed,exhausted,ready,usable,|epoch,rst,2'b0,delay_count};
+  wire invalid=!usable||bad||active||!n||issue||done||fire||(|taps)||busy||tick[23:0]==base||!ready;
+  integer k;
+  always @(posedge clk) begin
+   if(rst) armed<=0;
+   else if(usable) armed<=1;
+   if(rst) begin
+-   if(armed) begin
++   if(boot) begin
++    epoch<=1;
++    exhausted<=0;
++   end else if(armed) begin
+     if(&epoch) exhausted<=1;
+     else epoch<=epoch+1'b1;
+    end
+@@ -31,7 +34,7 @@
+    seq<=0; total<=0; n<=0; first<=0; last<=0;
+    base<=0; start<=0; s<=0; f<=0; l<=0;
+    for(k=0;k<18;k=k+1) snap[k]<=0;
+-   snap[0]<=32'h48303401;
++   snap[0]<=32'h48303402;
+    for(k=0;k<6;k=k+1) begin detail[k]<=0;cal[k]<=0;end
+   end else begin
+    tick<=tick+1'b1; prev<=run;
+diff -ru ../diagnostics/D1/rtl/tcfp_cmd_interface.v /home/daron/TCFP-H04/R2/profiles/H04-R2/rtl/tcfp_cmd_interface.v
+--- ../diagnostics/D1/rtl/tcfp_cmd_interface.v	2026-12-21 13:17:44.662149256 -0800
++++ /home/daron/TCFP-H04/R2/profiles/H04-R2/rtl/tcfp_cmd_interface.v	2026-12-21 13:22:51.649915481 -0800
+@@ -74,7 +74,7 @@
+     input  wire        rx_valid,
+     input  wire        rx_error,
+     output reg  [7:0]  tx_data,
+-    input wire [3:0] taps, input wire fire,
++    input wire [3:0] taps, input wire fire, input wire boot,
+     output reg         tx_start,
+     input  wire        tx_busy,
+ 
+@@ -331,7 +331,7 @@
+     reg [4:0] mi;
+     wire [31:0] mw;
+     wire usable; wire [31:0] status_d,generation_d;
+-    h02_timer timer(clk,rst,prog_busy,array_start,array_busy,fire,taps,array_done,mi,mw,usable,status_d,generation_d);
++    h02_timer timer(clk,rst,prog_busy,array_start,array_busy,fire,taps,array_done,mi,mw,usable,status_d,generation_d,boot);
+ 
+     // Full 32-bit write data: upper bytes from cmd_wdata, LSB from rx_data
+     wire [31:0] full_wdata = {cmd_wdata[31:8], rx_data};
+@@ -716,9 +716,9 @@
+                 P_IDLE: begin
+                     if (rx_valid) begin
+                         if (rx_data == 8'h76) queue_word_response(status_d);
+-                        else if (rx_data == 8'h65) queue_word_response(generation_d);
++                        else if (rx_data == 8'h65) queue_word_response(generation_d,boot);
+                         else if (rx_data == 8'h56 || (!usable && rx_data != CMD_READ)) begin
+-                            queue_word_response({24'h483404,7'b0,usable});
++                            queue_word_response({24'h483405,7'b0,usable});
+                         end else if (rx_data == 8'h4d && !prog_busy && !array_busy && !resp_pending) begin
+                             mi <= 0;
+                             proto_state <= 6'd53;

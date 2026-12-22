@@ -1,0 +1,22 @@
+--- /home/daron/TCFP-H03/profiles/H03-R/rtl/tcfp_cmd_interface.v
++++ /home/daron/TCFP-H03/profiles/H03-C/tcfp_cmd_interface.v
+@@ -681,7 +681,8 @@
+                                 if (prog_repeat_left > 16'd1) begin
+                                     prog_repeat_left <= prog_repeat_left - 16'd1;
+                                     prog_idx         <= prog_start_idx;
+-                                    prog_state       <= PR_LAUNCH;
++                                    prog_mem_raddr   <= prog_start_idx;
++                                    prog_state       <= PR_FETCH;
+                                 end else begin
+                                     prog_busy        <= 1'b0;
+                                     prog_done_sticky <= 1'b1;
+@@ -689,7 +690,8 @@
+                                 end
+                             end else begin
+                                 prog_idx   <= prog_idx + 16'd1;
+-                                prog_state <= PR_LAUNCH;
++                                prog_mem_raddr <= prog_idx + 16'd1;
++                                prog_state <= PR_FETCH;
+                             end
+                         end
+                     end

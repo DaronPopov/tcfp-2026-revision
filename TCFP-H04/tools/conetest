@@ -1,0 +1,6 @@
+set -euo pipefail
+d=$(sed -n 3p results/timerNet.log)
+cd "$d"
+sha256sum timer.v
+/usr/bin/iverilog -g2012 -s glbl -s cone -y /opt/2025.2/Vivado/data/verilog/src/unisims -o sim timer.v "$H/simulation/cone.v"
+/usr/bin/vvp sim
