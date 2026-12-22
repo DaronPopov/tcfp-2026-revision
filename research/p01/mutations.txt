@@ -1,0 +1,9 @@
+collision 1 FATAL: test.sv:39: race           8           1 pending=0 exp=6 move=0 exp=0 phases=7fffffff7fffffff7fffffff7fffffff
+epoch 1 FATAL: test.sv:23:
+early 1 FATAL: test.sv:39: race           1           1 pending=6 exp=6 move=0 exp=6 phases=0000000000000000000000007fffffff
+stale 1 FATAL: test.sv:36:
+port 1 FATAL: test.sv:39: race           1           1 pending=3 exp=6 move=2 exp=6 phases=0000000000000000000000007fffffff
+alias 1 FATAL: test.sv:39: race           1           1 pending=6 exp=6 move=4 exp=6 phases=0000000000000000000000007fffffff
+wrap 1 FATAL: test.sv:39: race           2           0 pending=2 exp=2 move=2 exp=0 phases=000000007fffffff7fffffff7fffffff
+lost 1 FATAL: test.sv:39: race           1           1 pending=0 exp=6 move=0 exp=6 phases=0000000000000000000000007fffffff
+write 1 FATAL: test.sv:39: race           2           0 pending=2 exp=2 move=2 exp=0 phases=000000007fffffff7fffffff7fffffff
