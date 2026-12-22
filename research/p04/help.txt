@@ -1,0 +1,1057 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Tue Dec 22 11:33:46 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /home/daron/TCFP-P04/hardware/p04/help.tcl
+# foreach c {read_saif report_power set_operating_conditions report_switching_activity set_switching_activity reset_switching_activity *vcd*} {puts [help $c]}
+read_saif
+
+Description: 
+Import simulation data in saif format
+
+Syntax: 
+read_saif  [-strip_path <arg>] [-no_strip] [-out_file <arg>] [-quiet]
+           [-verbose] <file>
+
+Usage: 
+  Name           Description
+  --------------------------
+  [-strip_path]  Specifies the name of the instance of the current design as 
+                 it appears in the SAIF file
+  [-no_strip]    Do not strip first two levels of hierarchy from SAIF file
+  [-out_file]    Specifies the name of the output file that contains nets 
+                 that could not be matched
+  [-quiet]       Ignore command errors
+  [-verbose]     Suspend message limits during command execution
+  <file>         Specifies the name of the SAIF file to be read
+
+Categories: 
+FileIO, Power, Simulation
+
+Description:
+
+  Reads a Switching Activity Interchange Format (SAIF) file for use during
+  power analysis by the report_power command, or power optimization by
+  power_opt_design. The read_saif command will annotate the design nodes with
+  activity from the SAIF file and estimate power appropriately.
+
+  Running report_power or power_opt_design after reading the SAIF file will
+  use the activity rates from the specified file during optimization and
+  analysis.
+
+Arguments:
+
+  -strip_path <arg> - (Optional) Strip the specified instance path prefix
+  from elements in the SAIF file to allow them to be mapped properly to
+  instances in the current design.
+
+  Note: The instance path specified should not begin with a '/'. The
+  read_saif parser looks for design net names, which do not have a leading
+  '/'.
+
+  -no_strip - (Optional) Do not strip first two levels of hierarchy from the
+  SAIF file.
+
+  -out_file <arg> - (Optional) The name of an output file where unmatched
+  nets and other messages are reported. This file is created during the
+  import of the SAIF file. If the -out_file option is not specified, the
+  information is not saved to a file.
+
+  Note: If the path is not specified as part of the file name, the tool will
+  write the specified file to the current working directory, or the directory
+  from which the tool was launched.
+
+  -quiet - (Optional) Execute the command quietly, returning no messages from
+  the command. The command also returns TCL_OK regardless of any errors
+  encountered during execution.
+
+  Note: Any errors encountered on the command-line, while launching the
+  command, will be returned. Only errors occurring inside the command will be
+  trapped.
+
+  -verbose - (Optional) Temporarily override any message limits and return
+  all messages from this command.
+
+  Note: Message limits can be defined with the set_msg_config command.
+
+  <file> - (Required) The name of the SAIF file to read.
+
+  Note: If the path is not specified as part of the file name, the tool will
+  search for the specified file in the current working directory and then in
+  the directory from which the tool was launched.
+
+Examples:
+
+  The following example:
+
+    read_saif -strip_path design/top/F1 C:/Data/design1.saif 
+    
+
+See Also:
+
+   *  power_opt_design
+   *  report_power
+
+report_power
+
+Description: 
+Run power estimation and display report
+
+Syntax: 
+report_power  [-no_propagation] [-hier <arg>] [-hierarchical_depth <arg>]
+              [-vid] [-advisory] [-file <arg>] [-name <arg>] [-format <arg>]
+              [-xpe <arg>] [-l <arg>] [-return_string] [-append] [-rpx <arg>]
+              [-quiet] [-verbose]
+
+Usage: 
+  Name                   Description
+  ----------------------------------
+  [-no_propagation]      Disables the propagation engine to estimate the 
+                         switching activity of nets.
+  [-hier]                Hierarchy report style (logic, power, or all)
+                         Default: power
+  [-hierarchical_depth]  Specifies the depth level for textual hierarchical 
+                         report
+                         Default: 4
+  [-vid]                 Voltage ID (VID) of device is used
+  [-advisory]            Dump power advisory text report
+  [-file]                Filename to output results to. (send output to 
+                         console if -file is not used)
+  [-name]                Output the results to GUI panel with this name
+  [-format]              Format for the power estimation report: text, xml
+                         Default: text
+  [-xpe]                 Output the results to XML file for importing into 
+                         XPE
+  [-l]                   Maximum number of lines to report in detailed 
+                         reports (l >= 0)
+                         Default: 10
+  [-return_string]       Return report as string
+  [-append]              Append power report to end of file
+  [-rpx]                 Filename to output interactive results to.
+  [-quiet]               Ignore command errors
+  [-verbose]             Suspend message limits during command execution
+
+Categories: 
+Report, Power
+
+Description:
+
+  Run power analysis on the current design, and report details of power
+  consumption based on the current operating conditions of the device, and
+  the switching rates of the design. The operating conditions can be set
+  using the set_operating_conditions command. The switching activity can be
+  defined using the set_switching_activity command.
+
+  Switching activity can also be read in from an SAIF file with the read_saif
+  command. The Vivado tool will annotate the design nodes with activity from
+  the SAIF file and estimate power appropriately.
+
+  Power analysis requires an open synthesized design, or implemented design.
+
+  Note: By default the report is written to the Tcl console or STD output.
+  However, the results can also be written to a file or returned as a string
+  if desired.
+
+Arguments:
+
+  -no_propagation - (Optional) For all undefined nodes power analysis uses a
+  vector-less propagation engine to estimate activity. This argument disables
+  the propagation engine for a faster analysis of the design.
+
+  -hier [ power | logic | all ] - (Optional) Displays the summary power
+  consumption for each level of design hierarchy (power), or the power
+  broken-down for different logic elements of the hierarchy (logic), or both
+  the power summary and the different logic elements of the design hierarchy
+  (all). The default is power.
+
+  -hierarchical_depth <arg> - (Optional) Specifies the depth of the hierarchy
+  to report in the "By hierarchy" section of the power report. The default
+  depth is 4, which means that it will report the top-level and three
+  hierarchical levels of child instances by default. A depth of 0 will report
+  all levels of hierarchy. This option is only for textual power report and
+  does not impact GUI or rpx reports.
+
+  -vid - (Optional) Use the Voltage ID bit of the target device. Voltage
+  identification is a form of adaptive voltage scaling (AVS) that enables
+  certain devices in the Virtex-7 family to be operated at a reduced voltage
+  of 0.9V while delivering the same specified performance of a device
+  operating at the nominal supply voltage of 1.0V. Voltage identification
+  capable devices consume approximately 30% lower worst case (maximum) static
+  power and correspondingly dissipate less heat.
+
+  -advisory - (Optional) Adds the Advisory table to the Power Report checking
+  the design for abnormal switching activity on control signals. This is the
+  same table produced by the Power Constraints Advisor feature in the Vivado
+  IDE.
+
+  -file <arg> - (Optional) Write the report into the specified file. The
+  specified file will be overwritten if one already exists, unless -append is
+  also specified.
+
+  Note: If the path is not specified as part of the file name, the file will
+  be written into the current working directory, or the directory from which
+  the tool was launched.
+
+  -append - (Optional) Append the output of the command to the specified file
+  rather than overwriting it.
+
+  Note: The -append option can only be used with the -file option.
+
+  -name <arg> - (Optional) Specifies the name of the results set to report
+  the results to.
+
+  -format [ text | xml ] - (Optional) The default format of the output report
+  is text. You can also output an XML report. XML output is only valid when
+  -file is specified, and cannot be used with -append.
+
+  -xpe <arg> - (Optional) Output the results to an XML file for importing
+  into the Xilinx Power Estimator spreadsheet tool. Refer to Xilinx Power
+  Estimator User Guide (UG440) for more information.
+
+  -l <arg> - (Optional) Maximum number of lines to report in the Detailed
+  Reports section. Valid values are greater than or equal to 0.
+
+  Note: This options also triggers additional levels of detail in the
+  Detailed Report section that are not reported when -l is not specified.
+
+  -return_string - (Optional) Directs the output to a Tcl string rather than
+  to the standard output. The Tcl string can be captured by a variable
+  definition and parsed or otherwise processed.
+
+  Note: This argument cannot be used with the -file option.
+
+  -rpx <arg> - (Optional) Specify the file name and path of an Xilinx report
+  file (RPX) to write. This is different from writing the report results to a
+  file using the -file argument. The RPX file is an interactive report that
+  contains all the report information and can be reloaded into memory in the
+  Vivado Design Suite using the open_report command. You should add a .rpx
+  file extension to the specified file name, as the Vivado tool will not
+  automatically assign a file extension.
+
+  Note: If the path is not specified as part of the file name, the file will
+  be written into the current working directory, or the directory from which
+  the tool was launched.
+
+  -quiet - (Optional) Execute the command quietly, returning no messages from
+  the command. The command also returns TCL_OK regardless of any errors
+  encountered during execution.
+
+  Note: Any errors encountered on the command-line, while launching the
+  command, will be returned. Only errors occurring inside the command will be
+  trapped.
+
+  -verbose - (Optional) Temporarily override any message limits and return
+  all messages from this command.
+
+  Note: Message limits can be defined with the set_msg_config command.
+
+Examples:
+
+  The following example performs power analysis, without net propagation, and
+  writes the results to an XML file for use in XPE:
+
+    report_power -no_propagation -xpe C:/Data/design1.xpe
+
+See Also:
+
+   *  read_saif
+   *  set_switching_activity
+   *  set_operating_conditions
+
+set_operating_conditions
+
+Description: 
+Set operating conditions for power estimation
+
+Syntax: 
+set_operating_conditions  [-voltage <args>] [-grade <arg>] [-process <arg>]
+                          [-junction_temp <arg>] [-ambient_temp <arg>]
+                          [-thetaja <arg>] [-thetasa <arg>] [-airflow <arg>]
+                          [-heatsink <arg>] [-thetajb <arg>] [-board <arg>]
+                          [-board_temp <arg>] [-board_layers <arg>]
+                          [-design_power_budget <arg>]
+                          [-supply_current_budget <args>] [-quiet] [-verbose]
+
+Usage: 
+  Name                      Description
+  -------------------------------------
+  [-voltage]                List of voltage pairs, e.g., {name value}.  
+                            Supported voltage supplies vary by family.
+  [-grade]                  Temperature grade.  Supported values vary by 
+                            family.
+                            Default: commercial
+  [-process]                Process data: typical or maximum
+                            Default: typical
+  [-junction_temp]          Junction Temperature (C): auto|degC
+                            Default: auto
+  [-ambient_temp]           Ambient Temperature (C): default|degC
+                            Default: default
+  [-thetaja]                ThetaJA (C/W): auto|degC/W
+                            Default: auto
+  [-thetasa]                ThetaSA (C/W): auto|degC/W
+                            Default: auto
+  [-airflow]                Airflow (LFM): 0 to 750
+                            Default: varies by family
+  [-heatsink]               Dimensions of heatsink: none, low, medium, high, 
+                            custom
+                            Default: medium
+  [-thetajb]                ThetaJB (C/W): auto|degC/W
+                            Default: auto
+  [-board]                  Board type: jedec, small, medium, large, custom
+                            Default: medium
+  [-board_temp]             Board Temperature degC
+  [-board_layers]           Board layers: 4to7, 8to11, 12to15, 16+
+                            Default: 8to11
+  [-design_power_budget]    Design Power Budget (W)
+                            Default: Unspecified
+  [-supply_current_budget]  Sets list of supply current budget 'name value' 
+                            pairs.  Supported voltage supplies vary by 
+                            family.
+  [-quiet]                  Ignore command errors
+  [-verbose]                Suspend message limits during command execution
+
+Categories: 
+SDC, XDC, Power
+
+Description:
+
+  Sets the real-world operating conditions that are used when performing
+  analysis of the design. The environmental operating conditions of the
+  device are used for power analysis when running the report_power command.
+
+  Note: This command operates silently and does not return direct feedback of
+  its operation.
+
+  Operating conditions can be restored to their default values with the use
+  of the reset_operating_conditions command.
+
+  Current operating conditions can be reported with the
+  report_operating_conditions command.
+
+Arguments:
+
+  -voltage <arg> - (Optional) List of voltage supply names and their values
+  specified in pairs. Supported voltage supply names and their values vary by
+  family. For example if a family supports a voltage supply named Vccint, you
+  can set the supply voltage to 0.8 with the following argument and value:
+  -voltage {Vccint 0.8}
+
+  Note: If you specify a voltage that is outside the valid operating range
+  for the target device, the set_operating_conditions command can change the
+  device speedgrade to match the specified voltage. This can have an affect
+  on timing analysis. For UltraScale devices, when changing the Vccint
+  voltage, the Vivado tool will automatically change the device to or from a
+  low-voltage device as indicated by the voltage level specified.
+
+  -grade <arg> - (Optional) The temperature grade of the target device.
+  Supported values vary by family. The default value is "commercial".
+
+  -process <arg> - (Optional) The manufacturing process characteristics to
+  assume. Valid values are "typical" or "maximum". The default value is
+  "typical".
+
+  -junction_temp <arg> - (Optional) The device junction temperature used for
+  modeling. Valid values are "auto" or an actual temperature specified in
+  degrees C. The default value is "auto".
+
+  -ambient_temp <arg> - (Optional) The environment ambient temperature in
+  degrees C. The default setting is "default".
+
+  -thetaja <arg> - (Optional) The Theta-JA thermal resistance used for
+  modeling in degrees C/W. The default setting is "auto".
+
+  -thetasa <arg> - (Optional) The Theta-SA thermal resistance used during
+  modeling in degrees C/W. The default setting is "auto".
+
+  -airflow <[0:750]> - (Optional) Linear Feet Per Minute (LFM) airflow to be
+  used for modeling. The default setting varies by device family.
+
+  -heatsink <arg> - (Optional) The heatsink profile to be used during
+  modeling. Valid values are: none, low, medium, high, custom. The default
+  setting is "medium".
+
+  -thetajb <arg> - (Optional) The Theta-JB thermal resistance used for
+  modeling in degrees C/W. The default setting is "auto".
+
+  -board <arg> - (Optional) The board size to be used for modeling. The valid
+  values are: jedec, small, medium, large, custom. The default value is
+  "medium".
+
+  -board_temp <arg> - (Optional) The board temperature in degrees Centigrade
+  to be used for modeling.
+
+  -board_layers <arg> - (Optional) The number of board layers to be used for
+  modeling. Valid values are: "4to7" for boards with 4 to 7 layers, "8to11"
+  for boards with 8 to 11 layers, "12to15" for boards with 12 to 15 layers,
+  and "16+" for boards with 16 or more layers. The default setting is
+  "12to15".
+
+  -design_power_budget <arg> - (Optional) The design power budget in Watts.
+  This value is used by the report_power command to report the difference
+  between the calculated on-chip power and the design power budget. When
+  unspecified, the difference is not reported. The default is "unspecified".
+
+  -supply_current_budget <arg> - (Optional) List of voltage supply names and
+  their current budget values specified in pairs. Supported voltage supply
+  names vary by family. For example if a family supports a voltage supply
+  named Vccint, you can set the supply current budget to 10 A with the
+  following argument and value: -supply_current_budget {Vccint 10}
+
+  -quiet - (Optional) Execute the command quietly, returning no messages from
+  the command. The command also returns TCL_OK regardless of any errors
+  encountered during execution.
+
+  Note: Any errors encountered on the command-line, while launching the
+  command, will be returned. Only errors occurring inside the command will be
+  trapped.
+
+  -verbose - (Optional) Temporarily override any message limits and return
+  all messages from this command.
+
+  Note: Message limits can be defined with the set_msg_config command.
+
+Examples:
+
+  The following example specifies an industrial grade device with an ambient
+  operating temperature of 75 degrees C:
+
+    set_operating_conditions -grade industrial -ambient_temp 75 
+    
+
+  The following example sets the supply voltage Vccaux to a value of 1.9:
+
+    set_operating_conditions  -voltage {Vccaux 1.89} 
+    
+
+  The following example sets the manufacturing process corner to maximum:
+
+    set_operating_conditions -process maximum 
+    
+
+  The following example sets the manufacturing process corner to maximum and
+  the voltage supply Vccint to 0.875:
+
+    set_operating_conditions -process maximum -voltage {Vccint 0.875} 
+    
+
+See Also:
+
+   *  report_operating_conditions
+   *  report_power
+   *  reset_operating_conditions
+
+report_switching_activity
+
+Description: 
+Get switching activity on specified objects
+
+Syntax: 
+report_switching_activity  [-static_probability] [-signal_rate] [-toggle_rate]
+                           [-default_static_probability] [-default_toggle_rate]
+                           [-average] [-file <arg>] [-return_string] [-append]
+                           [-hier] [-all] [-type <args>] [-quiet] [-verbose]
+                           [<objects>...]
+
+Usage: 
+  Name                           Description
+  ------------------------------------------
+  [-static_probability]          Report static probability
+  [-signal_rate]                 Report signal rate
+  [-toggle_rate]                 Report toggle rate
+  [-default_static_probability]  Report default static probability
+  [-default_toggle_rate]         Report default toggle rate
+  [-average]                     Report the average switching activity for 
+                                 the specified objects.
+  [-file]                        Filename to output results to. (send output 
+                                 to console if -file is not used)
+  [-return_string]               Return switching activity as string
+  [-append]                      Append switching activity to end of file
+  [-hier]                        Hierarchically reports the switching 
+                                 activity on nets within a hierarchical 
+                                 instance provided via <objects> option.
+  [-all]                         Report switching activities for all nets for
+                                 the design.
+  [-type]                        Specify nodes in a specific category.  List 
+                                 of valid type values: io_output, 
+                                 io_bidir_enable, register, lut_ram, lut, 
+                                 dsp, bram_enable, bram_wr_enable, gt_txdata,
+                                 gt_rxdata.
+  [-quiet]                       Ignore command errors
+  [-verbose]                     Suspend message limits during command 
+                                 execution
+  [<objects>]                    objects
+
+Categories: 
+Report
+
+Description:
+
+  This command is used to report different kinds of switching activity on
+  design nets, ports, pins, and cells in the current synthesized or
+  implemented design. These include simple signal rate and simple static
+  probability on nets, ports, and pins; and state dependent static
+  probabilities on cells.
+
+  The reported values are defined using the set_switching_activity command.
+
+  Note: This command returns the switching activity for the specified
+  objects, or the current design.
+
+  By default the report is written to the Tcl console or STD output. However,
+  the results can also be written to a file or returned as a string if
+  desired.
+
+Arguments:
+
+  -static_probability - (Optional) Specifies that the command returns static
+  probability as part of the report.
+
+  -signal_rate - (Optional) Specifies that the command returns the signal
+  rate as part of the report.
+
+  -toggle_rate - (Optional) Reports the toggle rate (%) as the switching rate
+  of the output of synchronous logic elements compared to a given clock
+  input.
+
+  -average - (Optional) Reports the average switching activity for the
+  specified objects.
+
+  -default_static_probability - (Optional) Reports the default static
+  probability to be used in power analysis on the current design. The default
+  static probability is set using the set_switching_activity command.
+
+  Note: This option does not require objects to be specified since the
+  default applies to the current design.
+
+  -default_toggle_rate - (Optional) Reports the default toggle rate to be
+  used in power analysis on the primary inputs of the current design. You can
+  define the default toggle rate using the set_switching_activity command.
+
+  Note: This option does not require objects to be specified since the
+  default applies to the current design.
+
+  -file <filename> - (Optional) Writes the report to the specified path and
+  file.
+
+  Note: If the path is not specified as part of the file name, the file will
+  be written into the current working directory, or the directory from which
+  the tool was launched.
+
+  -append - (Optional) Appends the output of the command to the specified
+  file rather than overwriting it.
+
+  Note: The -append option can only be used with the -file option.
+
+  -return_string - (Optional) Returns the data as a text string for
+  assignment to a Tcl variable.
+
+  -hier - (Optional) Reports the switching activity hierarchically for
+  signals in the specified hierarchical <objects>. Without -hier, the
+  switching activity is applied to the specified <objects> at the current
+  level of the hierarchy.
+
+  -all - (Optional) Must be used with -type, report the switching activity on
+  nets within all instances specified by -type.
+
+  -type <arg> - (Optional) Reports the switching activity for the specified
+  type of logic entity. By default, the command is applied to the top-level
+  of the current design, or to the specified <objects>. The -type option
+  applies the command settings to the specified type of logic objects in the
+  top-level of the current design. The -all option or -hier option can be
+  used to modify the scope of objects the command applies to. Valid logic
+  types include:
+
+   *  io_output - Primary outputs.
+
+   *  io_bidir_enable - Enable pin of Bidir ports.
+
+   *  register - All register outputs in the design/hierarchy specified.
+
+   *  lut - All LUT outputs in the design/hierarchy specified.
+
+   *  lut_ram - All distributed ram outputs in the design/hierarchy specified.
+
+   *  dsp - All DSP outputs in the design/hierarchy specified.
+
+   *  bram_enable - Enable pins (ENARDEN/ENBWREN) of BRAMs.
+
+   *  bram_wr_enable - Write enables of BRAMs (WEA/WEBWE).
+
+   *  gt_txdata - Output TX data pins of all GTs.
+
+   *  gt_rxdata - Output RX data pins of all GTs.
+
+  -quiet - (Optional) Execute the command quietly, returning no messages from
+  the command. The command also returns TCL_OK regardless of any errors
+  encountered during execution.
+
+  Note: Any errors encountered on the command-line, while launching the
+  command, will be returned. Only errors occurring inside the command will be
+  trapped.
+
+  -verbose - (Optional) Temporarily override any message limits and return
+  all messages from this command.
+
+  Note: Message limits can be defined with the set_msg_config command.
+
+  <objects> - (Optional) A list of port, pin, and net objects to report the
+  switching activity of; or a list of cells when specified with -type to
+  define logic objects.
+
+Examples:
+
+  The following example reports the signal_rate and static probability value
+  on all output ports:
+
+    report_switching_activity -signal_rate -static_probability [all_outputs]
+
+  The following example reports the signal_rate and static probability value
+  on all LUT objects in the design:
+
+    report_switching_activity -signal_rate -static_probability -type lut -all
+
+  The following example reports the average toggle rate on all output ports:
+
+    report_switching_activity -toggle_rate -average [all_outputs]
+
+See Also:
+
+   *  power_opt_design
+   *  report_power
+   *  reset_switching_activity
+   *  set_switching_activity
+
+set_switching_activity
+
+Description: 
+Set switching activity on specified objects or default types
+
+Syntax: 
+set_switching_activity  [-toggle_rate <arg>] [-default_toggle_rate <arg>]
+                        [-type <args>] [-all] [-static_probability <arg>]
+                        [-default_static_probability <arg>]
+                        [-signal_rate <arg>] [-hier] [-deassert_resets]
+                        [-quiet] [-verbose] [<objects>...]
+
+Usage: 
+  Name                           Description
+  ------------------------------------------
+  [-toggle_rate]                 Toggle rate (%) is the rate at which the 
+                                 output of synchronous logic element switches
+                                 compared to a given clock input.  It is 
+                                 modeled as a percentage between 0 - 200%.  A
+                                 toggle rate of 100% means that on average 
+                                 the output toggles once during every clock 
+                                 cycle, changing on either the rising or 
+                                 falling clock edges, and making the 
+                                 effective output signal frequency half of 
+                                 the clock frequency.
+                                 Default: 0.0
+  [-default_toggle_rate]         The default toggle rate to be used in power 
+                                 analysis on the primary inputs of the 
+                                 design.  The default toggle rate is set on 
+                                 those primary input nets whose switching 
+                                 activity is not specified by the user, 
+                                 simulation data or constraints of the 
+                                 design.  Valid values are:  0 <= value < 
+                                 200.  The default value is 12.5.
+                                 Default: 12.5
+  [-type]                        Specify nodes in a specific category.  List 
+                                 of valid type values: io_output, 
+                                 io_bidir_enable, register, lut_ram, lut, 
+                                 dsp, bram_enable, bram_wr_enable, gt_txdata,
+                                 gt_rxdata.
+  [-all]                         Used together with -type, set switching 
+                                 activity on -type nets within an instance
+  [-static_probability]          Static probability value: 0 <= Value <= 1
+                                 Default: 0.5
+  [-default_static_probability]  The default static probability to be used in
+                                 power analysis on the design.  The default 
+                                 static probability is set on those primary 
+                                 inputs whose switching activity is not 
+                                 specified by the user, simulation data or 
+                                 constraints of the design.  Valid values 
+                                 are:  0 <= Value <= 1.  The default value is
+                                 0.5.
+                                 Default: 0.5
+  [-signal_rate]                 The number of times an element changed state
+                                 (high-to-low and low-to-high) per second.  
+                                 Xilinx tools express this as millions of 
+                                 transitions per second (Mtr/s).
+                                 Default: 0.0
+  [-hier]                        Hierarchically sets the switching activity 
+                                 on a hierarchical instance provided via 
+                                 <objects> option.  This option should be 
+                                 used only with <objects> option
+  [-deassert_resets]             A switch to elegantly auto deassert all 
+                                 set,reset,preset and clear signals that do 
+                                 not have conflicted polarities
+  [-quiet]                       Ignore command errors
+  [-verbose]                     Suspend message limits during command 
+                                 execution
+  [<objects>]                    Objects to set switching activity on
+
+Categories: 
+XDC, Power
+
+Description:
+
+  Sets the signal rate and the switching probability to be used when
+  performing power estimation on the current synthesized or implemented
+  design. These include simple signal rate and simple static probability on
+  nets, ports, and pins; and state dependent static probabilities on cells.
+
+  Note: This command operates silently and does not return direct feedback of
+  its operation.
+
+  The switching activity of a design affects both the static and dynamic
+  power consumption. The static power is often dependent on logic state
+  transitions, and the dynamic power is directly proportional to the toggle
+  rate.
+
+  The set_switching_activity command can be used to specify default activity
+  rates for the whole design, or to define the activity of one or more
+  signals in the design or on a specified module.
+
+  The current switching activity attributes can be found by using the
+  report_switching_activity command. The values can be set to their default
+  values by using the reset_switching_activity command.
+
+  Note: The reset_switching_activity is used to reset switching activity for
+  specified objects. Use the set_switching_activity -default_toggle_rate or
+  -default_static_probability to change or reset these values.
+
+Arguments:
+
+  -toggle_rate <value> - (Optional) Specify the toggle rate (%) as the
+  switching rate of the output of synchronous logic elements compared to a
+  given clock input. The toggle rate is specified as a percentage between 0 -
+  100%. For clock and DDR signals only, the toggle rate can be specified up
+  to 200%. A toggle rate of 100% means that on average the output toggles
+  once during every clock cycle, changing on either the rising or falling
+  clock edges, and making the effective output signal frequency half of the
+  clock frequency. The default <value> is 12.5% of the clock frequency, as
+  defined by the -default_toggle_rate option.
+
+  Note: This option must be specified with -static_probability.
+
+  -default_toggle_rate <rate> - (Optional) The default toggle rate to be used
+  in power analysis on the primary inputs of the current design. The default
+  toggle rate is set on the primary input nets whose switching activity is
+  not specified by the user, simulation data, or constraints of the design.
+  On asynchronous inputs the toggle rate is set with respect to the highest
+  clock in the design. Valid values are: 0 <= value < 200. The default value
+  is 12.5.
+
+  Note: This option cannot be specified with <objects> as it specifies the
+  default toggle rate for the entire design.
+
+  -type <arg> - (Optional) The type of logic entity that the specified
+  set_switching_activity command can be applied to. By default, the command
+  is applied to the top-level of the current design, or to the specified
+  <objects>. The -type option applies the command settings to the specified
+  type of logic objects in the top-level of the current design. The -all
+  option or -hier option can be used to modify the scope of objects the
+  command applies to. Valid logic types include:
+
+   *  io_output - Primary outputs.
+
+   *  io_bidir_enable - Enable pin of Bidir ports.
+
+   *  register - All register outputs in the design/hierarchy specified.
+
+   *  lut - All LUT outputs in the design/hierarchy specified.
+
+   *  lut_ram - All distributed ram outputs in the design/hierarchy specified.
+
+   *  dsp - All DSP outputs in the design/hierarchy specified.
+
+   *  bram_enable - Enable pins (ENARDEN/ENBWREN) of BRAMs.
+
+   *  bram_wr_enable - Write enables of BRAMs (WEA/WEBWE).
+
+   *  gt_txdata - Output TX data pins of all GTs.
+
+   *  gt_rxdata - Output RX data pins of all GTs.
+
+  Note: The -type option is only valid for use when setting the -toggle_rate
+  or the -signal_rate, and other settings are not supported.
+
+  -all - (Optional) Must be used with -type to set the switching activity on
+  all instances in the design of the specified type of logic objects. As a
+  default the set_switching_activity command applies to the top-level of the
+  design or current_instance, or to the specified type of objects in that
+  level.
+
+  -static_probability <value> - (Optional) The static switching probability
+  for the specified <objects> to be used in power analysis. Valid values are
+  0 <= <value> <= 1. The default value is 0.5.
+
+  -default_static_probability <value> - (Optional) The default static
+  probability to be used in power analysis on the current design. The default
+  static probability is set on primary inputs whose switching activity is not
+  specified by the user, simulation data, or constraints of the design. Valid
+  values are 0 <= value <= 1. The default value is 0.5.
+
+  Note: This option cannot be specified with <objects> as it defines the
+  default for the entire design. Use -static_probability to define the
+  <value> for specific objects.
+
+  -signal_rate <value> - (Optional) The signal frequency to be used for
+  analysis, expressed as millions of transitions per second (Mtr/s).
+  Specifies the number of times an element changes state per second,
+  including transitions from low-to-high and from high-to-low. The default
+  value is 0.
+
+  Note: Must be specified with -static_probability.
+
+  -hier - (Optional) Apply the switching activity hierarchically to signals
+  in the specified hierarchical <objects>. Without -hier, the switching
+  activity is applied to the specified <objects>, or -type of objects at the
+  current level of the hierarchy.
+
+  -deassert_resets - (Optional) Directs the Vivado tool to automatically
+  de-assert all reset-type control signals (Set, Preset, Reset, Clear), by
+  setting the signal static probability to 0. The tool will only de-assert
+  control signals with non-conflicting polarities. However, if a net is
+  connected to an active-Low and an active-High Reset pin for instance, then
+  it will not de-assert this signal; or if a net is connected to an
+  active-High Reset, and an active-High Set, or Enable pin, then it will not
+  de-assert this signal.
+
+  -quiet - (Optional) Execute the command quietly, returning no messages from
+  the command. The command also returns TCL_OK regardless of any errors
+  encountered during execution.
+
+  Note: Any errors encountered on the command-line, while launching the
+  command, will be returned. Only errors occurring inside the command will be
+  trapped.
+
+  -verbose - (Optional) Temporarily override any message limits and return
+  all messages from this command.
+
+  Note: Message limits can be defined with the set_msg_config command.
+
+  <objects> - (Optional) A list of port, pin, and net objects to which the
+  switching activity constraint should be applied; or a list of cells when
+  specified with -type to define logic objects.
+
+Examples:
+
+  The following example specifies a signal rate and switching probability for
+  all ports, then reports the switching attributes for those ports:
+
+    set_switching_activity -signal_rate 55 -static_probability .33 [get_ports]  
+    report_switching_activity [get_ports] 
+    
+
+  The following example specifies the default switching probability for the
+  current design:
+
+    set_switching_activity -default_static_probability .75 
+    
+
+  This example sets the specified toggle rate and static probability on all
+  registers in the hierarchy of "CPU/MEM":
+
+    
+    set_switching_activity -type register -toggle_rate 0.4 \  
+       -static_probability 0.5 [get_cells CPU/MEM] 
+    
+
+  This example sets the specified toggle rate and static probability on all
+  registers in the hierarchy of "CPU/" and underneath hierarchy:
+
+    
+    set_switching_activity -type register -toggle_rate 0.4   
+       -static_probability 0.5 -hier [get_cells CPU] 
+    
+
+See Also:
+
+   *  get_clocks
+   *  get_nets
+   *  get_ports
+   *  power_opt_design
+   *  report_power
+   *  report_switching_activity
+   *  reset_switching_activity
+
+reset_switching_activity
+
+Description: 
+Reset switching activity on specified objects
+
+Syntax: 
+reset_switching_activity  [-default] [-type <args>] [-hier] [-all]
+                          [-no_deassert_resets] [-quiet] [-verbose]
+                          [<objects>...]
+
+Usage: 
+  Name                   Description
+  ----------------------------------
+  [-default]             Reset default static probability and default toggle 
+                         rate
+  [-type]                Specify nodes in a specific category.  List of valid
+                         type values: io_output, io_bidir_enable, register, 
+                         lut_ram, lut, dsp, bram_enable, bram_wr_enable, 
+                         gt_txdata, gt_rxdata.
+  [-hier]                Hierarchically resets the switching activity on a 
+                         hierarchical cells provided as <objects>.
+  [-all]                 Reset switching activity on all nets
+  [-no_deassert_resets]  A switch to undo the deassertion of resets via 
+                         command set_switching_activity -deassert_resets
+  [-quiet]               Ignore command errors
+  [-verbose]             Suspend message limits during command execution
+  [<objects>]            Objects to reset switching activity on
+
+Categories: 
+Power, XDC
+
+Description:
+
+  Resets the attributes of the switching activity on specified nets, ports,
+  pins, and cells in the design.
+
+  The switching activity is defined using the set_switching_activity command.
+  The current switching activity defined for a specific port, pin, net, or
+  cell can be found by using the report_switching_activity command.
+
+  Note: The reset_switching_activity is used to reset switching activity for
+  specified objects. Use set_switching_activity -default_toggle_rate or
+  -default_static_probability to change or reset the default values for the
+  current design.
+
+  This command operates silently and does not return direct feedback of its
+  operation.
+
+Arguments:
+
+  -default - (Optional) Reset the static probability and signal rate of the
+  specified object.
+
+  -type <arg> - (Optional) Reset the switching activity for the specified
+  type of logic entity. By default, the command is applied to the top-level
+  of the current design, or to the specified <objects>. The -type option
+  applies the command to the specified type of logic objects in the top-level
+  of the current design. The -all option, or -hier option, can be used to
+  modify the scope of objects the command applies to. Valid logic types
+  include:
+
+   *  io_output - Primary outputs.
+
+   *  io_bidir_enable - Enable pin of Bidir ports.
+
+   *  register - All register outputs in the design/hierarchy specified.
+
+   *  lut - All LUT outputs in the design/hierarchy specified.
+
+   *  lut_ram - All distributed ram outputs in the design/hierarchy specified.
+
+   *  dsp - All DSP outputs in the design/hierarchy specified.
+
+   *  bram_enable - Enable pins (ENARDEN/ENBWREN) of BRAMs.
+
+   *  bram_wr_enable - Write enables of BRAMs (WEA/WEBWE).
+
+   *  gt_txdata - Output TX data pins of all GTs.
+
+   *  gt_rxdata - Output RX data pins of all GTs.
+
+  -hier - (Optional) Reset the switching activity across all levels of the
+  specified hierarchical object. Without -hier, the switching activity is
+  applied to the specified <objects> at the current level of the hierarchy.
+
+  -all - (Optional) Must be used with -type, reset the switching activity on
+  nets within all instances of the specified -type of logic object.
+
+  -no_deassert_resets - (Optional) Disables the -deassert_resets option if it
+  was previously enabled using set_switching_activity.
+
+  -quiet - (Optional) Execute the command quietly, returning no messages from
+  the command. The command also returns TCL_OK regardless of any errors
+  encountered during execution.
+
+  Note: Any errors encountered on the command-line, while launching the
+  command, will be returned. Only errors occurring inside the command will be
+  trapped.
+
+  -verbose - (Optional) Temporarily override any message limits and return
+  all messages from this command.
+
+  Note: Message limits can be defined with the set_msg_config command.
+
+  <objects> - (Optional) The list of objects for which to reset the switching
+  activity. If not specified, the command resets the switching activity on
+  all objects.
+
+Examples:
+
+  The following example resets the signal_rate and static probability value
+  on all output ports:
+
+    reset_switching_activity -default [all_outputs] 
+    
+
+See Also:
+
+   *  power_opt_design
+   *  report_power
+   *  report_switching_activity
+   *  set_switching_activity
+
+
+Topic               Description
+checkpoint_vcd      This command is auto loaded by Tcl. To explicitly load the 
+                    command type 'load_features simulator'.
+close_vcd           This command is auto loaded by Tcl. To explicitly load the 
+                    command type 'load_features simulator'.
+current_vcd         This command is auto loaded by Tcl. To explicitly load the 
+                    command type 'load_features simulator'.
+flush_vcd           This command is auto loaded by Tcl. To explicitly load the 
+                    command type 'load_features simulator'.
+generate_vcd_ports  Generate VCD ports for the instance
+limit_vcd           This command is auto loaded by Tcl. To explicitly load the 
+                    command type 'load_features simulator'.
+log_vcd             This command is auto loaded by Tcl. To explicitly load the 
+                    command type 'load_features simulator'.
+open_vcd            This command is auto loaded by Tcl. To explicitly load the 
+                    command type 'load_features simulator'.
+start_vcd           This command is auto loaded by Tcl. To explicitly load the 
+                    command type 'load_features simulator'.
+stop_vcd            This command is auto loaded by Tcl. To explicitly load the 
+                    command type 'load_features simulator'.
+
+For help on an individual topic, type 'help <topic>'. For example:
+% help create_project
+
+Topic               Description
+checkpoint_vcd      This command is auto loaded by Tcl. To explicitly load the 
+                    command type 'load_features simulator'.
+close_vcd           This command is auto loaded by Tcl. To explicitly load the 
+                    command type 'load_features simulator'.
+current_vcd         This command is auto loaded by Tcl. To explicitly load the 
+                    command type 'load_features simulator'.
+flush_vcd           This command is auto loaded by Tcl. To explicitly load the 
+                    command type 'load_features simulator'.
+generate_vcd_ports  Generate VCD ports for the instance
+limit_vcd           This command is auto loaded by Tcl. To explicitly load the 
+                    command type 'load_features simulator'.
+log_vcd             This command is auto loaded by Tcl. To explicitly load the 
+                    command type 'load_features simulator'.
+open_vcd            This command is auto loaded by Tcl. To explicitly load the 
+                    command type 'load_features simulator'.
+start_vcd           This command is auto loaded by Tcl. To explicitly load the 
+                    command type 'load_features simulator'.
+stop_vcd            This command is auto loaded by Tcl. To explicitly load the 
+                    command type 'load_features simulator'.
+
+For help on an individual topic, type 'help <topic>'. For example:
+% help create_project
+
+INFO: [Common 17-206] Exiting Vivado at Tue Dec 22 11:33:48 2026...
