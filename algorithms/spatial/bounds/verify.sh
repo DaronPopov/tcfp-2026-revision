@@ -8,6 +8,7 @@ echo "A07 scratch $d"
 bash "$a/long.sh" | cmp - "$r/long.txt"
 bash "$a/rtl.sh" | cmp - "$r/rtl.jsonl"
 python3 "$a/negative.py" | cmp - "$r/negative.txt"
+python3 "$a/limits.py" | cmp - "$r/limits.txt"
 bash "$a/bench.sh" "$d"
 bash "$a/fast.sh" "$d" >"$d/fast.csv"
 for m in native scalar host fast; do

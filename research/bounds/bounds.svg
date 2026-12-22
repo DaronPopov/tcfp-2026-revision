@@ -83,20 +83,20 @@
 <text x="42" y="658" font-size="18" font-weight="700">05   A06 budget · clocks/block</text>
 <text x="42" y="684" font-size="14" font-weight="400">Hypothetical serial ceiling, 185 blocks. Need 6 hops.</text>
 <text x="42" y="727" font-size="14" font-weight="400">20 ns clock</text>
-<rect x="172" y="715" width="100.369" height="13" fill="#50375b" rx="2"/>
-<text x="462" y="727" font-size="14" font-weight="400">0.72</text>
+<rect x="172" y="715" width="83.031" height="13" fill="#50375b" rx="2"/>
+<text x="462" y="727" font-size="14" font-weight="400">0.59</text>
 <text x="42" y="757" font-size="14" font-weight="400">11.765 ns clock</text>
-<rect x="172" y="745" width="170.623" height="13" fill="#50375b" rx="2"/>
-<text x="462" y="757" font-size="14" font-weight="400">1.22</text>
+<rect x="172" y="745" width="141.149" height="13" fill="#50375b" rx="2"/>
+<text x="462" y="757" font-size="14" font-weight="400">1.01</text>
 <text x="42" y="787" font-size="14" font-weight="400">10 ns clock</text>
-<rect x="172" y="775" width="200.738" height="13" fill="#50375b" rx="2"/>
-<text x="462" y="787" font-size="14" font-weight="400">1.43</text>
+<rect x="172" y="775" width="166.062" height="13" fill="#50375b" rx="2"/>
+<text x="462" y="787" font-size="14" font-weight="400">1.19</text>
 <rect x="572" y="625" width="526.000" height="247" fill="white" rx="2"/>
 <text x="590" y="658" font-size="18" font-weight="700">06   Resource sensitivity · hypothetical μs</text>
-<text x="590" y="684" font-size="14" font-weight="400">Six clocks per block, 11.765 ns. No fill or I/O.</text>
+<text x="590" y="684" font-size="14" font-weight="400">Six clocks per block, 11.765 ns. No extra fill or I/O.</text>
 <text x="590" y="727" font-size="14" font-weight="400">CPU measured</text>
-<rect x="720" y="715" width="53.052" height="13" fill="#166d73" rx="2"/>
-<text x="1010" y="727" font-size="14" font-weight="400">2.65</text>
+<rect x="720" y="715" width="43.888" height="13" fill="#166d73" rx="2"/>
+<text x="1010" y="727" font-size="14" font-weight="400">2.19</text>
 <text x="590" y="757" font-size="14" font-weight="400">1 engines</text>
 <rect x="720" y="745" width="261.183" height="13" fill="#166d73" rx="2"/>
 <text x="1010" y="757" font-size="14" font-weight="400">13.06</text>

@@ -1,0 +1,16 @@
+Linux 7.0.0-38-generic
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Python 3.14.4
+steady_clock consecutive reads min/median ns 12 13
+prior.time:	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:29.30
+prior.time:	Maximum resident set size (kbytes): 1822504
+prior.time:	Exit status: 0
+replay.time:	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:01.86
+replay.time:	Maximum resident set size (kbytes): 125976
+replay.time:	Exit status: 0
+fresh.time:	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:38.62
+fresh.time:	Maximum resident set size (kbytes): 1818828
+fresh.time:	Exit status: 0
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:11.71
+	Maximum resident set size (kbytes): 318020
+	Exit status: 0

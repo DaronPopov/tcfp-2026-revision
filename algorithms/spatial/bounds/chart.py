@@ -46,6 +46,6 @@ s=list(csv.DictReader((R/'sensitivity.csv').open()))
 v=float(s[-1]['cpu_ns'])
 bars(4,'05   A06 budget · clocks/block','Hypothetical serial ceiling, 185 blocks. Need 6 hops.',
      [(p+' ns clock',v/float(p)/185) for p in ['20','11.765','10']],2)
-bars(5,'06   Resource sensitivity · hypothetical μs','Six clocks per block, 11.765 ns. No fill or I/O.',
+bars(5,'06   Resource sensitivity · hypothetical μs','Six clocks per block, 11.765 ns. No extra fill or I/O.',
      [('CPU measured',v/1000)]+[(str(m)+' engines',((185+m-1)//m)*6*.011765) for m in [1,2,4,5]],14)
 print('</svg>')

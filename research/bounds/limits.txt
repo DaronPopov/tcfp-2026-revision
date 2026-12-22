@@ -1,0 +1,20 @@
+impulse survivors 2 9 [(7, 1, 1), (9, 2, 1)]
+ring 2 max north distance 1 two-way 1
+impulse survivors 7 64 [(27, 6, 6), (29, 7, 6)]
+ring 7 max north distance 6 two-way 3
+engines 1 6-clock serial jobs 1110
+engines 2 6-clock serial jobs 558
+engines 4 6-clock serial jobs 282
+engines 5 6-clock serial jobs 222
+engines 6 6-clock serial jobs 186
+research/bounds/fast.csv ns 2652.61475 clocks 225.46661708457287 GB/s input, output 5.619361047434423 1.1671502618312741 million blocks/s 69.74250595568014
+latency 6 II 1 min independent engines under free I/O 1
+latency 6 II 6 min independent engines under free I/O 5
+latency 14 II 14 min independent engines under free I/O 12
+latency 337 II 337 min independent engines under free I/O None
+research/bounds/repeat/fast.csv ns 2194.38475 clocks 186.51804079898002 GB/s input, output 6.792792376086281 1.410873822377776 million blocks/s 84.30609080745754
+latency 6 II 1 min independent engines under free I/O 2
+latency 6 II 6 min independent engines under free I/O 6
+latency 14 II 14 min independent engines under free I/O 15
+latency 337 II 337 min independent engines under free I/O None
+queue checks burst 3, overload 2 per slot, equality 1 per slot

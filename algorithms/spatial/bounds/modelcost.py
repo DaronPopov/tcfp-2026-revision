@@ -15,7 +15,7 @@ def budget(ref,overhead,blocks,period):
     return max(0,(ref-overhead)/blocks/period)
 
 def anchor(w):
-    for path in [R.parent/'moments/host.csv',R.parent/'moments/repeat.csv',R/'anchor.csv',R/'fast.csv']:
+    for path in [R.parent/'moments/host.csv',R.parent/'moments/repeat.csv',R/'anchor.csv',R/'fast.csv',R/'repeat/fast.csv']:
         row=next(row for row in csv.reader(path.open()) if row[:2] in (['sparse','cpu'],['sparse','fast']))
         ns=distribution(row[3:],row[2])[1]
         for period in map(F,['20','11.765','10']):
