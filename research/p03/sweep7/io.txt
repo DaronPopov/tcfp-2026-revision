@@ -1,0 +1,4 @@
+in min ports 405 covered 356 slack 5.441
+in max ports 405 covered 356 slack 1.386
+out min ports 322 covered 322 slack 6.795
+out max ports 322 covered 322 slack 1.720

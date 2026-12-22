@@ -1,5 +1,7 @@
 # Research and failure index
 
+[P03 · Integrated events and sparse execution](p03/README.md) · [Gates](p03/gates.md)
+
 [P02 · Timing closure and pipelined propagation](p02/README.md) · [Gates](p02/gates.md)
 
 [P01 · Event-driven spatial dataflow](p01/README.md) · [Gates](p01/gates.md)

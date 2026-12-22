@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="822" viewBox="0 0 1120 822" font-family="sans-serif" font-size="15" fill="#173451">
+<rect x="0" y="0" width="1120" height="822" fill="#f6f9fc"/>
+<text x="36" y="48" font-size="26" fill="#173451">Propagation and the price of observation</text>
+<text x="36" y="80" font-size="15" fill="#173451">7×7 · seed 311 terminal edits · 32 raw frames plus init. Digital clocks and projections at verified constraints.</text>
+<text x="42" y="131" font-size="19" fill="#173451">Serial service clocks</text>
+<text x="42" y="173" font-size="15" fill="#173451">Event</text>
+<rect x="125" y="158" width="72.60000000000001" height="21" fill="#55647d"/>
+<text x="133" y="174" font-size="13" fill="white">33</text>
+<rect x="197.60000000000002" y="158" width="72.60000000000001" height="21" fill="#92acc9"/>
+<text x="205.60000000000002" y="174" font-size="13" fill="white">33</text>
+<rect x="270.20000000000005" y="158" width="70.4" height="21" fill="#007a75"/>
+<text x="278.20000000000005" y="174" font-size="13" fill="white">32</text>
+<rect x="340.6" y="158" width="72.60000000000001" height="21" fill="#cb691f"/>
+<text x="348.6" y="174" font-size="13" fill="white">33</text>
+<rect x="413.20000000000005" y="158" width="72.60000000000001" height="21" fill="#465d98"/>
+<text x="421.20000000000005" y="174" font-size="13" fill="white">33</text>
+<rect x="485.80000000000007" y="158" width="72.60000000000001" height="21" fill="#b4c1d6"/>
+<text x="493.80000000000007" y="174" font-size="13" fill="#173451">33</text>
+<text x="564.4000000000001" y="174" font-size="15" fill="#173451">197</text>
+<text x="42" y="207" font-size="15" fill="#173451">Fixed</text>
+<rect x="125" y="192" width="72.60000000000001" height="21" fill="#55647d"/>
+<text x="133" y="208" font-size="13" fill="white">33</text>
+<rect x="197.60000000000002" y="192" width="72.60000000000001" height="21" fill="#92acc9"/>
+<text x="205.60000000000002" y="208" font-size="13" fill="white">33</text>
+<rect x="270.20000000000005" y="192" width="492.80000000000007" height="21" fill="#007a75"/>
+<text x="278.20000000000005" y="208" font-size="13" fill="white">224</text>
+<rect x="763.0000000000001" y="192" width="0.0" height="21" fill="#cb691f"/>
+<rect x="763.0000000000001" y="192" width="72.60000000000001" height="21" fill="#465d98"/>
+<text x="771.0000000000001" y="208" font-size="13" fill="white">33</text>
+<rect x="835.6000000000001" y="192" width="72.60000000000001" height="21" fill="#b4c1d6"/>
+<text x="843.6000000000001" y="208" font-size="13" fill="#173451">33</text>
+<text x="914.2000000000002" y="208" font-size="15" fill="#173451">356</text>
+<text x="42" y="241" font-size="15" fill="#173451">Early</text>
+<rect x="125" y="226" width="72.60000000000001" height="21" fill="#55647d"/>
+<text x="133" y="242" font-size="13" fill="white">33</text>
+<rect x="197.60000000000002" y="226" width="72.60000000000001" height="21" fill="#92acc9"/>
+<text x="205.60000000000002" y="242" font-size="13" fill="white">33</text>
+<rect x="270.20000000000005" y="226" width="70.4" height="21" fill="#007a75"/>
+<text x="278.20000000000005" y="242" font-size="13" fill="white">32</text>
+<rect x="340.6" y="226" width="0.0" height="21" fill="#cb691f"/>
+<rect x="340.6" y="226" width="72.60000000000001" height="21" fill="#465d98"/>
+<text x="348.6" y="242" font-size="13" fill="white">33</text>
+<rect x="413.20000000000005" y="226" width="72.60000000000001" height="21" fill="#b4c1d6"/>
+<text x="421.20000000000005" y="242" font-size="13" fill="#173451">33</text>
+<text x="491.80000000000007" y="242" font-size="15" fill="#173451">164</text>
+<text x="42" y="282" font-size="15" fill="#173451">Frame capture  /  engine admission  /  propagation  /  empty check  /  sink capture  /  take</text>
+<text x="42" y="326" font-size="19" fill="#173451">Busy clocks versus active cohorts</text>
+<text x="62" y="504" font-size="13" fill="#173451">0</text>
+<circle cx="62" cy="461.2" r="6" fill="#007a75"/>
+<circle cx="62" cy="461.2" r="6" fill="#173451"/>
+<text x="110" y="504" font-size="13" fill="#173451">1</text>
+<circle cx="110" cy="456.5" r="6" fill="#007a75"/>
+<circle cx="110" cy="447.1" r="6" fill="#173451"/>
+<text x="158" y="504" font-size="13" fill="#173451">2</text>
+<circle cx="158" cy="451.8" r="6" fill="#007a75"/>
+<circle cx="158" cy="433.0" r="6" fill="#173451"/>
+<text x="206" y="504" font-size="13" fill="#173451">3</text>
+<circle cx="206" cy="447.1" r="6" fill="#007a75"/>
+<circle cx="206" cy="418.9" r="6" fill="#173451"/>
+<text x="254" y="504" font-size="13" fill="#173451">4</text>
+<circle cx="254" cy="442.4" r="6" fill="#007a75"/>
+<circle cx="254" cy="404.8" r="6" fill="#173451"/>
+<text x="302" y="504" font-size="13" fill="#173451">5</text>
+<circle cx="302" cy="437.7" r="6" fill="#007a75"/>
+<circle cx="302" cy="390.7" r="6" fill="#173451"/>
+<text x="350" y="504" font-size="13" fill="#173451">6</text>
+<circle cx="350" cy="433.0" r="6" fill="#007a75"/>
+<circle cx="350" cy="376.6" r="6" fill="#173451"/>
+<text x="398" y="504" font-size="13" fill="#173451">7</text>
+<circle cx="398" cy="428.3" r="6" fill="#007a75"/>
+<circle cx="398" cy="362.5" r="6" fill="#173451"/>
+<text x="446" y="504" font-size="13" fill="#173451">8</text>
+<circle cx="446" cy="423.6" r="6" fill="#007a75"/>
+<circle cx="446" cy="348.4" r="6" fill="#173451"/>
+<text x="42" y="537" font-size="14" fill="#173451">V1 Boolean 4+h (teal) and B2 4+3h (navy)</text>
+<text x="565" y="326" font-size="19" fill="#173451">Area and service time · routed live cores</text>
+<rect x="565" y="361" width="141.38000499999998" height="15" fill="#007a75"/>
+<text x="711.380005" y="375" font-size="14" fill="#173451">2318 ns   /   1269 LUT   /   650 FF</text>
+<rect x="565" y="405" width="256.20640499999996" height="15" fill="#cb691f"/>
+<text x="826.2064049999999" y="419" font-size="14" fill="#173451">4200 ns   /   1188 LUT   /   650 FF</text>
+<rect x="565" y="449" width="118.41472499999999" height="15" fill="#465d98"/>
+<text x="688.414725" y="463" font-size="14" fill="#173451">1941 ns   /   1237 LUT   /   650 FF</text>
+<text x="42" y="594" font-size="19" fill="#173451">CPU gap · 7×7 event engine</text>
+<text x="42" y="634" font-size="15" fill="#173451">leaf</text>
+<rect x="122" y="624" width="343.02034" height="11" fill="#007a75"/>
+<rect x="122" y="636" width="14.921117187499998" height="6" fill="#173451"/>
+<text x="720" y="637" font-size="14" fill="#173451">2318 ns projected  /  100.8 ns CPU</text>
+<text x="42" y="666" font-size="15" fill="#173451">one</text>
+<rect x="122" y="656" width="390.03328" height="11" fill="#007a75"/>
+<rect x="122" y="668" width="34.4033515625" height="6" fill="#173451"/>
+<text x="720" y="669" font-size="14" fill="#173451">2635 ns projected  /  232.5 ns CPU</text>
+<text x="42" y="698" font-size="15" fill="#173451">root</text>
+<rect x="122" y="688" width="496.2477" height="11" fill="#007a75"/>
+<rect x="122" y="700" width="45.3391640625" height="6" fill="#173451"/>
+<text x="720" y="701" font-size="14" fill="#173451">3353 ns projected  /  306.3 ns CPU</text>
+<text x="42" y="730" font-size="15" fill="#173451">all</text>
+<rect x="122" y="720" width="538.03698" height="11" fill="#007a75"/>
+<rect x="122" y="732" width="15.26134375" height="6" fill="#173451"/>
+<text x="720" y="733" font-size="14" fill="#173451">3635 ns projected  /  103.1 ns CPU</text>
+<text x="42" y="762" font-size="15" fill="#173451">loss</text>
+<rect x="122" y="752" width="510.17746" height="11" fill="#007a75"/>
+<rect x="122" y="764" width="10.637210937499999" height="6" fill="#173451"/>
+<text x="720" y="765" font-size="14" fill="#173451">3447 ns projected  /  71.9 ns CPU</text>
+<text x="42" y="805" font-size="15" fill="#173451">Medians, three held-out seeds. CPU measured on resident inputs. Projection excludes external transport.</text>
+</svg>

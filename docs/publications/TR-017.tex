@@ -1,0 +1,107 @@
+\pdfvariable suppressoptionalinfo 767
+\input{style}
+\def\code{P03 / TR-017}
+\fancyfoot[L]{\small\sffamily\color{sea}PRIVATE TECHNICAL DRAFT\qquad P03\quad / \quad 22 DEC 2026}
+\begin{document}
+\begingroup\raggedright\hyphenpenalty=10000
+\opening{Integrated Event Processing, Dependency Latency and Sparse Execution in TCFP}{The integrated event processor met both original clock constraints. Sparse updates beat fixed rounds on the larger array. A dense stencil that stopped after the last useful round finished sooner still and used fewer LUTs.}
+\endgroup
+\parthead{What changed?}
+P01 replaced host arithmetic rounds with selective local transitions. Its two routed designs failed timing. P02 added registered banks and split two ordered clips from comparison. Setup margin on the large part became 22 ps. Signed service took 281 clocks or 3305.965 ns at the supported period. The historical CPU reference took 1230.125 ns. These results motivated three independent tests.
+
+\lead{Integration.} Can a real producer compute a change set and a consumer derive an interlock with no host intervention between them? Both sizes implement the chain. The external source of measurements and final destination remain synchronous client ports.
+
+\lead{Latency.} Can the Boolean subdomain avoid the signed pipeline? A separate replay build preserved the complete reachability vectors with one clock per active cohort. The mixed design retains the original signed order. Its signed path carries no new timing claim.
+
+\lead{Sparse advantage.} Does a smaller frontier reduce elapsed time? On seven by seven, 32 isolated terminal edits plus initialization took 197 service clocks, versus 357 with fixed rounds and 165 with early exit. Identical application writes accompanied very different counts of active rule evaluations.
+
+\lead{Evidence.} Timing is static analysis of routed digital designs. Cycles come from simulation, software time from native execution. No board, transport or power measurement is implied.
+\newpage
+\parthead{A composed observation}
+For $n\in\{2,7,8\}$, site $i$ receives a signed byte $r_i$. Define $b_i=[r_i\ge10]$. The previous successful source vector is $a$. The producer emits mask $d_i=b_i\oplus a_i$ and the new absolute values. The replay client instead supplies a complete edit record. There is no host-generated descendant list.
+\[
+\begin{array}{c}
+\text{sample frame}\to\boxed{\text{threshold and difference}}\to\text{reserved slot}\\
+\downarrow\\
+\boxed{\text{edit or rebuild}}\to\boxed{\text{registered local updates}}\\
+\downarrow\\
+\text{take}\gets\boxed{\text{held snapshot}}\gets\text{column interlock}
+\end{array}
+\]
+For the ranked field, north and west are periodic predecessors. A site of rank $(row+column)\bmod n$ sends only if its rank is below $n-1$. The cyclic field uses north alone. With enabled predecessors $P_i$, define
+\[
+ F_b(x)_i=b_i\lor\bigvee_{j\in P_i}x_j,\qquad
+ y=\operatorname{lfp} F_b,\qquad z_c=\bigwedge_{u=0}^{n-1} y_{un+c}.
+\]
+Each version returns $y,z$ and status. Repeated samples with unchanged threshold vector still require a fresh reply. Thresholding discards magnitude, which the required query never uses. In particular, byte pairs $2q,2q+1$ fall on the same side of the threshold. Trimming a single low bit per input is exact.
+
+\lead{Ordering.} The rising admission edge captures the comparison, mask and tag. The next edge applies the transaction. The occupied slot blocks new acceptance until the response is taken. Success advances the previous vector and captures the consumer result. Rejected updates preserve the successful vector. Reset cancels the session. Eight-bit epochs may wrap only under the ordered single-client contract.
+
+\lead{Numeric scope.} Zero and $2^{31}-1$ are closed under saturated OR. Bit zero distinguishes them. Signed replay evaluates $C(C(x_N+x_W)+b)$ with signed 32-bit clipping $C$ at each addition. Reassociation fails on $2^{31}-1,1,-1$.
+\newpage
+\parthead{Work and completion}
+Updating just the differing entries of $a$ recovers $b$ pointwise. After the edit, mark all potentially violated equations. Outside that set each stored value already agrees with the local rule. A selective step therefore equals the synchronous step. A previously correct equation can become stale only if an enabled predecessor changes. Publishing to each such receiver on the same edge preserves the invariant, even when the receiver also evaluates.
+
+Rank $j$ is determined after at most $j+1$ sweeps by induction. In a column ring with no deletion, insertion begins below the next least solution. On deletion, the engine instead clears all derived bits and reseeds from every remaining active sample. A reachable site at distance $d$ becomes true by step $d+1$. Without a reset of derived support a true source-free column could remain true indefinitely. An unchanged alternative source can therefore still incur global repair.
+
+\lead{Control cost.} Let $h$ be the number of nonempty event frontiers. One clock captures the producer and one applies its request. After propagation one checks emptiness, one captures the response and one releases it. On an edited frame with immediate acceptance by the sink,
+\[
+ C_E=5+h,\quad C_F=4+n,\quad
+ C_A=4+\max(1,\min(h,n)).
+\]
+The early stencil completes on a round without a changed enabled sender, or at the proven cap. It can overlap the final test with computation. Empty edits cost five clocks on all three. Signed replay replaces $h$ by $3h$. The latency crossover against fixed rounds is $h<n-1$. A sparse edit can still have a long path. The early control removes this crossover on these histories.
+
+\lead{Proof boundary.} The Lean module Chain proves patch reconstruction, substitution through observation, conditional collision exclusion, a masked sweep lemma and the unsupported cycle example. The Yosys SAT harness checks two arbitrary input frames on two-row rings over 33 edges including stall, cancellation and reinitialization. It checked three designs. Neither proof establishes universal gate equivalence. The old collision mutant is excluded by equal three-stage cohorts. It fails in the one-edge machine on simultaneous edits of sites zero and two.
+\newpage
+\parthead{Timing and resource evidence}
+Vivado 2025.2, one clock, out-of-context implementation. The external client launches and samples at falling edges. Input delay spans zero to one ns. Output setup is one ns and hold zero. Internal registers use rising edges. Both fast and slow timing models analyze max and min paths. Slack is in ns. Neither architecture uses block RAM or DSPs here.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Implementation &Period&Setup&Hold&LUT&FF\\
+\midrule
+Small event &20&5.546&0.150&138&101\\
+Small fixed &20&5.527&0.181&131&101\\
+Large event &11.765&0.974&0.130&1269&650\\
+Large fixed &11.765&1.386&0.146&1188&650\\
+Large early &11.765&1.350&0.125&1237&650\\
+Large binary replay &11.765&1.416&0.154&1092&644\\
+P02 mixed fixed &11.765&$-0.784$&0.143&9053&6649\\
+P02 fallback &20&3.728&0.143&9053&6649\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The smaller device is xc7a35tcpg236-1 and the larger xc7a200tfbg484-1. Passing profiles have zero negative totals. A fresh large event build reproduced slack and utilization. Reset release to ready limited large event setup. The worst internal path ran from the request tag to a pending bit with 2.442 ns slack. The earlier mixed comparator failed at 1736 endpoints with $-358.196$ ns TNS. It passed only after relaxing the period.
+
+\lead{Matched replay.} On 16 versions of seven-side A08 ranked and ring data, P02 needed 223 and 244 busy clocks. Binary replay needed 117 and 124, respectively. Immediate service took 133 and 140 with every site observed. The separate signed simulation still took 265 busy and 281 service clocks. No full signed advantage follows from the binary specialization.
+
+\lead{Limits.} The registered producer and sink are inside the timed design. Debug outputs remain in the resource cost. The half-cycle client outside is assumed. No external clock source, package pins, startup or board interface has been qualified.
+\newpage
+\parthead{Where the advantage ends}
+The synthetic experiment pairs three held-out seeds, 311, 313 and 317. Each stream initializes once and processes 32 full frames. The table shows median complete service clocks on seven by seven. The CPU column is the median across seeds of the faster measured warm implementation per history, in ns.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Frames &Event&Fixed&Early&CPU ns\\
+\midrule
+Unchanged threshold&165&165&165&34.76\\
+Terminal flip&197&357&165&100.82\\
+Random singleton&224&357&192&232.46\\
+Seven contiguous&252&357&220&204.32\\
+Rank zero flip&285&357&253&306.35\\
+All sites&309&357&277&103.12\\
+Alternate root&315&357&267&70.50\\
+Last root loss&293&357&261&71.87\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Across all 33 held-out large histories, the event engine evaluated 15,242 sites and the early stencil 145,971. Both wrote 15,396 phases including clears. They took 8512 and 7464 clocks, respectively. Fewer evaluations do not establish energy savings. Simulated eight by eight retained the same ordering.
+
+\lead{CPU.} GCC 15.2 native code on one i7-11700 thread used AVX2 thresholding and packed propagation. Three processes per build timed batches of 512 warm streams, with output verification outside timing. The closest event result was 2623.595 ns projected versus 276.994 ns measured. For external cost $H$, period $p$ and reference time $R$, at most $(R-H)/p$ service clocks are affordable. Even with $H=0$ the budget is 23.54 against 223. A hypothetical serial 1 Gbit/s payload adds 15,741 ns.
+
+\lead{Decision.} Keep the integrated experiment and prefer early exit for this workload. Defer physical work. The private research/p03 ledger records paths, checksums, coverage and failed trials. The hardware/p03 and formal/p03 directories contain the source and replay procedures. No release or peer review is claimed.
+\end{document}

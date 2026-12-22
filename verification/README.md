@@ -1,5 +1,7 @@
 # Verification routes
 
+[P03 · Composed RTL, formal checks and netlist replay](../hardware/p03/README.md)
+
 [P02 · Registered boundary, pipeline, SAT and netlist replay](../hardware/p02/README.md)
 
 [P01 · Isolated digital tests](../hardware/p01/README.md)

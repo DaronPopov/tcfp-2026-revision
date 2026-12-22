@@ -1,6 +1,8 @@
 # Reproduce offline
 
-[P02 offline replay and TR-016](hardware/p02/README.md). Check this revision with `sha256sum --quiet -c manifests/p02.sha256`.
+[P03 live replay and TR-017](hardware/p03/README.md). Verify this revision with `sha256sum --quiet -c manifests/p03.sha256`.
+
+[P02 offline replay and TR-016](hardware/p02/README.md). Check the P02 revision with `sha256sum --quiet -c manifests/p02.sha256`.
 
 [P01 prototype and TR-015](hardware/p01/README.md). Verify the P01 revision with `sha256sum --quiet -c manifests/p01.sha256`. Run older seals in their own archived revisions.
 

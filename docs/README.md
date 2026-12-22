@@ -4,6 +4,7 @@ Daron Popov · editable research drafts · no peer review claimed
 
 |Read about|Report|Source|
 |---|---|---|
+|Integrated event processing, dependency latency and sparse execution in TCFP|[TR-017](pdf/TR-017.pdf)|[P03](publications/TR-017.tex)|
 |Timing closure and pipelined event propagation in TCFP|[TR-016](pdf/TR-016.pdf)|[P02](publications/TR-016.tex)|
 |Event-driven spatial dataflow and hardware-resident dependency maintenance|[TR-015](pdf/TR-015.pdf)|[P01](publications/TR-015.tex)|
 |Dynamic dependency networks and incremental constraint propagation|[TR-014](pdf/TR-014.pdf)|[A08](publications/TR-014.tex)|

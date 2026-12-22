@@ -1,0 +1,597 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Tue Dec 22 11:17:26 2026
+| Command      : report_timing -delay_type max -max_paths 5 -from [all_registers] -to [all_registers] -file reg_max.rpt
+| Design       : p02_shell
+| Device       : 7a200t-fbg484
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             7.451ns  (required time - arrival time)
+  Source:                 engine/site[37].tile/gate_reg/C
+                            (rising edge-triggered cell FDRE clocked by sys  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            engine/site[44].tile/x_reg[12]/CE
+                            (rising edge-triggered cell FDRE clocked by sys  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             sys
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (sys rise@20.000ns - sys rise@0.000ns)
+  Data Path Delay:        12.260ns  (logic 6.175ns (50.368%)  route 6.085ns (49.632%))
+  Logic Levels:           26  (CARRY4=20 LUT2=3 LUT4=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 20.924 - 20.000 )
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6648, unset)         0.973     0.973    engine/site[37].tile/clk
+    SLICE_X60Y184        FDRE                                         r  engine/site[37].tile/gate_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X60Y184        FDRE (Prop_fdre_C_Q)         0.518     1.491 r  engine/site[37].tile/gate_reg/Q
+                         net (fo=66, routed)          1.453     2.944    engine/gate_37
+    SLICE_X42Y192        LUT2 (Prop_lut2_I0_O)        0.148     3.092 r  engine/site[44].tile_i_31/O
+                         net (fo=2, routed)           1.074     4.166    engine/site[44].tile/north[1]
+    SLICE_X34Y200        LUT2 (Prop_lut2_I0_O)        0.328     4.494 r  engine/site[44].tile/x[3]_i_10/O
+                         net (fo=1, routed)           0.000     4.494    engine/site[44].tile/x[3]_i_10_n_0
+    SLICE_X34Y200        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     5.044 r  engine/site[44].tile/x_reg[3]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.044    engine/site[44].tile/x_reg[3]_i_7_n_0
+    SLICE_X34Y201        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.158 r  engine/site[44].tile/x_reg[7]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.158    engine/site[44].tile/x_reg[7]_i_7_n_0
+    SLICE_X34Y202        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.272 r  engine/site[44].tile/x_reg[11]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.272    engine/site[44].tile/x_reg[11]_i_7_n_0
+    SLICE_X34Y203        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.386 r  engine/site[44].tile/x_reg[15]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.386    engine/site[44].tile/x_reg[15]_i_7_n_0
+    SLICE_X34Y204        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.500 r  engine/site[44].tile/x_reg[19]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.500    engine/site[44].tile/x_reg[19]_i_7_n_0
+    SLICE_X34Y205        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.614 r  engine/site[44].tile/x_reg[23]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.614    engine/site[44].tile/x_reg[23]_i_7_n_0
+    SLICE_X34Y206        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.728 r  engine/site[44].tile/x_reg[27]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.728    engine/site[44].tile/x_reg[27]_i_7_n_0
+    SLICE_X34Y207        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.842 r  engine/site[44].tile/x_reg[30]_i_9/CO[3]
+                         net (fo=1, routed)           0.000     5.842    engine/site[44].tile/x_reg[30]_i_9_n_0
+    SLICE_X34Y208        CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.271     6.113 r  engine/site[44].tile/x_reg[30]_i_8/CO[0]
+                         net (fo=33, routed)          0.929     7.042    engine/site[44].tile/x_reg[30]_i_8_n_3
+    SLICE_X33Y203        LUT4 (Prop_lut4_I0_O)        0.373     7.415 r  engine/site[44].tile/x[3]_i_5/O
+                         net (fo=1, routed)           0.000     7.415    engine/site[44].tile/x[3]_i_5_n_0
+    SLICE_X33Y203        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.965 r  engine/site[44].tile/x_reg[3]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.965    engine/site[44].tile/x_reg[3]_i_2_n_0
+    SLICE_X33Y204        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.079 r  engine/site[44].tile/x_reg[7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.079    engine/site[44].tile/x_reg[7]_i_2_n_0
+    SLICE_X33Y205        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.193 r  engine/site[44].tile/x_reg[11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.193    engine/site[44].tile/x_reg[11]_i_2_n_0
+    SLICE_X33Y206        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.307 r  engine/site[44].tile/x_reg[15]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.307    engine/site[44].tile/x_reg[15]_i_2_n_0
+    SLICE_X33Y207        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.421 r  engine/site[44].tile/x_reg[19]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.421    engine/site[44].tile/x_reg[19]_i_2_n_0
+    SLICE_X33Y208        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.535 r  engine/site[44].tile/x_reg[23]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.535    engine/site[44].tile/x_reg[23]_i_2_n_0
+    SLICE_X33Y209        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.649 r  engine/site[44].tile/x_reg[27]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.649    engine/site[44].tile/x_reg[27]_i_2_n_0
+    SLICE_X33Y210        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.763 r  engine/site[44].tile/x_reg[30]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.763    engine/site[44].tile/x_reg[30]_i_2_n_0
+    SLICE_X33Y211        CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.271     9.034 r  engine/site[44].tile/x_reg[31]_i_3/CO[0]
+                         net (fo=53, routed)          0.889     9.923    engine/site[44].tile/x_reg[31]_i_3_n_3
+    SLICE_X31Y206        LUT6 (Prop_lut6_I5_O)        0.373    10.296 r  engine/site[44].tile/notify_INST_0_i_20/O
+                         net (fo=1, routed)           0.590    10.886    engine/site[44].tile/notify_INST_0_i_20_n_0
+    SLICE_X32Y206        LUT5 (Prop_lut5_I4_O)        0.124    11.010 r  engine/site[44].tile/notify_INST_0_i_10/O
+                         net (fo=1, routed)           0.000    11.010    engine/site[44].tile/notify_INST_0_i_10_n_0
+    SLICE_X32Y206        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    11.542 r  engine/site[44].tile/notify_INST_0_i_2/CO[3]
+                         net (fo=1, routed)           0.000    11.542    engine/site[44].tile/notify_INST_0_i_2_n_0
+    SLICE_X32Y207        CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.228    11.770 r  engine/site[44].tile/notify_INST_0_i_1/CO[2]
+                         net (fo=2, routed)           0.441    12.211    engine/site[44].tile/move0
+    SLICE_X32Y208        LUT2 (Prop_lut2_I1_O)        0.313    12.524 r  engine/site[44].tile/move_INST_0/O
+                         net (fo=33, routed)          0.709    13.233    engine/site[44].tile/move
+    SLICE_X32Y204        FDRE                                         r  engine/site[44].tile/x_reg[12]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys rise edge)       20.000    20.000 r
+                                                      0.000    20.000 r  clk (IN)
+                         net (fo=6648, unset)         0.924    20.924    engine/site[44].tile/clk
+    SLICE_X32Y204        FDRE                                         r  engine/site[44].tile/x_reg[12]/C
+                         clock pessimism              0.000    20.924
+                         clock uncertainty           -0.035    20.889
+    SLICE_X32Y204        FDRE (Setup_fdre_C_CE)      -0.205    20.684    engine/site[44].tile/x_reg[12]
+  -------------------------------------------------------------------
+                         required time                         20.684
+                         arrival time                         -13.233
+  -------------------------------------------------------------------
+                         slack                                  7.451
+
+Slack (MET) :             7.451ns  (required time - arrival time)
+  Source:                 engine/site[37].tile/gate_reg/C
+                            (rising edge-triggered cell FDRE clocked by sys  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            engine/site[44].tile/x_reg[13]/CE
+                            (rising edge-triggered cell FDRE clocked by sys  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             sys
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (sys rise@20.000ns - sys rise@0.000ns)
+  Data Path Delay:        12.260ns  (logic 6.175ns (50.368%)  route 6.085ns (49.632%))
+  Logic Levels:           26  (CARRY4=20 LUT2=3 LUT4=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 20.924 - 20.000 )
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6648, unset)         0.973     0.973    engine/site[37].tile/clk
+    SLICE_X60Y184        FDRE                                         r  engine/site[37].tile/gate_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X60Y184        FDRE (Prop_fdre_C_Q)         0.518     1.491 r  engine/site[37].tile/gate_reg/Q
+                         net (fo=66, routed)          1.453     2.944    engine/gate_37
+    SLICE_X42Y192        LUT2 (Prop_lut2_I0_O)        0.148     3.092 r  engine/site[44].tile_i_31/O
+                         net (fo=2, routed)           1.074     4.166    engine/site[44].tile/north[1]
+    SLICE_X34Y200        LUT2 (Prop_lut2_I0_O)        0.328     4.494 r  engine/site[44].tile/x[3]_i_10/O
+                         net (fo=1, routed)           0.000     4.494    engine/site[44].tile/x[3]_i_10_n_0
+    SLICE_X34Y200        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     5.044 r  engine/site[44].tile/x_reg[3]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.044    engine/site[44].tile/x_reg[3]_i_7_n_0
+    SLICE_X34Y201        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.158 r  engine/site[44].tile/x_reg[7]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.158    engine/site[44].tile/x_reg[7]_i_7_n_0
+    SLICE_X34Y202        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.272 r  engine/site[44].tile/x_reg[11]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.272    engine/site[44].tile/x_reg[11]_i_7_n_0
+    SLICE_X34Y203        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.386 r  engine/site[44].tile/x_reg[15]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.386    engine/site[44].tile/x_reg[15]_i_7_n_0
+    SLICE_X34Y204        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.500 r  engine/site[44].tile/x_reg[19]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.500    engine/site[44].tile/x_reg[19]_i_7_n_0
+    SLICE_X34Y205        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.614 r  engine/site[44].tile/x_reg[23]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.614    engine/site[44].tile/x_reg[23]_i_7_n_0
+    SLICE_X34Y206        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.728 r  engine/site[44].tile/x_reg[27]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.728    engine/site[44].tile/x_reg[27]_i_7_n_0
+    SLICE_X34Y207        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.842 r  engine/site[44].tile/x_reg[30]_i_9/CO[3]
+                         net (fo=1, routed)           0.000     5.842    engine/site[44].tile/x_reg[30]_i_9_n_0
+    SLICE_X34Y208        CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.271     6.113 r  engine/site[44].tile/x_reg[30]_i_8/CO[0]
+                         net (fo=33, routed)          0.929     7.042    engine/site[44].tile/x_reg[30]_i_8_n_3
+    SLICE_X33Y203        LUT4 (Prop_lut4_I0_O)        0.373     7.415 r  engine/site[44].tile/x[3]_i_5/O
+                         net (fo=1, routed)           0.000     7.415    engine/site[44].tile/x[3]_i_5_n_0
+    SLICE_X33Y203        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.965 r  engine/site[44].tile/x_reg[3]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.965    engine/site[44].tile/x_reg[3]_i_2_n_0
+    SLICE_X33Y204        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.079 r  engine/site[44].tile/x_reg[7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.079    engine/site[44].tile/x_reg[7]_i_2_n_0
+    SLICE_X33Y205        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.193 r  engine/site[44].tile/x_reg[11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.193    engine/site[44].tile/x_reg[11]_i_2_n_0
+    SLICE_X33Y206        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.307 r  engine/site[44].tile/x_reg[15]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.307    engine/site[44].tile/x_reg[15]_i_2_n_0
+    SLICE_X33Y207        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.421 r  engine/site[44].tile/x_reg[19]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.421    engine/site[44].tile/x_reg[19]_i_2_n_0
+    SLICE_X33Y208        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.535 r  engine/site[44].tile/x_reg[23]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.535    engine/site[44].tile/x_reg[23]_i_2_n_0
+    SLICE_X33Y209        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.649 r  engine/site[44].tile/x_reg[27]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.649    engine/site[44].tile/x_reg[27]_i_2_n_0
+    SLICE_X33Y210        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.763 r  engine/site[44].tile/x_reg[30]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.763    engine/site[44].tile/x_reg[30]_i_2_n_0
+    SLICE_X33Y211        CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.271     9.034 r  engine/site[44].tile/x_reg[31]_i_3/CO[0]
+                         net (fo=53, routed)          0.889     9.923    engine/site[44].tile/x_reg[31]_i_3_n_3
+    SLICE_X31Y206        LUT6 (Prop_lut6_I5_O)        0.373    10.296 r  engine/site[44].tile/notify_INST_0_i_20/O
+                         net (fo=1, routed)           0.590    10.886    engine/site[44].tile/notify_INST_0_i_20_n_0
+    SLICE_X32Y206        LUT5 (Prop_lut5_I4_O)        0.124    11.010 r  engine/site[44].tile/notify_INST_0_i_10/O
+                         net (fo=1, routed)           0.000    11.010    engine/site[44].tile/notify_INST_0_i_10_n_0
+    SLICE_X32Y206        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    11.542 r  engine/site[44].tile/notify_INST_0_i_2/CO[3]
+                         net (fo=1, routed)           0.000    11.542    engine/site[44].tile/notify_INST_0_i_2_n_0
+    SLICE_X32Y207        CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.228    11.770 r  engine/site[44].tile/notify_INST_0_i_1/CO[2]
+                         net (fo=2, routed)           0.441    12.211    engine/site[44].tile/move0
+    SLICE_X32Y208        LUT2 (Prop_lut2_I1_O)        0.313    12.524 r  engine/site[44].tile/move_INST_0/O
+                         net (fo=33, routed)          0.709    13.233    engine/site[44].tile/move
+    SLICE_X32Y204        FDRE                                         r  engine/site[44].tile/x_reg[13]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys rise edge)       20.000    20.000 r
+                                                      0.000    20.000 r  clk (IN)
+                         net (fo=6648, unset)         0.924    20.924    engine/site[44].tile/clk
+    SLICE_X32Y204        FDRE                                         r  engine/site[44].tile/x_reg[13]/C
+                         clock pessimism              0.000    20.924
+                         clock uncertainty           -0.035    20.889
+    SLICE_X32Y204        FDRE (Setup_fdre_C_CE)      -0.205    20.684    engine/site[44].tile/x_reg[13]
+  -------------------------------------------------------------------
+                         required time                         20.684
+                         arrival time                         -13.233
+  -------------------------------------------------------------------
+                         slack                                  7.451
+
+Slack (MET) :             7.451ns  (required time - arrival time)
+  Source:                 engine/site[37].tile/gate_reg/C
+                            (rising edge-triggered cell FDRE clocked by sys  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            engine/site[44].tile/x_reg[2]/CE
+                            (rising edge-triggered cell FDRE clocked by sys  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             sys
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (sys rise@20.000ns - sys rise@0.000ns)
+  Data Path Delay:        12.260ns  (logic 6.175ns (50.368%)  route 6.085ns (49.632%))
+  Logic Levels:           26  (CARRY4=20 LUT2=3 LUT4=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 20.924 - 20.000 )
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6648, unset)         0.973     0.973    engine/site[37].tile/clk
+    SLICE_X60Y184        FDRE                                         r  engine/site[37].tile/gate_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X60Y184        FDRE (Prop_fdre_C_Q)         0.518     1.491 r  engine/site[37].tile/gate_reg/Q
+                         net (fo=66, routed)          1.453     2.944    engine/gate_37
+    SLICE_X42Y192        LUT2 (Prop_lut2_I0_O)        0.148     3.092 r  engine/site[44].tile_i_31/O
+                         net (fo=2, routed)           1.074     4.166    engine/site[44].tile/north[1]
+    SLICE_X34Y200        LUT2 (Prop_lut2_I0_O)        0.328     4.494 r  engine/site[44].tile/x[3]_i_10/O
+                         net (fo=1, routed)           0.000     4.494    engine/site[44].tile/x[3]_i_10_n_0
+    SLICE_X34Y200        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     5.044 r  engine/site[44].tile/x_reg[3]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.044    engine/site[44].tile/x_reg[3]_i_7_n_0
+    SLICE_X34Y201        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.158 r  engine/site[44].tile/x_reg[7]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.158    engine/site[44].tile/x_reg[7]_i_7_n_0
+    SLICE_X34Y202        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.272 r  engine/site[44].tile/x_reg[11]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.272    engine/site[44].tile/x_reg[11]_i_7_n_0
+    SLICE_X34Y203        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.386 r  engine/site[44].tile/x_reg[15]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.386    engine/site[44].tile/x_reg[15]_i_7_n_0
+    SLICE_X34Y204        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.500 r  engine/site[44].tile/x_reg[19]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.500    engine/site[44].tile/x_reg[19]_i_7_n_0
+    SLICE_X34Y205        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.614 r  engine/site[44].tile/x_reg[23]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.614    engine/site[44].tile/x_reg[23]_i_7_n_0
+    SLICE_X34Y206        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.728 r  engine/site[44].tile/x_reg[27]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.728    engine/site[44].tile/x_reg[27]_i_7_n_0
+    SLICE_X34Y207        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.842 r  engine/site[44].tile/x_reg[30]_i_9/CO[3]
+                         net (fo=1, routed)           0.000     5.842    engine/site[44].tile/x_reg[30]_i_9_n_0
+    SLICE_X34Y208        CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.271     6.113 r  engine/site[44].tile/x_reg[30]_i_8/CO[0]
+                         net (fo=33, routed)          0.929     7.042    engine/site[44].tile/x_reg[30]_i_8_n_3
+    SLICE_X33Y203        LUT4 (Prop_lut4_I0_O)        0.373     7.415 r  engine/site[44].tile/x[3]_i_5/O
+                         net (fo=1, routed)           0.000     7.415    engine/site[44].tile/x[3]_i_5_n_0
+    SLICE_X33Y203        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.965 r  engine/site[44].tile/x_reg[3]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.965    engine/site[44].tile/x_reg[3]_i_2_n_0
+    SLICE_X33Y204        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.079 r  engine/site[44].tile/x_reg[7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.079    engine/site[44].tile/x_reg[7]_i_2_n_0
+    SLICE_X33Y205        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.193 r  engine/site[44].tile/x_reg[11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.193    engine/site[44].tile/x_reg[11]_i_2_n_0
+    SLICE_X33Y206        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.307 r  engine/site[44].tile/x_reg[15]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.307    engine/site[44].tile/x_reg[15]_i_2_n_0
+    SLICE_X33Y207        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.421 r  engine/site[44].tile/x_reg[19]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.421    engine/site[44].tile/x_reg[19]_i_2_n_0
+    SLICE_X33Y208        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.535 r  engine/site[44].tile/x_reg[23]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.535    engine/site[44].tile/x_reg[23]_i_2_n_0
+    SLICE_X33Y209        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.649 r  engine/site[44].tile/x_reg[27]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.649    engine/site[44].tile/x_reg[27]_i_2_n_0
+    SLICE_X33Y210        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.763 r  engine/site[44].tile/x_reg[30]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.763    engine/site[44].tile/x_reg[30]_i_2_n_0
+    SLICE_X33Y211        CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.271     9.034 r  engine/site[44].tile/x_reg[31]_i_3/CO[0]
+                         net (fo=53, routed)          0.889     9.923    engine/site[44].tile/x_reg[31]_i_3_n_3
+    SLICE_X31Y206        LUT6 (Prop_lut6_I5_O)        0.373    10.296 r  engine/site[44].tile/notify_INST_0_i_20/O
+                         net (fo=1, routed)           0.590    10.886    engine/site[44].tile/notify_INST_0_i_20_n_0
+    SLICE_X32Y206        LUT5 (Prop_lut5_I4_O)        0.124    11.010 r  engine/site[44].tile/notify_INST_0_i_10/O
+                         net (fo=1, routed)           0.000    11.010    engine/site[44].tile/notify_INST_0_i_10_n_0
+    SLICE_X32Y206        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    11.542 r  engine/site[44].tile/notify_INST_0_i_2/CO[3]
+                         net (fo=1, routed)           0.000    11.542    engine/site[44].tile/notify_INST_0_i_2_n_0
+    SLICE_X32Y207        CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.228    11.770 r  engine/site[44].tile/notify_INST_0_i_1/CO[2]
+                         net (fo=2, routed)           0.441    12.211    engine/site[44].tile/move0
+    SLICE_X32Y208        LUT2 (Prop_lut2_I1_O)        0.313    12.524 r  engine/site[44].tile/move_INST_0/O
+                         net (fo=33, routed)          0.709    13.233    engine/site[44].tile/move
+    SLICE_X32Y204        FDRE                                         r  engine/site[44].tile/x_reg[2]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys rise edge)       20.000    20.000 r
+                                                      0.000    20.000 r  clk (IN)
+                         net (fo=6648, unset)         0.924    20.924    engine/site[44].tile/clk
+    SLICE_X32Y204        FDRE                                         r  engine/site[44].tile/x_reg[2]/C
+                         clock pessimism              0.000    20.924
+                         clock uncertainty           -0.035    20.889
+    SLICE_X32Y204        FDRE (Setup_fdre_C_CE)      -0.205    20.684    engine/site[44].tile/x_reg[2]
+  -------------------------------------------------------------------
+                         required time                         20.684
+                         arrival time                         -13.233
+  -------------------------------------------------------------------
+                         slack                                  7.451
+
+Slack (MET) :             7.451ns  (required time - arrival time)
+  Source:                 engine/site[37].tile/gate_reg/C
+                            (rising edge-triggered cell FDRE clocked by sys  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            engine/site[44].tile/x_reg[30]/CE
+                            (rising edge-triggered cell FDRE clocked by sys  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             sys
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (sys rise@20.000ns - sys rise@0.000ns)
+  Data Path Delay:        12.260ns  (logic 6.175ns (50.368%)  route 6.085ns (49.632%))
+  Logic Levels:           26  (CARRY4=20 LUT2=3 LUT4=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 20.924 - 20.000 )
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6648, unset)         0.973     0.973    engine/site[37].tile/clk
+    SLICE_X60Y184        FDRE                                         r  engine/site[37].tile/gate_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X60Y184        FDRE (Prop_fdre_C_Q)         0.518     1.491 r  engine/site[37].tile/gate_reg/Q
+                         net (fo=66, routed)          1.453     2.944    engine/gate_37
+    SLICE_X42Y192        LUT2 (Prop_lut2_I0_O)        0.148     3.092 r  engine/site[44].tile_i_31/O
+                         net (fo=2, routed)           1.074     4.166    engine/site[44].tile/north[1]
+    SLICE_X34Y200        LUT2 (Prop_lut2_I0_O)        0.328     4.494 r  engine/site[44].tile/x[3]_i_10/O
+                         net (fo=1, routed)           0.000     4.494    engine/site[44].tile/x[3]_i_10_n_0
+    SLICE_X34Y200        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     5.044 r  engine/site[44].tile/x_reg[3]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.044    engine/site[44].tile/x_reg[3]_i_7_n_0
+    SLICE_X34Y201        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.158 r  engine/site[44].tile/x_reg[7]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.158    engine/site[44].tile/x_reg[7]_i_7_n_0
+    SLICE_X34Y202        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.272 r  engine/site[44].tile/x_reg[11]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.272    engine/site[44].tile/x_reg[11]_i_7_n_0
+    SLICE_X34Y203        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.386 r  engine/site[44].tile/x_reg[15]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.386    engine/site[44].tile/x_reg[15]_i_7_n_0
+    SLICE_X34Y204        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.500 r  engine/site[44].tile/x_reg[19]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.500    engine/site[44].tile/x_reg[19]_i_7_n_0
+    SLICE_X34Y205        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.614 r  engine/site[44].tile/x_reg[23]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.614    engine/site[44].tile/x_reg[23]_i_7_n_0
+    SLICE_X34Y206        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.728 r  engine/site[44].tile/x_reg[27]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.728    engine/site[44].tile/x_reg[27]_i_7_n_0
+    SLICE_X34Y207        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.842 r  engine/site[44].tile/x_reg[30]_i_9/CO[3]
+                         net (fo=1, routed)           0.000     5.842    engine/site[44].tile/x_reg[30]_i_9_n_0
+    SLICE_X34Y208        CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.271     6.113 r  engine/site[44].tile/x_reg[30]_i_8/CO[0]
+                         net (fo=33, routed)          0.929     7.042    engine/site[44].tile/x_reg[30]_i_8_n_3
+    SLICE_X33Y203        LUT4 (Prop_lut4_I0_O)        0.373     7.415 r  engine/site[44].tile/x[3]_i_5/O
+                         net (fo=1, routed)           0.000     7.415    engine/site[44].tile/x[3]_i_5_n_0
+    SLICE_X33Y203        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.965 r  engine/site[44].tile/x_reg[3]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.965    engine/site[44].tile/x_reg[3]_i_2_n_0
+    SLICE_X33Y204        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.079 r  engine/site[44].tile/x_reg[7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.079    engine/site[44].tile/x_reg[7]_i_2_n_0
+    SLICE_X33Y205        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.193 r  engine/site[44].tile/x_reg[11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.193    engine/site[44].tile/x_reg[11]_i_2_n_0
+    SLICE_X33Y206        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.307 r  engine/site[44].tile/x_reg[15]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.307    engine/site[44].tile/x_reg[15]_i_2_n_0
+    SLICE_X33Y207        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.421 r  engine/site[44].tile/x_reg[19]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.421    engine/site[44].tile/x_reg[19]_i_2_n_0
+    SLICE_X33Y208        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.535 r  engine/site[44].tile/x_reg[23]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.535    engine/site[44].tile/x_reg[23]_i_2_n_0
+    SLICE_X33Y209        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.649 r  engine/site[44].tile/x_reg[27]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.649    engine/site[44].tile/x_reg[27]_i_2_n_0
+    SLICE_X33Y210        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.763 r  engine/site[44].tile/x_reg[30]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.763    engine/site[44].tile/x_reg[30]_i_2_n_0
+    SLICE_X33Y211        CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.271     9.034 r  engine/site[44].tile/x_reg[31]_i_3/CO[0]
+                         net (fo=53, routed)          0.889     9.923    engine/site[44].tile/x_reg[31]_i_3_n_3
+    SLICE_X31Y206        LUT6 (Prop_lut6_I5_O)        0.373    10.296 r  engine/site[44].tile/notify_INST_0_i_20/O
+                         net (fo=1, routed)           0.590    10.886    engine/site[44].tile/notify_INST_0_i_20_n_0
+    SLICE_X32Y206        LUT5 (Prop_lut5_I4_O)        0.124    11.010 r  engine/site[44].tile/notify_INST_0_i_10/O
+                         net (fo=1, routed)           0.000    11.010    engine/site[44].tile/notify_INST_0_i_10_n_0
+    SLICE_X32Y206        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    11.542 r  engine/site[44].tile/notify_INST_0_i_2/CO[3]
+                         net (fo=1, routed)           0.000    11.542    engine/site[44].tile/notify_INST_0_i_2_n_0
+    SLICE_X32Y207        CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.228    11.770 r  engine/site[44].tile/notify_INST_0_i_1/CO[2]
+                         net (fo=2, routed)           0.441    12.211    engine/site[44].tile/move0
+    SLICE_X32Y208        LUT2 (Prop_lut2_I1_O)        0.313    12.524 r  engine/site[44].tile/move_INST_0/O
+                         net (fo=33, routed)          0.709    13.233    engine/site[44].tile/move
+    SLICE_X32Y204        FDRE                                         r  engine/site[44].tile/x_reg[30]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys rise edge)       20.000    20.000 r
+                                                      0.000    20.000 r  clk (IN)
+                         net (fo=6648, unset)         0.924    20.924    engine/site[44].tile/clk
+    SLICE_X32Y204        FDRE                                         r  engine/site[44].tile/x_reg[30]/C
+                         clock pessimism              0.000    20.924
+                         clock uncertainty           -0.035    20.889
+    SLICE_X32Y204        FDRE (Setup_fdre_C_CE)      -0.205    20.684    engine/site[44].tile/x_reg[30]
+  -------------------------------------------------------------------
+                         required time                         20.684
+                         arrival time                         -13.233
+  -------------------------------------------------------------------
+                         slack                                  7.451
+
+Slack (MET) :             7.451ns  (required time - arrival time)
+  Source:                 engine/site[37].tile/gate_reg/C
+                            (rising edge-triggered cell FDRE clocked by sys  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            engine/site[44].tile/x_reg[31]/CE
+                            (rising edge-triggered cell FDRE clocked by sys  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             sys
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (sys rise@20.000ns - sys rise@0.000ns)
+  Data Path Delay:        12.260ns  (logic 6.175ns (50.368%)  route 6.085ns (49.632%))
+  Logic Levels:           26  (CARRY4=20 LUT2=3 LUT4=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 20.924 - 20.000 )
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6648, unset)         0.973     0.973    engine/site[37].tile/clk
+    SLICE_X60Y184        FDRE                                         r  engine/site[37].tile/gate_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X60Y184        FDRE (Prop_fdre_C_Q)         0.518     1.491 r  engine/site[37].tile/gate_reg/Q
+                         net (fo=66, routed)          1.453     2.944    engine/gate_37
+    SLICE_X42Y192        LUT2 (Prop_lut2_I0_O)        0.148     3.092 r  engine/site[44].tile_i_31/O
+                         net (fo=2, routed)           1.074     4.166    engine/site[44].tile/north[1]
+    SLICE_X34Y200        LUT2 (Prop_lut2_I0_O)        0.328     4.494 r  engine/site[44].tile/x[3]_i_10/O
+                         net (fo=1, routed)           0.000     4.494    engine/site[44].tile/x[3]_i_10_n_0
+    SLICE_X34Y200        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     5.044 r  engine/site[44].tile/x_reg[3]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.044    engine/site[44].tile/x_reg[3]_i_7_n_0
+    SLICE_X34Y201        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.158 r  engine/site[44].tile/x_reg[7]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.158    engine/site[44].tile/x_reg[7]_i_7_n_0
+    SLICE_X34Y202        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.272 r  engine/site[44].tile/x_reg[11]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.272    engine/site[44].tile/x_reg[11]_i_7_n_0
+    SLICE_X34Y203        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.386 r  engine/site[44].tile/x_reg[15]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.386    engine/site[44].tile/x_reg[15]_i_7_n_0
+    SLICE_X34Y204        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.500 r  engine/site[44].tile/x_reg[19]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.500    engine/site[44].tile/x_reg[19]_i_7_n_0
+    SLICE_X34Y205        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.614 r  engine/site[44].tile/x_reg[23]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.614    engine/site[44].tile/x_reg[23]_i_7_n_0
+    SLICE_X34Y206        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.728 r  engine/site[44].tile/x_reg[27]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.728    engine/site[44].tile/x_reg[27]_i_7_n_0
+    SLICE_X34Y207        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.842 r  engine/site[44].tile/x_reg[30]_i_9/CO[3]
+                         net (fo=1, routed)           0.000     5.842    engine/site[44].tile/x_reg[30]_i_9_n_0
+    SLICE_X34Y208        CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.271     6.113 r  engine/site[44].tile/x_reg[30]_i_8/CO[0]
+                         net (fo=33, routed)          0.929     7.042    engine/site[44].tile/x_reg[30]_i_8_n_3
+    SLICE_X33Y203        LUT4 (Prop_lut4_I0_O)        0.373     7.415 r  engine/site[44].tile/x[3]_i_5/O
+                         net (fo=1, routed)           0.000     7.415    engine/site[44].tile/x[3]_i_5_n_0
+    SLICE_X33Y203        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     7.965 r  engine/site[44].tile/x_reg[3]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.965    engine/site[44].tile/x_reg[3]_i_2_n_0
+    SLICE_X33Y204        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.079 r  engine/site[44].tile/x_reg[7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.079    engine/site[44].tile/x_reg[7]_i_2_n_0
+    SLICE_X33Y205        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.193 r  engine/site[44].tile/x_reg[11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.193    engine/site[44].tile/x_reg[11]_i_2_n_0
+    SLICE_X33Y206        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.307 r  engine/site[44].tile/x_reg[15]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.307    engine/site[44].tile/x_reg[15]_i_2_n_0
+    SLICE_X33Y207        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.421 r  engine/site[44].tile/x_reg[19]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.421    engine/site[44].tile/x_reg[19]_i_2_n_0
+    SLICE_X33Y208        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.535 r  engine/site[44].tile/x_reg[23]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.535    engine/site[44].tile/x_reg[23]_i_2_n_0
+    SLICE_X33Y209        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.649 r  engine/site[44].tile/x_reg[27]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.649    engine/site[44].tile/x_reg[27]_i_2_n_0
+    SLICE_X33Y210        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.763 r  engine/site[44].tile/x_reg[30]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.763    engine/site[44].tile/x_reg[30]_i_2_n_0
+    SLICE_X33Y211        CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.271     9.034 r  engine/site[44].tile/x_reg[31]_i_3/CO[0]
+                         net (fo=53, routed)          0.889     9.923    engine/site[44].tile/x_reg[31]_i_3_n_3
+    SLICE_X31Y206        LUT6 (Prop_lut6_I5_O)        0.373    10.296 r  engine/site[44].tile/notify_INST_0_i_20/O
+                         net (fo=1, routed)           0.590    10.886    engine/site[44].tile/notify_INST_0_i_20_n_0
+    SLICE_X32Y206        LUT5 (Prop_lut5_I4_O)        0.124    11.010 r  engine/site[44].tile/notify_INST_0_i_10/O
+                         net (fo=1, routed)           0.000    11.010    engine/site[44].tile/notify_INST_0_i_10_n_0
+    SLICE_X32Y206        CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532    11.542 r  engine/site[44].tile/notify_INST_0_i_2/CO[3]
+                         net (fo=1, routed)           0.000    11.542    engine/site[44].tile/notify_INST_0_i_2_n_0
+    SLICE_X32Y207        CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.228    11.770 r  engine/site[44].tile/notify_INST_0_i_1/CO[2]
+                         net (fo=2, routed)           0.441    12.211    engine/site[44].tile/move0
+    SLICE_X32Y208        LUT2 (Prop_lut2_I1_O)        0.313    12.524 r  engine/site[44].tile/move_INST_0/O
+                         net (fo=33, routed)          0.709    13.233    engine/site[44].tile/move
+    SLICE_X32Y204        FDRE                                         r  engine/site[44].tile/x_reg[31]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys rise edge)       20.000    20.000 r
+                                                      0.000    20.000 r  clk (IN)
+                         net (fo=6648, unset)         0.924    20.924    engine/site[44].tile/clk
+    SLICE_X32Y204        FDRE                                         r  engine/site[44].tile/x_reg[31]/C
+                         clock pessimism              0.000    20.924
+                         clock uncertainty           -0.035    20.889
+    SLICE_X32Y204        FDRE (Setup_fdre_C_CE)      -0.205    20.684    engine/site[44].tile/x_reg[31]
+  -------------------------------------------------------------------
+                         required time                         20.684
+                         arrival time                         -13.233
+  -------------------------------------------------------------------
+                         slack                                  7.451

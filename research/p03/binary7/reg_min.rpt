@@ -1,0 +1,217 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Tue Dec 22 11:15:13 2026
+| Command      : report_timing -delay_type min -max_paths 5 -from [all_registers] -to [all_registers] -file reg_min.rpt
+| Design       : p03_binary
+| Device       : 7a200t-fbg484
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.154ns  (arrival time - required time)
+  Source:                 replay/data_reg[1589]/C
+                            (rising edge-triggered cell FDRE clocked by sys  {rise@0.000ns fall@5.883ns period=11.765ns})
+  Destination:            replay/engine/site[21].tile/gate_reg/D
+                            (rising edge-triggered cell FDRE clocked by sys  {rise@0.000ns fall@5.883ns period=11.765ns})
+  Path Group:             sys
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys rise@0.000ns - sys rise@0.000ns)
+  Data Path Delay:        0.295ns  (logic 0.186ns (62.984%)  route 0.109ns (37.016%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=643, unset)          0.410     0.410    replay/clk
+    SLICE_X43Y128        FDRE                                         r  replay/data_reg[1589]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X43Y128        FDRE (Prop_fdre_C_Q)         0.141     0.551 r  replay/data_reg[1589]/Q
+                         net (fo=3, routed)           0.109     0.660    replay/engine/site[21].tile/Q[1]
+    SLICE_X42Y128        LUT5 (Prop_lut5_I2_O)        0.045     0.705 r  replay/engine/site[21].tile/gate_i_1__10/O
+                         net (fo=1, routed)           0.000     0.705    replay/engine/site[21].tile/gate_i_1__10_n_0
+    SLICE_X42Y128        FDRE                                         r  replay/engine/site[21].tile/gate_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=643, unset)          0.432     0.432    replay/engine/site[21].tile/clk
+    SLICE_X42Y128        FDRE                                         r  replay/engine/site[21].tile/gate_reg/C
+                         clock pessimism              0.000     0.432
+    SLICE_X42Y128        FDRE (Hold_fdre_C_D)         0.120     0.552    replay/engine/site[21].tile/gate_reg
+  -------------------------------------------------------------------
+                         required time                         -0.552
+                         arrival time                           0.705
+  -------------------------------------------------------------------
+                         slack                                  0.154
+
+Slack (MET) :             0.170ns  (arrival time - required time)
+  Source:                 replay/response_reg/C
+                            (rising edge-triggered cell FDRE clocked by sys  {rise@0.000ns fall@5.883ns period=11.765ns})
+  Destination:            replay/full_reg/D
+                            (rising edge-triggered cell FDRE clocked by sys  {rise@0.000ns fall@5.883ns period=11.765ns})
+  Path Group:             sys
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys rise@0.000ns - sys rise@0.000ns)
+  Data Path Delay:        0.283ns  (logic 0.186ns (65.775%)  route 0.097ns (34.225%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=643, unset)          0.410     0.410    replay/clk
+    SLICE_X54Y139        FDRE                                         r  replay/response_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X54Y139        FDRE (Prop_fdre_C_Q)         0.141     0.551 f  replay/response_reg/Q
+                         net (fo=2, routed)           0.097     0.648    replay/engine/response
+    SLICE_X55Y139        LUT6 (Prop_lut6_I2_O)        0.045     0.693 r  replay/engine/full_i_1/O
+                         net (fo=1, routed)           0.000     0.693    replay/engine_n_110
+    SLICE_X55Y139        FDRE                                         r  replay/full_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=643, unset)          0.432     0.432    replay/clk
+    SLICE_X55Y139        FDRE                                         r  replay/full_reg/C
+                         clock pessimism              0.000     0.432
+    SLICE_X55Y139        FDRE (Hold_fdre_C_D)         0.091     0.523    replay/full_reg
+  -------------------------------------------------------------------
+                         required time                         -0.523
+                         arrival time                           0.693
+  -------------------------------------------------------------------
+                         slack                                  0.170
+
+Slack (MET) :             0.171ns  (arrival time - required time)
+  Source:                 replay/engine/site[4].tile/pending_reg/C
+                            (rising edge-triggered cell FDRE clocked by sys  {rise@0.000ns fall@5.883ns period=11.765ns})
+  Destination:            replay/meta_reg[4]/D
+                            (rising edge-triggered cell FDRE clocked by sys  {rise@0.000ns fall@5.883ns period=11.765ns})
+  Path Group:             sys
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys rise@0.000ns - sys rise@0.000ns)
+  Data Path Delay:        0.284ns  (logic 0.186ns (65.536%)  route 0.098ns (34.464%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=643, unset)          0.410     0.410    replay/engine/site[4].tile/clk
+    SLICE_X58Y130        FDRE                                         r  replay/engine/site[4].tile/pending_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X58Y130        FDRE (Prop_fdre_C_Q)         0.141     0.551 r  replay/engine/site[4].tile/pending_reg/Q
+                         net (fo=6, routed)           0.098     0.649    replay/engine/site[4].tile/pending_reg_0
+    SLICE_X59Y130        LUT5 (Prop_lut5_I2_O)        0.045     0.694 r  replay/engine/site[4].tile/meta[4]_i_1/O
+                         net (fo=1, routed)           0.000     0.694    replay/m[4]
+    SLICE_X59Y130        FDRE                                         r  replay/meta_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=643, unset)          0.432     0.432    replay/clk
+    SLICE_X59Y130        FDRE                                         r  replay/meta_reg[4]/C
+                         clock pessimism              0.000     0.432
+    SLICE_X59Y130        FDRE (Hold_fdre_C_D)         0.091     0.523    replay/meta_reg[4]
+  -------------------------------------------------------------------
+                         required time                         -0.523
+                         arrival time                           0.694
+  -------------------------------------------------------------------
+                         slack                                  0.171
+
+Slack (MET) :             0.178ns  (arrival time - required time)
+  Source:                 replay/engine/ticks_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by sys  {rise@0.000ns fall@5.883ns period=11.765ns})
+  Destination:            replay/engine/ticks_reg[7]/D
+                            (rising edge-triggered cell FDRE clocked by sys  {rise@0.000ns fall@5.883ns period=11.765ns})
+  Path Group:             sys
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys rise@0.000ns - sys rise@0.000ns)
+  Data Path Delay:        0.320ns  (logic 0.186ns (58.190%)  route 0.134ns (41.810%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=643, unset)          0.410     0.410    replay/engine/clk
+    SLICE_X57Y141        FDRE                                         r  replay/engine/ticks_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X57Y141        FDRE (Prop_fdre_C_Q)         0.141     0.551 r  replay/engine/ticks_reg[4]/Q
+                         net (fo=9, routed)           0.134     0.685    replay/engine/elapsed[4]
+    SLICE_X56Y141        LUT6 (Prop_lut6_I2_O)        0.045     0.730 r  replay/engine/ticks[7]_i_2/O
+                         net (fo=1, routed)           0.000     0.730    replay/engine/p_1_in[7]
+    SLICE_X56Y141        FDRE                                         r  replay/engine/ticks_reg[7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=643, unset)          0.432     0.432    replay/engine/clk
+    SLICE_X56Y141        FDRE                                         r  replay/engine/ticks_reg[7]/C
+                         clock pessimism              0.000     0.432
+    SLICE_X56Y141        FDRE (Hold_fdre_C_D)         0.120     0.552    replay/engine/ticks_reg[7]
+  -------------------------------------------------------------------
+                         required time                         -0.552
+                         arrival time                           0.730
+  -------------------------------------------------------------------
+                         slack                                  0.178
+
+Slack (MET) :             0.181ns  (arrival time - required time)
+  Source:                 replay/engine/ticks_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by sys  {rise@0.000ns fall@5.883ns period=11.765ns})
+  Destination:            replay/engine/ticks_reg[6]/D
+                            (rising edge-triggered cell FDRE clocked by sys  {rise@0.000ns fall@5.883ns period=11.765ns})
+  Path Group:             sys
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys rise@0.000ns - sys rise@0.000ns)
+  Data Path Delay:        0.324ns  (logic 0.186ns (57.470%)  route 0.138ns (42.530%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=643, unset)          0.410     0.410    replay/engine/clk
+    SLICE_X57Y141        FDRE                                         r  replay/engine/ticks_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X57Y141        FDRE (Prop_fdre_C_Q)         0.141     0.551 r  replay/engine/ticks_reg[4]/Q
+                         net (fo=9, routed)           0.138     0.689    replay/engine/elapsed[4]
+    SLICE_X56Y141        LUT5 (Prop_lut5_I3_O)        0.045     0.734 r  replay/engine/ticks[6]_i_1/O
+                         net (fo=1, routed)           0.000     0.734    replay/engine/p_1_in[6]
+    SLICE_X56Y141        FDRE                                         r  replay/engine/ticks_reg[6]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys rise edge)        0.000     0.000 r
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=643, unset)          0.432     0.432    replay/engine/clk
+    SLICE_X56Y141        FDRE                                         r  replay/engine/ticks_reg[6]/C
+                         clock pessimism              0.000     0.432
+    SLICE_X56Y141        FDRE (Hold_fdre_C_D)         0.121     0.553    replay/engine/ticks_reg[6]
+  -------------------------------------------------------------------
+                         required time                         -0.553
+                         arrival time                           0.734
+  -------------------------------------------------------------------
+                         slack                                  0.181

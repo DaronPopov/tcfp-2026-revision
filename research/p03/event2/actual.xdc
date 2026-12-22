@@ -1,0 +1,5 @@
+create_clock -period 20.000 -name sys [get_ports clk]
+set_input_delay -clock sys -clock_fall -min 0.000 [get_ports -filter {DIRECTION == IN && NAME != clk}]
+set_output_delay -clock sys -clock_fall -min 0.000 [all_outputs]
+set_input_delay -clock sys -clock_fall -max 1.000 [get_ports -filter {DIRECTION == IN && NAME != clk}]
+set_output_delay -clock sys -clock_fall -max 1.000 [all_outputs]

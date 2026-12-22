@@ -1,5 +1,7 @@
 # Next research choices
 
+**After P03.** Preserve selective propagation and defer physical integration. Prefer early exit for the tested on-chip monitor. [Decision](research/p03/README.md)
+
 **After P02.** Defer bring-up. Any new comparison needs an implemented source and sink, reset distribution and a matched large fixed-round control. [Decision](research/p02/README.md)
 
 **After P01.** Keep integration deferred. Any new work requires a separately authorized producer, receiver and timing experiment. [Decision](research/p01/README.md)

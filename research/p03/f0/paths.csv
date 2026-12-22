@@ -1,0 +1,5 @@
+report,slack,source,destination,path type,requirement,delay,levels,skew,uncertainty
+synth.rpt,0.791ns,rst,engine/site[0].tile/x_reg[0]/R,Setup (Max at Slow Process Corner),5.883ns  (sys rise@11.765ns - sys fall@5.883ns),4.547ns  (logic 0.496ns (10.908%)  route 4.051ns (89.092%)),4  (LUT2=1 LUT3=1 LUT6=2),0.924ns (DCD - SCD + CPR),0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+synth.rpt,0.265ns,full_reg/C,launch_reg/D,Hold (Min at Fast Process Corner),0.000ns  (sys rise@0.000ns - sys rise@0.000ns),0.378ns  (logic 0.239ns (63.281%)  route 0.139ns (36.719%)),1  (LUT3=1),0.022ns (DCD - SCD - CPR),
+timing.rpt,-0.784ns,engine/site[37].tile/gate_reg/C,engine/site[44].tile/x_reg[12]/CE,Setup (Max at Slow Process Corner),11.765ns  (sys rise@11.765ns - sys rise@0.000ns),12.260ns  (logic 6.175ns (50.368%)  route 6.085ns (49.632%)),26  (CARRY4=20 LUT2=3 LUT4=1 LUT5=1 LUT6=1),-0.049ns (DCD - SCD + CPR),0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+timing.rpt,0.143ns,response_reg/C,full_reg/D,Hold (Min at Fast Process Corner),0.000ns  (sys rise@0.000ns - sys rise@0.000ns),0.284ns  (logic 0.186ns (65.445%)  route 0.098ns (34.555%)),1  (LUT6=1),0.022ns (DCD - SCD - CPR),

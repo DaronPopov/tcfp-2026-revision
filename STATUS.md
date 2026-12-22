@@ -1,4 +1,6 @@
-# Current evidence · P02
+# Current evidence · P03
+
+**P03 · Digital integration.** Threshold and interlock pipelines closed on both parts. The early-stop stencil won on changing 7×7 streams. [Evidence](research/p03/gates.md)
 
 **P02 · Digital only.** Both registered cores closed under a synchronous peer contract. The 7×7 route has 22 ps setup margin. [Qualification](research/p02/gates.md)
 
