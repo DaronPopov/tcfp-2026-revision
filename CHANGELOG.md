@@ -1,3 +1,7 @@
+# A07 · 2026-12-22 · local review
+
+Adds pre-resident trajectories, delay streams, locality proofs, service bounds and TR-013. P01 deferred.
+
 # A06 · 2026-12-22 · local review
 
 Adds joint moment construction, isolated calibration queries, matched CPU and digital cost analysis and TR-012.

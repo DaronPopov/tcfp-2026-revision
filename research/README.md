@@ -1,5 +1,7 @@
 # Research and failure index
 
+[A07 · Pre-residency and architectural bounds](bounds/README.md) · [P01 decision](bounds/decision.md) · [Ledger](bounds/gates.md)
+
 [A06 · Sufficient spatial representations and resident data reuse](moments/README.md) · [Evidence ledger](moments/gates.md)
 
 [A05 · Channel screening](features/README.md) · [Synthetic inputs and benchmark](features/method.md) · [Proof and qualification ledger](features/gates.md)

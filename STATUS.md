@@ -1,4 +1,6 @@
-# Current evidence · A06
+# Current evidence · A07
+
+**A07 · Pre-resident computation.** Both profiles passed digital trajectory, offset and delay tests. Even free transport leaves the measured CPU ahead. P01 is deferred. [Results](research/bounds/README.md) · [Gates](research/bounds/gates.md)
 
 **A06 · Resident moments.** A single load yields exact signed sums and energies for bounded sensor windows. Later calibration queries need only the summary. CPU construction remains cheaper. [Results](research/moments/README.md) · [Gates](research/moments/gates.md)
 

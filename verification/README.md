@@ -1,5 +1,7 @@
 # Verification routes
 
+[A07 full-state replay, locality proof and performance budgets](../research/bounds/gates.md)
+
 [A06 joint moment replay, collision controls and summary-only boundary](../research/moments/gates.md)
 
 [A05 transformation and threaded result audit](../research/features/gates.md)

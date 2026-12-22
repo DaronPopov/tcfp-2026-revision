@@ -1,5 +1,9 @@
 # Next research choices
 
+**Decision after A07.** Defer P01. Reopen only with a costed upstream producer, bounded arrival process and a credible advantage over conventional incremental state. [Resource and timing thresholds](research/bounds/decision.md)
+
+## A06 decision
+
 **Decision after A06.** Defer hardware work. Even free transport leaves the moment constructor above the CPU budget. Require a measured marginal budget for already-resident samples before A07. [Decision and limits](research/moments/README.md)
 
 ## A06 research question

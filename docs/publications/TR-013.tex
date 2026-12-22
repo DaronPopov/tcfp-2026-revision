@@ -1,0 +1,102 @@
+\pdfvariable suppressoptionalinfo 767
+\input{style}
+\def\code{A07 / TR-013}
+\fancyfoot[L]{\small\sffamily\color{sea}PRIVATE TECHNICAL DRAFT\qquad A07\quad / \quad 22 DEC 2026}
+\begin{document}
+\begingroup\raggedright\hyphenpenalty=10000
+\opening{Pre-Resident Spatial Computation and Architectural Performance Bounds on TCFP}{A native trajectory can feed an exact moment reduction without host intervention. A delay bank can evolve across sparse external writes. Neither wins against a CPU retaining equivalent state. For the earlier 257-channel window a faster CPU constructor tightens the serialized device budget to 1.219 clocks per block and 1.008 on replay. We recommend deferring P01.}
+\endgroup
+
+\parthead{Who produced the input?}
+A pre-existing answer is useful only if its construction and maintenance are attributed. Let $X_t$ be the committed grid, $u_t$ the replacements before launch and $Y_t$ the selected output after the barrier. We study $X_{t+1}=F(U(X_t,u_t))$ and $Y_{t+1}=O(X_{t+1})$ on square grids of side $n=2,7$. The CPU receives exactly the same samples and events. The host holds no predicted field between launches.
+
+\lead{Offset correction.} Each column has $n$ signed counts $|x_i|\le2000$ in units of $1/256$. Add three counts at each site. Return the signed sum $S$ and energy $E$ of the corrected column. For any exact integer affine map $z_i=ax_i+b$, prior moments can instead be updated by
+\[
+ S'=aS+nb,\qquad E'=a^2E+2abS+nb^2 .
+\]
+The CPU benchmark charges creation of that cache. On the larger grid its update alone takes 3.65 ns in the native build. The accelerator has no free copy of either statistic.
+
+\lead{Trajectory.} Given increments in the same domain, generate positions $p_i=\sum_{j=0}^i x_j$. Return $S,E$ of positions. These support the later squared error $E-2cS+nc^2$ for every signed 16-bit target $c$. The moments of increments cannot replace this computation. Increments $(0,1)$ and $(1,0)$ agree in both moments yet position energies differ by one. Appending zeros preserves the distinction.
+
+\lead{Circular delay bank.} One tick replaces zero, one or all top-row entries, then rotates every column one site south. Eight ticks return the last row every one, four or eight commits. The CPU can rotate an index. The array must execute the specified shift to maintain the full resident state. A tick is an application event, with no guarantee of a real-time external source.
+
+\newpage
+\parthead{Live state and distance}
+\begin{center}
+\begin{tikzpicture}[box/.style={draw=sea,rounded corners,minimum height=12mm,align=center,font=\small}]
+\node[box] (x) at (0,0) {Load\\counts};
+\node[box] (p) at (3,0) {Native field\\phase};
+\node[box] (s) at (6.4,0) {Handoff\\bias, squares};
+\node[box] (e) at (9.8,0) {Terminal Q\\four lanes};
+\node[box] (q) at (12.7,0) {Host\\$S,E$};
+\draw[->] (x)--(p);\draw[->] (p)--(s);\draw[->] (s)--(e);\draw[->] (e)--(q);
+\end{tikzpicture}
+\end{center}
+Phase starts at $256x$. Offset uses \texttt{4C8} with bias 768. For trajectory, bias holds $256x$ and field is a unit mask except at the bottom. Repeat \texttt{44A 4E8} exactly $n-1$ times from initialized phase. The mask breaks wrap for each add. Induction gives the sum of the last $\min(i+1,t+1)$ increments after $t$ rounds at row $i$. The bottom still misses a top impulse one round earlier.
+
+\lead{Consumer.} \texttt{70B} copies phase to bias. \texttt{50A} squares phase into field. Then $n-2$ adds \texttt{4E8} and a final \texttt{7E8} leave the scaled sum in terminal bias. \texttt{41B} initializes phase from squares and $n-1$ adds \texttt{468} give energy. The largest position magnitude is 14,000. Seven squares total at most 1,372,000,000. No clipping occurs, and the Q16.16 product shift cancels the packing scale exactly. A second launch at the handoff preserves state. Both routes use one input load.
+
+\lead{Locality.} Suppose each next value depends only on the radius-$r$ neighborhood in a directed distance with triangle inequality. Equality within $tr$ implies equal observations at the central site after $t$ steps. Induct by taking the union of predecessor neighborhoods. Thus a distinguishable fresh change at distance $d$ needs at least $\lceil d/r\rceil$ rounds for $r>0$. North-only transport on the torus from top to bottom needs $n-1$ steps. Bidirectional vertical transport could do that particular trip in one. The bound excludes prior summaries, shortcuts and external writes to the destination.
+
+\lead{Proof boundary.} Lean \texttt{Resident.cone} and \texttt{affine} check locality and exact algebra. \texttt{Moments.joint} and \texttt{Screen.adc} cover terminal recurrence and packed square. Routing and the link to RTL are checked separately. Half shifts of $(-5,-2,-2)$ and $(-4,-4,-1)$ yield energies 11 and 9 despite equal initial moments. The update rule needs its numerical premises.
+
+\newpage
+\parthead{The controller is only part of the cost}
+The byte-level bench checks complete committed state against an independent emulator. For this subset, add and copy occupy 20 clocks, multiply 21. Issue to tile launch includes nine clocks. Commit precedes retirement by two. Continuing commands have three gap clocks on H05-C and four on A200T-P1. Each launch adds four wrapper clocks. The archived 768-command control reproduced 17,917 clocks between first issue and last retirement.
+
+\begin{center}
+\begin{tikzpicture}[x=.017cm,y=.82cm]
+\foreach \y/\name/\a/\b/\c/\d/\total in {2/Offset/144/145/32/60/385,1/Trajectory/243/250/54/104/655,0/Delay/72/72/16/0/192}{
+\node[anchor=east] at (0,\y+.26) {\small\name};
+\fill[sea] (0,\y) rectangle (\a,\y+.52);
+\fill[ink] (\a,\y) rectangle (\a+\b,\y+.52);
+\fill[orange!70!black] (\a+\b,\y) rectangle (\a+\b+\c,\y+.52);
+\fill[gray] (\a+\b+\c,\y) rectangle (\a+\b+\c+\d,\y+.52);
+\fill[black] (\a+\b+\c+\d,\y) rectangle (\total,\y+.52);
+\node[anchor=west] at (\total,\y+.26) {\small\total};}
+\end{tikzpicture}
+
+\small Simulated clocks, side seven. Left to right: launch, tile, barrier, gaps, wrapper.
+\end{center}
+For trajectory, gap removal alone improves latency by at most $655/551=1.19$ at unchanged frequency. The split program spends four fewer gap clocks and four more wrapper clocks. Joining the launches saves one exchange and zero busy clocks on side seven.
+
+\begin{center}\small
+\begin{tabular}{llrrrr}
+\toprule
+Side & Job & CPU ns & Busy clocks & Compute ns & Projected ms\\
+\midrule
+7 & Offset &14.90&385&4,530&13.857\\
+7 & Trajectory &12.90&655&7,706&14.427\\
+7 & Delay &22.64&192&2,259&17.799\\
+2 & Offset &3.19&140&2,800&16.413\\
+2 & Trajectory &2.95&164&3,280&16.761\\
+2 & Delay &16.60&192&3,840&39.165\\
+\bottomrule
+\end{tabular}
+\end{center}
+Delay uses one replacement per tick and two observations. CPU entries are hot batch medians across three windows, one i7-11700 thread, GCC 15.2. Compute uses 11.765 and 20 ns per clock respectively. Projection adds host serialization and validation with sequential ten-bit byte times at the design rates. It excludes USB waits and startup. The output is the moments or selected rows. Later queries are common. No physical latency was measured.
+
+\newpage
+\parthead{A feasibility test for P01}
+For $B$ serial blocks with $C$ clocks each, frequency $f$, other cost $H$ and CPU reference $R$, require $C\le f(R-H)/B$. No positive budget exists if $H\ge R$. A common later query term cancels by \texttt{Resident.noCrossover}. Pre-residency removes a load only when another useful stage paid for it. Even allowing free transfer gives the following test for the published 257 by 29 window.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Validated M061 constructor & CPU build, microseconds & Clocks/block\\
+\midrule
+A06 archived &5.640&2.591\\
+A07 replay &5.703&2.620\\
+Fixed-shape encoding &2.653&1.219\\
+Independent rebuild &2.194&1.008\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are 185 padded blocks. Each current joint command sequence takes 337 clocks. That is 334 times the rebuild budget. Even a hypothetical one-hop-per-clock north reduction requires six steps from fresh input. Pipelining changes the test. With six clocks of latency, accepting a block every clock would cost 190 clocks including drain. That model would require six simultaneous contexts or equivalent staged storage and exceeds the rebuild allowance of 186.5 clocks before transfers. It is not a demonstrated design.
+
+\lead{Resource test.} The routed A200T reference uses 637 of 740 DSPs and 112,636 of 133,800 LUTs. The recorded setup slack is 38 ps. Multiple complete replicas do not fit. A different pipelined reduction would need a new budget for input distribution, concurrent arithmetic, exact carry width, retained state, output ordering and backpressure. A conventional streaming accumulator should be a comparator before attributing any advantage to spatial computation.
+
+\lead{Decision.} Defer P01. No tested workload meets the matched CPU budget. Compact output changes traffic but leaves the native gap. Narrower barriers cannot remove true dependencies. Reopen only with a costed producer, a defensible arrival contract, a conservative margin over an optimized reference and an independent verification plan. Hardware reliability and complete translation remain open.
+
+\lead{Evidence index.} The ledger in \texttt{research/bounds} links trace, cost and proof files. See \texttt{algorithms/spatial/bounds} for the replay and \texttt{formal/bounds} for Lean. TR-012 defines M061.
+\end{document}
