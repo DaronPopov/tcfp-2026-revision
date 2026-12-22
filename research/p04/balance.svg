@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="738" viewBox="0 0 1100 738" font-family="DejaVu Sans,sans-serif">
+<rect x="0" y="0" width="1100.000" height="738" fill="#fafbfc"/>
+<text x="36" y="46" fill="#152f43" font-size="26" text-anchor="start">A lower average power can still cost more energy</text>
+<text x="36" y="78" fill="#152f43" font-size="16" text-anchor="start">7 × 7 · leaf 311 · functional netlist · 25 °C · 33 responses · no external transport · modeled only</text>
+<text x="38" y="114" fill="#152f43" font-size="19" text-anchor="start">Dynamic power</text>
+<text x="38" y="142" fill="#152f43" font-size="16" text-anchor="start">event</text>
+<rect x="160" y="125" width="412.590" height="20" fill="#264965"/>
+<rect x="572.5899999999999" y="125" width="51.113" height="20" fill="#00766f"/>
+<rect x="623.7033333333333" y="125" width="62.560" height="20" fill="#ec9c41"/>
+<text x="853" y="142" fill="#152f43" font-size="16" text-anchor="start">9.2850 mW</text>
+<text x="38" y="178" fill="#152f43" font-size="16" text-anchor="start">early</text>
+<rect x="160" y="161" width="414.460" height="20" fill="#264965"/>
+<rect x="574.46" y="161" width="94.463" height="20" fill="#00766f"/>
+<rect x="668.9233333333334" y="161" width="106.703" height="20" fill="#ec9c41"/>
+<text x="853" y="178" fill="#152f43" font-size="16" text-anchor="start">10.8640 mW</text>
+<text x="38" y="249" fill="#152f43" font-size="19" text-anchor="start">Dynamic energy</text>
+<text x="38" y="277" fill="#152f43" font-size="16" text-anchor="start">event</text>
+<rect x="160" y="260" width="434.665" height="20" fill="#264965"/>
+<rect x="594.6645027045454" y="260" width="53.848" height="20" fill="#00766f"/>
+<rect x="648.5125155378787" y="260" width="65.907" height="20" fill="#ec9c41"/>
+<text x="853" y="277" fill="#152f43" font-size="16" text-anchor="start">0.6521 nJ/result</text>
+<text x="38" y="313" fill="#152f43" font-size="16" text-anchor="start">early</text>
+<rect x="160" y="296" width="365.709" height="20" fill="#264965"/>
+<rect x="525.7091425" y="296" width="83.352" height="20" fill="#00766f"/>
+<rect x="609.06122625" y="296" width="94.152" height="20" fill="#ec9c41"/>
+<text x="853" y="313" fill="#152f43" font-size="16" text-anchor="start">0.6391 nJ/result</text>
+<text x="38" y="384" fill="#152f43" font-size="19" text-anchor="start">Total energy</text>
+<text x="38" y="412" fill="#152f43" font-size="16" text-anchor="start">event</text>
+<rect x="160" y="395" width="31.612" height="20" fill="#264965"/>
+<rect x="191.61196383305784" y="395" width="3.916" height="20" fill="#00766f"/>
+<rect x="195.52818294820935" y="395" width="4.793" height="20" fill="#ec9c41"/>
+<rect x="200.32142674325067" y="395" width="527.536" height="20" fill="#b3c0cd"/>
+<text x="853" y="412" fill="#152f43" font-size="16" text-anchor="start">9.1858 nJ/result</text>
+<text x="38" y="448" fill="#152f43" font-size="16" text-anchor="start">early</text>
+<rect x="160" y="431" width="26.597" height="20" fill="#264965"/>
+<rect x="186.59702854545455" y="431" width="6.062" height="20" fill="#00766f"/>
+<rect x="192.65899827272727" y="431" width="6.847" height="20" fill="#ec9c41"/>
+<rect x="199.5064421818182" y="431" width="441.845" height="20" fill="#b3c0cd"/>
+<text x="853" y="448" fill="#152f43" font-size="16" text-anchor="start">7.7865 nJ/result</text>
+<rect x="38" y="500" width="18.000" height="18" fill="#264965"/>
+<text x="65" y="515" fill="#152f43" font-size="16" text-anchor="start">Clock</text>
+<rect x="233" y="500" width="18.000" height="18" fill="#00766f"/>
+<text x="260" y="515" fill="#152f43" font-size="16" text-anchor="start">Logic</text>
+<rect x="428" y="500" width="18.000" height="18" fill="#ec9c41"/>
+<text x="455" y="515" fill="#152f43" font-size="16" text-anchor="start">Signals</text>
+<rect x="623" y="500" width="18.000" height="18" fill="#b3c0cd"/>
+<text x="650" y="515" fill="#152f43" font-size="16" text-anchor="start">Device static</text>
+<text x="38" y="561" fill="#152f43" font-size="19" text-anchor="start">Duty sensitivity   /   total energy relative to early stop</text>
+<text x="38" y="599" fill="#152f43" font-size="16" text-anchor="start">Immediate</text>
+<text x="38" y="631" fill="#bb492c" font-size="17" text-anchor="start">197 vs 165 clocks   +17.97%</text>
+<text x="388" y="599" fill="#152f43" font-size="16" text-anchor="start">Stalled</text>
+<text x="388" y="631" fill="#bb492c" font-size="17" text-anchor="start">265 vs 233 clocks   +12.83%</text>
+<text x="738" y="599" fill="#152f43" font-size="16" text-anchor="start">20-cycle cadence</text>
+<text x="738" y="631" fill="#bb492c" font-size="17" text-anchor="start">660 vs 660 clocks   -0.22%</text>
+<text x="38" y="695" fill="#152f43" font-size="16" text-anchor="start">W1 parity requires &lt; 83.76% of early-stop power. Observed dynamic power was 85.47%.</text>
+</svg>

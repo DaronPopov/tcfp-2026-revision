@@ -1,6 +1,8 @@
 # Reproduce offline
 
-[P03 live replay and TR-017](hardware/p03/README.md). Verify this revision with `sha256sum --quiet -c manifests/p03.sha256`.
+[P04 trace and power checks](hardware/p04/README.md). Verify this revision with `sha256sum --quiet -c manifests/p04.sha256`.
+
+[P03 live replay and TR-017](hardware/p03/README.md). Verify the P03 manifest in its own revision.
 
 [P02 offline replay and TR-016](hardware/p02/README.md). Check the P02 revision with `sha256sum --quiet -c manifests/p02.sha256`.
 

@@ -1,4 +1,6 @@
-# Current evidence · P03
+# Current evidence · P04
+
+**P04 · Modeled energy.** Both 10% objectives failed. [Qualification](research/p04/gates.md)
 
 **P03 · Digital integration.** Threshold and interlock pipelines closed on both parts. The early-stop stencil won on changing 7×7 streams. [Evidence](research/p03/gates.md)
 

@@ -1,0 +1,3 @@
+build,period,status,setup,tns,failing,hold,ths,failing_hold,LUT,FF,DSP,BRAM,nets,unused_sample_bits
+early2,20.0,MET,5.284,0.000,0,0.167,0.000,0,136,101,0,0,136,4
+earlyRepeat7,11.765,MET,1.350,0.000,0,0.125,0.000,0,1237,650,0,0,891,49

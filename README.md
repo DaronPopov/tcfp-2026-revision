@@ -1,5 +1,7 @@
 # TCFP · spatial computation with fixed-point tiles
 
+[P04 modeled energy](research/p04/README.md) found higher energy per completed stream than early stopping.
+
 [P03 integrated event processing](research/p03/README.md) met the digital timing targets. Early stopping was faster than selective propagation.
 
 [P02 timing closure](research/p02/README.md) · Both registered cores met their timing targets. Pipeline latency exceeded the CPU and P01 retention budgets.

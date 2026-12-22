@@ -11,26 +11,26 @@ source /home/daron/TCFP-P04/hardware/p04/help.tcl
 # foreach c {read_saif report_power set_operating_conditions report_switching_activity set_switching_activity reset_switching_activity *vcd*} {puts [help $c]}
 read_saif
 
-Description: 
+Description:
 Import simulation data in saif format
 
-Syntax: 
+Syntax:
 read_saif  [-strip_path <arg>] [-no_strip] [-out_file <arg>] [-quiet]
            [-verbose] <file>
 
-Usage: 
+Usage:
   Name           Description
   --------------------------
-  [-strip_path]  Specifies the name of the instance of the current design as 
+  [-strip_path]  Specifies the name of the instance of the current design as
                  it appears in the SAIF file
   [-no_strip]    Do not strip first two levels of hierarchy from SAIF file
-  [-out_file]    Specifies the name of the output file that contains nets 
+  [-out_file]    Specifies the name of the output file that contains nets
                  that could not be matched
   [-quiet]       Ignore command errors
   [-verbose]     Suspend message limits during command execution
   <file>         Specifies the name of the SAIF file to be read
 
-Categories: 
+Categories:
 FileIO, Power, Simulation
 
 Description:
@@ -89,8 +89,8 @@ Examples:
 
   The following example:
 
-    read_saif -strip_path design/top/F1 C:/Data/design1.saif 
-    
+    read_saif -strip_path design/top/F1 C:/Data/design1.saif
+
 
 See Also:
 
@@ -99,35 +99,35 @@ See Also:
 
 report_power
 
-Description: 
+Description:
 Run power estimation and display report
 
-Syntax: 
+Syntax:
 report_power  [-no_propagation] [-hier <arg>] [-hierarchical_depth <arg>]
               [-vid] [-advisory] [-file <arg>] [-name <arg>] [-format <arg>]
               [-xpe <arg>] [-l <arg>] [-return_string] [-append] [-rpx <arg>]
               [-quiet] [-verbose]
 
-Usage: 
+Usage:
   Name                   Description
   ----------------------------------
-  [-no_propagation]      Disables the propagation engine to estimate the 
+  [-no_propagation]      Disables the propagation engine to estimate the
                          switching activity of nets.
   [-hier]                Hierarchy report style (logic, power, or all)
                          Default: power
-  [-hierarchical_depth]  Specifies the depth level for textual hierarchical 
+  [-hierarchical_depth]  Specifies the depth level for textual hierarchical
                          report
                          Default: 4
   [-vid]                 Voltage ID (VID) of device is used
   [-advisory]            Dump power advisory text report
-  [-file]                Filename to output results to. (send output to 
+  [-file]                Filename to output results to. (send output to
                          console if -file is not used)
   [-name]                Output the results to GUI panel with this name
   [-format]              Format for the power estimation report: text, xml
                          Default: text
-  [-xpe]                 Output the results to XML file for importing into 
+  [-xpe]                 Output the results to XML file for importing into
                          XPE
-  [-l]                   Maximum number of lines to report in detailed 
+  [-l]                   Maximum number of lines to report in detailed
                          reports (l >= 0)
                          Default: 10
   [-return_string]       Return report as string
@@ -136,7 +136,7 @@ Usage:
   [-quiet]               Ignore command errors
   [-verbose]             Suspend message limits during command execution
 
-Categories: 
+Categories:
 Report, Power
 
 Description:
@@ -265,10 +265,10 @@ See Also:
 
 set_operating_conditions
 
-Description: 
+Description:
 Set operating conditions for power estimation
 
-Syntax: 
+Syntax:
 set_operating_conditions  [-voltage <args>] [-grade <arg>] [-process <arg>]
                           [-junction_temp <arg>] [-ambient_temp <arg>]
                           [-thetaja <arg>] [-thetasa <arg>] [-airflow <arg>]
@@ -277,12 +277,12 @@ set_operating_conditions  [-voltage <args>] [-grade <arg>] [-process <arg>]
                           [-design_power_budget <arg>]
                           [-supply_current_budget <args>] [-quiet] [-verbose]
 
-Usage: 
+Usage:
   Name                      Description
   -------------------------------------
-  [-voltage]                List of voltage pairs, e.g., {name value}.  
+  [-voltage]                List of voltage pairs, e.g., {name value}.
                             Supported voltage supplies vary by family.
-  [-grade]                  Temperature grade.  Supported values vary by 
+  [-grade]                  Temperature grade.  Supported values vary by
                             family.
                             Default: commercial
   [-process]                Process data: typical or maximum
@@ -297,7 +297,7 @@ Usage:
                             Default: auto
   [-airflow]                Airflow (LFM): 0 to 750
                             Default: varies by family
-  [-heatsink]               Dimensions of heatsink: none, low, medium, high, 
+  [-heatsink]               Dimensions of heatsink: none, low, medium, high,
                             custom
                             Default: medium
   [-thetajb]                ThetaJB (C/W): auto|degC/W
@@ -309,13 +309,13 @@ Usage:
                             Default: 8to11
   [-design_power_budget]    Design Power Budget (W)
                             Default: Unspecified
-  [-supply_current_budget]  Sets list of supply current budget 'name value' 
-                            pairs.  Supported voltage supplies vary by 
+  [-supply_current_budget]  Sets list of supply current budget 'name value'
+                            pairs.  Supported voltage supplies vary by
                             family.
   [-quiet]                  Ignore command errors
   [-verbose]                Suspend message limits during command execution
 
-Categories: 
+Categories:
 SDC, XDC, Power
 
 Description:
@@ -420,24 +420,24 @@ Examples:
   The following example specifies an industrial grade device with an ambient
   operating temperature of 75 degrees C:
 
-    set_operating_conditions -grade industrial -ambient_temp 75 
-    
+    set_operating_conditions -grade industrial -ambient_temp 75
+
 
   The following example sets the supply voltage Vccaux to a value of 1.9:
 
-    set_operating_conditions  -voltage {Vccaux 1.89} 
-    
+    set_operating_conditions  -voltage {Vccaux 1.89}
+
 
   The following example sets the manufacturing process corner to maximum:
 
-    set_operating_conditions -process maximum 
-    
+    set_operating_conditions -process maximum
+
 
   The following example sets the manufacturing process corner to maximum and
   the voltage supply Vccint to 0.875:
 
-    set_operating_conditions -process maximum -voltage {Vccint 0.875} 
-    
+    set_operating_conditions -process maximum -voltage {Vccint 0.875}
+
 
 See Also:
 
@@ -447,17 +447,17 @@ See Also:
 
 report_switching_activity
 
-Description: 
+Description:
 Get switching activity on specified objects
 
-Syntax: 
+Syntax:
 report_switching_activity  [-static_probability] [-signal_rate] [-toggle_rate]
                            [-default_static_probability] [-default_toggle_rate]
                            [-average] [-file <arg>] [-return_string] [-append]
                            [-hier] [-all] [-type <args>] [-quiet] [-verbose]
                            [<objects>...]
 
-Usage: 
+Usage:
   Name                           Description
   ------------------------------------------
   [-static_probability]          Report static probability
@@ -465,28 +465,28 @@ Usage:
   [-toggle_rate]                 Report toggle rate
   [-default_static_probability]  Report default static probability
   [-default_toggle_rate]         Report default toggle rate
-  [-average]                     Report the average switching activity for 
+  [-average]                     Report the average switching activity for
                                  the specified objects.
-  [-file]                        Filename to output results to. (send output 
+  [-file]                        Filename to output results to. (send output
                                  to console if -file is not used)
   [-return_string]               Return switching activity as string
   [-append]                      Append switching activity to end of file
-  [-hier]                        Hierarchically reports the switching 
-                                 activity on nets within a hierarchical 
+  [-hier]                        Hierarchically reports the switching
+                                 activity on nets within a hierarchical
                                  instance provided via <objects> option.
   [-all]                         Report switching activities for all nets for
                                  the design.
-  [-type]                        Specify nodes in a specific category.  List 
-                                 of valid type values: io_output, 
-                                 io_bidir_enable, register, lut_ram, lut, 
+  [-type]                        Specify nodes in a specific category.  List
+                                 of valid type values: io_output,
+                                 io_bidir_enable, register, lut_ram, lut,
                                  dsp, bram_enable, bram_wr_enable, gt_txdata,
                                  gt_rxdata.
   [-quiet]                       Ignore command errors
-  [-verbose]                     Suspend message limits during command 
+  [-verbose]                     Suspend message limits during command
                                  execution
   [<objects>]                    objects
 
-Categories: 
+Categories:
 Report
 
 Description:
@@ -628,75 +628,75 @@ See Also:
 
 set_switching_activity
 
-Description: 
+Description:
 Set switching activity on specified objects or default types
 
-Syntax: 
+Syntax:
 set_switching_activity  [-toggle_rate <arg>] [-default_toggle_rate <arg>]
                         [-type <args>] [-all] [-static_probability <arg>]
                         [-default_static_probability <arg>]
                         [-signal_rate <arg>] [-hier] [-deassert_resets]
                         [-quiet] [-verbose] [<objects>...]
 
-Usage: 
+Usage:
   Name                           Description
   ------------------------------------------
-  [-toggle_rate]                 Toggle rate (%) is the rate at which the 
+  [-toggle_rate]                 Toggle rate (%) is the rate at which the
                                  output of synchronous logic element switches
-                                 compared to a given clock input.  It is 
+                                 compared to a given clock input.  It is
                                  modeled as a percentage between 0 - 200%.  A
-                                 toggle rate of 100% means that on average 
-                                 the output toggles once during every clock 
-                                 cycle, changing on either the rising or 
-                                 falling clock edges, and making the 
-                                 effective output signal frequency half of 
+                                 toggle rate of 100% means that on average
+                                 the output toggles once during every clock
+                                 cycle, changing on either the rising or
+                                 falling clock edges, and making the
+                                 effective output signal frequency half of
                                  the clock frequency.
                                  Default: 0.0
-  [-default_toggle_rate]         The default toggle rate to be used in power 
-                                 analysis on the primary inputs of the 
-                                 design.  The default toggle rate is set on 
-                                 those primary input nets whose switching 
-                                 activity is not specified by the user, 
-                                 simulation data or constraints of the 
-                                 design.  Valid values are:  0 <= value < 
+  [-default_toggle_rate]         The default toggle rate to be used in power
+                                 analysis on the primary inputs of the
+                                 design.  The default toggle rate is set on
+                                 those primary input nets whose switching
+                                 activity is not specified by the user,
+                                 simulation data or constraints of the
+                                 design.  Valid values are:  0 <= value <
                                  200.  The default value is 12.5.
                                  Default: 12.5
-  [-type]                        Specify nodes in a specific category.  List 
-                                 of valid type values: io_output, 
-                                 io_bidir_enable, register, lut_ram, lut, 
+  [-type]                        Specify nodes in a specific category.  List
+                                 of valid type values: io_output,
+                                 io_bidir_enable, register, lut_ram, lut,
                                  dsp, bram_enable, bram_wr_enable, gt_txdata,
                                  gt_rxdata.
-  [-all]                         Used together with -type, set switching 
+  [-all]                         Used together with -type, set switching
                                  activity on -type nets within an instance
   [-static_probability]          Static probability value: 0 <= Value <= 1
                                  Default: 0.5
   [-default_static_probability]  The default static probability to be used in
-                                 power analysis on the design.  The default 
-                                 static probability is set on those primary 
-                                 inputs whose switching activity is not 
-                                 specified by the user, simulation data or 
-                                 constraints of the design.  Valid values 
+                                 power analysis on the design.  The default
+                                 static probability is set on those primary
+                                 inputs whose switching activity is not
+                                 specified by the user, simulation data or
+                                 constraints of the design.  Valid values
                                  are:  0 <= Value <= 1.  The default value is
                                  0.5.
                                  Default: 0.5
   [-signal_rate]                 The number of times an element changed state
-                                 (high-to-low and low-to-high) per second.  
-                                 Xilinx tools express this as millions of 
+                                 (high-to-low and low-to-high) per second.
+                                 Xilinx tools express this as millions of
                                  transitions per second (Mtr/s).
                                  Default: 0.0
-  [-hier]                        Hierarchically sets the switching activity 
-                                 on a hierarchical instance provided via 
-                                 <objects> option.  This option should be 
+  [-hier]                        Hierarchically sets the switching activity
+                                 on a hierarchical instance provided via
+                                 <objects> option.  This option should be
                                  used only with <objects> option
-  [-deassert_resets]             A switch to elegantly auto deassert all 
-                                 set,reset,preset and clear signals that do 
+  [-deassert_resets]             A switch to elegantly auto deassert all
+                                 set,reset,preset and clear signals that do
                                  not have conflicted polarities
   [-quiet]                       Ignore command errors
-  [-verbose]                     Suspend message limits during command 
+  [-verbose]                     Suspend message limits during command
                                  execution
   [<objects>]                    Objects to set switching activity on
 
-Categories: 
+Categories:
 XDC, Power
 
 Description:
@@ -846,31 +846,31 @@ Examples:
   The following example specifies a signal rate and switching probability for
   all ports, then reports the switching attributes for those ports:
 
-    set_switching_activity -signal_rate 55 -static_probability .33 [get_ports]  
-    report_switching_activity [get_ports] 
-    
+    set_switching_activity -signal_rate 55 -static_probability .33 [get_ports]
+    report_switching_activity [get_ports]
+
 
   The following example specifies the default switching probability for the
   current design:
 
-    set_switching_activity -default_static_probability .75 
-    
+    set_switching_activity -default_static_probability .75
+
 
   This example sets the specified toggle rate and static probability on all
   registers in the hierarchy of "CPU/MEM":
 
-    
-    set_switching_activity -type register -toggle_rate 0.4 \  
-       -static_probability 0.5 [get_cells CPU/MEM] 
-    
+
+    set_switching_activity -type register -toggle_rate 0.4 \
+       -static_probability 0.5 [get_cells CPU/MEM]
+
 
   This example sets the specified toggle rate and static probability on all
   registers in the hierarchy of "CPU/" and underneath hierarchy:
 
-    
-    set_switching_activity -type register -toggle_rate 0.4   
-       -static_probability 0.5 -hier [get_cells CPU] 
-    
+
+    set_switching_activity -type register -toggle_rate 0.4
+       -static_probability 0.5 -hier [get_cells CPU]
+
 
 See Also:
 
@@ -884,33 +884,33 @@ See Also:
 
 reset_switching_activity
 
-Description: 
+Description:
 Reset switching activity on specified objects
 
-Syntax: 
+Syntax:
 reset_switching_activity  [-default] [-type <args>] [-hier] [-all]
                           [-no_deassert_resets] [-quiet] [-verbose]
                           [<objects>...]
 
-Usage: 
+Usage:
   Name                   Description
   ----------------------------------
-  [-default]             Reset default static probability and default toggle 
+  [-default]             Reset default static probability and default toggle
                          rate
   [-type]                Specify nodes in a specific category.  List of valid
-                         type values: io_output, io_bidir_enable, register, 
-                         lut_ram, lut, dsp, bram_enable, bram_wr_enable, 
+                         type values: io_output, io_bidir_enable, register,
+                         lut_ram, lut, dsp, bram_enable, bram_wr_enable,
                          gt_txdata, gt_rxdata.
-  [-hier]                Hierarchically resets the switching activity on a 
+  [-hier]                Hierarchically resets the switching activity on a
                          hierarchical cells provided as <objects>.
   [-all]                 Reset switching activity on all nets
-  [-no_deassert_resets]  A switch to undo the deassertion of resets via 
+  [-no_deassert_resets]  A switch to undo the deassertion of resets via
                          command set_switching_activity -deassert_resets
   [-quiet]               Ignore command errors
   [-verbose]             Suspend message limits during command execution
   [<objects>]            Objects to reset switching activity on
 
-Categories: 
+Categories:
 Power, XDC
 
 Description:
@@ -995,8 +995,8 @@ Examples:
   The following example resets the signal_rate and static probability value
   on all output ports:
 
-    reset_switching_activity -default [all_outputs] 
-    
+    reset_switching_activity -default [all_outputs]
+
 
 See Also:
 
@@ -1007,48 +1007,48 @@ See Also:
 
 
 Topic               Description
-checkpoint_vcd      This command is auto loaded by Tcl. To explicitly load the 
+checkpoint_vcd      This command is auto loaded by Tcl. To explicitly load the
                     command type 'load_features simulator'.
-close_vcd           This command is auto loaded by Tcl. To explicitly load the 
+close_vcd           This command is auto loaded by Tcl. To explicitly load the
                     command type 'load_features simulator'.
-current_vcd         This command is auto loaded by Tcl. To explicitly load the 
+current_vcd         This command is auto loaded by Tcl. To explicitly load the
                     command type 'load_features simulator'.
-flush_vcd           This command is auto loaded by Tcl. To explicitly load the 
+flush_vcd           This command is auto loaded by Tcl. To explicitly load the
                     command type 'load_features simulator'.
 generate_vcd_ports  Generate VCD ports for the instance
-limit_vcd           This command is auto loaded by Tcl. To explicitly load the 
+limit_vcd           This command is auto loaded by Tcl. To explicitly load the
                     command type 'load_features simulator'.
-log_vcd             This command is auto loaded by Tcl. To explicitly load the 
+log_vcd             This command is auto loaded by Tcl. To explicitly load the
                     command type 'load_features simulator'.
-open_vcd            This command is auto loaded by Tcl. To explicitly load the 
+open_vcd            This command is auto loaded by Tcl. To explicitly load the
                     command type 'load_features simulator'.
-start_vcd           This command is auto loaded by Tcl. To explicitly load the 
+start_vcd           This command is auto loaded by Tcl. To explicitly load the
                     command type 'load_features simulator'.
-stop_vcd            This command is auto loaded by Tcl. To explicitly load the 
+stop_vcd            This command is auto loaded by Tcl. To explicitly load the
                     command type 'load_features simulator'.
 
 For help on an individual topic, type 'help <topic>'. For example:
 % help create_project
 
 Topic               Description
-checkpoint_vcd      This command is auto loaded by Tcl. To explicitly load the 
+checkpoint_vcd      This command is auto loaded by Tcl. To explicitly load the
                     command type 'load_features simulator'.
-close_vcd           This command is auto loaded by Tcl. To explicitly load the 
+close_vcd           This command is auto loaded by Tcl. To explicitly load the
                     command type 'load_features simulator'.
-current_vcd         This command is auto loaded by Tcl. To explicitly load the 
+current_vcd         This command is auto loaded by Tcl. To explicitly load the
                     command type 'load_features simulator'.
-flush_vcd           This command is auto loaded by Tcl. To explicitly load the 
+flush_vcd           This command is auto loaded by Tcl. To explicitly load the
                     command type 'load_features simulator'.
 generate_vcd_ports  Generate VCD ports for the instance
-limit_vcd           This command is auto loaded by Tcl. To explicitly load the 
+limit_vcd           This command is auto loaded by Tcl. To explicitly load the
                     command type 'load_features simulator'.
-log_vcd             This command is auto loaded by Tcl. To explicitly load the 
+log_vcd             This command is auto loaded by Tcl. To explicitly load the
                     command type 'load_features simulator'.
-open_vcd            This command is auto loaded by Tcl. To explicitly load the 
+open_vcd            This command is auto loaded by Tcl. To explicitly load the
                     command type 'load_features simulator'.
-start_vcd           This command is auto loaded by Tcl. To explicitly load the 
+start_vcd           This command is auto loaded by Tcl. To explicitly load the
                     command type 'load_features simulator'.
-stop_vcd            This command is auto loaded by Tcl. To explicitly load the 
+stop_vcd            This command is auto loaded by Tcl. To explicitly load the
                     command type 'load_features simulator'.
 
 For help on an individual topic, type 'help <topic>'. For example:
