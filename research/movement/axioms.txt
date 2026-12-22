@@ -1,0 +1,3 @@
+'Resident.certify' depends on axioms: [propext, Quot.sound]
+'Resident.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Resident.partition' depends on axioms: [propext, Quot.sound]

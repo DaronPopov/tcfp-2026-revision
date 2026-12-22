@@ -1,0 +1,6 @@
+2 faults rejected, fallback confirmed, silent device identity outside contract
+2 model versions 145 distinct 125 policies 2
+2 matched complete seed event histories and seven answer streams
+7 faults rejected, fallback confirmed, silent device identity outside contract
+7 model versions 64 distinct 50 policies 2
+7 matched complete seed event histories and seven answer streams

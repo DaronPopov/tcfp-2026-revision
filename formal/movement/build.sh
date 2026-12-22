@@ -1,0 +1,12 @@
+set -euo pipefail
+source tools/reproduce/env.sh
+log=$(mktemp)
+bash formal/reuse/build.sh > "$log" 2>"$log.err" || { tail "$log.err"; exit 1; }
+cmp "$log" research/reuse/axioms.txt
+d=$(head -1 "$log.err" |cut -d' ' -f3)
+cp formal/movement/Resident.lean "$d/"
+cd "$d"
+lake env lean -o .lake/build/lib/lean/Repair.olean Repair.lean >old
+cmp old repair.txt
+if grep -Ew 'sorry|admit|axiom|native_decide' Resident.lean; then exit 1; fi
+lake env lean Resident.lean
