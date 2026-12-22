@@ -28,3 +28,20 @@ foreach dir {in out} {
 }
 close $f
 write_xdc -force actual.xdc
+# Sorted lists can be crowded out by a reset tree. Re-query omitted starts.
+set f [open starts.txt w]
+foreach dt {max min} {
+ set left [get_ports -filter {DIRECTION == IN && NAME != clk}]
+ set total [llength $left]
+ for {set j 0} {$j<20 && [llength $left]>0} {incr j} {
+   set ps [get_timing_paths -quiet -delay_type $dt -from $left -max_paths 35000 -nworst 2]
+   if {![llength $ps]} break
+   foreach s [get_property STARTPOINT_PIN $ps] {set seen($dt,$s) 1}
+   set remaining {}
+   foreach s $left {if {![info exists seen($dt,$s)]} {lappend remaining $s}}
+   set left $remaining
+ }
+ puts $f "$dt $total inputs missing [llength $left]"
+}
+close $f
+report_timing -delay_type max -from [all_registers] -to [get_cells -hier -filter {IS_SEQUENTIAL && NAME =~ *pending*}] -max_paths 5 -file pending_reg.rpt

@@ -1,0 +1,2 @@
+max 151 inputs missing 0
+min 151 inputs missing 0

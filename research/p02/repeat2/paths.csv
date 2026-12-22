@@ -1,0 +1,5 @@
+report,slack,source,destination,path type,requirement,delay,levels,skew,uncertainty
+synth.rpt,4.893ns,rst,engine/site[0].tile/x_reg[0]/R,Setup (Max at Slow Process Corner),10.000ns  (sys rise@20.000ns - sys fall@10.000ns),4.563ns  (logic 0.488ns (10.695%)  route 4.075ns (89.305%)),4  (LUT2=2 LUT4=1 LUT6=1),0.924ns (DCD - SCD + CPR),0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+synth.rpt,0.268ns,reset_q_reg/C,launch_reg/D,Hold (Min at Fast Process Corner),0.000ns  (sys rise@0.000ns - sys rise@0.000ns),0.380ns  (logic 0.239ns (62.860%)  route 0.141ns (37.140%)),1  (LUT3=1),0.022ns (DCD - SCD - CPR),
+timing.rpt,2.625ns,rst,engine/site[2].tile/x_reg[0]/R,Setup (Max at Slow Process Corner),10.000ns  (sys rise@20.000ns - sys fall@10.000ns),6.740ns  (logic 1.053ns (15.623%)  route 5.687ns (84.377%)),5  (LUT2=3 LUT3=1 LUT4=1),0.924ns (DCD - SCD + CPR),0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+timing.rpt,0.158ns,engine/epoch_reg[1]/C,engine/epoch_reg[4]/D,Hold (Min at Fast Process Corner),0.000ns  (sys rise@0.000ns - sys rise@0.000ns),0.310ns  (logic 0.189ns (60.920%)  route 0.121ns (39.080%)),1  (LUT5=1),0.022ns (DCD - SCD - CPR),

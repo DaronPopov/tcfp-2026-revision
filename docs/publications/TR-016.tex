@@ -1,0 +1,79 @@
+\pdfvariable suppressoptionalinfo 767
+\input{style}
+\def\code{P02 / TR-016}
+\fancyfoot[L]{\small\sffamily\color{sea}PRIVATE TECHNICAL DRAFT\qquad P02\quad / \quad 22 DEC 2026}
+\begin{document}
+\begingroup\raggedright\hyphenpenalty=10000
+\opening{Timing Closure and Pipelined Event Propagation in TCFP}{The registered interface removes the historical hold failures under a specified on-chip peer contract. Local pipelining shortens the arithmetic path but costs two extra edges per propagation step. On these small networks a conventional synchronous sweep can finish sooner.}
+\endgroup
+\parthead{What was failing?}
+
+P01 maintained signed and Boolean fields without host-issued arithmetic rounds. The two routed designs remained timing failures. Reopening their sealed checkpoints in Vivado 2025.2 reproduced a 0.502 ns hold deficit at the input to a bias register. In the smaller implementation a zero-minimum input met a capture clock delayed by 0.973 ns. The data path contained no logic and 0.924 ns of routing. Merely stretching the period would leave that same-edge requirement unchanged.
+
+\lead{The large design.} The rule register fed a metadata output through 14.770 ns of logic and routing. The resulting setup slack was $-5.013$ ns. Removing that output would still leave a $-2.542$ ns register path to a pending bit. The latter crossed 30 levels, including 21 carry primitives. Of the 14.300 ns data delay, 8.209 ns was routing. Operand validation and the global clear also affected phase and bias enables.
+
+\lead{New boundary.} B1 puts a request register and an immutable reply bank around the existing engine. Rising edges implement every register. A synchronous client outside the implementation launches on the falling edge with zero to one ns of delay and samples on the falling edge with one ns setup and zero hold. This reserves a half-cycle aperture at both sides. Client placement and the physical clock source remain outside the out-of-context model. There are no path exceptions. The external protocol is deliberately different from P01.
+
+\lead{Observations.} An admitted event atomically replaces selected inputs and sender flags. A reply presents all phases and status at a single completed version. No new event can enter until the prior response drains. Reset cancels the session. Epoch wrap assumes one ordered client and no replay.
+\newpage
+\parthead{What survives the pipeline?}
+For a ranked torus let the rank of $(i,j)$ be $(i+j)\bmod n$. A sender on the last rank is cut. North and west are the only incoming ports and inactive terms contribute zero. With $C$ the signed 32-bit clip, the rule is
+\[
+ F_i(x)=C(C(x_N+x_W)+b_i).
+\]
+Unit taps are exact. The operands $2^{31}-1,1,-1$ distinguish the two clips from one final clip. Raw zero and $2^{31}-1$ close under saturated OR. The cyclic variant uses north alone and requires least source reachability. After a source removal the engine clears all derived phases and reseeds from the updated source vector. A true column could otherwise support itself forever.
+
+\lead{B2.} The first edge captures the clipped neighbor sum on pending sites. The second captures the clipped result with bias. The third compares and writes on change, notifying enabled receivers. Transaction ownership freezes the rule and inputs across these edges. Equal stage latency keeps a cohort aligned without global issue. Initial work arises only from one admission. Subsequent work arises only on publication. A second predecessor change during an unfinished sample is unreachable under this rule. The argument does not extend to variable-latency links.
+
+\lead{Invariant.} Outside pending or in-flight work, the stored phase satisfies its local equation. At publication all active results refer to the same prior committed vector. A newly stale receiver must have a changed predecessor and gets its notification on that edge. Thus every cohort refines one synchronous step. Empty pending plus empty valid stages permits a stable reply. A ranked induction needs at most $n$ cohorts. Rings may consume one more unchanged return. The consumer must eventually acknowledge for subsequent work to begin.
+
+\lead{Evidence.} Three Lean lemmas cover masked publication, preservation and empty-state soundness under the stated premises. A 38-step Yosys SAT check covers two free source vectors on side two with stalls. The script also repeats the P01 18-step control. These results do not establish universal RTL or gate equivalence.
+\newpage
+\parthead{Cost per complete stream}
+The held-out synthetic input consists of 16 versions, including initialization and any deletion rebuild. The table gives P01 busy clocks and full P02 service clocks. Service includes a take for every version. The CPU column gives measured hot medians in ns per stream for identical observations.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Task & P01 busy & B1 & B2 & Fixed & CPU ns\\
+\midrule
+2 ranked &53&101&143&96&66.69\\
+2 cyclic &54&102&146&96&61.52\\
+2 signed &52&100&140&96&186.44\\
+7 ranked &85&133&239&176&206.54\\
+7 cyclic &92&140&260&176&165.16\\
+7 signed &99&147&281&176&1230.13\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Timing windows.} For $h$ cohorts, P01 uses $h+2$ busy clocks, B1 uses $h+4$ and B2 uses $3h+4$. Add one take and any stalls. The signed seven-side trace has 67 cohorts. B2 costs 265 busy clocks and 281 including drain. The 20 percent retention target fails. Even so, 265 is far below the 3,626 global command clocks in A08. The same trace has 504 phase writes, 591 evaluations and 2,136 tile metadata edges. Each evaluation enables two buffer writes. Switching power cannot be deduced.
+
+\lead{Comparison.} A dense stencil with $n$ parallel rounds uses 5,488 site opportunities on the larger graph. It takes fewer clocks than B2. Only the smaller comparator has a routed trial. On an i7-11700, the original compact Boolean and signed worklist benchmark ran three processes with 31 timed batches each. A separate rebuild returned 1,346.38 ns for the larger signed case. We use the faster 1,230.125 ns. This allows at most 4.378 ns per B2 service clock even before pricing the peer.
+
+\lead{Movement.} Each large parallel request presents 1,678 bits. With 19 status bits and 1,568 phase bits per reply, full serialization at one Gbit/s alone would take 52.24 microseconds per trace. There is no implemented serial adapter.
+\newpage
+\parthead{Implementation and decision}
+
+\lead{Registered cores.} Vivado 2025.2 implemented the two-site side on xc7a35tcpg236-1 at 20 ns and the seven-site side on xc7a200tfbg484-1 at 11.765 ns. All values below refer to routed designs. Setup and hold columns report the worst slacks in ns. No design used DSP or block RAM.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Implementation & LUT & FF & Setup & Hold\\
+\midrule
+Small B1 &655&602&2.625&0.158\\
+Small B2 &959&866&2.843&0.143\\
+Small fixed &706&595&3.770&0.146\\
+Large B2 first &11859&9956&$-0.187$&0.142\\
+Large B2 optimized &11861&9956&0.022&0.142\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Constraint sensitivity.} The first large route repaired internal setup with 0.147 ns to spare. The remaining 173 failing setup endpoints included reset to a phase register. One post-route AggressiveExplore pass and preserved routing reduced the deficit without changing the clock. Worst internal slack reached 0.222 ns. Reset to the tile 21 bias enable now has 5.545 ns of delay, including 5.049 ns on nets. The 22 ps margin is a result for one implementation. It leaves little room for integration changes.
+
+\lead{Decision.} Keep B1 for the smaller graph and B2 for the larger. With no peer stalls the large signed stream projects to 3305.965 ns. This exceeds the best measured CPU reference by a factor of 2.69 before host costs. Physical trials are premature. A future digital study would need a real producer, a buffered receiver, a routed large fixed-round control and a new timing audit with the client present.
+
+\lead{Evidence.} The private repository stores the path inventories, per-version ledger, gate status and model limitations under research/p02. The registered shell and tests live in hardware/p02. The Lean results and bounded checks apply only within their documented abstractions and horizons. Functional gate replay, static analysis and timed simulation have separate scopes. Both historical P01 timing failures stand.
+\end{document}

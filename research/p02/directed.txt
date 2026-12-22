@@ -1,0 +1,3 @@
+PASS held deletion, 55 stalls, 512 no-ops and two wraps
+hardware/p02/stall.sv:38: $finish called at 26420000 (1ps)
+10000 tile cases passed

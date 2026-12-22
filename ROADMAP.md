@@ -1,5 +1,7 @@
 # Next research choices
 
+**After P02.** Defer bring-up. Any new comparison needs an implemented source and sink, reset distribution and a matched large fixed-round control. [Decision](research/p02/README.md)
+
 **After P01.** Keep integration deferred. Any new work requires a separately authorized producer, receiver and timing experiment. [Decision](research/p01/README.md)
 
 **A08 decision.** Preserve the experimental architecture. No further pass scheduled. [Conditions for reopening P01](research/dynamic/README.md#decision)

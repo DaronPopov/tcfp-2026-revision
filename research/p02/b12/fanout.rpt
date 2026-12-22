@@ -1,0 +1,29 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Tue Dec 22 10:06:42 2026
+| Command      : report_high_fanout_nets -file fanout.rpt
+| Design       : p02_shell
+| Device       : xc7a35t
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+High Fan-out Nets Information
+
+1. Summary
+----------
+
++-------------------------------------+--------+-------------+
+| Net Name                            | Fanout | Driver Type |
++-------------------------------------+--------+-------------+
+| engine/site[3].tile/reset_q_reg_0   |    326 | LUT2        |
+| engine/done                         |    155 | FDRE        |
+| put                                 |    149 | LUT3        |
+| engine/site[3].tile/reset_q_reg     |    145 | LUT2        |
+| engine/site[3].tile/rule_reg[0]     |    137 | LUT2        |
+| engine/site[0].tile/bias[31]_i_3[0] |    128 | LUT2        |
+| engine/site[2].tile/gate_2          |    101 | FDRE        |
+| engine/site[0].tile/gate_0          |    101 | FDRE        |
+| engine/site[3].tile/gate_3          |    101 | FDRE        |
+| engine/site[1].tile/gate_1          |    100 | FDRE        |
++-------------------------------------+--------+-------------+

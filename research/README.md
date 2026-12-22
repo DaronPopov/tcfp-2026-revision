@@ -1,5 +1,7 @@
 # Research and failure index
 
+[P02 · Timing closure and pipelined propagation](p02/README.md) · [Gates](p02/gates.md)
+
 [P01 · Event-driven spatial dataflow](p01/README.md) · [Gates](p01/gates.md)
 
 [A08 · Dynamic dependencies and P01 decision](dynamic/README.md) · [Qualification](dynamic/gates.md)

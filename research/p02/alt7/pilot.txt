@@ -1,0 +1,20 @@
+21cc3d1ee0fa03cc08d2aedc36e63081b91fb680531cfbb410d5097164f4fd1b  timed.v
+41d8080e569ddd64b8bb3cf8cd0f4c5e7c6799c642daa34e95cc1f950683eb6c  timed.sdf
+6835021554e2df91e026496625b6a681f6cc0a61f4a003b37cc07dcd974bebfb  timed.out
+INFO: [XSIM 43-3451] SDF backannotation process started with SDF file "timed.sdf", for root module "tb(N=7)/dut".
+INFO: [XSIM 43-3452] SDF backannotation was successful for SDF file "timed.sdf", for root module "tb(N=7)/dut".
+P 0 49 0 0 4 31
+P 1 112 42 7 25 2
+P 2 4 0 1 7 4
+P 3 52 12 2 25 1
+P 4 84 30 6 22 3
+P 5 4 0 1 7 0
+P 6 4 0 1 7 2
+P 7 0 0 0 4 4
+P 8 145 42 9 22 1
+P 9 9 0 2 7 3
+P 10 9 0 2 7 0
+P 11 225 44 24 13 2
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:00.00
+	Maximum resident set size (kbytes): 5370260
+	Exit status: 124

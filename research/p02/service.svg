@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="830" font-family="sans-serif" fill="#153450" font-size="14">
+<rect width="100%" height="100%" fill="#f6f8fb"/>
+<text x="32" y="42" font-size="25">P02   /   What a full observation costs</text>
+<text x="32" y="76" font-size="14">16 versions, every result observed. Whole-stream nanoseconds on a logarithmic axis.</text>
+<path d="M190.0 103 L190.0 392" stroke="#c5d2da" stroke-width="1"/>
+<text x="180.0" y="98" font-size="14">10</text>
+<path d="M370.0 103 L370.0 392" stroke="#c5d2da" stroke-width="1"/>
+<text x="360.0" y="98" font-size="14">100</text>
+<path d="M550.0 103 L550.0 392" stroke="#c5d2da" stroke-width="1"/>
+<text x="540.0" y="98" font-size="14">1,000</text>
+<path d="M730.0 103 L730.0 392" stroke="#c5d2da" stroke-width="1"/>
+<text x="720.0" y="98" font-size="14">10,000</text>
+<path d="M910.0 103 L910.0 392" stroke="#c5d2da" stroke-width="1"/>
+<text x="900.0" y="98" font-size="14">100,000</text>
+<text x="32" y="135" font-size="14">2×2  reach</text>
+<path d="M338.33258189850517 130 L699.1587813763576 130" stroke="#b4c4cb" stroke-width="3"/>
+<circle cx="338.33258189850517" cy="130" r="5" fill="#284d7c"/>
+<circle cx="604.9632465003923" cy="130" r="5" fill="#16817c"/>
+<circle cx="699.1587813763576" cy="130" r="5" fill="#c95718"/>
+<text x="32" y="183" font-size="14">2×2  ring</text>
+<path d="M332.02234159501944 178 L699.3904052694945 178" stroke="#b4c4cb" stroke-width="3"/>
+<circle cx="332.02234159501944" cy="178" r="5" fill="#284d7c"/>
+<circle cx="605.7334301366618" cy="178" r="5" fill="#16817c"/>
+<circle cx="699.3904052694945" cy="178" r="5" fill="#c95718"/>
+<text x="32" y="231" font-size="14">2×2  flow</text>
+<path d="M418.6959887271048 226 L698.9264691496885 226" stroke="#b4c4cb" stroke-width="3"/>
+<circle cx="418.6959887271048" cy="226" r="5" fill="#284d7c"/>
+<circle cx="604.1853992195166" cy="226" r="5" fill="#16817c"/>
+<circle cx="698.9264691496885" cy="226" r="5" fill="#c95718"/>
+<text x="32" y="279" font-size="14">7×7  reach</text>
+<path d="M426.70187518592866 274 L863.3389239188616 274" stroke="#b4c4cb" stroke-width="3"/>
+<circle cx="426.70187518592866" cy="274" r="5" fill="#284d7c"/>
+<circle cx="630.818169842832" cy="274" r="5" fill="#16817c"/>
+<circle cx="863.3389239188616" cy="274" r="5" fill="#c95718"/>
+<text x="32" y="327" font-size="14">7×7  ring</text>
+<path d="M409.22479899916823 322 L863.6889686409457 322" stroke="#b4c4cb" stroke-width="3"/>
+<circle cx="409.22479899916823" cy="322" r="5" fill="#284d7c"/>
+<circle cx="637.4017503069144" cy="322" r="5" fill="#16817c"/>
+<circle cx="863.6889686409457" cy="322" r="5" fill="#c95718"/>
+<text x="32" y="375" font-size="14">7×7  flow</text>
+<path d="M566.1908640666938 370 L864.0374529102954 370" stroke="#b4c4cb" stroke-width="3"/>
+<circle cx="566.1908640666938" cy="370" r="5" fill="#284d7c"/>
+<circle cx="643.4736852550816" cy="370" r="5" fill="#16817c"/>
+<circle cx="864.0374529102954" cy="370" r="5" fill="#c95718"/>
+<circle cx="72" cy="426" r="5" fill="#284d7c"/>
+<text x="86" y="431" font-size="14">CPU measured</text>
+<circle cx="382" cy="426" r="5" fill="#16817c"/>
+<text x="396" y="431" font-size="14">Routed period × service clocks</text>
+<circle cx="692" cy="426" r="5" fill="#c95718"/>
+<text x="706" y="431" font-size="14">Plus modeled 1 Gbit/s payload</text>
+<text x="32" y="490" font-size="20">Signed stream   /   response serialization sensitivity</text>
+<text x="32" y="524" font-size="14">Additional response time in ns at 1 Gbit/s. Includes status every version. Input excluded.</text>
+<text x="32" y="572" font-size="14">Side 2   every 1</text>
+<path d="M190 567 L255.856 567" stroke="#16817c" stroke-width="16"/>
+<text x="265.856" y="572" font-size="14">2,352</text>
+<text x="32" y="620" font-size="14">Side 2   every 4</text>
+<path d="M190 615 L212.848 615" stroke="#16817c" stroke-width="16"/>
+<text x="222.848" y="620" font-size="14">816</text>
+<text x="32" y="668" font-size="14">Side 7   every 1</text>
+<path d="M190 663 L900.976 663" stroke="#16817c" stroke-width="16"/>
+<text x="910.976" y="668" font-size="14">25,392</text>
+<text x="32" y="716" font-size="14">Side 7   every 4</text>
+<path d="M190 711 L374.12800000000004 711" stroke="#16817c" stroke-width="16"/>
+<text x="384.12800000000004" y="716" font-size="14">6,576</text>
+<text x="32" y="778" font-size="14">A synchronous wide take costs one edge per version. Serial costs are hypothetical and exclude framing.</text>
+<text x="32" y="804" font-size="14">The every-fourth projection assumes a client discards unused fields. The implemented snapshot always holds every phase.</text>
+</svg>

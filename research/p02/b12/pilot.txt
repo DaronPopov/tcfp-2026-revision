@@ -1,0 +1,6 @@
+e20ffa3b36a5c13e5952d8adea8697cda08bd592e423358311241284e55df375  timed.v
+a91e9448a449400e669ce95990fe6f75a442c07cafffbe98ccc336945f074ea4  timed.sdf
+01794aae14131c083dd71deaea7de14ea8c3870cede94dd93db49b4836f607cc  timed.out
+INFO: [XSIM 43-3451] SDF backannotation process started with SDF file "timed.sdf", for root module "tb/dut".
+INFO: [XSIM 43-3452] SDF backannotation was successful for SDF file "timed.sdf", for root module "tb/dut".
+PASS

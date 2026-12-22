@@ -6,3 +6,9 @@ LUT3 FATAL: hardware/p01/test.sv:39: race           1           0 pending=1 exp=
 LUT4 pass
 LUT5 FATAL: hardware/p01/test.sv:39: race           1           0 pending=x exp=1 move=X exp=1 phases=00000000000000000000000000000000
 LUT6 FATAL: hardware/p01/test.sv:44:
+unisims
+static x
+transition 1
+xeclib
+static 1
+transition 1

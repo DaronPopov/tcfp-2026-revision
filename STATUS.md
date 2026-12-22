@@ -1,4 +1,6 @@
-# Current evidence · P01
+# Current evidence · P02
+
+**P02 · Digital only.** Both registered cores closed under a synchronous peer contract. The 7×7 route has 22 ps setup margin. [Qualification](research/p02/gates.md)
 
 **P01 · Experimental only.** Local event semantics passed sampled RTL and routed functional replay. Timing closure failed on both parts. [Evidence](research/p01/gates.md)
 
