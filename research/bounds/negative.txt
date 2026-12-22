@@ -1,0 +1,6 @@
+equal moments, half shift (-5, -2, -2) (-4, -4, -1) (-9, 33) (-5, 11) (-5, 9)
+equal moments, clipped +4 [2147483642, 2147483645, 2147483645] [2147483643, 2147483643, 2147483646] [2147483646, 2147483647, 2147483647] [2147483647, 2147483647, 2147483647]
+side 2 first north-only arrival 1 five terminal mutations caught
+side 7 first north-only arrival 6 five terminal mutations caught
+partial deliveries rejected, dropped requests caught by ledger, stale dense reply only by oracle
+equality, no budget, invalid dimensions and monotone overhead OK

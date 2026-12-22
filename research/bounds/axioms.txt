@@ -1,0 +1,5 @@
+'Resident.cone' depends on axioms: [propext, Quot.sound]
+'Resident.affine' depends on axioms: [propext]
+'Resident.serial' depends on axioms: [Quot.sound]
+'Resident.noCrossover' depends on axioms: [propext, Quot.sound]
+'Resident.lossOfOrder' depends on axioms: [propext]

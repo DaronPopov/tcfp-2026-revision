@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 910" font-family="sans-serif" fill="#18374b"><rect width="1120" height="910" fill="#f4f7f8"/>
+<text x="30" y="42" font-size="26" font-weight="700">A07   /   What stays expensive with resident data?</text>
+<text x="30" y="71" font-size="14" font-weight="400">7 × 7 digital reference    •    One cold stream per case    •    Delay uses eight ticks    •    Budgets exclude host costs</text>
+<rect x="24" y="95" width="526.000" height="247" fill="white" rx="2"/>
+<text x="42" y="128" font-size="18" font-weight="700">01   Busy clocks · simulated</text>
+<text x="42" y="154" font-size="14" font-weight="400">Issue to launch / tile / barrier / gaps / wrapper</text>
+<text x="42" y="198" font-size="14" font-weight="400">offset</text>
+<rect x="134" y="185" width="72.000" height="16" fill="#166d73" rx="2"/>
+<rect x="206.0" y="185" width="72.500" height="16" fill="#3f6790" rx="2"/>
+<rect x="278.5" y="185" width="16.000" height="16" fill="#965325" rx="2"/>
+<rect x="294.5" y="185" width="30.000" height="16" fill="#b48533" rx="2"/>
+<rect x="324.5" y="185" width="2.000" height="16" fill="#50375b" rx="2"/>
+<text x="335.5" y="198" font-size="14" font-weight="400">385</text>
+<text x="42" y="248" font-size="14" font-weight="400">trajectory</text>
+<rect x="134" y="235" width="121.500" height="16" fill="#166d73" rx="2"/>
+<rect x="255.5" y="235" width="125.000" height="16" fill="#3f6790" rx="2"/>
+<rect x="380.5" y="235" width="27.000" height="16" fill="#965325" rx="2"/>
+<rect x="407.5" y="235" width="52.000" height="16" fill="#b48533" rx="2"/>
+<rect x="459.5" y="235" width="2.000" height="16" fill="#50375b" rx="2"/>
+<text x="470.5" y="248" font-size="14" font-weight="400">655</text>
+<text x="42" y="298" font-size="14" font-weight="400">delay</text>
+<rect x="134" y="285" width="36.000" height="16" fill="#166d73" rx="2"/>
+<rect x="170.0" y="285" width="36.000" height="16" fill="#3f6790" rx="2"/>
+<rect x="206.0" y="285" width="8.000" height="16" fill="#965325" rx="2"/>
+<rect x="214.0" y="285" width="0.000" height="16" fill="#b48533" rx="2"/>
+<rect x="214.0" y="285" width="16.000" height="16" fill="#50375b" rx="2"/>
+<text x="239.0" y="298" font-size="14" font-weight="400">192</text>
+<rect x="42" y="310" width="10.000" height="10" fill="#166d73" rx="2"/>
+<text x="57" y="320" font-size="12" font-weight="400">front</text>
+<rect x="136" y="310" width="10.000" height="10" fill="#3f6790" rx="2"/>
+<text x="151" y="320" font-size="12" font-weight="400">tile</text>
+<rect x="230" y="310" width="10.000" height="10" fill="#965325" rx="2"/>
+<text x="245" y="320" font-size="12" font-weight="400">barrier</text>
+<rect x="324" y="310" width="10.000" height="10" fill="#b48533" rx="2"/>
+<text x="339" y="320" font-size="12" font-weight="400">gap</text>
+<rect x="418" y="310" width="10.000" height="10" fill="#50375b" rx="2"/>
+<text x="433" y="320" font-size="12" font-weight="400">outer</text>
+<rect x="572" y="95" width="526.000" height="247" fill="white" rx="2"/>
+<text x="590" y="128" font-size="18" font-weight="700">02   Time per job · ns, log scale</text>
+<text x="590" y="154" font-size="14" font-weight="400">CPU measured / compute at constraint / projected total</text>
+<text x="590" y="197" font-size="14" font-weight="400">offset</text>
+<rect x="738.9611106476474" y="185" width="8.000" height="6" fill="#166d73" rx="2"/>
+<rect x="853.178422406945" y="191" width="8.000" height="6" fill="#3f6790" rx="2"/>
+<rect x="1013.5172777903922" y="197" width="8.000" height="6" fill="#965325" rx="2"/>
+<text x="590" y="244" font-size="14" font-weight="400">trajectory</text>
+<rect x="736.0803114646608" y="232" width="8.000" height="6" fill="#166d73" rx="2"/>
+<rect x="863.7943286491759" y="238" width="8.000" height="6" fill="#3f6790" rx="2"/>
+<rect x="1014.3214213435289" y="244" width="8.000" height="6" fill="#965325" rx="2"/>
+<text x="590" y="291" font-size="14" font-weight="400">delay</text>
+<rect x="747.326724243745" y="279" width="8.000" height="6" fill="#166d73" rx="2"/>
+<rect x="839.2790853699171" y="285" width="8.000" height="6" fill="#3f6790" rx="2"/>
+<rect x="1018.5182185479846" y="291" width="8.000" height="6" fill="#965325" rx="2"/>
+<text x="680" y="324" font-size="12" font-weight="400">10^0</text>
+<text x="772" y="324" font-size="12" font-weight="400">10^2</text>
+<text x="864" y="324" font-size="12" font-weight="400">10^4</text>
+<text x="956" y="324" font-size="12" font-weight="400">10^6</text>
+<text x="1048" y="324" font-size="12" font-weight="400">10^8</text>
+<rect x="24" y="360" width="526.000" height="247" fill="white" rx="2"/>
+<text x="42" y="393" font-size="18" font-weight="700">03   Observation cadence · projected ms</text>
+<text x="42" y="419" font-size="14" font-weight="400">One replacement/tick. Total time per observed row.</text>
+<text x="42" y="462" font-size="14" font-weight="400">every 1 ticks</text>
+<rect x="172" y="450" width="52.894" height="13" fill="#965325" rx="2"/>
+<text x="462" y="462" font-size="14" font-weight="400">3.40</text>
+<text x="42" y="492" font-size="14" font-weight="400">every 4 ticks</text>
+<rect x="172" y="480" width="138.437" height="13" fill="#965325" rx="2"/>
+<text x="462" y="492" font-size="14" font-weight="400">8.90</text>
+<text x="42" y="522" font-size="14" font-weight="400">every 8 ticks</text>
+<rect x="172" y="510" width="252.513" height="13" fill="#965325" rx="2"/>
+<text x="462" y="522" font-size="14" font-weight="400">16.23</text>
+<rect x="572" y="360" width="526.000" height="247" fill="white" rx="2"/>
+<text x="590" y="393" font-size="18" font-weight="700">04   Update density · encoded bytes</text>
+<text x="590" y="419" font-size="14" font-weight="400">Two observed rows per stream. All retire 8 commands.</text>
+<text x="590" y="462" font-size="14" font-weight="400">0 writes/tick</text>
+<rect x="720" y="450" width="158.582" height="13" fill="#b48533" rx="2"/>
+<text x="1010" y="462" font-size="14" font-weight="400">1246.00</text>
+<text x="590" y="492" font-size="14" font-weight="400">1 writes/tick</text>
+<rect x="720" y="480" width="176.400" height="13" fill="#b48533" rx="2"/>
+<text x="1010" y="492" font-size="14" font-weight="400">1386.00</text>
+<text x="590" y="522" font-size="14" font-weight="400">7 writes/tick</text>
+<rect x="720" y="510" width="267.273" height="13" fill="#b48533" rx="2"/>
+<text x="1010" y="522" font-size="14" font-weight="400">2100.00</text>
+<rect x="24" y="625" width="526.000" height="247" fill="white" rx="2"/>
+<text x="42" y="658" font-size="18" font-weight="700">05   A06 budget · clocks/block</text>
+<text x="42" y="684" font-size="14" font-weight="400">Hypothetical serial ceiling, 185 blocks. Need 6 hops.</text>
+<text x="42" y="727" font-size="14" font-weight="400">20 ns clock</text>
+<rect x="172" y="715" width="100.369" height="13" fill="#50375b" rx="2"/>
+<text x="462" y="727" font-size="14" font-weight="400">0.72</text>
+<text x="42" y="757" font-size="14" font-weight="400">11.765 ns clock</text>
+<rect x="172" y="745" width="170.623" height="13" fill="#50375b" rx="2"/>
+<text x="462" y="757" font-size="14" font-weight="400">1.22</text>
+<text x="42" y="787" font-size="14" font-weight="400">10 ns clock</text>
+<rect x="172" y="775" width="200.738" height="13" fill="#50375b" rx="2"/>
+<text x="462" y="787" font-size="14" font-weight="400">1.43</text>
+<rect x="572" y="625" width="526.000" height="247" fill="white" rx="2"/>
+<text x="590" y="658" font-size="18" font-weight="700">06   Resource sensitivity · hypothetical μs</text>
+<text x="590" y="684" font-size="14" font-weight="400">Six clocks per block, 11.765 ns. No fill or I/O.</text>
+<text x="590" y="727" font-size="14" font-weight="400">CPU measured</text>
+<rect x="720" y="715" width="53.052" height="13" fill="#166d73" rx="2"/>
+<text x="1010" y="727" font-size="14" font-weight="400">2.65</text>
+<text x="590" y="757" font-size="14" font-weight="400">1 engines</text>
+<rect x="720" y="745" width="261.183" height="13" fill="#166d73" rx="2"/>
+<text x="1010" y="757" font-size="14" font-weight="400">13.06</text>
+<text x="590" y="787" font-size="14" font-weight="400">2 engines</text>
+<rect x="720" y="775" width="131.297" height="13" fill="#166d73" rx="2"/>
+<text x="1010" y="787" font-size="14" font-weight="400">6.56</text>
+<text x="590" y="817" font-size="14" font-weight="400">4 engines</text>
+<rect x="720" y="805" width="66.355" height="13" fill="#166d73" rx="2"/>
+<text x="1010" y="817" font-size="14" font-weight="400">3.32</text>
+<text x="590" y="847" font-size="14" font-weight="400">5 engines</text>
+<rect x="720" y="835" width="52.237" height="13" fill="#166d73" rx="2"/>
+<text x="1010" y="847" font-size="14" font-weight="400">2.61</text>
+</svg>
