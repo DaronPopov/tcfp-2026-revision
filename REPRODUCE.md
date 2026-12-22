@@ -1,8 +1,12 @@
 # Reproduce offline
 
+## Resident signed moments
+
+[Run A06 and rebuild TR-012](algorithms/spatial/moments/README.md). Check the integrated tree with `sha256sum --quiet -c manifests/moments.sha256`.
+
 ## Channel screening
 
-Run `python3 -B algorithms/spatial/features/features.py` for the small example. [A05 replay and prerequisites](algorithms/spatial/features/README.md) cover simulation, proofs, timing and TR-011. Check the current seal with `sha256sum --quiet -c manifests/features.sha256`.
+Run `python3 -B algorithms/spatial/features/features.py` for the small example. [A05 replay and prerequisites](algorithms/spatial/features/README.md) cover simulation, proofs, timing and TR-011. In the original A05 export check its seal with `sha256sum --quiet -c manifests/features.sha256`.
 
 ## Resident applications
 
@@ -54,11 +58,11 @@ The paper driver builds TR-007 twice and compares the bytes. Its generated outpu
 ## Frozen reference and archives
 
 ~~~bash
-bash research/features/history.sh
+bash research/moments/history.sh
 python3 -B research/retention/links.py
 ~~~
 
-Use a Git clone containing A04 and its ancestry. The first script exports A04, A03, A02, A01-ORG, R02 and R01 to temporary directories, verifies their original manifests against the original reader guides, regenerates the R02 catalogs in the export, replays the measurement audit and simulates the existing two-reset bench. The A01 reader guides have their own seal. Never update an older expected hash to validate them.
+Use a Git clone containing A05 and its ancestry. The first script exports A05, A04, A03, A02, A01-ORG, R02 and R01 to temporary directories, verifies their original manifests against the original reader guides, regenerates the R02 catalogs in the export, replays the measurement audit and simulates the existing two-reset bench. The A01 reader guides have their own seal. Never update an older expected hash to validate them.
 
 On the original workstation only, also run the following read-only audits. They need the [historical roots](research/archive/roots.json), archived implementation caches and tools. The H01 preload check must report exactly its [four recorded differences](R02-LEDGER.md).
 

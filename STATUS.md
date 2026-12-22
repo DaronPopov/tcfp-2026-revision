@@ -1,4 +1,6 @@
-# Current evidence · A05
+# Current evidence · A06
+
+**A06 · Resident moments.** A single load yields exact signed sums and energies for bounded sensor windows. Later calibration queries need only the summary. CPU construction remains cheaper. [Results](research/moments/README.md) · [Gates](research/moments/gates.md)
 
 **A05 · Channel screening.** Signed sample blocks yielded safe pair-selection bounds. CPU screening was cheaper than offloading. The device computes features, the host constructs independent tasks. [Results](research/features/README.md) · [Gates](research/features/gates.md)
 

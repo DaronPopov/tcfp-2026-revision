@@ -1,5 +1,7 @@
 # TCFP · spatial computation with fixed-point tiles
 
+[Score later calibration targets from two moments](algorithms/spatial/moments/README.md) · [Results and cost comparison](research/moments/README.md)
+
 [Try multichannel screening](algorithms/spatial/features/README.md) or see [which pair tests a spatial summary can safely eliminate](research/features/README.md).
 
 [Run two resident pipelines](algorithms/spatial/resident/README.md) to see how one scan feeds the next and how a filter consumes its own intermediate grid. [Compare against native CPU execution](research/resident/README.md).

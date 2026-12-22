@@ -1,0 +1,86 @@
+\pdfvariable suppressoptionalinfo 767
+\input{style}
+\def\code{A06 / TR-012}
+\fancyfoot[L]{\small\sffamily\color{sea}PRIVATE TECHNICAL DRAFT\qquad A06\quad / \quad 22 DEC 2026}
+\begin{document}
+\opening{Sufficient Spatial Representations and Resident Data Reuse on TCFP}{One resident program computes both signed sums and energies. Together they answer every later per-channel squared calibration error query exactly. A streamed 257-channel window shrinks from 14,906 to 3,096 bytes after host merging. The 7 by 7 digital path moves 179,933 bytes to construct it. The CPU builds the identical representation more cheaply even with ideal communication.}
+
+\parthead{What can the caller discard?}
+Consider a sensor window. Each channel has $1\le T\le29$ signed counts $x_i$ with $|x_i|\le16384$ and a common unit of $1/256$. After discarding the window the caller may choose any signed 16-bit calibration target $c$. Return one exact integer per channel in count-squared units. With $S=\sum x_i$ and $E=\sum x_i^2$,
+\[
+   L(c)=\sum_i(x_i-c)^2=E-2cS+Tc^2.
+\]
+At fixed shape, two windows give the same answers precisely when their per-channel moments agree. Expansion proves sufficiency. Conversely $L(0)=E$ and $2S=E+T-L(1)$. This characterizes the required information without claiming a minimum byte encoding. Constant sequences already give $32769^D$ distinguishable answers across $D$ channels.
+
+\lead{Additional observables.} Mean is $S/T$, population variance is $(TE-S^2)/T^2$ and sample variance divides the same numerator by $T(T-1)$ for $T>1$. These are exact rational consequences. Timings cover the loss queries. A common scale divides squared answers by $65536$ for physical units.
+
+\lead{Where sufficiency ends.} Against a fixed partner $(1)$, $(1)$ and $(-1)$ have equal energy but opposite dot products. Even both moments cannot distinguish $(1,0)$ from $(0,1)$. Their first elements and residuals after removing that element differ. Updating a moving window needs the outgoing sample or equivalent information. Queries for all coordinate projections would recover every sample.
+
+\lead{Serialization.} A 12-byte header binds schema, generation, channel count and length. Each channel contributes a signed 32-bit sum and 64-bit energy. A separate process sees only these bytes and the public contract and targets. The host verifies results against raw samples outside that process. This separation demonstrates data dependence and gives no privacy or device freshness guarantee.
+
+\newpage
+\parthead{One load, two reductions}
+Time runs south along each column. Only north has unit weight. In a block of side $n$ each genuine sample enters one site, with zeros for padding. The host duplicates $u=256x$ in phase and bias during one four-word load. Signed Q16.16 squaring gives $\lfloor u^2/65536\rfloor=x^2$ exactly. Even seven squares total at most $1,879,048,192$. Absolute scaled signed sums stay below $30$ million.
+
+\begin{center}
+\small
+\begin{tabular}{lllll}
+\toprule
+After & Phase & Field & Coupling & Bias\\
+\midrule
+Load & $u$ & 0 & 0 & $u$\\
+\texttt{50A} & $u$ & $x^2$ & sampled & $u$\\
+\texttt{4E8} $\times(n-2)$ & partial sum & $x^2$ & sampled & $u$\\
+\texttt{7E8} & held & $x^2$ & sampled & $256S$\\
+\texttt{41B} & $x^2$ & $x^2$ & sampled & held\\
+\texttt{468} $\times(n-1)$ & $E$ & $x^2$ & $E-x^2$ & $256S$\\
+\bottomrule
+\end{tabular}
+
+\small Terminal site only. $S,E$ here denote block moments.
+\end{center}
+
+\lead{Dependency argument.} Let $v_i$ denote scaled counts or squares. Start $p_0(i)=v_i$. For $i>0$ put $p_{j+1}(i)=\mathrm{clip}(p_j(i-1)+v_i)$. The new top value may be arbitrary. Induction along $i=j$ gives the exact first $j+1$ terms. The last signed add targets bias directly. Copying the still-live square initializes a second diagonal while bias survives. Another step can wrap and count a sample twice. Opposite ports alias on the small torus, but the opposite weight is zero.
+
+\lead{Merge.} Channel and time quotient and remainder identify each sample uniquely. Read terminal tuples for genuine columns, divide signed sums by 256 and add block moments in wide host arithmetic. Padding adds no moments and does not increase $T$. Clipped grouping outside the guard is unsafe. With signed maximum $M$, sequential $(M,1,-1)$ ends at $M-1$ while merging the latter pair first gives $M$.
+
+\lead{Evidence.} Lean \texttt{Moments.joint} checks the diagonal pair under arbitrary edge values. \texttt{Screen.adc} supplies the word square. \texttt{Moments.merge}, \texttt{sufficient} and \texttt{necessary} cover concatenation and loss. Register routing is a separate argument checked against the C++ emulator and RTL. Across three routes, 60 simulated blocks give 360 retirements and 9,000 tile receipts. No translation or physical proof follows.
+
+\newpage
+\parthead{What reuse saves}
+Separate execution loads twice and reads two terminal sets. Staging keeps the input resident across two launches. Joint execution uses one launch. Each stream includes configuration and program upload once. All use $2n$ words. For 257 channels and 29 samples the figures below combine actual frame construction with a block timing model calibrated on the 8 by 8 RTL fixture.
+
+\begin{center}\small
+\begin{tabular}{llrrrr}
+\toprule
+Side & Route & Blocks & Bytes & Transactions & Busy clocks\\
+\midrule
+7 & Separate &185&359,768&1,112&62,345\\
+7 & Staged &185&182,708&742&62,345\\
+7 & Joint &185&179,933&557&62,345\\
+2 & Separate &1,935&475,558&11,612&183,825\\
+2 & Staged &1,935&266,833&7,742&183,825\\
+2 & Joint &1,935&237,808&5,807&181,890\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Measured CPU amortization.} Hot single-thread native batches on an i7-11700. Each bar is microseconds per target for a full 257-channel output. Summary includes one build per batch. Bars use component medians from eleven timed batches after two warmups.
+
+\begin{center}
+\begin{tikzpicture}[x=1.36cm,y=.73cm]
+\foreach \y/\k/\a/\b in {3/1/1.927/6.149,2/8/1.923/1.201,1/64/2.011/0.610,0/256/1.957/0.545}{
+\node[anchor=east] at (0,\y) {$K=\k$};
+\fill[ink] (0,\y+.03) rectangle (\a,\y+.32);
+\fill[sea] (0,\y-.32) rectangle (\b,\y-.03);
+\node[anchor=west,font=\scriptsize] at (\a,\y+.18) {\a};
+\node[anchor=west,font=\scriptsize] at (\b,\y-.18) {\b};}
+\node[anchor=west,text=ink] at (0,-.93) {Direct raw};
+\node[anchor=west,text=sea] at (2,-.93) {CPU moments + query};
+\end{tikzpicture}
+\end{center}
+
+\lead{System projection.} At 64 targets the CPU takes 39.06 microseconds including construction, versus 128.72 direct. Joint 7 by 7 adds 302.81 microseconds of host work, 733.49 of modeled busy time and 2.3074 seconds of serialized traffic to 33.42 microseconds of query work. The 2 by 2 projection totals 20.647 seconds. No link waits are included. Digital periods are 11.765 and 20 ns respectively. See \texttt{research/moments/cost.csv} for sensitivity.
+
+\lead{Decision.} Query work cancels against CPU moments. Even eliminating transport and packing leaves the larger array over 130 times the CPU build cost. Compact readout alone cannot close this gap. Require a credible construction budget before considering hardware changes.
+\end{document}

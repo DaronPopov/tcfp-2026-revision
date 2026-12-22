@@ -1,5 +1,7 @@
 # Research and failure index
 
+[A06 · Sufficient spatial representations and resident data reuse](moments/README.md) · [Evidence ledger](moments/gates.md)
+
 [A05 · Channel screening](features/README.md) · [Synthetic inputs and benchmark](features/method.md) · [Proof and qualification ledger](features/gates.md)
 
 [A04 · Resident computation](resident/README.md) · [Workload cards](resident/cards.md) · [Proof and qualification ledger](resident/gates.md)

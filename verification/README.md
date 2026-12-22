@@ -1,5 +1,7 @@
 # Verification routes
 
+[A06 joint moment replay, collision controls and summary-only boundary](../research/moments/gates.md)
+
 [A05 transformation and threaded result audit](../research/features/gates.md)
 
 [A04 resident application checks and assurance limits](../research/resident/gates.md)

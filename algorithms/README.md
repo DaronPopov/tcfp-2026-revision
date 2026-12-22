@@ -1,5 +1,7 @@
 # Spatial algorithm guide
 
+[M061 v1 · signed sums and energies](spatial/moments/README.md) supports later calibration queries from a serialized summary. [Proof and terminal observations](../research/moments/gates.md)
+
 [Channel energy and safe pair screening · A05](spatial/features/README.md) streams multichannel windows through fixed grids and builds parallel pair ranges on the host.
 
 [Resident pipelines · A04](spatial/resident/README.md) run two clipped scans or a two-hop detail filter without exporting their intermediate field.

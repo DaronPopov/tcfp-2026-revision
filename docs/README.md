@@ -4,6 +4,7 @@ Daron Popov · editable research drafts · no peer review claimed
 
 |Read about|Report|Source|
 |---|---|---|
+|Sufficient spatial representations and resident data reuse|[TR-012](pdf/TR-012.pdf)|[A06](publications/TR-012.tex)|
 |Spatial representations and parallel workload decomposition|[TR-011](pdf/TR-011.pdf)|[A05](publications/TR-011.tex)|
 |Resident spatial computation and intermediate-state consumption|[TR-010](pdf/TR-010.pdf)|[A04](publications/TR-010.tex)|
 |Incremental validation and full observation|[TR-009](pdf/TR-009.pdf)|[A03](publications/TR-009.tex)|

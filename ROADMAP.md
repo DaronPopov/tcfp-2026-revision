@@ -1,5 +1,9 @@
 # Next research choices
 
+**Decision after A06.** Defer hardware work. Even free transport leaves the moment constructor above the CPU budget. Require a measured marginal budget for already-resident samples before A07. [Decision and limits](research/moments/README.md)
+
+## A06 research question
+
 **A06 priority.** Test whether already-resident data can support several outputs with a tighter sufficient summary. Keep CPU screening as a reference. [Limits and conditional hardware proposals](research/features/README.md)
 
 ## A05 research question
