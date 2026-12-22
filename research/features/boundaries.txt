@@ -1,0 +1,4 @@
+2 mode, north, program, channel reversal, block reversal, dropped block rejected
+2 overrun impulse 2 vs 1, wrong tap 0 vs 1, nuisance lanes ignored
+7 mode, north, program, channel reversal, block reversal, dropped block rejected
+7 overrun impulse 2 vs 1, wrong tap 0 vs 1, nuisance lanes ignored

@@ -1,3 +1,7 @@
+# A05 · 2026-12-22 · local review
+
+Adds terminal energy aggregation, exact dot-product screening, matched CPU and hybrid accounting and TR-011.
+
 # A04 · 2026-12-22 · local review
 
 Adds two resident pipelines, matched controller and native CPU comparisons, scoped proofs and TR-010.

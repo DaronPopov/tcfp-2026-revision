@@ -17,5 +17,6 @@ for m in 0 1; do
     bash "$a/bench.sh" "$d/$m" > "$d/$m/new.csv"
     cut -d, -f1-7 "$d/$m/new.csv" | cmp - <(cut -d, -f1-7 "$r/host.csv")
 done
+A05_MASKED=0 python3 "$a/boundaries.py" | cmp - research/features/boundaries.txt
 bash formal/features/build.sh | cmp - research/features/axioms.txt
 echo 'PASS both schedules, fixture RTL, emulator sweep, negative controls, CPU outputs, task counts and formal audit'

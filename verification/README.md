@@ -1,5 +1,7 @@
 # Verification routes
 
+[A05 transformation and threaded result audit](../research/features/gates.md)
+
 [A04 resident application checks and assurance limits](../research/resident/gates.md)
 
 [A03 digital transfer and validation audit](../research/movement/gates.md)

@@ -1,5 +1,7 @@
 # Research and failure index
 
+[A05 · Channel screening](features/README.md) · [Synthetic inputs and benchmark](features/method.md) · [Proof and qualification ledger](features/gates.md)
+
 [A04 · Resident computation](resident/README.md) · [Workload cards](resident/cards.md) · [Proof and qualification ledger](resident/gates.md)
 
 [A03 · Incremental validation and data movement](movement/README.md) · [Qualification and proof scope](movement/gates.md)

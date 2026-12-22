@@ -1,5 +1,7 @@
 # R02 implementation boundaries
 
+[A05 capability and lane mapping](../research/features/contract.md) derives a terminal-only aggregate from the existing instruction subset. No ISA changes.
+
 The [profile catalog](../hardware/profiles/README.md) separates the 7×7 digital machine below from the 2×2 Basys 3 wrappers. With two sites on an axis, opposing neighbors coincide. The physical grid therefore exercises fewer distinct routing relationships. Both use signed Q16.16. A receipt belongs to one participating tile. The synchronized command retires after completion. The H05-C [continuation rule](../TCFP-H05/C/CONTRACT.md) advances the next read address at retirement and preserves the initial launch and final drain.
 
 # Active digital contract · ARCH and ISA 0.1 drafts

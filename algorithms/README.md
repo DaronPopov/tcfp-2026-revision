@@ -1,5 +1,7 @@
 # Spatial algorithm guide
 
+[Channel energy and safe pair screening · A05](spatial/features/README.md) streams multichannel windows through fixed grids and builds parallel pair ranges on the host.
+
 [Resident pipelines · A04](spatial/resident/README.md) run two clipped scans or a two-hop detail filter without exporting their intermediate field.
 
 [Resident prefix validation and fused transfers · A03](spatial/reuse/movement/README.md) checks every returned tuple once and reuses the existing Z command.

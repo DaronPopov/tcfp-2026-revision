@@ -1,5 +1,9 @@
 # Next research choices
 
+**A06 priority.** Test whether already-resident data can support several outputs with a tighter sufficient summary. Keep CPU screening as a reference. [Limits and conditional hardware proposals](research/features/README.md)
+
+## A05 research question
+
 **A05 priority.** Test a resident consumer with an inherently small answer. Compare addressed readback with a complete Z reply and matched CPU output. [Evidence and thresholds](research/resident/README.md)
 
 ## A04 research question

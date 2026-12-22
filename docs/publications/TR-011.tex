@@ -1,0 +1,104 @@
+\pdfvariable suppressoptionalinfo 767
+\input{style}
+\def\code{A05 / TR-011}
+\fancyfoot[L]{\small\sffamily\color{sea}PRIVATE TECHNICAL DRAFT\qquad A05\quad / \quad 22 DEC 2026}
+\begin{document}
+\opening{Spatial Representation Transformation and Parallel Workload Decomposition on TCFP}{A block of multichannel samples can yield one nonnegative energy score per column. We use these scores to exclude channel pairs whose absolute dot product cannot reach a required threshold. The host constructs the work list. On a sparse synthetic window the screen leaves 528 of 32,896 pairs. Conventional CPU screening gives the same answer and is cheaper.}
+
+\parthead{1 · The application contract}
+A window contains $D$ channels of $T$ synchronous signed 16-bit counts $x_{it}$, each in units of $1/256$. Return a saturated activity profile and an upper triangular adjacency array. With $M=2^{31}-1$, define
+\[
+ E_i=\sum_t x_{it}^2,\quad A_i=\min(M,E_i),\quad K=T\,512^2,
+ \qquad Y_{ij}=[i<j]\,[|\sum_t x_{it}x_{jt}|\ge K].
+\]
+This is a threshold on an uncentered cross product. Signs and cancellation matter. The score alone cannot reconstruct the edge. For example, aligned and alternating signals can have equal energy but different dot products with a constant signal.
+
+\begin{center}
+\begin{tikzpicture}[box/.style={draw=sea,rounded corners=3pt,align=center,font=\small,minimum height=12mm,minimum width=33mm}]
+\node[box] (x) at (0,0) {Host input\\$D\times T$ counts};
+\node[box] (p) at (4,0) {TCFP\\square and scan};
+\node[box] (r) at (8,0) {Q replies\\terminal tuples};
+\node[box] (h) at (12,0) {Host\\bounds and sort};
+\node[box] (d) at (8,-2) {CPU workers\\exact dot tests};
+\node[box] (y) at (12,-2) {Application\\$A$ and $Y$};
+\draw[->,thick] (x)--(p);\draw[->,thick] (p)--(r);\draw[->,thick] (r)--(h);
+\draw[->,thick] (h)--(d);\draw[->,thick] (d)--(y);
+\draw[->,thick] (h)--(y);
+\draw[->] (x)|-node[above,pos=.65,font=\small]{shared immutable samples}(d);
+\end{tikzpicture}
+
+\small Figure 1. Digital preprocessing, modeled transport and measured host execution. All downstream tasks retain access to the input window.
+\end{center}
+
+\lead{Classification.}The grid supplies data-dependent features. Channel groups, time boundaries, sorting and task ranges come from the host. Independence follows from immutable reads and distinct output cells. No device work queue is assumed.
+\newpage
+\parthead{2 · A terminal observation removes a mask}
+Map $n$ consecutive time positions to rows and $n$ channels to columns. Pad missing tail positions with zero, query only real columns. One independent input scalar occupies each four-word tile. The remaining words provide scratch or fixed configuration. The only enabled port is north. On the two-row torus south aliases north but has zero coefficient.
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Boundary & Phase & Bias & Purpose\\\midrule
+Input & $256x$ & 0 & Q16.16 encoding\\
+070A & $256x$ & $x^2$ & Square to bias\\
+043B & $x^2$ & $x^2$ & Seed phase\\
+04E8, $n-1$ times & Running sum & $x^2$ & Consume sampled north\\\bottomrule
+\end{tabular}
+\end{center}
+
+The squared raw result is exact because $(256x)^2/65536=x^2\le 2^{30}$. Let $C(z)=\min(M,z)$ on nonnegative integers. For a time block $e_i=x_i^2$, set $p_i^0=e_i$ and $p_i^{k+1}=C(p_{i-1}^k+e_i)$ with periodic indexing. The terminal cone obeys
+\[
+ p_k^k=C\left(\sum_{i=0}^{k}e_i\right).
+\]
+The base is row zero before propagation. Each subsequent diagonal step consumes its immediate predecessor. No wrapped sample can reach the observed row within $n-1$ transitions. Other rows need not equal ordinary prefixes. A shorter schedule misses a nonzero first sample on an otherwise zero column. The initial masked schedule is preserved separately.
+
+\lead{Executable scope.}The final program takes 8 commands on seven and 3 on two, versus 14 and 4 with masks. The corresponding controller busy intervals fell from 343 to 193 clocks and from 95 to 71. These are digital simulations. One B and P configure a window. Each block uses L, Y and Q. Selective readback returns all four words of every requested tile. Z would return all loaded tiles. No live transport was used.
+
+\lead{Finite words.}The Lean declarations \decl{Screen.adc}, \decl{lane}, \decl{terminal}, \decl{join} and \decl{merge} cover the square, local add and diagonal recurrence under explicit representation assumptions. The A04 ranked lemma applies to the masked control. The cyclic schedule has a different proof. Neither proof establishes general RTL translation.
+\newpage
+\parthead{3 · A sound hybrid partition}
+Let $p_{ib}$ denote a returned block energy and $m_b$ its real sample count. The host computes
+\[
+ A_i=C\left(\sum_b p_{ib}\right),\qquad
+ U_i=\sum_b\begin{cases}p_{ib}&p_{ib}<M,\\m_b2^{30}&p_{ib}=M.\end{cases}
+\]
+Nonnegativity justifies the capped merge and $E_i\le U_i$. By Cauchy--Schwarz,
+\[
+ \left(\sum_t x_{it}x_{jt}\right)^2\le E_i E_j\le U_i U_j .
+\]
+A pair can be skipped only for strict inequality $U_i U_j<K^2$. The host compares widened integer products, with no square root or approximate threshold.
+
+\lead{A necessary correction.}Take eight samples with two nonzero counts per channel, both $-32768$ in one channel and both $-32$ in the other. The dot product equals $K=2097152$. The first energy is $2^{31}$. Substituting $M$ into its product with 2048 loses the edge. The upper bound retains it. Replacing $-32$ by $-31$ in a third channel creates an unnecessary candidate on seven. Exact downstream evaluation rejects it.
+
+\lead{Scheduling.}Sort positive upper bounds in descending order, breaking ties by ID. For each rank $a$, admissible later ranks form a contiguous range. Its end never increases with $a$. Each worker reads the original channel vectors and writes a unique canonical pair. The output starts at zero. A join makes completed entries visible. No dot contributions are split between workers. Lean checks the screening implication and disjointness under an injective ranking. The sorted-range implementation and thread runtime receive separate concrete tests.
+
+\lead{Evidence.}An eight-channel, eight-sample fixture exercised 16 blocks on H05-C and four on A200T-P1 for each schedule. All 40 block executions across both variants were checked against the full command model, C++ emulator and frozen controllers. Both returned ten candidates and seven edges. Larger cases use the bit-exact model with independent emulator checks and the observed fixed block timing. There is no larger physical array. The runtime checks framing and local terminal consistency. A forged consistent reply can escape these checks. Only the offline audit independently recomputes all channel energies.
+\newpage
+\parthead{4 · End-to-end results}
+For $D=257$ and $T=29$, all implementations produce the same energy vector and every byte of the same adjacency matrix. Direct CPU excludes zero channels. CPU screening and device-assisted screening use one native downstream implementation. Times are medians in microseconds for four CPU threads. The last column excludes device and link time.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Window & Direct pairs & Screened & Direct CPU & CPU screen & Hybrid host\\\midrule
+Sparse &22366&528&61.69&6.73&38.41\\
+Mixed &26565&8256&71.81&27.00&64.01\\
+Dense &32896&32896&85.77&91.34&120.87\\\bottomrule
+\end{tabular}
+\end{center}
+
+The CPU result includes preparation, scheduling, output initialization, exact dot tests and synchronization. The hybrid host additionally packs all requests and reads buffered responses. For the sparse window, the CPU screen saves about 55 microseconds versus direct execution. On dense input it adds work. Both paths require original samples for surviving pairs.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Profile & Blocks & Encoded bytes & Busy clocks & Projection\\\midrule
+A200T-P1 &185&179909&35705&2.308 s\\
+H05-C &1935&237804&137385&20.646 s\\\bottomrule
+\end{tabular}
+\end{center}
+
+The input occupies 14,906 bytes and the energy vector 1,028. Seven-row Q alone returns 20,560 state bytes before status. The hybrid projection adds host time, busy clocks times period and ten serial bits per byte, with zero extra wait. Assume 20 ns and 115200 baud on H05-C. Use the hypothetical 11.765 ns constraint and 109 clocks per bit for P1. Even with zero transfer time the P1 sparse path takes about 458 microseconds. The link alone cannot reverse the ranking.
+
+\lead{Reproduction.}The private A05 record in \decl{research/features} includes deterministic generators, raw timing batches, task counts, eligibility witnesses and source-linked qualification. Native measurements used an i7-11700 with GCC 15.2 and one or four pinned threads. The inputs are synthetic. The results support software screening of suitably sparse signals. They do not establish physical acceleration or a general decomposition engine.
+\end{document}

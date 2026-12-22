@@ -1,5 +1,7 @@
 # TCFP · spatial computation with fixed-point tiles
 
+[Try multichannel screening](algorithms/spatial/features/README.md) or see [which pair tests a spatial summary can safely eliminate](research/features/README.md).
+
 [Run two resident pipelines](algorithms/spatial/resident/README.md) to see how one scan feeds the next and how a filter consumes its own intermediate grid. [Compare against native CPU execution](research/resident/README.md).
 
 **Updating an existing result?** The completed direct prefix retains the parent contribution at each tile. [Try a prefix repair](algorithms/spatial/reuse/README.md) or see [when fewer simulated cycles save little transfer traffic](research/reuse/README.md). [A03](research/movement/README.md) tests how much of that traffic the existing controller can avoid.

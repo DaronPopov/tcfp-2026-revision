@@ -1,4 +1,8 @@
-# Current evidence · A04
+# Current evidence · A05
+
+**A05 · Channel screening.** Signed sample blocks yielded safe pair-selection bounds. CPU screening was cheaper than offloading. The device computes features, the host constructs independent tasks. [Results](research/features/README.md) · [Gates](research/features/gates.md)
+
+## A04 results
 
 **A04 · Resident pipelines.** Double integration and two-hop detail ran on both frozen digital profiles. A single warm exchange sufficed for each final grid. The standalone CPU routines remained faster. [Comparison](research/resident/README.md) · [Gates](research/resident/gates.md)
 
