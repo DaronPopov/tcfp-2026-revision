@@ -1,4 +1,8 @@
-# Current evidence · A02
+# Current evidence · A03
+
+**A03 · Full observation.** The 7×7 seeded stream takes 52 instead of 78 exchanges with the same 5,004 simulated clocks. CPU suffix repair remains cheaper for this standalone problem. [Costs and scope](research/movement/README.md)
+
+## A02 results
 
 **A02 · Digital reuse.** On 26 versions of a 7×7 prefix, retained phases reduced execution from 8,814 to 6,123 clocks. Seeding edited phases on the host reduced it to 5,004. Full readback still dominates modeled traffic. [Results](research/reuse/README.md) · [Qualification](research/reuse/gates.md)
 

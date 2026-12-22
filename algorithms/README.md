@@ -1,5 +1,7 @@
 # Spatial algorithm guide
 
+[Resident prefix validation and fused transfers · A03](spatial/reuse/movement/README.md) checks every returned tuple once and reuses the existing Z command.
+
 [Incremental repair · A02](spatial/reuse/README.md) compares full replay, propagation from retained phases and host seeding from retained coupling. [Paired results](../research/reuse/paired.csv)
 
 [Run the two-word example](spatial/README.md) · [Registry v1](spatial/registry.csv) · [Candidate cards](spatial/cards.md) · [Digital comparison](../research/spatial/README.md)

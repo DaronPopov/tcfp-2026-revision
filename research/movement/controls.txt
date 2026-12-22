@@ -4,3 +4,5 @@
 7 faults rejected, fallback confirmed, silent device identity outside contract
 7 model versions 64 distinct 50 policies 2
 7 matched complete seed event histories and seven answer streams
+2 missing/truncated frame mutations 136 and coalesced version rejected
+7 missing/truncated frame mutations 208 and coalesced version rejected

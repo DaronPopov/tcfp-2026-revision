@@ -1,3 +1,7 @@
+# A03 · 2026-12-22 · local review
+
+Adds full-observation prefix validation, Z and Q replay, software cost distributions and TR-009.
+
 # A02 · 2026-12-22 · local review
 
 Adds retained-state repair, matched digital streams, Lean proofs and TR-008. All prior payloads retain their paths. Check the A01 navigation seal in its original export.

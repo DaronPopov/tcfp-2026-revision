@@ -1,0 +1,69 @@
+\pdfvariable suppressoptionalinfo 767
+\input{style}
+\def\code{A03 / TR-009}
+\fancyfoot[L]{\small\sffamily\color{sea}PRIVATE TECHNICAL DRAFT\qquad A03\quad / \quad 22 DEC 2026}
+\begin{document}
+\opening{The cost of observing a repaired grid}{A resident prefix can be checked at the moment it is read. On two frozen digital controllers we combine that check with an existing fused transaction. The 49-tile stream requires 52 instead of 78 exchanges while returning all four lanes at every version. Serialization still dominates the projected cost. A CPU suffix routine remains cheaper than the accelerator host path alone.}
+
+\parthead{1 · One observation, two uses}
+For each column, let $S$ clamp to signed 32-bit range. With the unit north tap, fixed field cut at the terminal row and full Q16.16 mode, the state after a completed TR-008 prefix is
+\[
+ C_0=0,\qquad C_i=p_{i-1}\ (i>0),\qquad
+ p_i=S(C_i+b_i),\qquad s_i=(p_i,F_i,C_i,b_i).
+\]
+On two rows north aliases south. Only north is enabled. At every version the host knows the new bias vector and compares all received fields and biases with this independent specification. It verifies both equations for every site before exposing output. Equality follows by induction from row zero. The returned tuples can now supply the next edit without checking the same equations a second time. The checker itself performs linear work.
+
+\lead{Scope.}The host controls one uninterrupted, initialized and idle session. The shadow is immutable between transitions. A new version must be the next one. A stale local version under known idle control falls back to full initialization. Loss of protocol synchronization invalidates the session. A matching answer alone cannot certify the program image or detect arbitrary external interference.
+
+\lead{Repair.}Let $k$ be the earliest edited row, or $n$ for no edits. Rank $r$ has conservative height $\max(0,r+1-k)$. Unchanged earlier rows have height zero. Every live edge from positive height increases height. Writing $S(C_i+b'_i)$ on the edits realizes the first simultaneous update even when edits are adjacent. The remaining pair count is $\max(0,n-k-1)$. This argument permits clipping. Delta arithmetic can fail after saturation, as in TR-008.
+
+\lead{Checked boundary.}Lean declarations \decl{Resident.certify} and \decl{Resident.suffix} check uniqueness and the scalar budget using the ranked recurrence. TR-008 supplies chaining and reload. Neither proof decodes a wire frame.
+\newpage
+\parthead{2 · Recovering every result exactly once}
+The A02 host already retains the two program words 044A and 04E8 in a 512-word store. B and P are sent at initialization and forced reload. A warm edit normally loads $e$ whole tuples by L, executes a Y descriptor and reads $m=n^2$ tuples by Q. A zero repeat omits execution.
+
+\lead{Fused route.}For $e>0$ and positive repeats, Z accepts those same load records and a resident execution descriptor. It returns the four-byte completion word followed by the edited addresses' final tuples in request order. Q fetches the remaining $m-e$ addresses if any. Both parts refer to one completed version. On a cold load, P precedes Z. No version is combined with its successor.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Exchange & Request bytes & Reply bytes\\\midrule
+L & $2+17e$ & 1\\
+Y & 11 & 4\\
+Q on $j>0$ sites & $2+j$ & $1+16j$\\
+Z & $11+17e$ & $4+16e$\\\bottomrule
+\end{tabular}
+\end{center}
+With $e<m$, fusion saves $3+e$ bytes and one exchange. With $e=m$, it saves $6+m$ bytes and two exchanges. These differences include framing. A terminal seed has no execution to fuse. Independent full observations require $16m$ returned state bytes per version in these routes.
+
+\lead{Evidence.}The unmodified A02 bench injects bytes at the receiver boundary, bypassing UART timing. The two controllers produced matching loads, status, result bytes, sampled states, all-tile commits and retirement histories for seeded fusion. The alternative priced policy also matched the fresh oracle. Lean's \decl{Resident.partition} proves the scatter identity assuming correct observations of each part. RTL tests establish examples of that assumption.
+
+\lead{Safety.}The offline checker rejects missing, duplicate or malformed data and incorrect local equations. Ambiguous completion requires stopping. A future live runner must gate each send on the preceding confirmation, preserve startup checks and independently establish identity. This experiment authorizes no physical access.
+\newpage
+\parthead{3 · What changed the cost?}
+The 26-version A200T-P1 and 17-version H05-C streams have different inputs. Each includes one forced reload. Time columns are milliseconds per stream. Host is the median of eleven batch means. Projection serializes the two directions and adds the issue window at the assumed period, with no extra wait.
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Route & Host & Clocks & Bytes & Exchanges & Projection\\\midrule
+\multicolumn{6}{l}{\textbf{Seven by seven}}\\
+Full resident &4.924&8814&25786&81&335.70\\
+A02 seeded &5.113&5004&25741&78&335.27\\
+Validation only &0.876&5004&25741&78&331.03\\
+Fusion only &4.845&5004&25460&52&331.40\\
+Combined &1.045&5004&25460&52&327.60\\\midrule
+\multicolumn{6}{l}{\textbf{Two by two}}\\
+Full resident &0.615&1547&2120&54&184.67\\
+A02 seeded &0.649&446&1985&45&172.97\\
+Validation only &0.242&446&1985&45&172.56\\
+Fusion only &1.093&446&1931&34&168.72\\
+Combined &0.217&446&1931&34&167.85\\\bottomrule
+\end{tabular}
+\end{center}
+
+For $B$ bytes, $J$ exchanges, $D$ simulated clocks and host time $H$ in seconds, the scenario is $H+10B/R+D\tau+Jw$. Here $w$ represents additional nonoverlapping wait. We use $R=115200$ and $\tau=20$ ns for H05-C. For P1 the hypothetical design point uses $\tau=11.765$ ns and $R=1/(109\tau)$. Neither is a measured transfer rate.
+
+\lead{Crossover.}Against validation alone on P1, fusion costs about 169 additional host microseconds and saves 281 bytes and 26 exchanges. With free bytes, roughly 6.5 microseconds of wait per exchange would repay that median difference. With free transport and no waits, validation alone wins this comparison.
+
+\lead{Decision.}The conventional incremental phase routine took 0.093 and 0.012 ms respectively. Prioritize CPU execution for this small standalone task. Investigate device residency where a subsequent computation needs the grid. See the archived host distributions, event records and qualification boundaries in \decl{research/movement} at A03. No new physical performance result is claimed.
+\end{document}

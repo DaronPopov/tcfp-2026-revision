@@ -109,3 +109,32 @@ for n in (2,7):
     for mode in MODES:
         assert [x[2]['digest'] for x in prepare(n,mode)]==[x['final'] for x in base]
     print(n,'matched complete seed event histories and seven answer streams')
+
+# Stronger mutation audit against the retained complete per-version frames.
+def audit_stream(n,records):
+    s=Session(config(n,'prefix'),'both')
+    versions=list(q.stream(n,'prefix'))
+    if len(versions)!=len(records):
+        raise ValueError('coalesced versions')
+    for v,((label,b),rec) in enumerate(zip(versions,records,strict=True)):
+        def exchange(p,route):
+            if (v!=rec['version'] or [x.hex() for x,_ in route]!=rec['requests']
+                or (label=='stale-version' and p.reason!='fallback')):
+                raise ValueError('request identity or recovery')
+            return list(map(bytes.fromhex,rec['responses']))
+        s.exchange(v,b,exchange,label=='stale-version')
+
+for n in (2,7):
+    records=[r for r in rows(root/'rtl.jsonl') if r['side']==n and r['mode']=='both']
+    audit_stream(n,records)
+    reject(lambda:audit_stream(n,records[:2]+records[3:]))
+    for v,r in enumerate(records):
+        for key in ('requests','responses'):
+            for j,frame in enumerate(r[key]):
+                for cut in (0,2):
+                    bad=r[key].copy()
+                    bad[j]=frame[cut:] if cut else ''
+                    altered=records.copy()
+                    altered[v]={**r,key:bad}
+                    reject(lambda:audit_stream(n,altered))
+    print(n,'missing/truncated frame mutations',4*sum(len(r['requests']) for r in records),'and coalesced version rejected')

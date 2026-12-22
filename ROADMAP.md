@@ -1,5 +1,9 @@
 # Next research choices
 
+**A04 priority.** Test a resident consumer against CPU execution before proposing new hardware. [Data movement and H06 prerequisites](research/movement/README.md)
+
+## A03 research question
+
 **A03 priority.** Measure validation and full readback before considering controller changes. [Ranked P01 options](research/reuse/next.md) follow from the repair traces.
 
 ## Prior research questions

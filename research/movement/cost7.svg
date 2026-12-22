@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="930" viewBox="0 0 1100 930"><rect width="1100" height="930" fill="#fafbf7"/>
+<text x="24" y="33" fill="#132e45" font-family="sans-serif" font-size="23">7 × 7   /   26 versions   /   all four lanes observed every time</text>
+<text x="25" y="78" fill="#132e45" font-family="sans-serif" font-size="19">Modeled ms · host / fabric / wire</text>
+<text x="25" y="101" fill="#132e45" font-family="sans-serif" font-size="13">Host in navy, fabric in amber (subpixel), wire in teal</text>
+<text x="25" y="128" fill="#132e45" font-family="sans-serif" font-size="14">full</text>
+<path d="M90 123 L94.10683675693926 123" fill="none" stroke="#132e45" stroke-width="12"/>
+<path d="M94.10683675693926 123 L94.19332704415979 123" fill="none" stroke="#b04b1f" stroke-width="12"/>
+<path d="M94.19332704415979 123 L370.0 123" fill="none" stroke="#00756c" stroke-width="12"/>
+<text x="390" y="128" fill="#132e45" font-family="sans-serif" font-size="14">335.703</text>
+<text x="25" y="155" fill="#132e45" font-family="sans-serif" font-size="14">plain</text>
+<path d="M90 150 L94.19929422090975 150" fill="none" stroke="#132e45" stroke-width="12"/>
+<path d="M94.19929422090975 150 L94.259378181501 150" fill="none" stroke="#b04b1f" stroke-width="12"/>
+<path d="M94.259378181501 150 L369.9056113601622 150" fill="none" stroke="#00756c" stroke-width="12"/>
+<text x="390" y="155" fill="#132e45" font-family="sans-serif" font-size="14">335.590</text>
+<text x="25" y="182" fill="#132e45" font-family="sans-serif" font-size="14">seed</text>
+<path d="M90 177 L94.26429244113109 177" fill="none" stroke="#132e45" stroke-width="12"/>
+<path d="M94.26429244113109 177 L94.31339584449523 177" fill="none" stroke="#b04b1f" stroke-width="12"/>
+<path d="M94.31339584449523 177 L369.63874946879844 177" fill="none" stroke="#00756c" stroke-width="12"/>
+<text x="390" y="182" fill="#132e45" font-family="sans-serif" font-size="14">335.270</text>
+<text x="25" y="209" fill="#132e45" font-family="sans-serif" font-size="14">fast</text>
+<path d="M90 204 L90.7310003997961 204" fill="none" stroke="#132e45" stroke-width="12"/>
+<path d="M90.7310003997961 204 L90.78010380316024 204" fill="none" stroke="#b04b1f" stroke-width="12"/>
+<path d="M90.78010380316024 204 L366.1054574274634 204" fill="none" stroke="#00756c" stroke-width="12"/>
+<text x="390" y="209" fill="#132e45" font-family="sans-serif" font-size="14">331.034</text>
+<text x="25" y="236" fill="#132e45" font-family="sans-serif" font-size="14">wire</text>
+<path d="M90 231 L94.04098027896268 231" fill="none" stroke="#132e45" stroke-width="12"/>
+<path d="M94.04098027896268 231 L94.09008368232682 231" fill="none" stroke="#b04b1f" stroke-width="12"/>
+<path d="M94.09008368232682 231 L366.40986548081014 231" fill="none" stroke="#00756c" stroke-width="12"/>
+<text x="390" y="236" fill="#132e45" font-family="sans-serif" font-size="14">331.399</text>
+<text x="25" y="263" fill="#132e45" font-family="sans-serif" font-size="14">both</text>
+<path d="M90 258 L90.8717555057245 258" fill="none" stroke="#132e45" stroke-width="12"/>
+<path d="M90.8717555057245 258 L90.92085890908864 258" fill="none" stroke="#b04b1f" stroke-width="12"/>
+<path d="M90.92085890908864 258 L363.24064070757197 258" fill="none" stroke="#00756c" stroke-width="12"/>
+<text x="390" y="263" fill="#132e45" font-family="sans-serif" font-size="14">327.599</text>
+<text x="25" y="290" fill="#132e45" font-family="sans-serif" font-size="14">priced</text>
+<path d="M90 285 L90.78750612199626 285" fill="none" stroke="#132e45" stroke-width="12"/>
+<path d="M90.78750612199626 285 L90.83901366881048 285" fill="none" stroke="#b04b1f" stroke-width="12"/>
+<path d="M90.83901366881048 285 L363.1587954672938 285" fill="none" stroke="#00756c" stroke-width="12"/>
+<text x="390" y="290" fill="#132e45" font-family="sans-serif" font-size="14">327.501</text>
+<text x="565" y="78" fill="#132e45" font-family="sans-serif" font-size="19">Encoded bytes · request / reply</text>
+<text x="565" y="101" fill="#132e45" font-family="sans-serif" font-size="13">Request in navy, reply in teal. Right column counts exchanges.</text>
+<text x="565" y="128" fill="#132e45" font-family="sans-serif" font-size="14">full</text>
+<path d="M630 123 L686.9316683471651 123" fill="none" stroke="#132e45" stroke-width="12"/>
+<path d="M686.9316683471651 123 L910.0 123" fill="none" stroke="#00756c" stroke-width="12"/>
+<text x="930" y="128" fill="#132e45" font-family="sans-serif" font-size="14">25786  /  81</text>
+<text x="565" y="155" fill="#132e45" font-family="sans-serif" font-size="14">plain</text>
+<path d="M630 150 L686.8122236872722 150" fill="none" stroke="#132e45" stroke-width="12"/>
+<path d="M686.8122236872722 150 L909.8371209183279 150" fill="none" stroke="#00756c" stroke-width="12"/>
+<text x="930" y="155" fill="#132e45" font-family="sans-serif" font-size="14">25771  /  80</text>
+<text x="565" y="182" fill="#132e45" font-family="sans-serif" font-size="14">seed</text>
+<path d="M630 177 L686.5733343674863 177" fill="none" stroke="#132e45" stroke-width="12"/>
+<path d="M686.5733343674863 177 L909.5113627549833 177" fill="none" stroke="#00756c" stroke-width="12"/>
+<text x="930" y="182" fill="#132e45" font-family="sans-serif" font-size="14">25741  /  78</text>
+<text x="565" y="209" fill="#132e45" font-family="sans-serif" font-size="14">fast</text>
+<path d="M630 204 L686.5733343674863 204" fill="none" stroke="#132e45" stroke-width="12"/>
+<path d="M686.5733343674863 204 L909.5113627549833 204" fill="none" stroke="#00756c" stroke-width="12"/>
+<text x="930" y="209" fill="#132e45" font-family="sans-serif" font-size="14">25741  /  78</text>
+<text x="565" y="236" fill="#132e45" font-family="sans-serif" font-size="14">wire</text>
+<path d="M630 231 L683.8043899790584 231" fill="none" stroke="#132e45" stroke-width="12"/>
+<path d="M683.8043899790584 231 L906.4600946249903 231" fill="none" stroke="#00756c" stroke-width="12"/>
+<text x="930" y="236" fill="#132e45" font-family="sans-serif" font-size="14">25460  /  52</text>
+<text x="565" y="263" fill="#132e45" font-family="sans-serif" font-size="14">both</text>
+<path d="M630 258 L683.8043899790584 258" fill="none" stroke="#132e45" stroke-width="12"/>
+<path d="M683.8043899790584 258 L906.4600946249903 258" fill="none" stroke="#00756c" stroke-width="12"/>
+<text x="930" y="263" fill="#132e45" font-family="sans-serif" font-size="14">25460  /  52</text>
+<text x="565" y="290" fill="#132e45" font-family="sans-serif" font-size="14">priced</text>
+<path d="M630 285 L683.8043899790584 285" fill="none" stroke="#132e45" stroke-width="12"/>
+<path d="M683.8043899790584 285 L906.4600946249903 285" fill="none" stroke="#00756c" stroke-width="12"/>
+<text x="930" y="290" fill="#132e45" font-family="sans-serif" font-size="14">25460  /  52</text>
+<text x="25" y="348" fill="#132e45" font-family="sans-serif" font-size="19">Measured host ms · range and median</text>
+<text x="25" y="371" fill="#132e45" font-family="sans-serif" font-size="13">11 batch means. One initialization and one forced reload.</text>
+<text x="25" y="398" fill="#132e45" font-family="sans-serif" font-size="14">full</text>
+<path d="M239.4327933376029 393 L370.0 393" fill="none" stroke="#00756c" stroke-width="4"/>
+<path d="M250.82970128168785 385 L250.82970128168785 401" fill="none" stroke="#b04b1f" stroke-width="3"/>
+<text x="390" y="398" fill="#132e45" font-family="sans-serif" font-size="14">4.924</text>
+<text x="25" y="425" fill="#132e45" font-family="sans-serif" font-size="14">plain</text>
+<path d="M248.17126112159062 420 L304.7270939270603 420" fill="none" stroke="#00756c" stroke-width="4"/>
+<path d="M254.4504700610922 412 L254.4504700610922 428" fill="none" stroke="#b04b1f" stroke-width="3"/>
+<text x="390" y="425" fill="#132e45" font-family="sans-serif" font-size="14">5.035</text>
+<text x="25" y="452" fill="#132e45" font-family="sans-serif" font-size="14">seed</text>
+<path d="M237.39224641256888 447 L273.0029455373068 447" fill="none" stroke="#00756c" stroke-width="4"/>
+<path d="M256.9958949125613 439 L256.9958949125613 455" fill="none" stroke="#b04b1f" stroke-width="3"/>
+<text x="390" y="452" fill="#132e45" font-family="sans-serif" font-size="14">5.113</text>
+<text x="25" y="479" fill="#132e45" font-family="sans-serif" font-size="14">fast</text>
+<path d="M115.68047511225122 474 L120.21389150390385 474" fill="none" stroke="#00756c" stroke-width="4"/>
+<path d="M118.62703898258225 466 L118.62703898258225 482" fill="none" stroke="#b04b1f" stroke-width="3"/>
+<text x="390" y="479" fill="#132e45" font-family="sans-serif" font-size="14">0.876</text>
+<text x="25" y="506" fill="#132e45" font-family="sans-serif" font-size="14">wire</text>
+<path d="M240.64303704144402 501 L266.2480597366631 501" fill="none" stroke="#00756c" stroke-width="4"/>
+<path d="M248.2506658080863 493 L248.2506658080863 509" fill="none" stroke="#b04b1f" stroke-width="3"/>
+<text x="390" y="506" fill="#132e45" font-family="sans-serif" font-size="14">4.845</text>
+<text x="25" y="533" fill="#132e45" font-family="sans-serif" font-size="14">both</text>
+<path d="M122.34122504021678 528 L128.65388128493086 528" fill="none" stroke="#00756c" stroke-width="4"/>
+<path d="M124.13921367569226 520 L124.13921367569226 536" fill="none" stroke="#b04b1f" stroke-width="3"/>
+<text x="390" y="533" fill="#132e45" font-family="sans-serif" font-size="14">1.045</text>
+<text x="25" y="560" fill="#132e45" font-family="sans-serif" font-size="14">priced</text>
+<path d="M119.90211950365655 555 L123.6572001180548 555" fill="none" stroke="#00756c" stroke-width="4"/>
+<path d="M120.83988525819822 547 L120.83988525819822 563" fill="none" stroke="#b04b1f" stroke-width="3"/>
+<text x="390" y="560" fill="#132e45" font-family="sans-serif" font-size="14">0.944</text>
+<text x="565" y="348" fill="#132e45" font-family="sans-serif" font-size="19">Simulated clocks · fixed output volume</text>
+<text x="565" y="371" fill="#132e45" font-family="sans-serif" font-size="13">1274 returned tuples per stream. Right column counts receipts.</text>
+<text x="565" y="398" fill="#132e45" font-family="sans-serif" font-size="14">full</text>
+<path d="M630.0 393 L910.0 393" fill="none" stroke="#00756c" stroke-width="12"/>
+<text x="930" y="398" fill="#132e45" font-family="sans-serif" font-size="14">8814  /  17836</text>
+<text x="565" y="425" fill="#132e45" font-family="sans-serif" font-size="14">plain</text>
+<path d="M630.0 420 L824.5132743362832 420" fill="none" stroke="#00756c" stroke-width="12"/>
+<text x="930" y="425" fill="#132e45" font-family="sans-serif" font-size="14">6123  /  12446</text>
+<text x="565" y="452" fill="#132e45" font-family="sans-serif" font-size="14">seed</text>
+<path d="M630.0 447 L788.9652825051055 447" fill="none" stroke="#00756c" stroke-width="12"/>
+<text x="930" y="452" fill="#132e45" font-family="sans-serif" font-size="14">5004  /  10192</text>
+<text x="565" y="479" fill="#132e45" font-family="sans-serif" font-size="14">fast</text>
+<path d="M630.0 474 L788.9652825051055 474" fill="none" stroke="#00756c" stroke-width="12"/>
+<text x="930" y="479" fill="#132e45" font-family="sans-serif" font-size="14">5004  /  10192</text>
+<text x="565" y="506" fill="#132e45" font-family="sans-serif" font-size="14">wire</text>
+<path d="M630.0 501 L788.9652825051055 501" fill="none" stroke="#00756c" stroke-width="12"/>
+<text x="930" y="506" fill="#132e45" font-family="sans-serif" font-size="14">5004  /  10192</text>
+<text x="565" y="533" fill="#132e45" font-family="sans-serif" font-size="14">both</text>
+<path d="M630.0 528 L788.9652825051055 528" fill="none" stroke="#00756c" stroke-width="12"/>
+<text x="930" y="533" fill="#132e45" font-family="sans-serif" font-size="14">5004  /  10192</text>
+<text x="565" y="560" fill="#132e45" font-family="sans-serif" font-size="14">priced</text>
+<path d="M630.0 555 L796.7483548899478 555" fill="none" stroke="#00756c" stroke-width="12"/>
+<text x="930" y="560" fill="#132e45" font-family="sans-serif" font-size="14">5249  /  10682</text>
+<text x="25" y="620" fill="#132e45" font-family="sans-serif" font-size="19">Cumulative savings · seed minus both</text>
+<text x="25" y="643" fill="#132e45" font-family="sans-serif" font-size="13">ms by version count including setup. Instrumented stage medians.</text>
+<path d="M79 831.0 L501 831.0" fill="none" stroke="#132e45" stroke-width="1"/>
+<text x="25" y="835.0" fill="#132e45" font-family="sans-serif" font-size="12">0.00</text>
+<text x="25" y="680.0" fill="#132e45" font-family="sans-serif" font-size="12">7.36</text>
+<text x="74.0" y="852" fill="#132e45" font-family="sans-serif" font-size="12">1</text>
+<path d="M79.0 816.19727686909 L95.88 812.7263621290535" fill="none" stroke="#00756c" stroke-width="3"/>
+<path d="M95.88 812.7263621290535 L112.75999999999999 808.4418831161402" fill="none" stroke="#00756c" stroke-width="3"/>
+<path d="M112.75999999999999 808.4418831161402 L129.64 804.1733227362171" fill="none" stroke="#00756c" stroke-width="3"/>
+<path d="M129.64 804.1733227362171 L146.51999999999998 799.8890964000178" fill="none" stroke="#00756c" stroke-width="3"/>
+<text x="141.51999999999998" y="852" fill="#132e45" font-family="sans-serif" font-size="12">5</text>
+<path d="M146.51999999999998 799.8890964000178 L163.4 795.6024275222487" fill="none" stroke="#00756c" stroke-width="3"/>
+<path d="M163.4 795.6024275222487 L180.28 791.2313225091743" fill="none" stroke="#00756c" stroke-width="3"/>
+<path d="M180.28 791.2313225091743 L197.16 786.8528898713907" fill="none" stroke="#00756c" stroke-width="3"/>
+<path d="M197.16 786.8528898713907 L214.04 783.592728567331" fill="none" stroke="#00756c" stroke-width="3"/>
+<text x="209.04" y="852" fill="#132e45" font-family="sans-serif" font-size="12">9</text>
+<path d="M214.04 783.592728567331 L230.92 779.2909411995" fill="none" stroke="#00756c" stroke-width="3"/>
+<path d="M230.92 779.2909411995 L247.8 774.9070338995764" fill="none" stroke="#00756c" stroke-width="3"/>
+<path d="M247.8 774.9070338995764 L264.68 770.5642076220915" fill="none" stroke="#00756c" stroke-width="3"/>
+<path d="M264.68 770.5642076220915 L281.56 766.0640900900613" fill="none" stroke="#00756c" stroke-width="3"/>
+<text x="276.56" y="852" fill="#132e45" font-family="sans-serif" font-size="12">13</text>
+<path d="M281.56 766.0640900900613 L298.44 761.6864365388121" fill="none" stroke="#00756c" stroke-width="3"/>
+<path d="M298.44 761.6864365388121 L315.32 757.1382925331632" fill="none" stroke="#00756c" stroke-width="3"/>
+<path d="M315.32 757.1382925331632 L332.2 752.4443961762476" fill="none" stroke="#00756c" stroke-width="3"/>
+<path d="M332.2 752.4443961762476 L349.08 747.5280843001779" fill="none" stroke="#00756c" stroke-width="3"/>
+<text x="344.08" y="852" fill="#132e45" font-family="sans-serif" font-size="12">17</text>
+<path d="M349.08 747.5280843001779 L365.96 743.0583300866288" fill="none" stroke="#00756c" stroke-width="3"/>
+<path d="M365.96 743.0583300866288 L382.84 738.1279314837459" fill="none" stroke="#00756c" stroke-width="3"/>
+<path d="M382.84 738.1279314837459 L399.72 733.9337001705624" fill="none" stroke="#00756c" stroke-width="3"/>
+<path d="M399.72 733.9337001705624 L416.6 715.726537331825" fill="none" stroke="#00756c" stroke-width="3"/>
+<text x="411.6" y="852" fill="#132e45" font-family="sans-serif" font-size="12">21</text>
+<path d="M416.6 715.726537331825 L433.48 701.362671540574" fill="none" stroke="#00756c" stroke-width="3"/>
+<path d="M433.48 701.362671540574 L450.36 698.0286654668096" fill="none" stroke="#00756c" stroke-width="3"/>
+<path d="M450.36 698.0286654668096 L467.24 691.8806514687649" fill="none" stroke="#00756c" stroke-width="3"/>
+<path d="M467.24 691.8806514687649 L484.12 686.822395290073" fill="none" stroke="#00756c" stroke-width="3"/>
+<text x="479.12" y="852" fill="#132e45" font-family="sans-serif" font-size="12">25</text>
+<path d="M484.12 686.822395290073 L501.0 676.0" fill="none" stroke="#00756c" stroke-width="3"/>
+<text x="496.0" y="852" fill="#132e45" font-family="sans-serif" font-size="12">26</text>
+<text x="275" y="670" fill="#00756c" font-family="sans-serif" font-size="13">End 7.361 ms</text>
+<text x="565" y="620" fill="#132e45" font-family="sans-serif" font-size="19">Sensitivity · fast minus both</text>
+<text x="565" y="643" fill="#132e45" font-family="sans-serif" font-size="13">ms saved vs extra wait per exchange (ms), base serialization.</text>
+<path d="M619 831.0 L1041 831.0" fill="none" stroke="#132e45" stroke-width="1"/>
+<text x="565" y="835.0" fill="#132e45" font-family="sans-serif" font-size="12">0.00</text>
+<text x="565" y="680.0" fill="#132e45" font-family="sans-serif" font-size="12">29.43</text>
+<text x="614.0" y="852" fill="#132e45" font-family="sans-serif" font-size="12">0</text>
+<path d="M619.0 812.9130264433056 L661.2 799.221723798975" fill="none" stroke="#00756c" stroke-width="3"/>
+<text x="656.2" y="852" fill="#132e45" font-family="sans-serif" font-size="12">0.1</text>
+<path d="M661.2 799.221723798975 L703.4 785.5304211546443" fill="none" stroke="#00756c" stroke-width="3"/>
+<text x="698.4" y="852" fill="#132e45" font-family="sans-serif" font-size="12">0.2</text>
+<path d="M703.4 785.5304211546443 L745.6 771.8391185103142" fill="none" stroke="#00756c" stroke-width="3"/>
+<text x="740.6" y="852" fill="#132e45" font-family="sans-serif" font-size="12">0.3</text>
+<path d="M745.6 771.8391185103142 L787.8 758.1478158659835" fill="none" stroke="#00756c" stroke-width="3"/>
+<text x="782.8" y="852" fill="#132e45" font-family="sans-serif" font-size="12">0.4</text>
+<path d="M787.8 758.1478158659835 L830.0 744.4565132216528" fill="none" stroke="#00756c" stroke-width="3"/>
+<text x="825.0" y="852" fill="#132e45" font-family="sans-serif" font-size="12">0.5</text>
+<path d="M830.0 744.4565132216528 L872.2 730.7652105773221" fill="none" stroke="#00756c" stroke-width="3"/>
+<text x="867.2" y="852" fill="#132e45" font-family="sans-serif" font-size="12">0.6</text>
+<path d="M872.2 730.7652105773221 L914.4 717.0739079329915" fill="none" stroke="#00756c" stroke-width="3"/>
+<text x="909.4" y="852" fill="#132e45" font-family="sans-serif" font-size="12">0.7</text>
+<path d="M914.4 717.0739079329915 L956.6 703.3826052886614" fill="none" stroke="#00756c" stroke-width="3"/>
+<text x="951.6" y="852" fill="#132e45" font-family="sans-serif" font-size="12">0.8</text>
+<path d="M956.6 703.3826052886614 L998.8 689.6913026443307" fill="none" stroke="#00756c" stroke-width="3"/>
+<text x="993.8" y="852" fill="#132e45" font-family="sans-serif" font-size="12">0.9</text>
+<path d="M998.8 689.6913026443307 L1041.0 676.0" fill="none" stroke="#00756c" stroke-width="3"/>
+<text x="1036.0" y="852" fill="#132e45" font-family="sans-serif" font-size="12">1</text>
+<text x="815" y="670" fill="#00756c" font-family="sans-serif" font-size="13">End 29.435 ms</text>
+<text x="25" y="901" fill="#132e45" font-family="sans-serif" font-size="15">Projection only   /   779797 baud scenario, 10 bits per byte, 11.765 ns per clock   /   no physical timing</text>
+</svg>
