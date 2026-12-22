@@ -1,0 +1,81 @@
+\pdfvariable suppressoptionalinfo 767
+\input{style}
+\def\code{A01 / TR-007}
+\fancyfoot[L]{\small\sffamily\color{sea}PRIVATE TECHNICAL DRAFT\qquad A01\quad / \quad 22 DEC 2026}
+\begin{document}
+\opening{Spatial computation and finite forgetting on TCFP}{A source mask can remove logical wraparound dependencies without changing the periodic wiring. We evaluate two resulting schedules on frozen controller RTL. Both use the same pair of instructions. One computes independent clipped prefixes. The other counts contributions along directed paths and admits a binary reachability interpretation.}
+\parthead{1 · Data moves through phase}
+A site holds four signed Q16.16 words $(p,F,C,b)$. Fix the memory image, word cursor convention, repeat count and configuration. Load while idle. Each global command samples the previous committed phase plane. With full linear coupling enabled, the receiver multiplies its north, south, east and west inputs by shared weights. It accumulates in that order, clipping each tap and sum. A nonzero weight vector refreshes $C$ before the local micro-operation. Each tile reports once. Individual writes can precede the barrier. We observe after array completion.
+
+Write $s$ for signed 32-bit saturation, $A(x,y)=s(x+y)$ and $M(x,y)=s(\lfloor xy/65536\rfloor)$. The word \texttt{044a} replaces $p$ by $M(p,F)$. The next word \texttt{04e8} adds the freshly injected $C$ and local $b$ into $p$. Both leave $F,b$ intact. With north and west unit taps and the others zero this gives
+\[
+ p'_i=A\big(A(M(p_{N_i},F_{N_i}),M(p_{W_i},F_{W_i})), b_i\big).
+\]
+For a single north tap replace the west term by zero. The field gates all outgoing phase uses together. A site cannot select unrelated consumers. This instruction pair computes the same phase as the historical mask, copy and increment triple on the scan domain. The eliminated injection can change scratch state.
+\begin{center}
+\begin{tikzpicture}[x=3.4cm,y=1cm]
+\foreach \x/\label in {0/{Old phases},1/{Masked phases},2/{Sample and add},3/{New phases}}{
+\node[draw=sea,rounded corners,minimum width=29mm,minimum height=9mm,font=\small\sffamily] (p\x) at (\x,0) {\label};}
+\foreach \a/\b in {0/1,1/2,2/3}{\draw[->,thick,ink] (p\a)--(p\b);}
+\node at (1,-.95) {$F$}; \node at (2,-.95) {$b$};
+\draw[->,sea] (1,-.72)--(p1); \draw[->,sea] (2,-.72)--(p2);
+\end{tikzpicture}
+
+\small Figure 1. A barrier separates the masked result from its next sample.\\
+The first command's unused coupling is omitted from the drawing.
+\end{center}
+\newpage
+\parthead{2 · What is forgotten}
+Fix all problem inputs and observe the final phases. Uniform forgetting means that every pair of initial phase and scratch planes gives identical observations. For ideal affine updates, the initial difference becomes $A_{k-1}\cdots A_0\Delta x$. Annihilation on the nuisance subspace suffices. The stationary full-space case is nilpotence. Fixed-word cancellation can fail. Even the ideal half contraction fixes both raw $-1$ and zero after quantization.
+
+Instead assign each site a nonnegative rank. Every active source must have smaller rank than its receiver. Rank zero receives zero and emits its own bias after one round. By induction, once both parents have their specified values, the next round evaluates exactly the same ordered finite-word expression as a topological evaluator. Thus rank $r$ is settled after $r+1$ rounds. The proof tolerates clipped transients. A changed source bias changes that site's output. Forgetting here preserves useful information.
+\begin{center}
+\begin{tikzpicture}[x=.64cm,y=-.64cm]
+\foreach \shift/\title in {0/{Two segments per column},11/{Diagonal bands}}{
+\node[font=\small\sffamily\bfseries,text=ink] at (\shift+3,-1.25) {\title};
+\foreach \r in {0,...,6}{\foreach \c in {0,...,6}{
+\pgfmathtruncatemacro{\rank}{ifthenelse(\shift==0,ifthenelse(\r<3,\r,\r-3),mod(\r+\c,7))}
+\pgfmathtruncatemacro{\cut}{ifthenelse(\shift==0,(\r==2)||(\r==6),\rank==6)}
+\ifnum\cut=1 \fill[sea!28] (\shift+\c-.45,\r-.45) rectangle ++(.9,.9);\fi
+\node[font=\small] at (\shift+\c,\r) {\rank};}}
+}
+\end{tikzpicture}
+
+\small Figure 2. Entries show rank. Shaded sites consume inputs and emit final answers. Their outgoing phase is zeroed before the next sample.
+\end{center}
+\lead{Split}Two cuts per column leave paths of lengths three and four. Four rounds suffice. With unit fields the output is an inclusive ordered clipped sum. If every intermediate fits, this is the ordinary sum. Reassociation fails on $(2^{31}-1,1,-1)$. Varying surviving fields implements signed recurrences with per-edge floors.
+
+\lead{Cone}Rank is $(r+c)\bmod n$. Mask rank $n-1$. Every positive rank depends on two parents one rank earlier. At side two north equals south and west equals east, but north and west remain distinct. The split layout there consists solely of singletons.
+\newpage
+\parthead{3 · Path multiplicity and evidence}
+In range, contributions at distance $d$ with $a$ north steps have multiplicity $\binom{d}{a}$, by the two choices of final edge. Through rank $r$ the total coefficient mass is $2^{r+1}-1$. Thus $|b_i|\leq\lfloor(2^{31}-1)/(2^n-1)\rfloor$ suffices for every stable intermediate. Outside this envelope use ordered clipping. A unit impulse at the origin contributes twice at $(1,1)$ on side seven. An integral image would give one. Conversely, encoding true as the largest positive word turns clipped addition into OR, giving existence of a marked ancestor including the site itself.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule &\multicolumn{2}{c}{A200T-P1, $7\times7$}&\multicolumn{2}{c}{H05-C, $2\times2$}\\
+Program & Commands & Clocks & Commands & Clocks\\\midrule
+Historical prefix &21&507&6&137\\
+Direct prefix &14&339&4&91\\
+Split at maximum useful depth &8&192&2&44\\
+Diagonal path sum &14&339&4&91\\\bottomrule
+\end{tabular}
+\end{center}
+Digital first issue to last done, excluding host transfers. With gap $g$ of four or three clocks respectively, $L$ pairs take $41L+g(2L-1)$. The split gain includes fewer rounds. All tiles still run at every command. A $7\times7$ split produces 49 phases in 392 tile receipts. It uses 784 bytes of state and two uploaded words. Including pre-read, 996 input and 1577 response bytes cross the simulated interface. Setup can dominate short schedules.
+
+\lead{Verification}The 30-body search screened two-site cases only. Separate holdouts and 62 RTL program runs checked complete lane states against an independent word interpreter and the frozen C++ step. Across 517 commands no mismatch was observed. Two-run 32-bit recurrence queries found initial-state influence one round early and excluded it at the selected horizon for both sizes on three unit layouts. No RTL completeness claim follows.
+
+\lead{Proof boundary}In \texttt{formal/spatial/Spatial.lean}, \texttt{Spatial.grids} instantiates \texttt{exactAt} for both layouts. \texttt{forget} removes nuisance phase, \texttt{relevant} tests source dependence, \texttt{twoPorts} reduces the full MAC, and \texttt{binary} checks the endpoint law. Instruction lowering and graph extraction remain audited by inspection and tests. See \texttt{research/spatial/} for axiom lists, failed candidates and raw traces.
+\newpage
+\parthead{4 · Comparison and research limits}
+A serial topological fold computes each site once. A parallel wavefront evaluates all ready sites at each rank. Both use $O(n^2)$ useful work. Our fixed global schedule uses $O(n^2L)$ site-rounds, including settled sites and redundant partial values. The benefit is a short common program with predictable completion and no per-round host action. A CPU may be preferable for small, irregular or transfer-bound jobs.
+
+\lead{Scan}Blelloch's \href{https://www.cs.cmu.edu/afs/cs.cmu.edu/project/scandal/public/papers/CMU-CS-90-190.html}{CMU-CS-90-190 (1990)} develops parallel prefix on a PRAM. \href{https://www.cs.cmu.edu/~scandal/papers/cray-scan-supercomputing90.html}{Scan Primitives for Vector Computers (SC '90)} considers vector scan implementations. Our segment boundaries encode source cuts. Associative tree schedules require suitable arithmetic and nonlocal transport, neither automatic on this grid.
+
+\lead{Spatial execution}Kung's \href{https://eecs.harvard.edu/~htk/publication/1982-kung-why-systolic-architecture.pdf}{Why Systolic Architectures? (Computer 15, 1982)} motivates local reuse. Here each issue waits for a global barrier. Ragan-Kelley et al., \href{https://people.csail.mit.edu/jrk/halide-pldi13.pdf}{Halide (PLDI 2013)}, separate pipeline algorithms and schedules. Our retained-state stencil has fixed storage and a much smaller schedule language.
+
+\lead{Locality}Wolfram's \href{https://doi.org/10.1103/RevModPhys.55.601}{cellular automata study (Rev. Mod. Phys. 55, 1983)} provides context for deterministic local rules. TCFP additionally broadcasts a changing instruction stream. Linial's \href{https://courses.csail.mit.edu/6.852/08/papers/Linial.pdf}{Locality in Distributed Graph Algorithms (1992)} treats graph algorithms in another communication model. Our distance argument follows directly from a one-edge sample radius with no host shortcuts.
+
+\lead{Dynamics}Hendrickx, Shi and Johansson, \href{https://arxiv.org/abs/1302.6668v1}{arXiv 1302.6668v1 (2013)}, study finite consensus under stochastic positive-diagonal matrices. Here distinct outputs remain, masks remove edges and biases inject new information. No consensus premise is required.
+
+\lead{Next question}Can an economical legal schedule reduce the redundant site-rounds or preserve reusable outputs across commands? This study establishes neither universal optimality nor physical speed, energy or novelty. Hardware evidence remains confined to TR-006.
+\end{document}

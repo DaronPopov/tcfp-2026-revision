@@ -1,0 +1,6 @@
+id,version,kind,observation,body_hex,rounds7,rounds2,proof,rtl_id_prefix
+packed-prefix,1,prefix,ordered column prefix,44a 4e8,7,2,Spatial.exactAt,prefix-
+packed-segments,1,split,ordered segments 3+4 or 1+1,44a 4e8,4,1,Spatial.grids,split-
+signed-segments,1,signed,staggered affine fold,44a 4e8,4,1,Spatial.exactAt,signed-
+diagonal-paths,1,cone,ordered path aggregate,44a 4e8,7,2,Spatial.grids,cone-
+diagonal-reach,1,reach,source reaches receiver,44a 4e8,7,2,Spatial.binary,reach-

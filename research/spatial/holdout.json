@@ -1,0 +1,83 @@
+{
+  "2-prefix": {
+    "unique": 64,
+    "runs": 128,
+    "horizon": 2
+  },
+  "2-split": {
+    "unique": 64,
+    "runs": 128,
+    "horizon": 1
+  },
+  "2-signed": {
+    "unique": 64,
+    "runs": 128,
+    "horizon": 1
+  },
+  "2-cone": {
+    "unique": 64,
+    "runs": 128,
+    "horizon": 2
+  },
+  "2-reach": {
+    "unique": 16,
+    "runs": 128,
+    "horizon": 2
+  },
+  "7-prefix": {
+    "unique": 64,
+    "runs": 128,
+    "horizon": 7
+  },
+  "7-split": {
+    "unique": 64,
+    "runs": 128,
+    "horizon": 4
+  },
+  "7-signed": {
+    "unique": 64,
+    "runs": 128,
+    "horizon": 4
+  },
+  "7-cone": {
+    "unique": 64,
+    "runs": 128,
+    "horizon": 7
+  },
+  "7-reach": {
+    "unique": 64,
+    "runs": 128,
+    "horizon": 7
+  },
+  "binary2": 256,
+  "witness_index_expected_actual": {
+    "cut": [
+      0,
+      1,
+      4
+    ],
+    "orient": [
+      7,
+      1,
+      0
+    ],
+    "sign": [
+      7,
+      1,
+      -1
+    ],
+    "omit": [
+      0,
+      1,
+      4
+    ]
+  },
+  "cone_vs_rectangle_at_1_1": [
+    2,
+    1
+  ],
+  "left_vs_right_HI_1_minus1": [
+    2147483646,
+    2147483647
+  ]
+}

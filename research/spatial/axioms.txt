@@ -1,0 +1,9 @@
+'Spatial.grids' depends on axioms: [propext, Quot.sound]
+'Spatial.relevant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spatial.exactAt' depends on axioms: [propext, Quot.sound]
+'Spatial.forget' depends on axioms: [propext, Quot.sound]
+'Spatial.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spatial.twoPorts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spatial.binary' depends on axioms: [propext]
+'Spatial.ordered' depends on axioms: [propext, Quot.sound]
+'Spatial.layouts' does not depend on any axioms
