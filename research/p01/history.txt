@@ -1,0 +1,15 @@
+932 relative file and directory links resolved
+843 relative file and directory links resolved
+787 relative file and directory links resolved
+710 relative file and directory links resolved
+647 relative file and directory links resolved
+595 relative file and directory links resolved
+536 relative file and directory links resolved
+7 programs 33 unique initial grids 31 commands 419
+prefix 507 to 339
+split 507 to 192
+2 programs 29 unique initial grids 26 commands 98
+prefix 137 to 91
+split 137 to 44
+R01 54 H files 22 overlap by qualified name 0 A01 9
+PASS frozen R01 and R02, catalog, measurement audit and reset simulation
