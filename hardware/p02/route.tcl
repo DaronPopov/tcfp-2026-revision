@@ -3,11 +3,11 @@ lassign $argv n variant period
 set part [dict get {2 xc7a35tcpg236-1 7 xc7a200tfbg484-1} $n]
 set src [file dirname [info script]]
 if {$variant eq "B1"} {
- read_verilog -sv -define B1 [list $src/../p01/tile.sv $src/../p01/core.sv $src/shell.sv]
+ read_verilog -sv [list $src/../p01/tile.sv $src/../p01/core.sv $src/shell.sv]
 } else {
- read_verilog -sv -define $variant [list $src/tile.sv $src/core.sv $src/shell.sv]
+ read_verilog -sv [list $src/tile.sv $src/core.sv $src/shell.sv]
 }
-synth_design -mode out_of_context -top p02_shell -part $part -generic N=$n -flatten_hierarchy rebuilt
+synth_design -mode out_of_context -top p02_shell -part $part -generic N=$n -verilog_define $variant -flatten_hierarchy [expr {$variant eq "B1" ? "rebuilt" : "none"}]
 create_clock -name sys -period $period [get_ports clk]
 set ins [get_ports -filter {DIRECTION == IN && NAME != clk}]
 foreach {type delay} {-min 0 -max 1} {
