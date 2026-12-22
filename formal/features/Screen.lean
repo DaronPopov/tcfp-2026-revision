@@ -77,6 +77,24 @@ theorem settled (net : Net ι) (energy : ι → W) (n : ℕ)
 
 theorem clippedBound : cap (2*1073741824) < 2147483648 := by decide
 
+-- Outside the diagonal cone even an arbitrary changing boundary is harmless.
+def column (x edge : ℕ → ℤ) : ℕ → ℕ → ℤ
+  | 0, i => cap (x i)
+  | k+1, 0 => edge k
+  | k+1, i+1 => cap (column x edge k i + x (i+1))
+
+theorem terminal (x edge : ℕ → ℤ) (hx : ∀ i, 0 ≤ x i) (k : ℕ) :
+    column x edge k k = cap (∑ i ∈ Finset.range (k+1), x i) := by
+  induction k with
+  | zero => simp [column]
+  | succ k ih =>
+    rw [column,ih,Finset.sum_range_succ x (k+1)]
+    have a : 0 ≤ ∑ i ∈ Finset.range (k+1), x i := Finset.sum_nonneg (fun i _ => hx i)
+    have b := hx (k+1)
+    unfold cap
+    omega
+
+#print axioms terminal
 #print axioms adc
 #print axioms join
 #print axioms lane

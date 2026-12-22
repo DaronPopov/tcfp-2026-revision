@@ -1,0 +1,5 @@
+2 unsafe saturation [2147483647, 2048, 1922] [2147483648, 2048, 1922] candidates 1 edges 1
+2 bad reply mutations 100 cold reload and task mutants detected, forged summary needs audit
+7 unsafe saturation [2147483647, 2048, 1922] [7516192768, 2048, 1922] candidates 2 edges 1
+7 bad reply mutations 28 cold reload and task mutants detected, forged summary needs audit
+81 ternary two-channel windows, 8 invalid shapes or values

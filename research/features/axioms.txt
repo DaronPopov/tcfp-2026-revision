@@ -1,0 +1,10 @@
+'Screen.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Screen.adc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Screen.join' depends on axioms: [propext, Quot.sound]
+'Screen.lane' depends on axioms: [propext, Quot.sound]
+'Screen.merge' depends on axioms: [propext, Quot.sound]
+'Screen.safeBlock' depends on axioms: [propext, Quot.sound]
+'Screen.screen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Screen.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Screen.settled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Screen.clippedBound' does not depend on any axioms

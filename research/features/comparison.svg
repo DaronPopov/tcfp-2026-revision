@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="885" viewBox="0 0 1140 885"><rect width="1140" height="885" fill="#fbfbf6"/>
+<text x="26" y="42" font-size="26" fill="#132c47" font-family="sans-serif">Channel screening   /   257 channels × 29 samples</text>
+<text x="28" y="74" font-size="15" fill="#132c47" font-family="sans-serif">Four CPU threads     •     navy direct     •     teal CPU screen     •     rust host path for 7×7 offload, before wire and device</text>
+<text x="28" y="121" font-size="20" fill="#132c47" font-family="sans-serif">A    Scheduled pairs</text>
+<text x="592" y="121" font-size="20" fill="#132c47" font-family="sans-serif">B    Measured software time in μs</text>
+<text x="30" y="176" font-size="15" fill="#132c47" font-family="sans-serif">sparse</text>
+<text x="592" y="176" font-size="15" fill="#132c47" font-family="sans-serif">sparse</text>
+<rect x="114" y="150" width="244.76" height="10" fill="#132c47"/>
+<text x="484" y="160" font-size="14" fill="#132c47" font-family="sans-serif">22366</text>
+<rect x="670" y="150" width="158.64" height="10" fill="#132c47"/>
+<text x="1040" y="160" font-size="14" fill="#132c47" font-family="sans-serif">61.69</text>
+<rect x="114" y="171" width="5.78" height="10" fill="#007569"/>
+<text x="484" y="181" font-size="14" fill="#007569" font-family="sans-serif">528</text>
+<rect x="670" y="171" width="17.32" height="10" fill="#007569"/>
+<text x="1040" y="181" font-size="14" fill="#007569" font-family="sans-serif">6.73</text>
+<rect x="114" y="192" width="5.78" height="10" fill="#ac492a"/>
+<text x="484" y="202" font-size="14" fill="#ac492a" font-family="sans-serif">528</text>
+<rect x="670" y="192" width="98.77" height="10" fill="#ac492a"/>
+<text x="1040" y="202" font-size="14" fill="#ac492a" font-family="sans-serif">38.41</text>
+<text x="30" y="271" font-size="15" fill="#132c47" font-family="sans-serif">mixed</text>
+<text x="592" y="271" font-size="15" fill="#132c47" font-family="sans-serif">mixed</text>
+<rect x="114" y="245" width="290.72" height="10" fill="#132c47"/>
+<text x="484" y="255" font-size="14" fill="#132c47" font-family="sans-serif">26565</text>
+<rect x="670" y="245" width="184.66" height="10" fill="#132c47"/>
+<text x="1040" y="255" font-size="14" fill="#132c47" font-family="sans-serif">71.81</text>
+<rect x="114" y="266" width="90.35" height="10" fill="#007569"/>
+<text x="484" y="276" font-size="14" fill="#007569" font-family="sans-serif">8256</text>
+<rect x="670" y="266" width="69.43" height="10" fill="#007569"/>
+<text x="1040" y="276" font-size="14" fill="#007569" font-family="sans-serif">27.00</text>
+<rect x="114" y="287" width="90.35" height="10" fill="#ac492a"/>
+<text x="484" y="297" font-size="14" fill="#ac492a" font-family="sans-serif">8256</text>
+<rect x="670" y="287" width="164.60" height="10" fill="#ac492a"/>
+<text x="1040" y="297" font-size="14" fill="#ac492a" font-family="sans-serif">64.01</text>
+<text x="30" y="366" font-size="15" fill="#132c47" font-family="sans-serif">dense</text>
+<text x="592" y="366" font-size="15" fill="#132c47" font-family="sans-serif">dense</text>
+<rect x="114" y="340" width="360.00" height="10" fill="#132c47"/>
+<text x="484" y="350" font-size="14" fill="#132c47" font-family="sans-serif">32896</text>
+<rect x="670" y="340" width="220.55" height="10" fill="#132c47"/>
+<text x="1040" y="350" font-size="14" fill="#132c47" font-family="sans-serif">85.77</text>
+<rect x="114" y="361" width="360.00" height="10" fill="#007569"/>
+<text x="484" y="371" font-size="14" fill="#007569" font-family="sans-serif">32896</text>
+<rect x="670" y="361" width="234.88" height="10" fill="#007569"/>
+<text x="1040" y="371" font-size="14" fill="#007569" font-family="sans-serif">91.34</text>
+<rect x="114" y="382" width="360.00" height="10" fill="#ac492a"/>
+<text x="484" y="392" font-size="14" fill="#ac492a" font-family="sans-serif">32896</text>
+<rect x="670" y="382" width="310.81" height="10" fill="#ac492a"/>
+<text x="1040" y="392" font-size="14" fill="#ac492a" font-family="sans-serif">120.87</text>
+<text x="30" y="454" font-size="20" fill="#132c47" font-family="sans-serif">C    Total projected offload cost by shape</text>
+<text x="30" y="480" font-size="15" fill="#132c47" font-family="sans-serif">Sparse windows, seconds. Each row uses a common scale across sides.</text>
+<text x="30" y="528" font-size="15" fill="#132c47" font-family="sans-serif">15 × 13</text>
+<rect x="130" y="510" width="300.00" height="10" fill="#132c47"/>
+<text x="443" y="520" font-size="14" fill="#132c47" font-family="sans-serif">2×2  0.592</text>
+<rect x="130" y="533" width="37.08" height="10" fill="#007569"/>
+<text x="443" y="543" font-size="14" fill="#132c47" font-family="sans-serif">7×7  0.073</text>
+<text x="30" y="600" font-size="15" fill="#132c47" font-family="sans-serif">65 × 29</text>
+<rect x="130" y="582" width="300.00" height="10" fill="#132c47"/>
+<text x="443" y="592" font-size="14" fill="#132c47" font-family="sans-serif">2×2  5.268</text>
+<rect x="130" y="605" width="35.28" height="10" fill="#007569"/>
+<text x="443" y="615" font-size="14" fill="#132c47" font-family="sans-serif">7×7  0.620</text>
+<text x="30" y="672" font-size="15" fill="#132c47" font-family="sans-serif">257 × 29</text>
+<rect x="130" y="654" width="300.00" height="10" fill="#132c47"/>
+<text x="443" y="664" font-size="14" fill="#132c47" font-family="sans-serif">2×2  20.646</text>
+<rect x="130" y="677" width="33.53" height="10" fill="#007569"/>
+<text x="443" y="687" font-size="14" fill="#132c47" font-family="sans-serif">7×7  2.308</text>
+<text x="592" y="454" font-size="20" fill="#132c47" font-family="sans-serif">D    Sensitivity on 7×7</text>
+<text x="592" y="480" font-size="15" fill="#132c47" font-family="sans-serif">Sparse 257, ms per window. Transfer terms are modeled.</text>
+<text x="592" y="526" font-size="14" fill="#132c47" font-family="sans-serif">Free link</text>
+<rect x="746" y="517" width="0.02" height="10" fill="#ac492a"/>
+<text x="1010" y="527" font-size="14" fill="#132c47" font-family="sans-serif">0.458</text>
+<text x="592" y="575" font-size="14" fill="#132c47" font-family="sans-serif">Nominal</text>
+<rect x="746" y="566" width="76.92" height="10" fill="#ac492a"/>
+<text x="1010" y="576" font-size="14" fill="#132c47" font-family="sans-serif">2307.585</text>
+<text x="592" y="624" font-size="14" fill="#132c47" font-family="sans-serif">+1 ms / exchange</text>
+<rect x="746" y="615" width="95.49" height="10" fill="#ac492a"/>
+<text x="1010" y="625" font-size="14" fill="#132c47" font-family="sans-serif">2864.585</text>
+<text x="592" y="673" font-size="14" fill="#132c47" font-family="sans-serif">Half baud +5 ms</text>
+<rect x="746" y="664" width="246.66" height="10" fill="#ac492a"/>
+<text x="1010" y="674" font-size="14" fill="#132c47" font-family="sans-serif">7399.711</text>
+<text x="30" y="759" font-size="20" fill="#132c47" font-family="sans-serif">Read the two comparisons separately</text>
+<text x="30" y="791" font-size="15" fill="#132c47" font-family="sans-serif">A and B use identical outputs and the same executor. Dense data let every pair through. Panel B excludes device time.</text>
+<text x="30" y="818" font-size="15" fill="#132c47" font-family="sans-serif">C and D include host software, simulated busy cycles and nominal serial traffic. Only the 8×8 fixture ran through RTL.</text>
+<text x="30" y="846" font-size="15" fill="#132c47" font-family="sans-serif">The sweep uses the checked emulator on existing profile sizes. No physical accelerator measurement.</text>
+</svg>

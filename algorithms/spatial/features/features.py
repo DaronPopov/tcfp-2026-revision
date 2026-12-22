@@ -2,12 +2,13 @@
 from pathlib import Path
 from random import Random
 from struct import pack,iter_unpack
-import sys
+import os,sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'resident'))
 from pipeline import require,Program,NORTH,U,MASK,ADD,HI,step,encode,decode,raw
 from check import sha
 
-ROOT=Path('research/features')
+MASKED=os.environ.get('A05_MASKED','0')=='1'
+ROOT=Path('research/features')/('masked' if MASKED else '.')
 SQUARE=encode(2,0,0)|768
 READ=encode(3,3,0)
 ACK=b'\x06'
@@ -43,13 +44,13 @@ def shape(x):
 def jobs(n,x):
     d,t=shape(x)
     require(n in (2,7))
-    words=(SQUARE,READ)+(MASK,ADD)*(n-1)
+    words=(SQUARE,READ)+((MASK,ADD) if MASKED else (ADD,))*(n-1)
     assert tuple(map(decode,[w&~768 for w in words]))[:2]==((2,0,0,1),(3,3,0,1))
     for c in range(0,d,n):
         for a in range(0,t,n):
             count=min(n,d-c)
             g=[(256*x[c+j][a+i] if c+j<d and a+i<t else 0,
-                U if i<n-1 else 0,0,0) for i in range(n) for j in range(n)]
+                U if MASKED and i<n-1 else 0,0,0) for i in range(n) for j in range(n)]
             B,L,_,_,Y,_=Program('',n,NORTH,g,(MASK,),1).packets()
             P=b'P'+pack('>H',len(words))+b''.join(pack('>I',w) for w in words)
             Y=b'Y'+pack('>BBHHHH',1,0,1,0,len(words),1)

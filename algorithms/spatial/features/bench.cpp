@@ -10,6 +10,11 @@
 #include <string>
 #include <vector>
 using namespace std;
+#ifdef A05_MASKED
+constexpr bool masked=true;
+#else
+constexpr bool masked=false;
+#endif
 using L=int64_t;
 using B=uint8_t;
 using Wide=__int128_t;
@@ -57,8 +62,9 @@ struct Window{
         put('B');put(7);put(29);word(0x04010003);
         for(int a:{7,8,9,10,11,13}){put(a);word(a==7?65536:0);}
         ack();
-        put('P');put(0);put(2*n);word(0x70a);word(0x43b);
-        for(int i=1;i<n;i++){word(0x44a);word(0x4e8);}
+        int words=masked?2*n:n+1;
+        put('P');put(0);put(words);word(0x70a);word(0x43b);
+        for(int i=1;i<n;i++){if(masked)word(0x44a);word(0x4e8);}
         ack();
         fill(hi.begin(),hi.end(),0);fill(energy.begin(),energy.end(),0);
         for(int h=0;h<d;h+=n)for(int a=0;a<t;a+=n){
@@ -66,10 +72,10 @@ struct Window{
             put('L');put(n*n);
             for(int r=0;r<n;r++)for(int c=0;c<n;c++){
                 int v=(c<count && a+r<t)?x[(h+c)*t+a+r]:0;
-                put(16*r+c);word(256*v);word(r==n-1?0:65536);word(0);word(0);
+                put(16*r+c);word(256*v);word(masked && r<n-1?65536:0);word(0);word(0);
             }
             ack();
-            for(int v:{89,1,0,0,1,0,0,0,2*n,0,1})put(v);
+            for(int v:{89,1,0,0,1,0,0,0,words,0,1})put(v);
             if(read()!=65540)abort();
             put('Q');put(count);
             for(int i=0;i<count;i++)put(16*(n-1)+i);

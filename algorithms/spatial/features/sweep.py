@@ -48,7 +48,7 @@ def sweep(name,x,n,exe,d):
         input=len(buf),issued=len(blocks),padding=n*n*len(blocks)-D*T,
         request_bytes=len(req),reply_bytes=len(rep),transactions=len(blocks)*3+2,
         useful_energy_bytes=D*4,returned_state_bytes=D*16*((T+n-1)//n),
-        clipped_blocks=clips,commands=len(blocks)*2*n,receipts=len(blocks)*2*n**3,
+        clipped_blocks=clips,commands=len(blocks)*len(j['words']),receipts=len(blocks)*len(j['words'])*n*n,
         outer=len(blocks)*rtl[0]['outer'],pairs=D*(D-1)//2,direct=sum(v>0 for v in energy)*(sum(v>0 for v in energy)-1)//2,
         b1=sum(1 for _ in schedule(energy,k)),b2=count,edges=edges)
 

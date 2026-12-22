@@ -57,7 +57,7 @@ def checks(n):
     # One fewer pair leaves the only nonzero sample outside the final cone.
     x=[[1]+[0]*(n-1)]
     j=next(jobs(n,x))
-    j['words']=j['words'][:-2]
+    j['words']=j['words'][:(-2 if MASKED else -1)]
     assert list(trace(j))[-1][-n][0]==0
     j=next(jobs(n,[[1]*n]))
     j['grid']=[(p,U,c,b) for p,f,c,b in j['grid']]
