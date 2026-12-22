@@ -4,6 +4,7 @@ Daron Popov · editable research drafts · no peer review claimed
 
 |Read about|Report|Source|
 |---|---|---|
+|Retained state and incremental repair|[TR-008](pdf/TR-008.pdf)|[A02](publications/TR-008.tex)|
 |Spatial algorithms and finite forgetting|[TR-007](pdf/TR-007.pdf)|[A01](publications/TR-007.tex)|
 |Basys 3 measurement, Atlas B and startup failures|[TR-006](pdf/R02.pdf)|[R02](publications/R02.tex)|
 |Machine and ISA|[TR-001](pdf/TCFP-TR-001.pdf)|[R01](publications/TCFP-TR-001.tex)|

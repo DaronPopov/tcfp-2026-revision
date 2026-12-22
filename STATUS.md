@@ -1,4 +1,8 @@
-# Current evidence · A01
+# Current evidence · A02
+
+**A02 · Digital reuse.** On 26 versions of a 7×7 prefix, retained phases reduced execution from 8,814 to 6,123 clocks. Seeding edited phases on the host reduced it to 5,004. Full readback still dominates modeled traffic. [Results](research/reuse/README.md) · [Qualification](research/reuse/gates.md)
+
+## A01 controls
 
 **Qualified at the mathematical and sampled digital boundaries.** The direct prefix takes 339 simulated clocks on A200T-P1 and 91 on H05-C versus 507 and 137 for the historical triple. Four rounds suffice for the two-cut 7×7 scan. Diagonal propagation counts paths, with a Boolean specialization for reachability. [Performance and failures](research/spatial/README.md) · [Qualification](verification/README.md)
 

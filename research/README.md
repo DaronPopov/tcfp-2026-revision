@@ -1,6 +1,8 @@
 # Research and failure index
 
-Start with the [spatial results](spatial/README.md) for the current claims. The records below preserve what was known at each milestone.
+[A02 · Spatial state reuse](reuse/README.md) covers streaming edits, failures, costs and [qualification](reuse/gates.md).
+
+Start with the [spatial results](spatial/README.md) for the original A01 claims. The records below preserve what was known at each milestone.
 
 |Question|Where the evidence lives|
 |---|---|

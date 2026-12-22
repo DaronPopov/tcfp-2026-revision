@@ -1,5 +1,7 @@
 # Verification routes
 
+[A02 proof obligations and qualification](../research/reuse/gates.md) · [Replay instructions](../algorithms/spatial/reuse/README.md)
+
 |Claim|Check|Boundary|
 |---|---|---|
 |Rank removes nuisance state|[Lean extension](../formal/spatial/Spatial.lean) and [axiom audit](../research/spatial/axioms.txt)|Discrete recurrence, ordered saturation|

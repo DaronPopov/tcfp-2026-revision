@@ -1,5 +1,7 @@
 # TCFP · spatial computation with fixed-point tiles
 
+**Updating an existing result?** The completed direct prefix retains the parent contribution at each tile. [Try a prefix repair](algorithms/spatial/reuse/README.md) or see [when fewer simulated cycles save little transfer traffic](research/reuse/README.md).
+
 A TCFP program gives every tile the same instruction. Each tile has its own phase, field, coupling and bias. It samples its four periodic neighbors, combines their phases in a fixed order and updates local state. The next command waits for all tiles.
 
 ![One tile receives sampled neighbor phases and a common command. Its receipt contributes to the array barrier.](docs/figures/tile.svg)

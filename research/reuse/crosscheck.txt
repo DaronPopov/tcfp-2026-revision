@@ -1,0 +1,5 @@
+A01 full-state hashes and extra-pair stability 36 [((2, 'cone'), 4), ((2, 'prefix'), 4), ((2, 'reach'), 3), ((2, 'signed'), 3), ((2, 'split'), 4), ((7, 'cone'), 4), ((7, 'prefix'), 4), ((7, 'reach'), 3), ((7, 'signed'), 3), ((7, 'split'), 4)]
+layout switches forced reload: 3
+signed floor shortcut fails: 0 + 0 versus 1
+2 versions 95 unique layout+bias 34 retirements 220 tile receipts 880
+7 versions 132 unique layout+bias 49 retirements 1312 tile receipts 64288

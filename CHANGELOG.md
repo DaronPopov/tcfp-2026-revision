@@ -1,3 +1,7 @@
+# A02 · 2026-12-22 · local review
+
+Adds retained-state repair, matched digital streams, Lean proofs and TR-008. All prior payloads retain their paths. Check the A01 navigation seal in its original export.
+
 # A01 · 2026-12-22 · local review
 
 ALG adds two-word spatial mappings, ranked proofs, digital traces and TR-007. ORG adds reader navigation, reference inventory and offline checks. No historical payload moves or removals. R02 seals apply at their original commit.

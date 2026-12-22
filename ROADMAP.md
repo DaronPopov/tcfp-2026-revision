@@ -1,5 +1,9 @@
 # Next research choices
 
+**A03 priority.** Measure validation and full readback before considering controller changes. [Ranked P01 options](research/reuse/next.md) follow from the repair traces.
+
+## Prior research questions
+
 1. **A02 · algorithm frontier.** Compare native segmented recurrences with serial topological evaluation on matched raw inputs. Seek useful work that reuses the 784-byte grid across several outputs. Test whether a two-pass rectangle transform can retain intermediate data without host reload. Keep the multiplicity counterexample.
 2. **Formal boundary.** Prove the direct-add lowering including coupling refresh, lane preservation and the projected phase observation before claiming full schedule equivalence. Connect rank proofs to decoded byte streams.
 3. **P01 · bottleneck study.** First measure traffic and independent-input latency. The 7×7 direct scan spends 287 clocks in command durations and 52 between issues. Separate unused first-command coupling, redundant site-rounds and transfer costs before proposing hardware work.

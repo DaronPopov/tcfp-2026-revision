@@ -1,5 +1,7 @@
 # Spatial algorithm guide
 
+[Incremental repair · A02](spatial/reuse/README.md) compares full replay, propagation from retained phases and host seeding from retained coupling. [Paired results](../research/reuse/paired.csv)
+
 [Run the two-word example](spatial/README.md) · [Registry v1](spatial/registry.csv) · [Candidate cards](spatial/cards.md) · [Digital comparison](../research/spatial/README.md)
 
 Choose **split** for independent clipped segments, **cone** for directed path multiplicity, or **reach** for a Boolean answer. Use **signed** for a staggered recurrence with floor rounding. The historical table below uses the original three-word scans.

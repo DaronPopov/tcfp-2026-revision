@@ -1,5 +1,15 @@
 # Reproduce offline
 
+## Retained-state example
+
+~~~bash
+python3 -B algorithms/spatial/reuse/planner.py
+sha256sum --quiet -c manifests/reuse.sha256
+bash algorithms/spatial/reuse/reproduce.sh
+~~~
+
+See [A02 dependencies and proof builds](algorithms/spatial/reuse/README.md).
+
 Work from the repository root on Linux with Bash, Python 3.14 and assertions enabled. The scripts below run models or simulations only. Historical hardware launchers must stay inactive.
 
 ## One example or the digital suite
@@ -8,7 +18,6 @@ Work from the repository root on Linux with Bash, Python 3.14 and assertions ena
 python3 -B algorithms/spatial/example.py
 python3 -B algorithms/spatial/records.py
 sha256sum --quiet -c manifests/spatial.sha256
-sha256sum --quiet -c manifests/navigation.sha256
 bash algorithms/spatial/verify.sh
 ~~~
 
@@ -34,11 +43,11 @@ The paper driver builds TR-007 twice and compares the bytes. Its generated outpu
 ## Frozen reference and archives
 
 ~~~bash
-bash research/retention/baseline.sh
+bash research/reuse/baseline.sh
 python3 -B research/retention/links.py
 ~~~
 
-Use a Git clone containing R02 and R01. The first script exports both revisions to temporary directories, verifies their original manifests against the original reader guides, regenerates the R02 catalogs in the export, replays the measurement audit and simulates the existing two-reset bench. The A01 reader guides have their own seal. Never update an older expected hash to validate them.
+Use a Git clone containing A01-ORG and its ancestry. The first script exports A01-ORG, R02 and R01 to temporary directories, verifies their original manifests against the original reader guides, regenerates the R02 catalogs in the export, replays the measurement audit and simulates the existing two-reset bench. The A01 reader guides have their own seal. Never update an older expected hash to validate them.
 
 On the original workstation only, also run the following read-only audits. They need the [historical roots](research/archive/roots.json), archived implementation caches and tools. The H01 preload check must report exactly its [four recorded differences](R02-LEDGER.md).
 

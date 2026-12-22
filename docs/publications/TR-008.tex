@@ -1,0 +1,97 @@
+\pdfvariable suppressoptionalinfo 767
+\input{style}
+\def\code{A02 / TR-008}
+\fancyfoot[L]{\small\sffamily\color{sea}PRIVATE TECHNICAL DRAFT\qquad A02\quad / \quad 22 DEC 2026}
+\begin{document}
+\opening{Retained spatial state and exact repair}{On a ranked TCFP recurrence, an earlier result supplies a boundary condition for its successor. An input replacement requires propagation only to the deepest affected descendant. The final coupling lane permits one further round to be evaluated during the host edit. We establish when this is sound and measure how often global execution and full readback limit the benefit.}
+\parthead{1 · What survives retirement}
+TR-007 established a two-instruction program for rank-ordered recurrences. Let $s$ clamp to signed 32-bit range, $A(x,y)=s(x+y)$ and $M(x,f)=s(\lfloor xf/65536\rfloor)$. A tile stores phase $p$, field $F$, coupling $C$ and bias $b$. With unit north and optional unit west taps, define
+\[
+ G_i(p)= A(M(p_N,F_N),M(p_W,F_W)),\qquad
+ T_b(p)_i=A(G_i(p),b_i).
+\]
+Use a zero second summand for column programs. The pair \texttt{044a}, \texttt{04e8} first masks the phases and then combines the resampled coupling with local bias. Each instruction refreshes $C$. Only the second sample is useful after retirement.
+
+Let $v_b$ be the ordered topological evaluation. At an idle boundary we require the four lanes to equal $(v_b,F,G(v_b),b)$ with the correct program and configuration resident. Once the rank bound is met, all parents used for the last update were settled before that update. Hence the last coupling is valid even at the deepest site. Another complete pair reproduces all four lanes. The mask instruction alone can destroy the answer.
+\begin{center}
+\begin{tikzpicture}[x=3.25cm,y=1cm]
+\foreach \x/\t in {0/{Prior readback},1/{Tile edit},2/{Pair repeats},3/{Full readback}}{
+\node[draw=sea,rounded corners,minimum height=10mm,minimum width=27mm,font=\small\sffamily] (t\x) at (\x,0) {\t};}
+\foreach \x/\y in {0/1,1/2,2/3}{\draw[->,ink,thick] (t\x)--(t\y);}
+\node[font=\small] at (0,-.9) {$p,F,C,b$};
+\node[font=\small] at (1,-.9) {$A(C,b'),F,C,b'$};
+\node[font=\small] at (2,-.9) {$\max(H-1,0)$};
+\node[font=\small] at (3,-.9) {check all lanes};
+\end{tikzpicture}
+
+\small Figure 1. Host-seeded path. If zero pairs remain, omit the launch packet.
+\end{center}
+The host writes all four words of each edited tile using the ordinary load protocol. A partial write to the bias lane is unavailable. The host shadow comes from the preceding full read. Its profile, version and algebraic consistency must be trusted or checked before reuse.
+\newpage
+\parthead{2 · The repair bound}
+Fix the fields, coefficients, topology, precision and direction of every edge. Define $h_i$ in increasing rank. Start with one at edited sites and zero elsewhere. For each active parent $j$ with $h_j>0$, take the maximum with $h_j+1$. Let $H=\max_i h_i$. The positive sites form a conservative forward closure. Clipping, cancellation and existing Boolean sources can eliminate actual changes.
+
+\lead{Unaffected boundary}A zero-height site has unchanged bias and only zero-height active parents. Induction on rank gives equal old and new phase and coupling. They can supply the same boundary indefinitely. Assigning a nonzero height to a site permits arbitrary obsolete phase and coupling there.
+
+\lead{Propagation}After $t$ complete pairs every site with $h_i\leq t$ is valid. At zero use the unaffected boundary. At $t+1$, each positive-height active parent of a required site has height at most $t$. All other active parents are in the unaffected region. The next ordered computation therefore obtains the correct coupling and phase, including when arithmetic clips. This proves the representation for the next edit.
+
+\lead{Host seeding}Write $A(C_i,b'_i)$ at changed sites and leave other phases intact. Every unchanged site already equals this expression with the old coupling. The resulting phase plane is exactly $T_{b'}(v_b)$, even for adjacent edits. Its coupling is $G(v_b)$, exactly what the first complete pair would have stored. Thus $H-1$ further pairs suffice for a nonempty edit. If $H=1$, the edit alone establishes the invariant. A missing launch is a host-computed answer at the changed sites.
+\begin{center}
+\begin{tikzpicture}[x=1.65cm,y=1cm]
+\foreach \i/\h in {0/0,1/0,2/0,3/1,4/2,5/3,6/4}{
+\ifnum\i<3 \definecolor{box}{HTML}{EDF3F4}\else\definecolor{box}{HTML}{B9E5DA}\fi
+\node[draw=sea,fill=box,minimum width=11mm,minimum height=9mm] (n\i) at (\i,0) {$\h$};
+\node[font=\small] at (\i,.78) {$r_{\i}$};}
+\foreach \i/\j in {0/1,1/2,2/3,3/4,4/5,5/6}{\draw[->,ink] (n\i)--(n\j);}
+\node[font=\small] at (3,-.85) {edit};
+\end{tikzpicture}
+
+\small Figure 2. Heights for row three. The stored row-two prefix is the boundary.
+\end{center}
+In \texttt{formal/reuse/Repair.lean}, \texttt{untouched}, \texttt{settled}, \texttt{seeded} and \texttt{chain} formalize these arguments over the TR-007 word model. The state pair in Lean is phase and coupling. Bias and fields are parameters. The byte decoder and controller remain outside this theorem.
+\newpage
+\parthead{3 · Matched digital evidence}
+Icarus ran the frozen 49-site and four-site processors through their byte interfaces. Each input version ends with the same full-grid query. The full policy uses sparse edits and the resident TR-007 program, then executes its entire horizon. Propagation preserves old phase on edits. Seeding charges the phase calculation to the host.
+\begin{center}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Grid & Policy & Commands & Clocks & Tile receipts & Bytes\\\midrule
+$7\times7$ & Full &364&8814&17836&25786\\
+26 versions & Propagate &254&6123&12446&25771\\
+ & Seed &208&5004&10192&25741\\\midrule
+$2\times2$ & Full &68&1547&272&2120\\
+17 versions & Propagate &48&1080&192&2105\\
+ & Seed &20&446&80&1985\\\bottomrule
+\end{tabular}
+\end{center}
+Initialization and one forced fallback per policy are included. Bytes combine requests and replies. Clocks sum disjoint issue-to-retirement windows. With $R>0$ pairs the span is $41R+g(2R-1)$ with $g=4$ on P1 and $g=3$ on H05-C. A skipped launch contributes zero clocks. An unedited tile still commits twice per pair.
+\begin{center}
+\begin{tikzpicture}[x=1.45cm,y=.0105cm]
+\foreach \y in {0,100,200,300}{
+\draw[gray!30] (-.5,\y)--(6.55,\y);
+\node[left,font=\small] at (-.5,\y) {\y};}
+\foreach \i/\a/\b in {0/339/290,1/290/241,2/241/192,3/192/143,4/143/94,5/94/45,6/45/0}{
+\fill[ink] (\i-.27,0) rectangle (\i-.02,\a);
+\fill[sea!75] (\i+.02,0) rectangle (\i+.27,\b);
+\node[below,font=\small] at (\i,0) {\i};}
+\draw[dashed,ink] (-.5,339)--(6.55,339);
+\end{tikzpicture}
+
+\small Figure 3. P1 clocks versus edited row. Dark bars preserve phase, teal bars seed it. The dashed full baseline is 339 clocks. Every edit addresses one tile.
+\end{center}
+The 43.2\% reduction in P1 fabric clocks saves only 45 bytes across 26 versions. At 11.765 ns per modeled clock the windows save about 44.8 microseconds in total. On the small grid the corresponding nominal saving at 50 MHz is 22.02 microseconds. No oscillator, UART or application latency was measured.
+\newpage
+\parthead{4 · Limits and decisions}
+\lead{Clipping}Let $m=2^{31}-1$. Both $(m,1,-1)$ and $(m,0,-1)$ end at $m-1$. Adding the middle edit's difference to the old result yields $m-2$. A replacement can require a difference as large as $2^{32}-1$. The theorem \texttt{prefixDelta} instead requires both folds to fit at every intermediate and the total difference to be representable. Eight of 25 seven-site prefix transitions failed the stricter diagnostic certificate. Neither repair uses deltas.
+
+\lead{Regions}On the split grid, edits in different segments take the maximum of their depths. In the measured case two seeded repairs cost 45 and 94 clocks separately, versus 94 together. Their combined final state agrees. The diagonal layout still counts paths. A source on rank zero has 28 structurally reachable sites on the larger grid. The seeded repair makes 588 tile commits. Endpoint-encoded Boolean deletion works by ordered reevaluation, even when old true values outlive their original source for several rounds.
+
+\lead{Host economics}At 115200 baud, 8N1, a full four-site query alone occupies about 6.16 ms of serialized traffic. The small-grid full and seeded streams would take 184.03 and 172.31 ms on the wire before processing. The Python host audit for the 26-version grid used a median 4.25 ms for seeded planning and validation. Direct serial phase evaluation took 0.096 ms. This comparison uses pre-decoded memory and excludes transport. No CPU advantage for offloading these small workloads is established.
+
+\lead{Evidence scope}The 227 version executions span 1532 commands. Each was compared to a fresh full evaluation, independent topological phases, and sampled RTL lane and receipt observations. The 27 unit-graph SMT instances check one column of edit positions on each grid and layout. One fewer round fails on a concrete impulse. This establishes no general instruction lower bound. See \texttt{research/reuse/} for raw events, time samples, solver results and the proof ledger.
+
+\lead{Next step}First compare smaller query contracts and precomputed dependency tables in software. A future hardware study could consider a checked bias update or conditional issue. Neither is required for these results. TR-006 startup and timing limitations remain open.
+
+\smallskip\hrule
+\small Internal references include TR-001, machine contract. TR-006, measured board corpus. TR-007, rank-ordered full schedules. A02 protocol and executable evidence are indexed from the repository research guide.
+\end{document}
