@@ -1,0 +1,12 @@
+'Geometry.ports' does not depend on any axioms
+'Geometry.cone' depends on axioms: [propext]
+'Geometry.forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry.wave' depends on axioms: [propext, Quot.sound]
+'Geometry.minimal' does not depend on any axioms
+'Geometry.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry.fixed' does not depend on any axioms
+'Geometry.insertion' does not depend on any axioms
+'Geometry.sound' does not depend on any axioms
+'Geometry.insufficient' does not depend on any axioms
+'Geometry.site_bound' depends on axioms: [propext]
+'Geometry.wrap' depends on axioms: [propext, Quot.sound]
