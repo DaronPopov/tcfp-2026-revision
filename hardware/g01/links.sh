@@ -2,8 +2,8 @@ set -euo pipefail
 ulimit -v 25165824
 root=$(realpath "$1")
 tcl=$PWD/hardware/g01/links.tcl
-mkdir "$root/paths"
-cd "$root/paths"
+mkdir "$root/detail"
+cd "$root/detail"
 dirs=()
 for d in "$root"/routes/*[27]; do
  (cd "$d"; sha256sum --quiet -c build.sha256 mapped.sha256)

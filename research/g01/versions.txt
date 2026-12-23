@@ -1,0 +1,24 @@
+Linux 7.0.0-38-generic x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+Python 3.14.4
+NumPy 2.3.5
+git version 2.53.0
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Lake version 5.0.0-6caaee8 (Lean version 4.19.0)
+Yosys 0.62+55 (git sha1 ac96f318e, clang++ 18.1.8 -fPIC -O3)
+Verilator 5.045 devel rev v5.044-217-gda28c67e6 (mod)
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+Icarus Verilog version 13.0 (devel) (s20251012-95-g89dd3d980)
+Icarus Verilog runtime version 13.0 (devel) (s20251012-95-g89dd3d980)
+cocotb 2.1.0.dev0+41564633
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Architecture:                            x86_64
+CPU(s):                                  16
+Model name:                              11th Gen Intel(R) Core(TM) i7-11700 @ 2.50GHz
+vivado v2025.2 (64-bit)
+Tool Version Limit: 2025.11
+SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+pdftoppm version 26.01.0
+pdftotext version 26.01.0

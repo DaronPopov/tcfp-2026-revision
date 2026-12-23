@@ -1,0 +1,8 @@
+21 qualified profiles 4676 pin assignments
+20 paired-engine builds verified against original timing, utilization and routing reports
+1140 XPE and text reports 1990723 recorded same-name rate checks
+PASS 22 screens with independently grouped Decimal durations, energy and sensitivities
+8 paired-engine builds verified against original timing, utilization and routing reports
+456 XPE and text reports 1471764 recorded same-name rate checks
+24 XPE and text reports 90108 recorded same-name rate checks
+PASS recomputed service, power, decisions, repeats and separate fixed-horizon audit

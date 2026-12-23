@@ -5,10 +5,7 @@ f=$PWD/formal/g01
 base=$(realpath "$1")
 mkdir "$base/formal"
 d=$base/formal
-if grep -Ew 'sorry|admit|axiom|native_decide' "$f/Geometry.lean";then exit 1;fi
-lean --version
-timeout 600 lean "$f/Geometry.lean" >"$d/axioms"
-cat "$d/axioms"
+bash formal/g01/proof.sh "$d"
 yosys -V
 for key in ES42 NS42 NH62 NS82 NH82;do
  (

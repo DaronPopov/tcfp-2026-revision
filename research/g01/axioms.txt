@@ -10,3 +10,10 @@
 'Geometry.insufficient' does not depend on any axioms
 'Geometry.site_bound' depends on axioms: [propext]
 'Geometry.wrap' depends on axioms: [propext, Quot.sound]
+'Geometry.ranked_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry.alarm' depends on axioms: [propext, Quot.sound]
+'Geometry.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry.drained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry.component_horizon' depends on axioms: [propext, Quot.sound]
+'Geometry.no_send' does not depend on any axioms
+'Geometry.drain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

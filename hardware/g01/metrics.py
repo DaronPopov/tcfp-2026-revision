@@ -4,7 +4,7 @@ from pathlib import Path
 from collections import Counter
 import numpy as np
 from graph import offsets, make, digest, save
-from oracle import check
+from oracle import check,check_gateways
 def hist(values):
     return ' '.join(f'{k}:{v}' for k,v in sorted(Counter(values).items()))
 def hierarchy():
@@ -86,6 +86,8 @@ def write(path,rows):
         log.writeheader();log.writerows(rows)
 def run(dest):
     dest.mkdir(exist_ok=True)
+    graphs=dest/'descriptors'
+    graphs.mkdir(exist_ok=True)
     rows=[];directions=[];catalog=[]
     for n in (2,7,8,14):
         for boundary in ['periodic','open']:
@@ -93,6 +95,9 @@ def run(dest):
                 for track in 'EN':
                     g=make(n,shape,track,boundary)
                     check(g,n,shape,track,boundary)
+                    path=graphs/(g['id']+'.json')
+                    assert save(g,path)==digest(g)
+                    check(json.loads(path.read_bytes()),n,shape,track,boundary)
                     catalog.append(dict(id=g['id'],hash=digest(g),ports=g['ports'],
                                         wraps=sum(a[3] for a in g['arcs'])))
                     for mode in (['available'] if track=='N' else [])+['ranked','cyclic']:
@@ -105,7 +110,7 @@ def run(dest):
                         for i in range(6):
                             directions.append(dict(id=g['id'],hash=digest(g),rotation=i,q=q,r=r,d=d[r%n*n+q%n]))
                             q,r=-r,q+r
-    g=hierarchy();save(g,dest/'hierarchy.json')
+    g=hierarchy();check_gateways(g);save(g,dest/'hierarchy.json')
     rows.extend(metrics(g,k) for k in ['unit','weighted'])
     write(dest/'metrics.csv',rows);write(dest/'orientations.csv',directions);write(dest/'catalog.csv',catalog)
     for r in rows:

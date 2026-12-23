@@ -19,7 +19,7 @@ foreach dir $argv {
       set first 0
     }
     set fields {}
-    foreach key {STARTPOINT_PIN ENDPOINT_PIN DATAPATH_DELAY LOGIC_DELAY NET_DELAY LOGIC_LEVELS SLACK} {
+    foreach key {STARTPOINT_PIN ENDPOINT_PIN DATAPATH_DELAY DATAPATH_LOGIC_DELAY DATAPATH_NET_DELAY LOGIC_LEVELS SLACK} {
       if {[lsearch -exact [list_property $path] $key] == -1} {
        lappend fields NA
       } else {

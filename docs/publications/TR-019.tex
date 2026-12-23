@@ -1,0 +1,273 @@
+\pdfvariable suppressoptionalinfo 767
+\input{style}
+\def\code{G01 / TR-019}
+\fancyfoot[L]{\small\sffamily\color{sea}PRIVATE TECHNICAL DRAFT\qquad G01\quad / \quad 23 DEC 2026}
+\begin{document}
+\begingroup\raggedright\hyphenpenalty=10000
+\opening{Computational Geometry and Topological Information Propagation in TCFP}{A periodic seven-by-seven array needs at most six cardinal hops. Axial links reduce this to four and a second diagonal pair reduces it to three. On a common cyclic alarm task, halving diameter cut complete event service by 16.4\% and modeled total energy by about 15\%. The energy saving disappeared under paced arrivals. Early stopping gained the same clocks and remained faster.}
+\endgroup
+\parthead{Which distance matters?}
+A monitor observes a signed byte at each site. Every completed version must report the full exposure map and an interlock per column, including after a source disappears. Two paths carrying the same alarm count toward one result. The engineering question is whether shorter information paths pay for the extra links at that fixed observation boundary.
+
+\begin{center}
+\begin{tikzpicture}[x=0.82cm,y=0.82cm]
+\foreach \a/\name/\dist in {0/S4/6,4.7/H6/4,9.4/S8/3,14.1/H8/3}{
+\begin{scope}[shift={(\a,0)}]
+\node[font=\bfseries\sffamily,text=ink] at (0,1.65) {\name};
+\pgfmathsetmacro{\skew}{ifthenelse(\a==4.7 || \a==14.1,0.5,0)}
+\foreach \q/\r in {1/0,0/1,-1/0,0/-1}{
+\draw[sea,very thick] (0,0)--({\q+\skew*\r},{-\r}) node[circle,fill=sea,inner sep=2.7pt]{};}
+\ifdim\a pt>0pt
+\foreach \q in {1,-1}{\draw[ink,very thick] (0,0)--({\q-\skew*\q},\q) node[circle,fill=ink,inner sep=2.7pt]{};}
+\fi
+\ifdim\a pt>5pt
+\foreach \q in {1,-1}{\draw[orange!80!black,very thick] (0,0)--({\q+\skew*\q},{-\q}) node[circle,fill=orange!80!black,inner sep=2.7pt]{};}
+\fi
+\fill[ink] (0,0) circle (4pt);
+\node[font=\small\sffamily] at (0,-1.7) {Diameter \dist};
+\end{scope}}
+\end{tikzpicture}
+
+{\small Available logical neighbors. Each segment stands for two directed arcs.}
+\end{center}
+
+\lead{Two experiments.} Track E holds the P03 dependencies fixed. Its extra ports are disabled. Track N changes the enabled graph. Some N answers differ, so the common cyclic subproblem is particularly informative. There every nonempty source set reaches the entire connected quotient. The local algorithms follow different paths to the same final observation.
+
+\lead{Decision rule.} The protocol requires zero unexplained errors and closed paired clocks. The two independent screens require 20\% lower complete service and 10\% lower modeled total energy per correct reply, respectively. Compare each geometry to its own track's event S4 and separately to early stop on the same graph. Score 33 held-out histories and, separately, three loss histories. Changes in ranked answers disqualify an identical-task interpretation of a pooled comparison.
+
+\lead{How to read the comparison.} On the common cyclic loss task, S4 event costs 13.529 nJ per reply. S8 event needs 11.453 nJ and S8 early stop needs 9.938 nJ. The latter gains the shorter propagation path without the same selective control cost. All three figures use simulated activity and the same FPGA power model. They make no prediction of wall-plug energy.
+
+\newpage
+\parthead{Port geometry and cost}
+Write $u=rn+q$ on $0\le q,r<n$. Each directed port adds its offset and reduces both coordinates independently modulo $n$. Crossing an edge of the open patch instead suppresses the arc. Coordinates are addresses in a logic design. They do not determine placement.
+
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+Family & Ordered sender ports from bit zero & Arcs at 7 & Mean distance\\\midrule
+S4 & E, S, W, N &196 &3.500\\
+H6 & E, S, W, N, NE, SW &294 &2.750\\
+S8 & E, S, W, N, SE, NE, SW, NW &392 &2.333\\
+H8 & E, S, W, N, NE, SW, SE, NW &392 &2.333\\\bottomrule
+\end{tabular}\end{center}
+E adds $(1,0)$, S adds $(0,1)$, NE adds $(1,-1)$ and SE adds $(1,1)$. Opposites negate the vector. H6 connects hexagonal cell centers. H8 adds a reciprocal pair of axial distance two. Among six rotations of $(1,1)$ the H8 distances at side seven are $1,2,2,1,2,2$. Port permutation explains the exact S8/H8 graph identity. An observed mapping difference between them cannot establish a distinct shortest path.
+
+\lead{Unbounded balls.} The cardinal distance is $|q|+|r|$. For H6 it is $\max(|q|,|r|,|q+r|)$. A unit step changes each coordinate in the latter triple by at most one. With opposite signs pair the magnitudes until one vanishes, then take cardinal steps. Same signs require only cardinal steps. Moore distance is $\max(|q|,|r|)$ by pairing either sign. Counting shell edges without double-counting corners gives $4k,6k,8k$ sites at radius $k>0$. Summing gives
+\[
+ B_4(t)=1+2t(t+1),\quad B_6(t)=1+3t(t+1),\quad B_8(t)=(2t+1)^2.
+\]
+\lead{Finite traversal.} Heap distances agree with matrix elimination. The following balls start at radius zero and end at saturation. Mean distance uses reachable ordered pairs of distinct sites.
+\begin{center}\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+$r$ &0&1&2&3&4&5&6\\\midrule
+S4 &1&5&13&25&37&45&49\\
+H6 &1&7&19&37&49&49&49\\
+S8 and H8 &1&9&25&49&49&49&49\\
+Hierarchy, weighted mean &1&5&13.49&26.63&39.61&46.96&49\\\bottomrule
+\end{tabular}\end{center}
+Clipped three-by-three blocks each have one northwest gateway. Adjacent gateways get 24 directed links with one extra register stage. This costs at least 24 additional value bits and 24 validity bits before drain logic. Mean distance falls from 3.500 to 3.361 clock units. Diameter stays six. The pilot criterion required both to decrease.
+
+\lead{Port budgets.} A row-major cut after 24 of 49 sites crosses 32, 60 and 88 directed arcs for S4, H6 and S8. These are balanced-cut upper bounds. Maximum multiplicities of shortest labelled paths are 20, 8 and 7 respectively. In the eight-port ranked graph the largest finite shortest distance is five while a chain of length six remains. A shorter path alone does not change an ordered dependence.
+
+\newpage
+\parthead{Why the answer is correct}
+For source $b_i=[\operatorname{signed}(s_i)\ge10]$, active relation $E$ and old map $x$, the next value is
+\[
+ F_b(x)_i=b_i\lor\bigvee_{(j,i)\in E}x_j.
+\]
+Column $q$ trips exactly when $\bigwedge_r x_{rn+q}$ holds at completion. The required map is the least fixed point. The zero-source all-true state of a cycle demonstrates why local consistency alone is insufficient.
+
+\lead{Locality.} A value after zero steps depends only on its site. If equal inputs throughout a backward ball of radius $t$ imply equal observations at step $t$, apply the induction hypothesis to each predecessor and include the same local source. This proves the claim for $t+1$. A fresh root marked by the first transition reaches distance $d$ at transition $d+1$ from zero. This bound assumes local updates. The cyclic application also has a direct global OR solution outside the local schedule.
+
+\lead{Masks.} Define rank $a=(q+r)\bmod n$. E-ranked sends only east and south when $a<n-1$. E-cyclic sends south in each independent column. N-ranked enables every strict rank increase. Its NE and SW ports preserve rank and are disabled. N-cyclic uses every port. On side two, opposite cardinals alias. The unique degrees are 2, 3, 3 and 3. Boolean duplicates are harmless, but summing equal signed inputs changes the result.
+
+\lead{Finite forgetting.} After $k$ ranked transitions each site of rank below $k$ is independent of old state. Its predecessors have lower rank, so induction applies. In a column with no sources a true head can still be visible at the tail after $n-1$ steps. A prefix cannot skip required intermediates by fiat. N-ranked also admits jumps over ranks. On side seven the single source at 0 exposes 28 sites on N-S4 and 29 on N-H8. Site 48 is newly reachable.
+
+\lead{Frontier.} Mark edits and every receiver of a changed enabled predecessor. Omitted sites already obey their equations. Therefore each selective step equals one dense step. A receiver that commits while another predecessor changes gets a new obligation on the same edge. With no independent flight stage, empty pending proves closure. Increasing sources preserves prior reachability. Iteration from zero reaches the source balls exactly, and every closed upper bound contains them. Iteration from an old least state after insertion lies between the bottom iterate and new least solution. Any cyclic deletion clears all derived state, including when another root survives, then seeds every new root.
+
+\lead{Evidence.} Nineteen Lean statements cover indices, the recurrence, selective schedules, the dense cap and conditional drain. A two-step arbitrary-mask tile check and ten 37-step symbolic two-square checks are separate. Dynamic pin tests exercise reset, stall, tag rollover and alternate roots. No whole-design unbounded RTL equivalence follows.
+
+\lead{Signed exclusion.} The earlier mixed shell clips ordered signed additions. For maximum representable $M$, clipping $M+1$ then adding $-1$ yields $M-1$, whereas adding $1$ and $-1$ first yields $M$. The Boolean alias argument cannot cover that change. Nor can real contraction imply finite forgetting in a quantized system. The integer recurrence $x\mapsto\lfloor x/2\rfloor$ fixes both $0$ and $-1$.
+
+\newpage
+\parthead{From an edited source to a consumed reply}
+The P03 threshold and XOR producer occupies one slot. On success the engine commits the new source history, the consumer registers every map bit and interlock, and a later ready client takes the reply. Every successful non-init version increments an eight-bit tag, even on a repeated bitmap. A delayed tag from 256 versions ago can alias. Reset cancels both work and pending responses. This protocol makes no unconditional progress promise under a permanently blocked sink.
+
+\lead{Clocks.} For $h$ active event cohorts the complete service cost is $5+h$. Admission, edit, empty check, consumer snapshot and take account for the five. Early stop checks for changed senders during each sweep and costs $4+\max(1,h')$ with $h'$ dense sweeps. Ranked sweeps stop by $n$, cyclic sweeps by one plus the within-component diameter. An empty cyclic deletion still spends one conventional check. There are no hidden FIFOs. The latest state and a one-bit publication per active predecessor feed a local pending register. A client stall adds its own duration.
+
+\lead{Historical control.} Replaying 999 mixed transactions and 1,452 live frames per size preserves the distinction between signed and live profiles. The P03 7-by-7 integrated implementation used 1,269 LUTs and 650 flip-flops. It needed 197 clocks on the terminal singleton against 357 for fixed sweeps and 165 for early stop. P04 estimated 303.130 versus 256.956 nJ for the same event and early-stop history. Those trace-based estimates apply only to the earlier implementation. The E-S4 baseline keeps Boolean state and constant masks. Its area change relative to P03 comes from specialization.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Seven-square profile & Event & Early & Evaluations & Metadata & Publications\\
+\midrule
+E, all masks fixed &8,512&7,464&15,242&29,547&12,739\\
+N-S4 &8,304&7,290&28,459&50,035&36,804\\
+N-H6 &8,093&7,079&30,177&49,152&48,662\\
+N-S8 or N-H8 &7,946&6,931&33,068&52,363&67,270\\
+\bottomrule
+\end{tabular}\end{center}
+
+Clocks include all 1,089 consumed responses. Final three columns count event tile evaluations, per-site metadata enables and directed publication incidences. Three seeds each exercise 11 classes including no-op, sparse, clustered, dense, root and cyclic updates. Eight-port N differs from N-S4 on 13 ranked observations. E masks give identical service for every shape.
+
+\lead{The loss case.} Each history includes initialization, 16 single-root insertions and 16 last-source deletions. The event cost for three histories of a vertex-transitive quotient with diameter $d$ is $3[5+16(5+d+2)+16(5)]$. The root must commit, the wave crosses $d$ edges, then the far wave can trigger a final check. The result falls from 879 to 735 clocks. Early stop falls from 783 to 639. Both save 144 clocks. The same 4,851 write enables occur in every design. Directed incidences double from 9,408 to 18,816.
+
+\lead{Bursts and inactivity.} The same sink pattern adds 2,158 stall clocks to every large pool. The immediate event times on S4 and S8 are tied at 591 clocks for three terminal singleton histories and 927 for alternating dense edits. With an alternate root surviving in the cyclic case the corresponding counts are 948 and 795. These descriptive cases cannot replace a failed screen.
+
+\newpage
+\parthead{From local state to routed paths}
+Vivado 2025.2 implements the integrated design out of context on xc7a35tcpg236-1 at 20 ns and xc7a200tfbg484-1 at 11.765 ns. The peer launches and captures at the falling edge, with min/max delays 0/1 ns. Internal logic uses the rising edge. One strategy per build, no timing exceptions. The tables show setup and hold slack in ns and include the debug ports. Both total negative slack sums are zero throughout. No DSPs or block RAM are used.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+&\multicolumn{4}{c}{Event}&\multicolumn{4}{c}{Early stop}\\
+Side 7 & LUT & FF & Setup & Hold & LUT & FF & Setup & Hold\\\midrule
+E-S4 &595&559&1.668&.098&515&559&1.273&.144\\
+N-S4 &571&559&1.400&.130&540&559&1.676&.130\\
+N-H6 &740&559&1.493&.130&588&559&1.410&.113\\
+N-S8 &861&561&1.425&.157&612&559&1.359&.130\\
+N-H8 &824&560&1.478&.132&615&559&1.287&.130\\
+\midrule
+Side 2 & LUT & FF & Setup & Hold & LUT & FF & Setup & Hold\\\midrule
+E-S4 &93&99&5.285&.135&84&99&5.702&.157\\
+N-S4 &94&99&5.531&.156&84&99&5.804&.131\\
+N-H6 &91&99&5.077&.143&85&99&5.822&.142\\
+N-S8 &92&99&5.758&.144&85&99&5.822&.142\\
+N-H8 &92&99&5.758&.144&85&99&5.822&.142\\
+\bottomrule
+\end{tabular}\end{center}
+
+\lead{The critical endpoint.} In all 20 builds the worst setup path terminates at ready. The register-to-register path is different. On N-S4 the worst event register path goes from the selected mode into pending, with 5.288 ns in routing out of 6.620 ns. On N-S8 it runs from a delta register to a state reset pin, with 6.079 ns in routing out of 7.155 ns. No single slack value supplies an independent frequency measurement.
+
+\lead{A controlled negative.} Doubling available arcs from 196 to 392 costs 290 more LUTs for N-S8 event or 253 for N-H8 event. The two have identical mathematical neighbors. The 37-LUT gap illustrates dependence on elaboration and mapping. There is no isolated silicon-shape effect. The 64-site Yosys screen counts 1,077 to 1,473 native event LUT primitives. It gives no routed timing or power on that size. Side 14 is graph-only.
+
+\lead{Limits.} The even threshold removes exactly the least significant sample bit per site. All other peer paths are covered. Missing board voltage properties, unused I/O timing edges, partition pin locations and system clock placement remain disclosed limitations. Physical wire geometry cannot be inferred from the distance plots.
+
+\lead{Scope of the controls.} The 2-by-2 alias cases have 4-bit state maps and 2-bit column interlocks. Individual opposite ports can target the same receiver. At 7 by 7 these widths are 49 and 7, and every available port has a distinct destination. The seven-square inputs carry 392 raw sample bits. The observations are charged at every version.
+
+\newpage
+\parthead{The race to completion}
+Each entry below uses routed functional SAIF and an identical 11.765 ns peer clock on the large part. Junction temperature is fixed at $25\,^\circ$C with typical process. Total energy per reply includes the supply model's static term for the exact elapsed time. Each loss entry sums the same 99 correct replies. The sample bytes vary by seed, but the three semantic loss patterns are identical.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+&\multicolumn{3}{c}{Event}&\multicolumn{3}{c}{Early stop}\\
+Loss & Clocks & Dyn. nJ & Total nJ & Clocks & Dyn. nJ & Total nJ\\\midrule
+S4 &879&.837&13.529&783&.825&12.131\\
+H6 &783&.819&12.125&687&.725&10.645\\
+S8 &735&.840&11.453&639&.711&9.938\\
+H8 &735&.817&11.430&639&.718&9.945\\
+\bottomrule
+\end{tabular}\end{center}
+
+\lead{Two effects.} With average power $P$ and elapsed time $T$,
+\[
+ \frac{E_{\rm new}}{E_{\rm ref}}
+ =\frac{P_{\rm new}}{P_{\rm ref}}\frac{T_{\rm new}}{T_{\rm ref}} .
+\]
+To break even after moving from 879 to 735 clocks, power can rise by less than $879/735-1=19.59\%$. For S8, dynamic power goes from 8.015 to 9.616 mW, just above parity. Dynamic energy rises 0.32\%. At 121.504 mW static, however, the 144 saved periods remove about 206 nJ across three histories. Total energy falls 15.35\%. The \decl{loss311} trace records 1,568 output map transitions in all cases. The event pending bus falls from 2,368 transitions to 1,600. S8 signal power still rises from 1.308 to 2.242 mW. Directed incidence, transition counts and switched capacitance carry different information.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Event / S4 & Functional & Delay & Adverse & Delay adverse & Decision\\\midrule
+H6 &.8962&.8965&.9020&.9023&Miss\\
+S8 &.8465&.8468&.8523&.8525&Pass\\
+H8 &.8448&.8450&.8505&.8507&Pass\\
+\bottomrule
+\end{tabular}\end{center}
+
+Adverse stress adds 5\% of candidate dynamic energy and removes 5\% of reference dynamic energy. The static contributions are retained. These ratios are sensitivity calculations, not confidence bounds. H6 loses its narrow nominal margin. The eight-port designs remain below 0.9 at the hotter $60\,^\circ$C junction assumption. A small S8 versus H8 difference on one mapping does not establish a reproducible ordering across placements.
+
+\lead{Energy accounting.} Compute energy as the sum of watts times nanoseconds, then divide by the sum of valid replies. Clock distribution is included in dynamic power. On the S4 event loss trace its share is about 67\%. With the eight-port S8 map the clock share falls to 56\% while the absolute clock power increases from 5.338 to 5.394 mW.
+
+\newpage
+\parthead{A fixed horizon changes the question}
+Each immediate trace begins one picosecond before the first falling-boundary drive and covers an integral number of clocks through the final take. Preparation reset precedes the interval. Each history includes one initialization and 32 updates. XSim checks the snapshot, epoch, clearing, delta, pending and commit activity while capturing the stimulus. The scheduled sink can stall. Error responses cannot earn useful work.
+
+\lead{W1, immediate service.} Across all 33 held-out histories per large native profile, the event costs were 11.560, 11.301, 11.124 and 11.112 nJ per reply for S4, H6, S8 and H8 respectively. Early stop required 10.231, 9.916, 9.730 and 9.734 nJ. The savings are small here, and 13 observations change with the eight-port rule. Taking 33 rather than 32 responses per history counts the explicit initialization. Charging the same energy to updates alone multiplies every result by $33/32$.
+
+\lead{W2, paced arrivals.} The leaf311 trace offers one frame every 20 clocks, including the idle tail, for 660 periods. All frames drain. On S8 the event design uses 127.240 mW total. Its saving versus early stop is only 0.21\%. A supplementary fixed-horizon replay applied these slots to every loss history. With every sink drained, the event estimates were 30.105, 30.145, 30.201 and 30.175 nJ per reply. All are within 0.4\% of S4. No material advantage remains.
+
+\lead{W3, clocked idle.} S8 event configured idle is 126.714 mW. No useful work completes in 200 clocks. Energy per result is undefined in W3. For the separate loss311 run, subtracting each implementation's own idle model leaves 12.697 nJ on S8 event compared with 9.783 nJ on S4 event. Continuing to clock both designs to a common horizon can therefore reverse the race-to-completion conclusion. This calculation assumes the appended time has W3 activity. W2 uses its own captured transitions.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Event energy per reply, nJ & S4 & H6 & S8 & H8\\\midrule
+Immediate loss, dynamic &0.837&0.819&0.840&0.817\\
+Paced loss, dynamic &1.515&1.555&1.611&1.585\\
+Immediate loss, total &13.529&12.125&11.453&11.430\\
+Paced loss, total &30.105&30.145&30.201&30.175\\\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Activity audit.} The \href{https://docs.amd.com/r/2025.2-English/ug835-vivado-tcl-commands/read_saif}{Vivado SAIF reader} strips \decl{tb/dut}. Keep each original and normalized digest. Clock toggles equal twice the period count. Transfer counts, transition rates, time units and final markers are checked. An invalid hierarchy and deliberately corrupted timing must fail. Mapped design nets, simulated hierarchical segments and same-name segments have different denominators. Constant and clock origins are classified separately. The \href{https://docs.amd.com/r/2025.2-English/ug835-vivado-tcl-commands/report_power}{power reports} cross-check XPE rail currents, voltages and category power. No overlapping hierarchy is summed.
+
+\lead{Boundary.} Delay replays require successful annotation of the matching SDF and exact responses. A tool-selected delay case does not quantify every timing corner. The scope excludes rail measurements and board or CPU energy.
+
+\newpage
+\parthead{The price of a shorter wave}
+Seven-square event hardware exposes one Boolean value plus one publication bit per available directed incidence. They are logical pins. The implementation can merge equivalent logic. The table uses the union of the two masks, counting wrap arcs. The state and pending columns give maximum reported data delay in ns from a state register to the indicated destination over enabled pairs. A timing path may include shared control logic.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Event & PIPs & Nodes & Slice separation & State & Pending\\\midrule
+E-S4 &10,399&11,255&2.87&3.310&5.602\\
+N-S4 &10,609&11,514&2.94&3.263&5.376\\
+N-H6 &13,526&14,558&4.65&4.221&7.029\\
+N-S8 &15,479&16,604&6.24&5.151&6.647\\
+N-H8 &14,910&16,004&4.37&4.792&6.726\\
+\bottomrule
+\end{tabular}\end{center}
+PIPs and nodes are unique routing objects over the whole design. Slice separation is the mean Manhattan difference of the placed state-register slice indices. The two eight-port arrays implement equal adjacency with very different mean separations. No inference about physical conductor length follows.
+
+\lead{Rebuild can hide behind a stable map.} Across the large native cyclic histories 67 deletions leave a root alive. All 67 produce an unchanged full map, yet global clearing and reseeding cause 6,566 derived-state write enables. The event median falls from 13 clocks on S4 to 10 on S8. In the opposite case, 48 removals of the last source leave nothing to seed. These cost five clocks each, even though every observation bit changes. All the loss-case latency saving comes from insertion.
+
+\lead{Activity coverage.} Of 1,140 primary reports across both sizes, 20 are vectorless controls. All 1,120 activity-based reports match all design net names. The 980 distinct simulation windows yield 1,990,723 independent same-name rate agreements and 101,675 simulation-origin segments without that direct check. No audited segment disagrees. All 34,349 raw unknown or floating entries are high impedance for the full interval. None enters a direct rate match. A bus-level checker independently reproduces each bit's count on seven functional buses across 740 captures. Delay activity has a separate rate audit.
+
+\lead{Evidence boundary.} Each profile uses one implementation strategy. A second build of each large native design checks reproducibility. These repetitions do not sample a placement distribution. Neither estimated quiescent power nor a tool confidence label is a calibrated uncertainty bound.
+
+\newpage
+\parthead{Decision for the monitor}
+\begin{center}
+\begin{tikzpicture}[x=.032cm,y=1.0cm,font=\small\sffamily]
+\foreach \y in {7,8,9,10,11}{
+\draw[black!13] (0,\y)--(410,\y);
+\node[anchor=east] at (-5,\y){\y};}
+\foreach \x in {500,600,700,800,900}{
+\draw[black!13] (\x-500,7)--(\x-500,11);
+\node[anchor=north] at (\x-500,6.98){\x};}
+\node[text=ink] at (205,6.2){Routed slice LUTs};
+\node[anchor=west,text=ink] at (0,11.36){Complete service in $\mu$s for 99 cyclic loss replies};
+\draw[ink,line width=1pt] (40,9.212)--(88,8.083)--(112,7.518);
+\foreach \x/\y/\label in {71/10.341/S4,240/9.212/H6,324/8.647/H8,361/8.647/S8}{
+\fill[sea] (\x,\y) circle (3pt);
+\node[above=3pt,text=sea] at (\x,\y) {\label};}
+\foreach \x/\y in {40/9.212,88/8.083,112/7.518,115/7.518}
+\fill[ink] (\x,\y) rectangle ++(3,0.11);
+\node[left,text=ink] at (38,9.212){S4};
+\node[left,text=ink] at (85,8.083){H6};
+\node[right,text=ink] at (119,7.518){S8, H8};
+\node[anchor=west,text=sea] at (237,10.58){\textbf{Event} (circles)};
+\node[anchor=west,text=ink] at (237,10.10){\textbf{Early stop} (squares)};
+\end{tikzpicture}
+
+{\small Seven-square native designs at the closed out-of-context period of 11.765 ns.}
+\end{center}
+
+\lead{The stronger control.} On the same graph S8 early stop uses 249 fewer LUTs and 96 fewer clocks than S8 event. Its 9.938 nJ per reply beats 11.453 nJ. Even six-port early stop uses less area, time and total energy than eight-port event on this objective. A direct all-site OR is also valid for connected cyclic maps. It is used in software and has no routed hardware number here.
+
+\lead{Resident CPU.} An i7-11700 with AVX2 and GCC 15.2 tests signed thresholds and computes all observations. Ranked updates combine precomputed static reachability bitsets. The development-selected implementation reads them by eight-bit chunks. Three launches collect 31 raw-clock timings each, with 512 histories per hot batch and single histories after flushing just the input. Across the 33 held-out histories per large profile the minimum event time ratio was 17.83 times the corresponding hot median and 6.40 times the input-cold median. Neither time includes external transfers.
+
+\lead{Recommendation.} Stop this local geometry search. The equivalent P03 graph gained no cycles. Native cyclic loss passed the 10\% modeled total energy screen only under own-duration accounting. No geometry reached the 20\% latency target. The shared benefit of shorter waves does not justify a new event engine for this monitor.
+
+\lead{One history in context.} On \decl{loss311} the S8 event projection is 2,882 ns and early stop is 2,506 ns. The CPU's hot median is 58.36 ns and input-cold median 208 ns per complete history. This special case strongly favors direct evaluation.
+
+\lead{Reproduction.} The G01 dossier includes the prospective plan, equations, full paired records and qualification ledger. The scripts in \decl{hardware/g01} rebuild the digital profiles, reparse the reports and typeset this supplement. TR-017 and TR-018 define the inherited peer and power procedures.
+\end{document}

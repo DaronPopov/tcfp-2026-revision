@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="712" viewBox="0 0 1120 712"><title>Mapped area and complete service</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="36" y="44" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="26" text-anchor="start" fill="#14334a">Mapped area and complete service</text>
+<text x="36" y="74" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="16" text-anchor="start" fill="#496371">Native 7 × 7 profiles  /  Artix-7 A200T OOC  /  elapsed time projected at the closed 11.765 ns period</text>
+<text x="36" y="125" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="18" text-anchor="start" fill="#14334a">Routed slice LUTs</text>
+<text x="36" y="170" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">S4</text>
+<rect x="85" y="151" width="218.85017421602788" height="14" fill="#00756b"/>
+<text x="310.8501742160279" y="163" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">571</text>
+<rect x="85" y="170" width="206.96864111498257" height="14" fill="#365fa0"/>
+<text x="298.9686411149826" y="182" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">540</text>
+<text x="36" y="219" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">H6</text>
+<rect x="85" y="200" width="283.62369337979095" height="14" fill="#00756b"/>
+<text x="375.62369337979095" y="212" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">740</text>
+<rect x="85" y="219" width="225.3658536585366" height="14" fill="#365fa0"/>
+<text x="317.3658536585366" y="231" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">588</text>
+<text x="36" y="268" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">S8</text>
+<rect x="85" y="249" width="330.0" height="14" fill="#00756b"/>
+<text x="422.0" y="261" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">861</text>
+<rect x="85" y="268" width="234.56445993031357" height="14" fill="#365fa0"/>
+<text x="326.56445993031355" y="280" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">612</text>
+<text x="36" y="317" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">H8</text>
+<rect x="85" y="298" width="315.81881533101046" height="14" fill="#00756b"/>
+<text x="407.81881533101046" y="310" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">824</text>
+<rect x="85" y="317" width="235.71428571428572" height="14" fill="#365fa0"/>
+<text x="327.7142857142857" y="329" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">615</text>
+<path d="M36 356 L526 356" stroke="#dce6eb" stroke-width="1"/>
+<text x="576" y="125" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="18" text-anchor="start" fill="#14334a">Worst register path · data delay (ns)</text>
+<text x="576" y="170" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">S4</text>
+<rect x="625" y="151" width="265.5080213903743" height="14" fill="#00756b"/>
+<text x="897.5080213903743" y="163" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">6.620</text>
+<rect x="625" y="170" width="283.475935828877" height="14" fill="#365fa0"/>
+<text x="915.475935828877" y="182" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">7.068</text>
+<text x="576" y="219" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">H6</text>
+<rect x="625" y="200" width="314.7192513368984" height="14" fill="#00756b"/>
+<text x="946.7192513368984" y="212" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">7.847</text>
+<rect x="625" y="219" width="330.0" height="14" fill="#365fa0"/>
+<text x="962.0" y="231" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">8.228</text>
+<text x="576" y="268" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">S8</text>
+<rect x="625" y="249" width="286.96524064171126" height="14" fill="#00756b"/>
+<text x="918.9652406417113" y="261" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">7.155</text>
+<rect x="625" y="268" width="300.44117647058823" height="14" fill="#365fa0"/>
+<text x="932.4411764705883" y="280" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">7.491</text>
+<text x="576" y="317" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">H8</text>
+<rect x="625" y="298" width="277.58021390374336" height="14" fill="#00756b"/>
+<text x="909.5802139037434" y="310" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">6.921</text>
+<rect x="625" y="317" width="295.02673796791447" height="14" fill="#365fa0"/>
+<text x="927.0267379679144" y="329" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">7.356</text>
+<path d="M576 356 L1066 356" stroke="#dce6eb" stroke-width="1"/>
+<text x="36" y="397" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="18" text-anchor="start" fill="#14334a">Loss · 99 replies (µs)</text>
+<text x="36" y="442" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">S4</text>
+<rect x="85" y="423" width="330.0" height="14" fill="#00756b"/>
+<text x="422.0" y="435" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">10.341</text>
+<rect x="85" y="442" width="293.9590443686007" height="14" fill="#365fa0"/>
+<text x="385.9590443686007" y="454" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">9.212</text>
+<text x="36" y="491" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">H6</text>
+<rect x="85" y="472" width="293.9590443686007" height="14" fill="#00756b"/>
+<text x="385.9590443686007" y="484" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">9.212</text>
+<rect x="85" y="491" width="257.9180887372014" height="14" fill="#365fa0"/>
+<text x="349.9180887372014" y="503" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">8.083</text>
+<text x="36" y="540" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">S8</text>
+<rect x="85" y="521" width="275.938566552901" height="14" fill="#00756b"/>
+<text x="367.938566552901" y="533" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">8.647</text>
+<rect x="85" y="540" width="239.89761092150172" height="14" fill="#365fa0"/>
+<text x="331.8976109215017" y="552" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">7.518</text>
+<text x="36" y="589" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">H8</text>
+<rect x="85" y="570" width="275.938566552901" height="14" fill="#00756b"/>
+<text x="367.938566552901" y="582" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">8.647</text>
+<rect x="85" y="589" width="239.89761092150172" height="14" fill="#365fa0"/>
+<text x="331.8976109215017" y="601" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">7.518</text>
+<path d="M36 628 L526 628" stroke="#dce6eb" stroke-width="1"/>
+<text x="576" y="397" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="18" text-anchor="start" fill="#14334a">All · 1,089 replies (µs)</text>
+<text x="576" y="442" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">S4</text>
+<rect x="625" y="423" width="330.0" height="14" fill="#00756b"/>
+<text x="962.0" y="435" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">97.70</text>
+<rect x="625" y="442" width="289.7037572254335" height="14" fill="#365fa0"/>
+<text x="921.7037572254335" y="454" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">85.77</text>
+<text x="576" y="491" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">H6</text>
+<rect x="625" y="472" width="321.6148843930636" height="14" fill="#00756b"/>
+<text x="953.6148843930637" y="484" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">95.21</text>
+<rect x="625" y="491" width="281.31864161849717" height="14" fill="#365fa0"/>
+<text x="913.3186416184972" y="503" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">83.28</text>
+<text x="576" y="540" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">S8</text>
+<rect x="625" y="521" width="315.77312138728325" height="14" fill="#00756b"/>
+<text x="947.7731213872833" y="533" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">93.48</text>
+<rect x="625" y="540" width="275.4371387283237" height="14" fill="#365fa0"/>
+<text x="907.4371387283237" y="552" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">81.54</text>
+<text x="576" y="589" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">H8</text>
+<rect x="625" y="570" width="315.77312138728325" height="14" fill="#00756b"/>
+<text x="947.7731213872833" y="582" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">93.48</text>
+<rect x="625" y="589" width="275.4371387283237" height="14" fill="#365fa0"/>
+<text x="907.4371387283237" y="601" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">81.54</text>
+<path d="M576 628 L1066 628" stroke="#dce6eb" stroke-width="1"/>
+<text x="36" y="663" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="15" text-anchor="start" fill="#00756b">Upper bar    Event</text>
+<text x="246" y="663" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="15" text-anchor="start" fill="#365fa0">Lower bar    Early stop</text>
+<text x="36" y="691" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#496371">All times include initialization and drain. The pooled eight-port answers differ from native S4 in 13 frames.</text>
+</svg>

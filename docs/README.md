@@ -4,6 +4,7 @@ Daron Popov · editable research drafts · no peer review claimed
 
 |Read about|Report|Source|
 |---|---|---|
+|Computational geometry and topological information propagation in TCFP|[TR-019](pdf/TR-019.pdf)|[G01](publications/TR-019.tex)|
 |Integrated event processing, dependency latency and sparse execution in TCFP|[TR-017](pdf/TR-017.pdf)|[P03](publications/TR-017.tex)|
 |Trace-driven power and energy efficiency analysis of event-driven spatial computation on TCFP|[TR-018](pdf/TR-018.pdf)|[P04](publications/TR-018.tex)|
 |Timing closure and pipelined event propagation in TCFP|[TR-016](pdf/TR-016.pdf)|[P02](publications/TR-016.tex)|

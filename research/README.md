@@ -1,5 +1,7 @@
 # Research and failure index
 
+[G01 · Computational geometry and topological propagation](g01/README.md) · [Gates](g01/gates.md) · [Reproduction](../hardware/g01/README.md)
+
 [P04 · Trace-driven energy](p04/README.md) · [Gates](p04/gates.md)
 
 [P03 · Integrated events and sparse execution](p03/README.md) · [Gates](p03/gates.md)

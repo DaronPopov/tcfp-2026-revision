@@ -1,5 +1,7 @@
 # TCFP · spatial computation with fixed-point tiles
 
+[G01 · Computational geometry](research/g01/README.md) found about 15% less modeled on-chip energy with eight ports on a cyclic alarm when work ended at the last reply. The advantage disappeared under fixed arrivals. Early stopping remained faster. [TR-019](docs/pdf/TR-019.pdf)
+
 [P04 modeled energy](research/p04/README.md) found higher energy per completed stream than early stopping.
 
 [P03 integrated event processing](research/p03/README.md) met the digital timing targets. Early stopping was faster than selective propagation.

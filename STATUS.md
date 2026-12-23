@@ -1,4 +1,6 @@
-# Current evidence · P04
+# Current evidence · G01
+
+**G01 · Logical geometry.** All 20 integrated out-of-context builds closed. The eight-port pair passed the modeled total-energy screen on cyclic loss only. Complete latency missed the 20% target and early stopping remained preferable. [Decision](research/g01/README.md) · [Qualification](research/g01/gates.md)
 
 **P04 · Modeled energy.** Both 10% objectives failed. [Qualification](research/p04/gates.md)
 

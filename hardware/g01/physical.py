@@ -57,14 +57,19 @@ def scan(b,out):
                     start=first(s,r'Source:\s+(\S+)'),end=first(s,r'Destination:\s+(\S+)'),
                     delay_ns=delay[1],logic_ns=delay[2],route_ns=delay[3],
                     levels=first(s,r'Logic Levels:\s+(\d+)')))
+        resource=read('usage')
+        if not resource:
+            # An interrupted supervisor can lose the time receipt while Vivado finishes.
+            assert (d/'interruption.txt').is_file() and 'Exiting Vivado' in read('console')
+            assert not re.search(r'^(ERROR|CRITICAL WARNING):',read('console'),re.M)
         row.update(hash=h,closure=sha(d/'build.sha256'),dcp=sha(d/'routed.dcp'),xdc=sha(d/'actual.xdc'),
                    sets=first(read('sets.rpt'),r'Total control sets\s+\|\s*(\d+)'),
                    fanout=first(read('fanout.rpt'),r'^\| \S+\s+\|\s+(\d+)\s+\|'),
                    fanout_net=first(read('fanout.rpt'),r'^\| (\S+)\s+\|\s+\d+\s+\|'),
                    lut6=cells['LUT6'],congestion_above5=int('No congestion windows are found above level 5' not in congest),
                    router_regions=int('No router congested regions found' not in congest),
-                   peak_kib=first(read('usage'),r'Maximum resident set size \(kbytes\): (\d+)'),
-                   elapsed=first(read('usage'),r'm:ss or m:ss\): (\S+)'))
+                   peak_kib='' if not resource else first(resource,r'Maximum resident set size \(kbytes\): (\d+)'),
+                   elapsed='' if not resource else first(resource,r'm:ss or m:ss\): (\S+)'))
         rows.append(row)
     write(out/'routes.csv',rows);write(out/'paths.csv',paths);write(out/'placement.csv',links)
 if __name__=='__main__':scan(*map(Path,sys.argv[1:]))

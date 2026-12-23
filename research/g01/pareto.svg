@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="636" viewBox="0 0 1120 636"><title>Area, elapsed time and modeled energy</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="36" y="44" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="26" text-anchor="start" fill="#14334a">Area, elapsed time and modeled energy</text>
+<text x="36" y="74" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="16" text-anchor="start" fill="#496371">Native 7 × 7 cyclic loss  /  99 replies  /  routed OOC at 11.765 ns  /  functional SAIF, typical 25 °C</text>
+<path d="M105 525 L735 525" stroke="#dce6eb" stroke-width="1"/>
+<text x="90" y="530" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="end" fill="#496371">7</text>
+<path d="M105 417 L735 417" stroke="#dce6eb" stroke-width="1"/>
+<text x="90" y="422" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="end" fill="#496371">8</text>
+<path d="M105 309 L735 309" stroke="#dce6eb" stroke-width="1"/>
+<text x="90" y="314" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="end" fill="#496371">9</text>
+<path d="M105 201 L735 201" stroke="#dce6eb" stroke-width="1"/>
+<text x="90" y="206" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="end" fill="#496371">10</text>
+<path d="M105 93 L735 93" stroke="#dce6eb" stroke-width="1"/>
+<text x="90" y="98" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="end" fill="#496371">11</text>
+<path d="M105.0 115 L105.0 525" stroke="#dce6eb" stroke-width="1"/>
+<text x="105.0" y="550" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="middle" fill="#496371">500</text>
+<path d="M187.5 115 L187.5 525" stroke="#dce6eb" stroke-width="1"/>
+<text x="187.5" y="550" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="middle" fill="#496371">550</text>
+<path d="M270.0 115 L270.0 525" stroke="#dce6eb" stroke-width="1"/>
+<text x="270.0" y="550" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="middle" fill="#496371">600</text>
+<path d="M352.5 115 L352.5 525" stroke="#dce6eb" stroke-width="1"/>
+<text x="352.5" y="550" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="middle" fill="#496371">650</text>
+<path d="M435.0 115 L435.0 525" stroke="#dce6eb" stroke-width="1"/>
+<text x="435.0" y="550" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="middle" fill="#496371">700</text>
+<path d="M517.5 115 L517.5 525" stroke="#dce6eb" stroke-width="1"/>
+<text x="517.5" y="550" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="middle" fill="#496371">750</text>
+<path d="M600.0 115 L600.0 525" stroke="#dce6eb" stroke-width="1"/>
+<text x="600.0" y="550" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="middle" fill="#496371">800</text>
+<path d="M682.5 115 L682.5 525" stroke="#dce6eb" stroke-width="1"/>
+<text x="682.5" y="550" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="middle" fill="#496371">850</text>
+<path d="M765.0 115 L765.0 525" stroke="#dce6eb" stroke-width="1"/>
+<text x="765.0" y="550" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="middle" fill="#496371">900</text>
+<text x="412" y="578" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="15" text-anchor="middle" fill="#14334a">Routed slice LUTs</text>
+<text x="43" y="108" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="15" text-anchor="start" fill="#14334a">µs</text>
+<text x="811" y="123" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="15" text-anchor="start" fill="#14334a">Build</text>
+<text x="1074" y="123" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="15" text-anchor="end" fill="#14334a">nJ / reply</text>
+<path d="M171.0 286.10454000000004 L250.2 408.0840599999999" stroke="#b8571a" stroke-width="2"/>
+<path d="M250.2 408.0840599999999 L289.79999999999995 469.07382" stroke="#b8571a" stroke-width="2"/>
+<circle cx="171.0" cy="286.10454000000004" r="10" fill="#b8571a"/>
+<circle cx="171.0" cy="286.10454000000004" r="7" fill="#365fa0"/>
+<text x="171.0" y="272.10454000000004" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#365fa0">S4</text>
+<text x="811" y="162" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="16" text-anchor="start" fill="#365fa0">early S4</text>
+<text x="1074" y="162" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="16" text-anchor="end" fill="#14334a">12.131</text>
+<circle cx="250.2" cy="408.0840599999999" r="10" fill="#b8571a"/>
+<circle cx="250.2" cy="408.0840599999999" r="7" fill="#365fa0"/>
+<text x="250.2" y="394.0840599999999" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#365fa0">H6</text>
+<text x="811" y="205" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="16" text-anchor="start" fill="#365fa0">early H6</text>
+<text x="1074" y="205" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="16" text-anchor="end" fill="#14334a">10.645</text>
+<circle cx="289.79999999999995" cy="469.07382" r="10" fill="#b8571a"/>
+<circle cx="289.79999999999995" cy="469.07382" r="7" fill="#365fa0"/>
+<text x="269.79999999999995" y="453.07382" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#365fa0">S8</text>
+<text x="811" y="248" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="16" text-anchor="start" fill="#365fa0">early S8</text>
+<text x="1074" y="248" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="16" text-anchor="end" fill="#14334a">9.938</text>
+<circle cx="294.75" cy="469.07382" r="7" fill="#365fa0"/>
+<text x="314.75" y="495.07382" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#365fa0">H8</text>
+<text x="811" y="291" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="16" text-anchor="start" fill="#365fa0">early H8</text>
+<text x="1074" y="291" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="16" text-anchor="end" fill="#14334a">9.945</text>
+<circle cx="222.14999999999998" cy="164.12502000000012" r="7" fill="#00756b"/>
+<text x="222.14999999999998" y="150.12502000000012" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#00756b">S4</text>
+<text x="811" y="334" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="16" text-anchor="start" fill="#00756b">event S4</text>
+<text x="1074" y="334" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="16" text-anchor="end" fill="#14334a">13.529</text>
+<circle cx="501.0" cy="286.10454000000004" r="7" fill="#00756b"/>
+<text x="501.0" y="272.10454000000004" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#00756b">H6</text>
+<text x="811" y="377" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="16" text-anchor="start" fill="#00756b">event H6</text>
+<text x="1074" y="377" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="16" text-anchor="end" fill="#14334a">12.125</text>
+<circle cx="639.6" cy="347.0943" r="7" fill="#00756b"/>
+<text x="619.6" y="331.0943" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#00756b">H8</text>
+<text x="811" y="420" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="16" text-anchor="start" fill="#00756b">event H8</text>
+<text x="1074" y="420" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="16" text-anchor="end" fill="#14334a">11.430</text>
+<circle cx="700.65" cy="347.0943" r="7" fill="#00756b"/>
+<text x="720.65" y="373.0943" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#00756b">S8</text>
+<text x="811" y="463" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="16" text-anchor="start" fill="#00756b">event S8</text>
+<text x="1074" y="463" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="16" text-anchor="end" fill="#14334a">11.453</text>
+<text x="36" y="612" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#496371">Orange marks nondominated builds across LUT, FF, elapsed time and energy. Coincident early-stop points differ by 3 LUTs.</text>
+</svg>

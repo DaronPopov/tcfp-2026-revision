@@ -1,6 +1,6 @@
 # Graph contract and proofs
 
-[Protocol](plan.md) · [Generator](../../hardware/g01/graph.py) · [Receiver oracle](../../hardware/g01/oracle.py) · [Exact metrics](metrics.csv) · [Direction study](orientations.csv) · [Descriptor identities](catalog.csv)
+[Protocol](plan.md) · [Generator](../../hardware/g01/graph.py) · [Receiver oracle](../../hardware/g01/oracle.py) · [Exact metrics](metrics.csv) · [Direction study](orientations.csv) · [Descriptor identities](catalog.csv) · [Serialized graphs](descriptors.tar.gz)
 
 ## What changes
 
@@ -46,11 +46,11 @@ For the unbounded cardinal grid, ring k>0 has 4k sites on the L1 diamond. In axi
 
 [All-pairs evaluation](../../hardware/g01/metrics.py) checks heap traversal against independent matrix elimination. Histograms use value:frequency. Distances and mean exclude self and unreachable ordered pairs. Diameter and eccentricity are finite-reach maxima, missing pairs are explicit. Balls and forward cones include the center. A backward cone uses the transposed relation. For reciprocal graphs the two coincide. Strong components use mutual reachability. Shortest paths count equal-cost labelled alternatives. The peak load proxy counts origins for which an ordered endpoint pair lies on the shortest-path DAG, with parallel occurrences counted. It is neither traffic nor route utilization. The two cuts count all directed arcs crossing the first floor(n²/2) IDs in row and column order. Their minimum upper-bounds the minimum balanced cut. Drawn L1 sums unwrapped index differences between actual endpoints, so wrap lines can be long. Only routed reports support physical claims.
 
-|7×7 available graph|Arcs|Diameter|Mean|Ball sizes starting at 0|
+|7×7 available graph|Arcs|Diameter|Mean|Mean ball size from radius 0|
 |---|---:|---:|---:|---|
 |S4|196|6|3.500|1 5 13 25 37 45 49|
 |H6|294|4|2.750|1 7 19 37 49|
 |S8 or H8|392|3|2.333|1 9 25 49|
 |HIER with delay|220|6|3.361|1 5 13.49 26.63 39.61 46.96 49|
 
-HIER uses [nine northwest gateways](hierarchy.json) on axes 0,3,6 with block widths 3,3,1 and heights 3,3,1. The four interior directions at the central gateway raise its available outdegree to eight. Side and corner gateways have three and two added lanes respectively. There are twelve reciprocal gateway pairs of span three, one direct value and valid per direction per edge, no queue contention or arbitration. A two-clock shortcut needs at least 24 extra value and 24 valid bits, plus fan-in, reset and pipeline-drain logic for an event implementation. The model adds semantic edges, never forwards through an uncharged relay. Mean distances ignore dynamic queues because each lane has a dedicated receiver. Ignoring the extra clock would give 3.082 mean. With pipeline delay the reduction is only 3.98% at 12.24% extra arcs and unchanged diameter. The frozen criterion rules out a pilot. No hierarchy timing, stalls, resource fit or power is qualified.
+HIER uses [nine northwest gateways](hierarchy.json) on axes 0,3,6 with block widths 3,3,1 and heights 3,3,1. The four interior directions at the central gateway raise its available outdegree to eight. Side and corner gateways have three and two added lanes respectively. Twelve reciprocal gateway pairs span three cardinal steps each. Every directed lane carries one value and one valid bit per clock without shared arbitration or queue contention. A two-clock shortcut needs at least 24 extra value and 24 valid bits, plus fan-in, reset and pipeline-drain logic for an event implementation. The model adds semantic edges, never forwards through an uncharged relay. Mean distances ignore dynamic queues because each lane has a dedicated receiver. Ignoring the extra clock would give 3.082 mean. With pipeline delay the reduction is only 3.98% at 12.24% extra arcs and unchanged diameter. The frozen criterion rules out a pilot. No hierarchy timing, stalls, resource fit or power is qualified.

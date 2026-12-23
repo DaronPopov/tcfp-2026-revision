@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="712" viewBox="0 0 1120 712"><title>Selective evaluation and publication cost</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="36" y="44" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="26" text-anchor="start" fill="#14334a">Selective evaluation and publication cost</text>
+<text x="36" y="74" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="16" text-anchor="start" fill="#496371">RTL counters  /  native 7 × 7 profiles  /  three loss histories  /  99 replies including initialization</text>
+<text x="36" y="125" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="18" text-anchor="start" fill="#14334a">Tile evaluations</text>
+<text x="36" y="170" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">S4</text>
+<rect x="85" y="151" width="99.33673469387755" height="14" fill="#00756b"/>
+<text x="191.33673469387753" y="163" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">5,664</text>
+<rect x="85" y="170" width="330.0" height="14" fill="#365fa0"/>
+<text x="422.0" y="182" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">18,816</text>
+<text x="36" y="219" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">H6</text>
+<rect x="85" y="200" width="112.8061224489796" height="14" fill="#00756b"/>
+<text x="204.80612244897958" y="212" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">6,432</text>
+<rect x="85" y="219" width="247.5" height="14" fill="#365fa0"/>
+<text x="339.5" y="231" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">14,112</text>
+<text x="36" y="268" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">S8</text>
+<rect x="85" y="249" width="102.70408163265306" height="14" fill="#00756b"/>
+<text x="194.70408163265307" y="261" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">5,856</text>
+<rect x="85" y="268" width="206.25" height="14" fill="#365fa0"/>
+<text x="298.25" y="280" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">11,760</text>
+<text x="36" y="317" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">H8</text>
+<rect x="85" y="298" width="102.70408163265306" height="14" fill="#00756b"/>
+<text x="194.70408163265307" y="310" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">5,856</text>
+<rect x="85" y="317" width="206.25" height="14" fill="#365fa0"/>
+<text x="298.25" y="329" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">11,760</text>
+<path d="M36 356 L526 356" stroke="#dce6eb" stroke-width="1"/>
+<text x="576" y="125" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="18" text-anchor="start" fill="#14334a">Enabled metadata sites</text>
+<text x="576" y="170" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">S4</text>
+<rect x="625" y="151" width="131.22195462035745" height="14" fill="#00756b"/>
+<text x="763.2219546203575" y="163" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">9,411</text>
+<rect x="625" y="170" width="330.0" height="14" fill="#365fa0"/>
+<text x="962.0" y="182" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">23,667</text>
+<text x="576" y="219" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">H6</text>
+<rect x="625" y="200" width="125.86766383572062" height="14" fill="#00756b"/>
+<text x="757.8676638357206" y="212" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">9,027</text>
+<rect x="625" y="219" width="264.4099378881988" height="14" fill="#365fa0"/>
+<text x="896.4099378881988" y="231" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">18,963</text>
+<text x="576" y="268" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">S8</text>
+<rect x="625" y="249" width="117.83622765876537" height="14" fill="#00756b"/>
+<text x="749.8362276587653" y="261" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">8,451</text>
+<rect x="625" y="268" width="231.61490683229815" height="14" fill="#365fa0"/>
+<text x="863.6149068322982" y="280" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">16,611</text>
+<text x="576" y="317" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">H8</text>
+<rect x="625" y="298" width="117.83622765876537" height="14" fill="#00756b"/>
+<text x="749.8362276587653" y="310" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">8,451</text>
+<rect x="625" y="317" width="231.61490683229815" height="14" fill="#365fa0"/>
+<text x="863.6149068322982" y="329" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">16,611</text>
+<path d="M576 356 L1066 356" stroke="#dce6eb" stroke-width="1"/>
+<text x="36" y="397" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="18" text-anchor="start" fill="#14334a">Directed publication incidences</text>
+<text x="36" y="442" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">S4</text>
+<rect x="85" y="423" width="165.0" height="14" fill="#00756b"/>
+<text x="257.0" y="435" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">9,408</text>
+<rect x="85" y="442" width="165.0" height="14" fill="#365fa0"/>
+<text x="257.0" y="454" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">9,408</text>
+<text x="36" y="491" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">H6</text>
+<rect x="85" y="472" width="247.5" height="14" fill="#00756b"/>
+<text x="339.5" y="484" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">14,112</text>
+<rect x="85" y="491" width="247.5" height="14" fill="#365fa0"/>
+<text x="339.5" y="503" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">14,112</text>
+<text x="36" y="540" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">S8</text>
+<rect x="85" y="521" width="330.0" height="14" fill="#00756b"/>
+<text x="422.0" y="533" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">18,816</text>
+<rect x="85" y="540" width="330.0" height="14" fill="#365fa0"/>
+<text x="422.0" y="552" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">18,816</text>
+<text x="36" y="589" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">H8</text>
+<rect x="85" y="570" width="330.0" height="14" fill="#00756b"/>
+<text x="422.0" y="582" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">18,816</text>
+<rect x="85" y="589" width="330.0" height="14" fill="#365fa0"/>
+<text x="422.0" y="601" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">18,816</text>
+<path d="M36 628 L526 628" stroke="#dce6eb" stroke-width="1"/>
+<text x="576" y="397" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="18" text-anchor="start" fill="#14334a">Application write enables</text>
+<text x="576" y="442" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">S4</text>
+<rect x="625" y="423" width="330.0" height="14" fill="#00756b"/>
+<text x="962.0" y="435" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">4,851</text>
+<rect x="625" y="442" width="330.0" height="14" fill="#365fa0"/>
+<text x="962.0" y="454" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">4,851</text>
+<text x="576" y="491" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">H6</text>
+<rect x="625" y="472" width="330.0" height="14" fill="#00756b"/>
+<text x="962.0" y="484" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">4,851</text>
+<rect x="625" y="491" width="330.0" height="14" fill="#365fa0"/>
+<text x="962.0" y="503" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">4,851</text>
+<text x="576" y="540" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">S8</text>
+<rect x="625" y="521" width="330.0" height="14" fill="#00756b"/>
+<text x="962.0" y="533" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">4,851</text>
+<rect x="625" y="540" width="330.0" height="14" fill="#365fa0"/>
+<text x="962.0" y="552" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">4,851</text>
+<text x="576" y="589" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">H8</text>
+<rect x="625" y="570" width="330.0" height="14" fill="#00756b"/>
+<text x="962.0" y="582" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">4,851</text>
+<rect x="625" y="589" width="330.0" height="14" fill="#365fa0"/>
+<text x="962.0" y="601" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">4,851</text>
+<path d="M576 628 L1066 628" stroke="#dce6eb" stroke-width="1"/>
+<text x="36" y="663" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="15" text-anchor="start" fill="#00756b">Upper bar    Event</text>
+<text x="246" y="663" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="15" text-anchor="start" fill="#365fa0">Lower bar    Early stop</text>
+<text x="36" y="691" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#496371">Incidences count potential fanout before coalescing. Early stop uses a global test. These counts do not measure switching.</text>
+</svg>

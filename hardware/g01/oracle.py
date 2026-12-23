@@ -58,3 +58,24 @@ def observe(n,out,raw,init):
     answer=search(out,src)
     trip=bits(c for c in range(n) if all(r*n+c in answer for r in range(n)))
     return src,set(answer),trip
+
+def check_gateways(g):
+    """Independent patch partition. Inter-gateway labels refer to cardinal directions."""
+    assert g['id']=='HIER_7_periodic'
+    plain=dict(g,id='NS4_7_periodic')
+    gateways=plain.pop('gateways')
+    lanes=plain.pop('express')
+    check(plain,7,'S4','N')
+    blocks={}
+    for v in range(49):
+        row,col=divmod(v,7)
+        blocks.setdefault((row//3,col//3),[]).append(v)
+    assert sorted(map(len,blocks.values()))==[1,3,3,3,3,9,9,9,9]
+    assert gateways==[min(s) for s in blocks.values()]
+    directions={(0,1):4,(1,0):5,(0,-1):6,(-1,0):7}
+    want=[]
+    for (row,col),a in blocks.items():
+        for (r,c),z in blocks.items():
+            if abs(r-row)+abs(c-col)==1:
+                want.append([min(a),directions[r-row,c-col],min(z),2])
+    assert len(lanes)==24 and sorted(lanes)==sorted(want)

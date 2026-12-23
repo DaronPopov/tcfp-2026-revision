@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="712" viewBox="0 0 1120 712"><title>Race to completion on the common cyclic task</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="36" y="44" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="26" text-anchor="start" fill="#14334a">Race to completion on the common cyclic task</text>
+<text x="36" y="74" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="16" text-anchor="start" fill="#496371">Modeled on-chip energy  /  routed functional SAIF  /  25 °C junction  /  native 7 × 7  /  loss, 99 replies</text>
+<text x="36" y="125" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="18" text-anchor="start" fill="#14334a">Total (nJ per reply)</text>
+<text x="36" y="170" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">S4</text>
+<rect x="85" y="151" width="330.0" height="14" fill="#00756b"/>
+<text x="422.0" y="163" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">13.529</text>
+<rect x="85" y="170" width="295.8867090593717" height="14" fill="#365fa0"/>
+<text x="387.8867090593717" y="182" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">12.131</text>
+<text x="36" y="219" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">H6</text>
+<rect x="85" y="200" width="295.74069691812605" height="14" fill="#00756b"/>
+<text x="387.74069691812605" y="212" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">12.125</text>
+<rect x="85" y="219" width="259.63994551525906" height="14" fill="#365fa0"/>
+<text x="351.63994551525906" y="231" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">10.645</text>
+<text x="36" y="268" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">S8</text>
+<rect x="85" y="249" width="279.3480561387988" height="14" fill="#00756b"/>
+<text x="371.3480561387988" y="261" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">11.453</text>
+<rect x="85" y="268" width="242.40242908553273" height="14" fill="#365fa0"/>
+<text x="334.40242908553273" y="280" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">9.938</text>
+<text x="36" y="317" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">H8</text>
+<rect x="85" y="298" width="278.798390517832" height="14" fill="#00756b"/>
+<text x="370.798390517832" y="310" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">11.430</text>
+<rect x="85" y="317" width="242.5623374349342" height="14" fill="#365fa0"/>
+<text x="334.5623374349342" y="329" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">9.945</text>
+<path d="M36 356 L526 356" stroke="#dce6eb" stroke-width="1"/>
+<text x="576" y="125" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="18" text-anchor="start" fill="#14334a">Dynamic (nJ per reply)</text>
+<text x="576" y="170" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">S4</text>
+<rect x="625" y="151" width="328.9573567346261" height="14" fill="#00756b"/>
+<text x="960.957356734626" y="163" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">0.837</text>
+<rect x="625" y="170" width="324.0820999069809" height="14" fill="#365fa0"/>
+<text x="956.0820999069808" y="182" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">0.825</text>
+<text x="576" y="219" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">H6</text>
+<rect x="625" y="200" width="321.74224459271585" height="14" fill="#00756b"/>
+<text x="953.7422445927159" y="212" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">0.819</text>
+<rect x="625" y="219" width="284.850445782283" height="14" fill="#365fa0"/>
+<text x="916.850445782283" y="231" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">0.725</text>
+<text x="576" y="268" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">S8</text>
+<rect x="625" y="249" width="330.0" height="14" fill="#00756b"/>
+<text x="962.0" y="261" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">0.840</text>
+<rect x="625" y="268" width="279.4885571367349" height="14" fill="#365fa0"/>
+<text x="911.4885571367349" y="280" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">0.711</text>
+<text x="576" y="317" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">H8</text>
+<rect x="625" y="298" width="321.1457007939806" height="14" fill="#00756b"/>
+<text x="953.1457007939806" y="310" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">0.817</text>
+<rect x="625" y="317" width="282.0743883446165" height="14" fill="#365fa0"/>
+<text x="914.0743883446165" y="329" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">0.718</text>
+<path d="M576 356 L1066 356" stroke="#dce6eb" stroke-width="1"/>
+<text x="36" y="397" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="18" text-anchor="start" fill="#14334a">Static (nJ per reply)</text>
+<text x="36" y="442" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">S4</text>
+<rect x="85" y="423" width="330.00000000000006" height="14" fill="#00756b"/>
+<text x="422.00000000000006" y="435" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">12.692</text>
+<rect x="85" y="442" width="293.95904448041045" height="14" fill="#365fa0"/>
+<text x="385.95904448041045" y="454" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">11.306</text>
+<text x="36" y="491" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">H6</text>
+<rect x="85" y="472" width="293.95904448041045" height="14" fill="#00756b"/>
+<text x="385.95904448041045" y="484" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">11.306</text>
+<rect x="85" y="491" width="257.9180887008188" height="14" fill="#365fa0"/>
+<text x="349.9180887008188" y="503" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">9.920</text>
+<text x="36" y="540" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">S8</text>
+<rect x="85" y="521" width="275.93856672061577" height="14" fill="#00756b"/>
+<text x="367.93856672061577" y="533" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">10.613</text>
+<rect x="85" y="540" width="239.89761094102403" height="14" fill="#365fa0"/>
+<text x="331.897610941024" y="552" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">9.227</text>
+<text x="36" y="589" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">H8</text>
+<rect x="85" y="570" width="275.93856672061577" height="14" fill="#00756b"/>
+<text x="367.93856672061577" y="582" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">10.613</text>
+<rect x="85" y="589" width="239.89761094102403" height="14" fill="#365fa0"/>
+<text x="331.897610941024" y="601" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">9.227</text>
+<path d="M36 628 L526 628" stroke="#dce6eb" stroke-width="1"/>
+<text x="576" y="397" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="18" text-anchor="start" fill="#14334a">Clock (nJ per reply)</text>
+<text x="576" y="442" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">S4</text>
+<rect x="625" y="423" width="330.0" height="14" fill="#00756b"/>
+<text x="962.0" y="435" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">0.558</text>
+<rect x="625" y="442" width="294.7300122631605" height="14" fill="#365fa0"/>
+<text x="926.7300122631605" y="454" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">0.498</text>
+<text x="576" y="491" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">H6</text>
+<rect x="625" y="472" width="294.7300122631605" height="14" fill="#00756b"/>
+<text x="926.7300122631605" y="484" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">0.498</text>
+<rect x="625" y="491" width="259.46424438343416" height="14" fill="#365fa0"/>
+<text x="891.4642443834341" y="503" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">0.438</text>
+<text x="576" y="540" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">S8</text>
+<rect x="625" y="521" width="278.8333885324744" height="14" fill="#00756b"/>
+<text x="910.8333885324744" y="533" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">0.471</text>
+<rect x="625" y="540" width="241.8300945163269" height="14" fill="#365fa0"/>
+<text x="873.8300945163269" y="552" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">0.409</text>
+<text x="576" y="589" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="16" text-anchor="start" fill="#14334a">H8</text>
+<rect x="625" y="570" width="277.69613704049914" height="14" fill="#00756b"/>
+<text x="909.6961370404991" y="582" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">0.469</text>
+<rect x="625" y="589" width="241.8300945163269" height="14" fill="#365fa0"/>
+<text x="873.8300945163269" y="601" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#14334a">0.409</text>
+<path d="M576 628 L1066 628" stroke="#dce6eb" stroke-width="1"/>
+<text x="36" y="663" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="15" text-anchor="start" fill="#00756b">Upper bar    Event</text>
+<text x="246" y="663" font-family="DejaVu Sans,sans-serif" font-weight="700" font-size="15" text-anchor="start" fill="#365fa0">Lower bar    Early stop</text>
+<text x="36" y="691" font-family="DejaVu Sans,sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#496371">Clock energy is part of dynamic energy. Static accrues throughout each own-duration window. No board measurement.</text>
+</svg>

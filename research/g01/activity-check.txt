@@ -1,0 +1,66 @@
+40 simulation transcripts and SAIF indices regenerated
+16 simulation transcripts and SAIF indices regenerated
+8 simulation transcripts and SAIF indices regenerated
+740 functional windows, all seven bus transition counts agree
+eventNS47net 45 123987
+eventNS47timed 12 40212
+earlyNS47net 45 121915
+earlyNS47timed 12 39540
+eventNH67net 45 151589
+eventNH67timed 12 49164
+earlyNH67net 45 120435
+earlyNH67timed 12 39060
+eventNS87net 45 174418
+eventNS87timed 12 56568
+earlyNS87net 45 128205
+earlyNS87timed 12 41580
+eventNH87net 45 161912
+eventNH87timed 12 52512
+earlyNH87net 45 128871
+earlyNH87timed 12 41796
+eventES47net 45 115366
+eventES47timed 12 37416
+earlyES47net 45 111666
+earlyES47timed 12 36216
+eventNS42net 45 17205
+eventNS42timed 12 5580
+earlyNS42net 45 16428
+earlyNS42timed 12 5328
+eventNH62net 45 17279
+eventNH62timed 12 5604
+earlyNH62net 45 15984
+earlyNH62timed 12 5184
+eventNS82net 45 16872
+eventNS82timed 12 5472
+earlyNS82net 45 15984
+earlyNS82timed 12 5184
+eventNH82net 45 16872
+eventNH82timed 12 5472
+earlyNH82net 45 15984
+earlyNH82timed 12 5184
+eventES42net 45 16724
+eventES42timed 12 5424
+earlyES42net 45 15503
+earlyES42timed 12 5028
+980 traces 34349 Z-only records 1241562 unmatched simulation names
+296 functional windows, all seven bus transition counts agree
+eventNS47net 45 123987
+eventNS47timed 12 40212
+earlyNS47net 45 121915
+earlyNS47timed 12 39540
+eventNH67net 45 151589
+eventNH67timed 12 49164
+earlyNH67net 45 120435
+earlyNH67timed 12 39060
+eventNS87net 45 174418
+eventNS87timed 12 56568
+earlyNS87net 45 128205
+earlyNS87timed 12 41580
+eventNH87net 45 161912
+eventNH87timed 12 52512
+earlyNH87net 45 128871
+earlyNH87timed 12 41796
+24 functional windows, all seven bus transition counts agree
+PASS 90108 same-name observations, 24 matched horizons
+Repeated reports 456 exact rows 456
+PASS 6068 external files, 1396 raw captures and 1620 power rows

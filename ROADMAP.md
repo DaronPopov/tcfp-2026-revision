@@ -1,5 +1,7 @@
 # Next research choices
 
+**After G01.** Stop the current local geometry search. Preserve the scalar fork for research. A new study would need separate authorization and a fixed application where local propagation competes with a direct conventional solution. [Decision](research/g01/README.md#decision)
+
 **After P04.** Retain early stopping for the tested application. Defer further architecture and board work. [Decision](research/p04/README.md)
 
 **After P03.** Preserve selective propagation and defer physical integration. Prefer early exit for the tested on-chip monitor. [Decision](research/p03/README.md)
