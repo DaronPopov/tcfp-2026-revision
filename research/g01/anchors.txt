@@ -1,0 +1,23 @@
+Raw reports and separate replay agree
+event2 20.0 MET 5.546 0.000 0 0.150 0.000 0 138 101 0 0 157 4
+event7 11.765 MET 0.974 0.000 0 0.130 0.000 0 1269 650 0 0 942 49
+reports 222 rate checks 460130
+2 sweep leaf311 197 eval writes 7680 2331
+2 event leaf311 197 eval writes 2812 2331
+leaf311 0.635 0.327 2.5019 271.7418
+nJ/response 0.087882 9.056162
+2 early leaf311 165 eval writes 6388 2331
+leaf311 0.743 0.329 2.4519 227.9574
+nJ/response 0.082099 7.71505
+event vs sweep wins ties losses 0 6 27
+event vs early wins ties losses 0 3 30
+7 sweep leaf311 357 eval writes 329280 15396
+7 event leaf311 197 eval writes 15242 15396
+leaf311 9.285 7.281 21.51989092 303.13031924
+nJ/response 0.877675 12.051082
+7 early leaf311 165 eval writes 145971 15396
+leaf311 10.864 7.314 21.0894684 256.9560708
+nJ/response 0.844564 10.642293
+event vs sweep wins ties losses 30 3 0
+event vs early wins ties losses 0 3 30
+closest CPU ratio 9.4717
